@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寫字 — Write characters</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<style>
+  .layer { position: absolute; inset: 0; }
+  .unit-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .unit-btn {
+    min-height: 66px; border: 1px solid var(--line); background: var(--paper);
+    border-radius: 8px; padding: 10px 12px; text-align: left; line-height: 1.35;
+  }
+  .unit-btn.active { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+  .unit-btn .zh { font-size: 17px; }
+  .unit-btn .en { font-size: 13px; color: var(--muted); display: block; }
+  .unit-btn .n  { font-size: 12px; color: var(--muted); }
+  .grade-row { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .grade-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .ask { text-align: center; margin-bottom: 14px; }
+  .ask .zy { font-size: 42px; color: var(--accent); letter-spacing: 0.08em; }
+  .ask .meaning { font-size: 20px; margin-top: 2px; }
+  .ask .word { font-size: 15px; color: var(--muted); margin-top: 6px; }
+  .square-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="row">
+      <a class="home-link" href="index.html" aria-label="Back to the start">←</a>
+      <h1 class="cjk">寫字<span class="sub">Write characters</span></h1>
+    </div>
+  </header>
+
+  <!-- ─── Pick ─── -->
+  <div id="screen-setup" class="card">
+    <p class="hint" style="margin-bottom:16px">These are the characters children are
+      expected to write, not only read.</p>
+
+    <div class="section-label">Which year</div>
+    <div class="grade-row">
+      <button class="btn btn-small grade-btn active" data-grade="all">Both years</button>
+      <button class="btn btn-small grade-btn" data-grade="1">Grade 1</button>
+      <button class="btn btn-small grade-btn" data-grade="2">Grade 2</button>
+    </div>
+
+    <div class="section-label">Which words</div>
+    <div class="preset-row">
+      <button class="btn btn-small" data-preset="all">Everything</button>
+      <button class="btn btn-small" data-preset="none">Clear</button>
+    </div>
+    <div class="unit-grid" id="units"></div>
+
+    <div class="start-row">
+      <div class="selected-count" id="selected-count">0 chosen</div>
+      <button id="start-btn" class="btn-primary" disabled>Start</button>
+    </div>
+  </div>
+
+  <!-- ─── Practise ─── -->
+  <div id="screen-practice" class="hidden">
+    <div class="progress-row">
+      <span><span id="prog-done">0</span> done</span>
+      <span><span id="prog-left">0</span> to go</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div class="ask">
+        <div class="zy cjk" id="ask-zy"></div>
+        <div class="meaning" id="ask-meaning"></div>
+        <div class="word" id="ask-word"></div>
+      </div>
+
+      <div class="square-wrap">
+        <div class="square" id="square"><div class="layer" id="ink"></div></div>
+      </div>
+
+      <div class="square-note" id="square-note">Write it in the square, or on paper.</div>
+
+      <div class="btn-row" style="margin-top:18px">
+        <button id="show-btn" class="btn btn-small">Show me first</button>
+        <button id="clear-btn" class="btn btn-small">Clear my writing</button>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px">
+        <button id="check-btn" class="btn-primary">Check it</button>
+      </div>
+
+      <div id="state-judge" class="hidden">
+        <div class="facts" id="ans-facts" style="margin-top:18px"></div>
+        <div class="btn-row" style="margin-top:14px">
+          <button id="watch-btn" class="btn btn-small">Watch the order again</button>
+        </div>
+        <div class="stage-instruction" style="margin-top:18px">Does yours look like this?</div>
+        <div class="judge-row">
+          <button id="judge-cross" class="judge-btn judge-cross" aria-label="Not yet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+          <button id="judge-tick" class="judge-btn judge-tick" aria-label="Yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 12 10 18 20 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <div class="shelf-label">Done</div>
+      <div id="shelf-items" class="shelf-items"><span class="shelf-empty">— none yet —</span></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button id="back-btn" class="btn btn-small">← Choose different words</button>
+    </div>
+  </div>
+
+  <!-- ─── Finished ─── -->
+  <div id="screen-done" class="hidden">
+    <div class="card done">
+      <div class="done-mark">✓</div>
+      <h2 class="cjk">完成！</h2>
+      <p>You wrote every character you chose.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <button id="restart-btn" class="btn">Practise again</button>
+        <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Something else</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="data/characters.js"></script>
+<script src="data/han-strokes.js"></script>
+<script src="app.js"></script>
+<script>
+const SCREENS = ['setup', 'practice', 'done'];
+const WRITABLE = CHARACTERS.filter(c => c.wr && HAN_STROKES[c.c]);
+const chosenUnits = new Set(WRITABLE.map(c => c.u));
+let grade = 'all', pool = null, pad = null, art = null;
+
+const square = document.getElementById('square');
+const ink = document.getElementById('ink');
+square.insertBefore(gridLines(square), ink);
+pad = TracePad(square);
+
+function inScope(c) { return grade === 'all' || c.g === Number(grade); }
+function picked() { return WRITABLE.filter(c => chosenUnits.has(c.u) && inScope(c)); }
+function unitsPresent() { return Object.keys(UNITS).filter(k => WRITABLE.some(c => c.u === k)); }
+
+function renderUnits() {
+  const box = document.getElementById('units');
+  box.innerHTML = '';
+  unitsPresent().forEach(key => {
+    const n = WRITABLE.filter(c => c.u === key && inScope(c)).length;
+    const b = el('button', 'unit-btn');
+    b.dataset.unit = key;
+    b.innerHTML = '<span class="zh cjk">' + UNITS[key][0] + '</span>' +
+                  '<span class="en">' + UNITS[key][1] + '</span>' +
+                  '<span class="n">' + n + ' characters</span>';
+    b.disabled = n === 0;
+    b.addEventListener('click', () => {
+      chosenUnits.has(key) ? chosenUnits.delete(key) : chosenUnits.add(key);
+      refresh();
+    });
+    box.appendChild(b);
+  });
+}
+
+function refresh() {
+  document.querySelectorAll('.unit-btn').forEach(b =>
+    b.classList.toggle('active', chosenUnits.has(b.dataset.unit)));
+  document.querySelectorAll('.grade-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.grade === grade));
+  const n = picked().length;
+  document.getElementById('selected-count').textContent =
+    n === 0 ? 'Choose at least one group' : n + ' chosen';
+  document.getElementById('start-btn').disabled = n === 0;
+}
+
+document.querySelectorAll('.grade-btn').forEach(b => b.addEventListener('click', () => {
+  grade = b.dataset.grade; renderUnits(); refresh();
+}));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  chosenUnits.clear();
+  if (b.dataset.preset === 'all') unitsPresent().forEach(k => chosenUnits.add(k));
+  refresh();
+}));
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  pool = new Pool(shuffle(picked()));
+  showScreen('practice', SCREENS);
+  paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+document.getElementById('back-btn').addEventListener('click', () => showScreen('setup', SCREENS));
+document.getElementById('restart-btn').addEventListener('click', () => showScreen('setup', SCREENS));
+
+function item() {
+  const c = pool.current;
+  return { han: HAN_STROKES[c.c] };
+}
+function draw(opts) {
+  if (art) art.stop();
+  art = Strokes(ink, item(), opts);
+  return art;
+}
+
+function nextItem() {
+  if (!pool.next()) { showScreen('done', SCREENS); return; }
+  const c = pool.current;
+  pad.clear();
+  ink.innerHTML = '';
+  document.getElementById('ask-zy').textContent = c.zy;
+  document.getElementById('ask-meaning').textContent = c.m;
+  document.getElementById('ask-word').textContent = 'as in ' + c.w + ' — ' + c.wm;
+  document.getElementById('square-note').textContent = 'Write it in the square, or on paper.';
+  document.getElementById('state-judge').classList.add('hidden');
+  document.getElementById('check-btn').classList.remove('hidden');
+  document.getElementById('show-btn').classList.remove('hidden');
+}
+
+document.getElementById('show-btn').addEventListener('click', () => {
+  draw({ ghost: true, animate: true }).play();
+  document.getElementById('square-note').textContent =
+    'Watch the order, then write on top of the grey shape.';
+});
+
+document.getElementById('clear-btn').addEventListener('click', () => pad.clear());
+
+document.getElementById('check-btn').addEventListener('click', () => {
+  const c = pool.current;
+  draw({ ghost: true, animate: true }).play();
+  document.getElementById('square-note').textContent = 'This is the order the strokes go down.';
+  const facts = document.getElementById('ans-facts');
+  facts.innerHTML = '';
+  [['character', c.c], ['meaning part', c.r], ['strokes', String(c.s)]].forEach(([k, v]) => {
+    const f = el('span', 'fact');
+    f.innerHTML = k + ' <b class="cjk">' + v + '</b>';
+    facts.appendChild(f);
+  });
+  document.getElementById('state-judge').classList.remove('hidden');
+  document.getElementById('check-btn').classList.add('hidden');
+  document.getElementById('show-btn').classList.add('hidden');
+});
+
+document.getElementById('watch-btn').addEventListener('click', () => {
+  draw({ ghost: true, animate: true }).play();
+});
+
+document.getElementById('judge-tick').addEventListener('click', () => {
+  pool.keep(); paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+document.getElementById('judge-cross').addEventListener('click', () => { pool.again(); nextItem(); });
+
+function paintShelf() {
+  const box = document.getElementById('shelf-items');
+  if (pool.done.length === 0) { box.innerHTML = '<span class="shelf-empty">— none yet —</span>'; return; }
+  box.innerHTML = '';
+  pool.done.forEach(c => box.appendChild(el('span', 'shelf-char cjk', c.c)));
+}
+
+renderUnits();
+refresh();
+</script>
+
+</body>
+</html>

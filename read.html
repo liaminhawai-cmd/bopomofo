@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認字 — Read characters</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<style>
+  .unit-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .unit-btn {
+    min-height: 66px; border: 1px solid var(--line); background: var(--paper);
+    border-radius: 8px; padding: 10px 12px; text-align: left; line-height: 1.35;
+  }
+  .unit-btn.active { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+  .unit-btn .zh { font-size: 17px; }
+  .unit-btn .en { font-size: 13px; color: var(--muted); display: block; }
+  .unit-btn .n  { font-size: 12px; color: var(--muted); }
+  .grade-row { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .grade-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .prompt-char { font-size: clamp(96px, 30vw, 168px); line-height: 1.05; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="row">
+      <a class="home-link" href="index.html" aria-label="Back to the start">←</a>
+      <h1 class="cjk">認字<span class="sub">Read characters</span></h1>
+    </div>
+  </header>
+
+  <!-- ─── Pick ─── -->
+  <div id="screen-setup" class="card">
+    <div class="section-label">Which year</div>
+    <div class="grade-row">
+      <button class="btn btn-small grade-btn active" data-grade="all">Both years</button>
+      <button class="btn btn-small grade-btn" data-grade="1">Grade 1</button>
+      <button class="btn btn-small grade-btn" data-grade="2">Grade 2</button>
+    </div>
+
+    <div class="section-label">Which words</div>
+    <div class="preset-row">
+      <button class="btn btn-small" data-preset="all">Everything</button>
+      <button class="btn btn-small" data-preset="none">Clear</button>
+    </div>
+    <div class="unit-grid" id="units"></div>
+
+    <div class="start-row">
+      <div class="selected-count" id="selected-count">0 chosen</div>
+      <button id="start-btn" class="btn-primary" disabled>Start</button>
+    </div>
+  </div>
+
+  <!-- ─── Practise ─── -->
+  <div id="screen-practice" class="hidden">
+    <div class="progress-row">
+      <span><span id="prog-done">0</span> done</span>
+      <span><span id="prog-left">0</span> to go</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div id="state-ask">
+        <div class="stage-instruction">Say this out loud. What is it?</div>
+        <div class="prompt-char cjk" id="ask-char"></div>
+        <div class="btn-row" style="margin-top:20px">
+          <button id="reveal-btn" class="btn-primary">Show me</button>
+        </div>
+      </div>
+
+      <div id="state-reveal" class="hidden">
+        <div class="answer">
+          <div class="big cjk" id="ans-char"></div>
+          <div class="zy cjk" id="ans-zy"></div>
+          <div class="meaning" id="ans-meaning"></div>
+          <div class="word cjk" id="ans-word"></div>
+        </div>
+        <div class="facts" id="ans-facts"></div>
+        <div class="stage-instruction" style="margin-top:20px">Did you read it right?</div>
+        <div class="judge-row">
+          <button id="judge-cross" class="judge-btn judge-cross" aria-label="Not yet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+          <button id="judge-tick" class="judge-btn judge-tick" aria-label="Yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 12 10 18 20 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <div class="shelf-label">Done</div>
+      <div id="shelf-items" class="shelf-items"><span class="shelf-empty">— none yet —</span></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button id="back-btn" class="btn btn-small">← Choose different words</button>
+    </div>
+  </div>
+
+  <!-- ─── Finished ─── -->
+  <div id="screen-done" class="hidden">
+    <div class="card done">
+      <div class="done-mark">✓</div>
+      <h2 class="cjk">完成！</h2>
+      <p>You read every character you chose.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <button id="restart-btn" class="btn">Practise again</button>
+        <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Something else</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="data/characters.js"></script>
+<script src="app.js"></script>
+<script>
+const SCREENS = ['setup', 'practice', 'done'];
+const chosenUnits = new Set(Object.keys(UNITS));
+let grade = 'all', pool = null;
+
+function inScope(c) { return grade === 'all' || c.g === Number(grade); }
+function picked() { return CHARACTERS.filter(c => chosenUnits.has(c.u) && inScope(c)); }
+
+function renderUnits() {
+  const box = document.getElementById('units');
+  box.innerHTML = '';
+  Object.keys(UNITS).forEach(key => {
+    const n = CHARACTERS.filter(c => c.u === key && inScope(c)).length;
+    const b = el('button', 'unit-btn');
+    b.dataset.unit = key;
+    b.innerHTML = '<span class="zh cjk">' + UNITS[key][0] + '</span>' +
+                  '<span class="en">' + UNITS[key][1] + '</span>' +
+                  '<span class="n">' + n + ' characters</span>';
+    b.disabled = n === 0;
+    b.addEventListener('click', () => {
+      chosenUnits.has(key) ? chosenUnits.delete(key) : chosenUnits.add(key);
+      refresh();
+    });
+    box.appendChild(b);
+  });
+}
+
+function refresh() {
+  document.querySelectorAll('.unit-btn').forEach(b =>
+    b.classList.toggle('active', chosenUnits.has(b.dataset.unit)));
+  document.querySelectorAll('.grade-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.grade === grade));
+  const n = picked().length;
+  document.getElementById('selected-count').textContent =
+    n === 0 ? 'Choose at least one group' : n + ' chosen';
+  document.getElementById('start-btn').disabled = n === 0;
+}
+
+document.querySelectorAll('.grade-btn').forEach(b => b.addEventListener('click', () => {
+  grade = b.dataset.grade; renderUnits(); refresh();
+}));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  chosenUnits.clear();
+  if (b.dataset.preset === 'all') Object.keys(UNITS).forEach(k => chosenUnits.add(k));
+  refresh();
+}));
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  pool = new Pool(shuffle(picked()));
+  showScreen('practice', SCREENS);
+  paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+document.getElementById('back-btn').addEventListener('click', () => showScreen('setup', SCREENS));
+document.getElementById('restart-btn').addEventListener('click', () => showScreen('setup', SCREENS));
+
+function nextItem() {
+  if (!pool.next()) { showScreen('done', SCREENS); return; }
+  document.getElementById('ask-char').textContent = pool.current.c;
+  document.getElementById('state-ask').classList.remove('hidden');
+  document.getElementById('state-reveal').classList.add('hidden');
+}
+
+document.getElementById('reveal-btn').addEventListener('click', () => {
+  const c = pool.current;
+  document.getElementById('ans-char').textContent = c.c;
+  document.getElementById('ans-zy').textContent = c.zy;
+  document.getElementById('ans-meaning').textContent = c.m;
+  document.getElementById('ans-word').textContent = c.w + ' — ' + c.wm;
+  const facts = document.getElementById('ans-facts');
+  facts.innerHTML = '';
+  const bits = [
+    ['meaning part', c.r],
+    ['strokes', String(c.s)],
+    ['year', 'Grade ' + c.g]
+  ];
+  bits.forEach(([k, v]) => {
+    const f = el('span', 'fact');
+    f.innerHTML = k + ' <b class="cjk">' + v + '</b>';
+    facts.appendChild(f);
+  });
+  document.getElementById('state-ask').classList.add('hidden');
+  document.getElementById('state-reveal').classList.remove('hidden');
+});
+
+document.getElementById('judge-tick').addEventListener('click', () => {
+  pool.keep(); paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+document.getElementById('judge-cross').addEventListener('click', () => { pool.again(); nextItem(); });
+
+function paintShelf() {
+  const box = document.getElementById('shelf-items');
+  if (pool.done.length === 0) { box.innerHTML = '<span class="shelf-empty">— none yet —</span>'; return; }
+  box.innerHTML = '';
+  pool.done.forEach(c => box.appendChild(el('span', 'shelf-char cjk', c.c)));
+}
+
+renderUnits();
+refresh();
+</script>
+
+</body>
+</html>

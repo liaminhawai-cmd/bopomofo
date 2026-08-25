@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聽寫注音 — Hear it, write it</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<style>
+  .play-btn {
+    width: 108px; height: 108px; border-radius: 50%; border: 2px solid var(--ink);
+    background: var(--paper); margin: 0 auto 18px; display: block; position: relative;
+  }
+  .play-btn::after {
+    content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+    border-left: 30px solid var(--ink); border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+  }
+  .play-btn.playing { background: var(--accent-soft); border-color: var(--accent); }
+  .play-btn.playing::after { border-left-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="row">
+      <a class="home-link" href="index.html" aria-label="Back to the start">←</a>
+      <h1 class="cjk">聽寫注音<span class="sub">Hear it, write it</span></h1>
+    </div>
+  </header>
+
+  <!-- ─── Pick ─── -->
+  <div id="screen-setup" class="card">
+    <div class="section-label">Quick pick</div>
+    <div class="preset-row">
+      <button class="btn btn-small" data-preset="all">All 37</button>
+      <button class="btn btn-small" data-preset="initials">Sounds at the start (聲母)</button>
+      <button class="btn btn-small" data-preset="finals">Sounds at the end (韻母)</button>
+      <button class="btn btn-small" data-preset="none">Clear</button>
+    </div>
+    <div id="groups"></div>
+    <div class="start-row">
+      <div class="selected-count" id="selected-count">0 chosen</div>
+      <button id="start-btn" class="btn-primary" disabled>Start</button>
+    </div>
+  </div>
+
+  <!-- ─── Practise ─── -->
+  <div id="screen-practice" class="hidden">
+    <div class="progress-row">
+      <span><span id="prog-done">0</span> done</span>
+      <span><span id="prog-left">0</span> to go</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div id="state-listen">
+        <div class="stage-instruction">Press play. Write the symbol on your paper.</div>
+        <button id="play-btn" class="play-btn" aria-label="Play the sound"></button>
+        <div class="btn-row">
+          <button id="replay-btn" class="btn btn-small hidden">Play again</button>
+          <button id="reveal-btn" class="btn btn-small" disabled>Show me</button>
+        </div>
+      </div>
+
+      <div id="state-reveal" class="hidden">
+        <div class="stage-instruction">Did you write this?</div>
+        <div class="answer">
+          <div class="big cjk" id="answer-char"></div>
+          <div class="hint" id="answer-rom"></div>
+        </div>
+        <div class="judge-row">
+          <button id="judge-cross" class="judge-btn judge-cross" aria-label="I got it wrong">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+          <button id="judge-tick" class="judge-btn judge-tick" aria-label="I got it right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 12 10 18 20 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <div class="shelf-label">Done</div>
+      <div id="shelf-items" class="shelf-items"><span class="shelf-empty">— none yet —</span></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button id="back-btn" class="btn btn-small">← Choose different symbols</button>
+    </div>
+  </div>
+
+  <!-- ─── Finished ─── -->
+  <div id="screen-done" class="hidden">
+    <div class="card done">
+      <div class="done-mark">✓</div>
+      <h2 class="cjk">完成！</h2>
+      <p>You got through every symbol you chose.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <button id="restart-btn" class="btn">Practise again</button>
+        <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Something else</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="data/zhuyin.js"></script>
+<script src="app.js"></script>
+<script>
+const SCREENS = ['setup', 'practice', 'done'];
+const INITIALS = ['labials','alveolars','velars','palatals','retroflex','sibilants'];
+const chosen = new Set();
+let pool = null, audio = null, audioReady = false;
+
+/* The recordings are about a megabyte, so they are only fetched when this
+   activity is actually opened — not on the front page. */
+(function loadAudio() {
+  const s = document.createElement('script');
+  s.src = 'data/zhuyin-audio.js';
+  s.onload = () => { audioReady = true; };
+  s.onerror = () => toast('The sound file did not load.');
+  document.head.appendChild(s);
+})();
+
+/* ─── Pick screen ─── */
+function renderGroups() {
+  const seen = [], box = document.getElementById('groups');
+  ZHUYIN.forEach(z => { if (!seen.some(g => g.key === z.group)) seen.push({ key: z.group, zh: z.groupZh, en: z.groupEn }); });
+  box.innerHTML = '';
+  seen.forEach(g => {
+    const wrap = el('div', 'group');
+    const head = el('div', 'group-header');
+    const name = el('span', 'group-name');
+    name.innerHTML = '<span class="cjk">' + g.zh + '</span><small>' + g.en + '</small>';
+    const tog = el('button', 'group-toggle', 'all / none');
+    tog.addEventListener('click', () => {
+      const chars = ZHUYIN.filter(z => z.group === g.key).map(z => z.c);
+      const on = chars.every(c => chosen.has(c));
+      chars.forEach(c => on ? chosen.delete(c) : chosen.add(c));
+      refresh();
+    });
+    head.appendChild(name); head.appendChild(tog);
+    const grid = el('div', 'char-grid');
+    ZHUYIN.filter(z => z.group === g.key).forEach(z => {
+      const b = el('button', 'char-toggle cjk', z.c);
+      b.dataset.char = z.c;
+      b.addEventListener('click', () => {
+        chosen.has(z.c) ? chosen.delete(z.c) : chosen.add(z.c);
+        refresh();
+      });
+      grid.appendChild(b);
+    });
+    wrap.appendChild(head); wrap.appendChild(grid);
+    box.appendChild(wrap);
+  });
+}
+
+function refresh() {
+  document.querySelectorAll('.char-toggle').forEach(b =>
+    b.classList.toggle('active', chosen.has(b.dataset.char)));
+  document.getElementById('selected-count').textContent =
+    chosen.size === 0 ? 'Choose at least one' : chosen.size + ' chosen';
+  document.getElementById('start-btn').disabled = chosen.size === 0;
+}
+
+document.querySelectorAll('[data-preset]').forEach(b => {
+  b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    chosen.clear();
+    if (p === 'all') ZHUYIN.forEach(z => chosen.add(z.c));
+    else if (p === 'initials') ZHUYIN.filter(z => INITIALS.includes(z.group)).forEach(z => chosen.add(z.c));
+    else if (p === 'finals') ZHUYIN.filter(z => !INITIALS.includes(z.group)).forEach(z => chosen.add(z.c));
+    refresh();
+  });
+});
+
+/* ─── Practise ─── */
+document.getElementById('start-btn').addEventListener('click', () => {
+  pool = new Pool(ZHUYIN.filter(z => chosen.has(z.c)));
+  showScreen('practice', SCREENS);
+  paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+
+document.getElementById('back-btn').addEventListener('click', () => { stopAudio(); showScreen('setup', SCREENS); });
+document.getElementById('restart-btn').addEventListener('click', () => showScreen('setup', SCREENS));
+
+function nextItem() {
+  if (!pool.next()) { showScreen('done', SCREENS); return; }
+  document.getElementById('state-listen').classList.remove('hidden');
+  document.getElementById('state-reveal').classList.add('hidden');
+  document.getElementById('reveal-btn').disabled = true;
+  document.getElementById('replay-btn').classList.add('hidden');
+  document.getElementById('play-btn').classList.remove('playing');
+}
+
+function stopAudio() {
+  if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
+  document.getElementById('play-btn').classList.remove('playing');
+}
+
+function allowReveal() {
+  document.getElementById('reveal-btn').disabled = false;
+  document.getElementById('replay-btn').classList.remove('hidden');
+}
+
+function play() {
+  if (!pool.current) return;
+  if (!audioReady) { toast('The sound is still loading.'); return; }
+  stopAudio();
+  const src = ZHUYIN_AUDIO[pool.current.c];
+  if (!src) { toast('No recording for this one.'); allowReveal(); return; }
+  const a = new Audio(src);
+  audio = a;
+  const btn = document.getElementById('play-btn');
+  btn.classList.add('playing');
+  a.addEventListener('ended', () => btn.classList.remove('playing'));
+  a.addEventListener('error', () => { btn.classList.remove('playing'); allowReveal(); });
+  a.play().then(allowReveal).catch(() => {
+    btn.classList.remove('playing');
+    toast('The sound could not play. You can still show the answer.');
+    allowReveal();
+  });
+}
+
+document.getElementById('play-btn').addEventListener('click', play);
+document.getElementById('replay-btn').addEventListener('click', play);
+
+document.getElementById('reveal-btn').addEventListener('click', () => {
+  stopAudio();
+  document.getElementById('answer-char').textContent = pool.current.c;
+  document.getElementById('answer-rom').textContent = 'sounds like “' + pool.current.rom + '”';
+  document.getElementById('state-listen').classList.add('hidden');
+  document.getElementById('state-reveal').classList.remove('hidden');
+});
+
+document.getElementById('judge-tick').addEventListener('click', () => {
+  pool.keep(); paintShelf();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+});
+document.getElementById('judge-cross').addEventListener('click', () => { pool.again(); nextItem(); });
+
+function paintShelf() {
+  const box = document.getElementById('shelf-items');
+  if (pool.done.length === 0) { box.innerHTML = '<span class="shelf-empty">— none yet —</span>'; return; }
+  box.innerHTML = '';
+  pool.done.forEach(z => box.appendChild(el('span', 'shelf-char cjk', z.c)));
+}
+
+renderGroups();
+ZHUYIN.forEach(z => chosen.add(z.c));
+refresh();
+</script>
+
+</body>
+</html>

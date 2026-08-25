@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部首 — Parts of a character</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<style>
+  .rad-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .rad-tile {
+    border: 1px solid var(--line); background: var(--paper); border-radius: 8px;
+    padding: 12px 8px; text-align: center; min-height: 104px;
+  }
+  .rad-tile:hover { background: #fff; border-color: var(--ink); }
+  .rad-tile .g { font-size: 34px; line-height: 1.1; }
+  .rad-tile .v { font-size: 13px; color: var(--accent); }
+  .rad-tile .m { font-size: 12px; color: var(--muted); display: block; margin-top: 4px; line-height: 1.3; }
+
+  .detail-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .detail-head .g { font-size: 64px; line-height: 1; }
+  .detail-head .who { flex: 1; }
+  .detail-head .who .m { font-size: 20px; font-weight: 600; }
+  .detail-head .who .v { font-size: 15px; color: var(--accent); }
+  .teach { font-size: 17px; margin-bottom: 18px; }
+
+  .ex-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 0; border-top: 1px solid var(--line-soft);
+  }
+  .ex-char { font-size: 46px; line-height: 1; }
+  .ex-sum { font-size: 26px; color: var(--muted); }
+  .ex-sum .hit { color: var(--accent); }
+  .ex-info { font-size: 15px; }
+  .ex-info .zy { color: var(--accent); font-size: 17px; }
+  .ex-info .m { color: var(--muted); }
+
+  .q-char { font-size: clamp(88px, 26vw, 140px); line-height: 1.05; text-align: center; margin: 8px 0 20px; }
+  .opt-row { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  .opt {
+    min-height: 96px; border: 2px solid var(--line); background: var(--paper);
+    border-radius: 10px; padding: 10px 6px;
+  }
+  .opt .g { font-size: 36px; line-height: 1.1; display: block; }
+  .opt .m { font-size: 12px; color: var(--muted); display: block; margin-top: 4px; line-height: 1.25; }
+  .opt:disabled { opacity: 1; }
+  .opt.right { border-color: var(--correct); background: var(--correct-soft); }
+  .opt.wrong { border-color: var(--accent); background: var(--accent-soft); }
+  .verdict { text-align: center; font-size: 17px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="row">
+      <a class="home-link" href="index.html" aria-label="Back to the start">←</a>
+      <h1 class="cjk">部首<span class="sub">Parts of a character</span></h1>
+    </div>
+  </header>
+
+  <!-- ─── Browse ─── -->
+  <div id="screen-list">
+    <div class="card">
+      <p class="teach">Most characters are built from parts. One part usually tells you
+        what the character is <b>about</b>. That part is called the 部首 (radical).</p>
+      <p class="hint">Tap a part to see what it means and where it turns up.</p>
+    </div>
+
+    <div class="rad-grid" id="rad-grid" style="margin-top:16px"></div>
+
+    <div class="btn-row" style="margin-top:22px">
+      <button id="quiz-btn" class="btn-primary">Try some questions</button>
+    </div>
+  </div>
+
+  <!-- ─── One radical ─── -->
+  <div id="screen-detail" class="hidden">
+    <div class="card">
+      <div class="detail-head">
+        <div class="g cjk" id="d-glyph"></div>
+        <div class="who">
+          <div class="m" id="d-meaning"></div>
+          <div class="v cjk" id="d-variant"></div>
+        </div>
+      </div>
+      <p class="teach" id="d-teach"></p>
+      <div class="section-label">Where you see it</div>
+      <div id="d-examples"></div>
+    </div>
+    <div class="btn-row" style="margin-top:20px">
+      <button id="d-back" class="btn btn-small">← All the parts</button>
+    </div>
+  </div>
+
+  <!-- ─── Questions ─── -->
+  <div id="screen-quiz" class="hidden">
+    <div class="progress-row">
+      <span><span id="prog-done">0</span> done</span>
+      <span><span id="prog-left">0</span> to go</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div class="stage-instruction">Which part tells you what this is about?</div>
+      <div class="q-char cjk" id="q-char"></div>
+      <div class="opt-row" id="q-options"></div>
+      <div class="verdict hidden" id="q-verdict"></div>
+      <div class="btn-row hidden" id="q-next-row" style="margin-top:18px">
+        <button id="q-next" class="btn-primary">Next</button>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button id="q-back" class="btn btn-small">← All the parts</button>
+    </div>
+  </div>
+
+  <!-- ─── Finished ─── -->
+  <div id="screen-done" class="hidden">
+    <div class="card done">
+      <div class="done-mark">✓</div>
+      <h2 class="cjk">完成！</h2>
+      <p id="done-line"></p>
+      <div class="btn-row" style="margin-top:20px">
+        <button id="again-btn" class="btn">Go again</button>
+        <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Something else</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="data/radicals.js"></script>
+<script src="app.js"></script>
+<script>
+const SCREENS = ['list', 'detail', 'quiz', 'done'];
+const IDC = /[⿰-⿻]/g;      // the ⿰ ⿱ … marks that say how parts are arranged
+
+/* Turn "⿰女馬" into the parts, so a child sees 媽 = 女 + 馬. */
+function parts(decomposition) {
+  if (!decomposition) return [];
+  return decomposition.replace(IDC, '').split('').filter(ch => ch !== '？' && ch !== '?');
+}
+
+/* ─── Browse ─── */
+function renderList() {
+  const box = document.getElementById('rad-grid');
+  box.innerHTML = '';
+  RADICALS.forEach((r, i) => {
+    const b = el('button', 'rad-tile');
+    b.innerHTML = '<span class="g cjk">' + r.r + '</span>' +
+      (r.v ? '<span class="v cjk">also ' + r.v + '</span>' : '<span class="v">&nbsp;</span>') +
+      '<span class="m">' + r.m + '</span>';
+    b.addEventListener('click', () => openDetail(i));
+    box.appendChild(b);
+  });
+}
+
+function openDetail(i) {
+  const r = RADICALS[i];
+  document.getElementById('d-glyph').textContent = r.r;
+  document.getElementById('d-meaning').textContent = r.m;
+  document.getElementById('d-variant').textContent =
+    r.v ? 'inside a character it can look like ' + r.v : '';
+  document.getElementById('d-teach').textContent = r.t;
+
+  const box = document.getElementById('d-examples');
+  box.innerHTML = '';
+  r.ex.forEach(e => {
+    const row = el('div', 'ex-row');
+    const ch = el('div', 'ex-char cjk', e.c);
+    row.appendChild(ch);
+
+    /* Only break the character up when the part we are teaching is one of the
+       pieces. Splitting 火 into 丷 + 人 would teach the wrong thing. */
+    const ps = parts(e.dec);
+    const shows = ps.some(p => p === r.r || p === r.v);
+    if (ps.length > 1 && shows) {
+      const sum = el('div', 'ex-sum cjk');
+      sum.innerHTML = '= ' + ps.map(p =>
+        (p === r.r || p === r.v) ? '<span class="hit">' + p + '</span>' : p).join(' + ');
+      row.appendChild(sum);
+    }
+
+    const info = el('div', 'ex-info');
+    info.innerHTML = '<span class="zy cjk">' + e.zy + '</span> <span class="m">' + e.m + '</span>';
+    row.appendChild(info);
+    box.appendChild(row);
+  });
+  showScreen('detail', SCREENS);
+}
+
+document.getElementById('d-back').addEventListener('click', () => showScreen('list', SCREENS));
+document.getElementById('q-back').addEventListener('click', () => showScreen('list', SCREENS));
+
+/* ─── Questions ───
+   Every question is a real character from the examples, asked against its real
+   radical. The two wrong choices are other radicals that this character does
+   not contain. */
+
+let pool = null, answered = false;
+
+function buildQuestions() {
+  const qs = [];
+  RADICALS.forEach(r => {
+    r.ex.forEach(e => {
+      const has = parts(e.dec);
+      const wrong = shuffle(RADICALS.filter(o =>
+        o.r !== r.r && !has.includes(o.r) && !(o.v && has.includes(o.v)))).slice(0, 2);
+      if (wrong.length === 2) qs.push({ ch: e.c, right: r, wrong: wrong, meaning: e.m });
+    });
+  });
+  return shuffle(qs).slice(0, 12);
+}
+
+document.getElementById('quiz-btn').addEventListener('click', startQuiz);
+document.getElementById('again-btn').addEventListener('click', startQuiz);
+
+function startQuiz() {
+  pool = new Pool(buildQuestions());
+  showScreen('quiz', SCREENS);
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  askNext();
+}
+
+function askNext() {
+  if (!pool.next()) {
+    document.getElementById('done-line').textContent =
+      'You worked through ' + pool.done.length + ' characters.';
+    showScreen('done', SCREENS);
+    return;
+  }
+  answered = false;
+  const q = pool.current;
+  document.getElementById('q-char').textContent = q.ch;
+  document.getElementById('q-verdict').classList.add('hidden');
+  document.getElementById('q-next-row').classList.add('hidden');
+
+  const box = document.getElementById('q-options');
+  box.innerHTML = '';
+  shuffle([q.right].concat(q.wrong)).forEach(opt => {
+    const b = el('button', 'opt');
+    b.innerHTML = '<span class="g cjk">' + opt.r + '</span><span class="m">' + opt.m + '</span>';
+    b.addEventListener('click', () => choose(b, opt, q));
+    box.appendChild(b);
+  });
+}
+
+function choose(btn, opt, q) {
+  if (answered) return;
+  answered = true;
+  const right = opt.r === q.right.r;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    const isRight = b.querySelector('.g').textContent === q.right.r;
+    if (isRight) b.classList.add('right');
+  });
+  if (!right) btn.classList.add('wrong');
+
+  const v = document.getElementById('q-verdict');
+  v.innerHTML = right
+    ? '<b>Yes.</b> ' + q.ch + ' means “' + q.meaning + '” — and ' + q.right.r + ' means ' + q.right.m + '.'
+    : '<b>Not this time.</b> It is ' + q.right.r + ', which means ' + q.right.m +
+      '. ' + q.ch + ' means “' + q.meaning + '”.';
+  v.classList.remove('hidden');
+  document.getElementById('q-next-row').classList.remove('hidden');
+
+  if (right) pool.keep(); else pool.again();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+}
+
+document.getElementById('q-next').addEventListener('click', askNext);
+
+renderList();
+</script>
+
+</body>
+</html>

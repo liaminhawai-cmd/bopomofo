@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:430,height:880},deviceScaleFactor:2});
+const p=await ctx.newPage();
+await p.goto('http://localhost:8765/index.html',{waitUntil:'networkidle'});
+await p.screenshot({path:'final-index.png',fullPage:true});
+await p.goto('http://localhost:8765/read.html',{waitUntil:'networkidle'});
+await p.click('#start-btn'); await p.click('#reveal-btn'); await p.waitForTimeout(250);
+await p.screenshot({path:'final-read.png'});
+await ctx.close(); await b.close();

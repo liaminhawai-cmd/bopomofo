@@ -28,9 +28,20 @@ so closing the tab resets everything.
 
 ## Publishing it
 
-Serve the repository root with GitHub Pages
-(*Settings → Pages → Build and deployment → Deploy from a branch*, folder `/`).
-`.nojekyll` is there so Pages copies the files as they are.
+Turn on GitHub Pages once, under
+*Settings → Pages → Build and deployment*:
+
+- **Source:** Deploy from a branch
+- **Branch:** `claude/bopomofo-learning-app-5fmc1h` (the repository's default
+  branch), folder `/ (root)`
+
+The site then appears at <https://liaminhawai-cmd.github.io/bopomofo/> and
+updates on every push. `.nojekyll` is there so Pages copies the files across as
+they are instead of running them through Jekyll.
+
+Enabling Pages cannot be scripted here — the Actions token is refused
+(`Resource not accessible by integration`) when it tries to create the Pages
+site, so that first switch has to be flicked by a repository admin.
 
 ## How the marking works
 

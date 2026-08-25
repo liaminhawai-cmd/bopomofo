@@ -9,7 +9,7 @@ Five activities:
 |---|---|---|
 | `sounds.html` | 聽寫注音 | Plays a recorded symbol. The child writes it, then checks and marks it. |
 | `zhuyin.html` | 寫注音 | Shows each symbol being written stroke by stroke, then the child copies it and writes it from memory. |
-| `radicals.html` | 部首 | The parts a character is built from, and which part carries the meaning. Includes questions. |
+| `radicals.html` | 部首 | Build a character by putting its parts in their real places — side by side, stacked, enclosed. Each part lights up with the job it does: red for the part that carries the meaning, blue for the part that carries the sound. A parts table sits alongside it. |
 | `read.html` | 認字 | Flashcards for the first Grade 1–2 characters: see it, say it, check the zhuyin and the meaning. |
 | `write.html` | 寫字 | The characters children are expected to write, with the real stroke order animated. |
 
@@ -59,6 +59,10 @@ points, badges or streaks.
   the set `write.html` uses.
 - **22 radicals**, each with a meaning, a line explaining what it tells you,
   and examples that visibly contain it.
+- **33 characters that can be built from two parts**, with the frame layout
+  (side-by-side, stacked, enclosed, corner), the parts in that same order, and
+  the job each part is doing. 23 of them have a genuine sound part, so the
+  child can see that 馬 `ㄇㄚˇ` is what makes 媽 `ㄇㄚ` sound the way it does.
 - **The 37 zhuyin symbols**, each with the centre line of every stroke in
   writing order.
 
@@ -74,6 +78,7 @@ You only need this if you are adding characters, not to run the app.
 cd build
 python3 mkchars.py      # characters.py  -> chars-built.json
 python3 mkradicals.py   # radicals.py    -> radicals-built.json  (checks every example)
+python3 mkbuild.py      # the buildable characters, with layouts and part roles
 python3 mkstrokes.py    # pulls stroke data for those characters
 python3 emit.py         # writes ../data/*.js
 ```

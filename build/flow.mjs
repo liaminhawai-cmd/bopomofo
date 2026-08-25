@@ -76,24 +76,54 @@ const check=(c,msg)=>{ if(!c) problems.push(msg); };
   check((await page.textContent('#prog-done'))==='1','write: counter did not move');
   await ctx.close();
 }
-// ── radicals ──
+// ── radicals: build a character from its parts ──
 {
   const {ctx,page}=await open('radicals');
-  await page.click('.rad-tile');
+  await page.click('#go-build');
+  await page.waitForTimeout(250);
+  check((await page.locator('.slot').count())===2,'radicals: expected 2 slots in the frame');
+  check((await page.locator('.piece').count())===5,'radicals: expected 5 parts in the bank');
+
+  // a part that does not belong should be refused, not accepted
+  const wrong = await page.evaluate(()=>{
+    const items=document.getElementById('bank')._items;
+    return items.findIndex(it=>!pool.current.parts.some(q=>q.p===it.p));
+  });
+  await page.locator(`.piece[data-i="${wrong}"]`).click();
+  await page.locator('.slot[data-s="0"]').click();
   await page.waitForTimeout(200);
-  check(await page.isVisible('#screen-detail'),'radicals: detail did not open');
+  check(/does not go there/.test(await page.textContent('#hook')),
+        'radicals: a wrong part was placed without complaint');
+  check((await page.locator('.slot.filled').count())===0,'radicals: wrong part filled a slot');
+
+  for (const slot of [0,1]) {
+    const idx = await page.evaluate(s=>{
+      const items=document.getElementById('bank')._items;
+      const want=pool.current.parts[s].p;
+      return items.findIndex((it,i)=>it.p===want &&
+        !document.querySelector(`.piece[data-i="${i}"]`).classList.contains('used'));
+    }, slot);
+    await page.locator(`.piece[data-i="${idx}"]`).click();
+    await page.locator(`.slot[data-s="${slot}"]`).click();
+    await page.waitForTimeout(320);
+  }
+  await page.waitForTimeout(900);
+  check(await page.evaluate(()=>document.getElementById('frame').classList.contains('fused')),
+        'radicals: the frame never fused');
+  check((await page.locator('.explain .tag').count())>0,'radicals: no roles explained after fusing');
+  check((await page.textContent('#prog-done'))==='1','radicals: counter did not advance');
+  await page.screenshot({path:'flow-rad-build.png'});
+  await page.click('#next-btn');
+
+  // the parts table is still reachable
+  await page.click('.go-home');
+  await page.click('#go-list');
+  await page.waitForTimeout(200);
+  await page.locator('.rad-tile').first().click();
+  await page.waitForTimeout(200);
+  check(await page.isVisible('#screen-detail'),'radicals: parts table detail did not open');
   check((await page.locator('.ex-row').count())>0,'radicals: no examples listed');
   await page.screenshot({path:'flow-rad-detail.png'});
-  await page.click('#d-back');
-  await page.click('#quiz-btn');
-  await page.waitForTimeout(200);
-  check((await page.locator('.opt').count())===3,'radicals: expected 3 answer choices');
-  await page.click('.opt');
-  await page.waitForTimeout(200);
-  check(await page.isVisible('#q-verdict'),'radicals: no feedback after answering');
-  check((await page.locator('.opt.right').count())===1,'radicals: correct answer not marked');
-  await page.screenshot({path:'flow-rad-quiz.png'});
-  await page.click('#q-next');
   await ctx.close();
 }
 await browser.close();

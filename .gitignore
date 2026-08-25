@@ -24,4 +24,5 @@ build/__pycache__/
 build/chars-built.json
 build/han-strokes.json
 build/radicals-built.json
+build/build-built.json
 build/zhuyin-strokes.json

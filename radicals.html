@@ -7,6 +7,121 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="app.css">
 <style>
+  /* Two jobs a part can be doing. The colours stay the same everywhere:
+     red = this part carries the meaning, blue = this part carries the sound. */
+  :root {
+    --sense: #b5342a; --sense-bg: #fae7e4;
+    --sound: #2f5d8f; --sound-bg: #e3ecf5;
+    --frame: #8a6d1e;
+  }
+
+  /* ─── The frame: one box per character, with the parts in their real places ─── */
+
+  .frame-wrap { display: flex; justify-content: center; margin: 6px 0 4px; }
+  .frame {
+    position: relative; width: min(260px, 74vw); aspect-ratio: 1;
+    border: 2px dashed var(--frame); border-radius: 12px; background: #fff;
+  }
+  .frame::before, .frame::after {
+    content: ''; position: absolute; background: repeating-linear-gradient(
+      to right, var(--grid) 0 5px, transparent 5px 10px);
+  }
+  .frame::before { left: 6%; right: 6%; top: 50%; height: 1px; }
+  .frame::after  { top: 6%; bottom: 6%; left: 50%; width: 1px;
+    background: repeating-linear-gradient(to bottom, var(--grid) 0 5px, transparent 5px 10px); }
+
+  .slot {
+    position: absolute; border: 2px dashed var(--line); border-radius: 9px;
+    background: var(--paper); display: grid; place-items: center;
+    font-size: 40px; line-height: 1; cursor: pointer; z-index: 1;
+    transition: border-color 120ms, background 120ms;
+  }
+  .slot.over { border-color: var(--ink); background: #fff; }
+  .slot.filled { border-style: solid; }
+  .slot.lit-sense { border-color: var(--sense); background: var(--sense-bg); color: var(--sense); animation: pop .45s ease-out; }
+  .slot.lit-sound { border-color: var(--sound); background: var(--sound-bg); color: var(--sound); animation: pop .45s ease-out; }
+
+  /* where each part sits, by how the character is put together */
+  .frame.lr    .slot[data-s="0"] { left: 4%;  top: 4%;   width: 44%; height: 92%; }
+  .frame.lr    .slot[data-s="1"] { right: 4%; top: 4%;   width: 44%; height: 92%; }
+  .frame.tb    .slot[data-s="0"] { left: 4%;  top: 4%;   width: 92%; height: 44%; }
+  .frame.tb    .slot[data-s="1"] { left: 4%;  bottom: 4%; width: 92%; height: 44%; }
+  .frame.kamae .slot[data-s="0"] { left: 3%;  top: 3%;   width: 94%; height: 94%; place-items: start center; padding-top: 4px; }
+  .frame.kamae .slot[data-s="1"] { left: 50%; transform: translateX(-50%); bottom: 13%; width: 40%; height: 36%; z-index: 2; }
+  .frame.tare  .slot[data-s="0"] { left: 3%;  top: 3%;   width: 94%; height: 94%; place-items: start start; padding: 5px 0 0 8px; }
+  .frame.tare  .slot[data-s="1"] { right: 7%; bottom: 7%; width: 46%; height: 40%; z-index: 2; }
+
+  .frame.fused {
+    border-style: solid; border-color: var(--correct); background: var(--correct-soft);
+    display: grid; place-items: center; animation: formin .5s ease-out;
+  }
+  .frame.fused::before, .frame.fused::after { display: none; }
+  .frame.fused .fused-char { font-size: clamp(96px, 30vw, 150px); line-height: 1; color: var(--correct); }
+
+  @keyframes pop { 0% { transform: scale(1) } 40% { transform: scale(1.13) } 100% { transform: scale(1) } }
+  @keyframes formin { 0% { opacity: 0; transform: scale(.6) } 100% { opacity: 1; transform: scale(1) } }
+  @keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-7px) } 75% { transform: translateX(7px) } }
+  .shake { animation: shake .4s; }
+  /* the enclosure slots are centred with a transform, so shake them from there */
+  .frame.kamae .slot[data-s="1"].shake { animation: shake-mid .4s; }
+  @keyframes shake-mid {
+    0%,100% { transform: translateX(-50%) } 25% { transform: translateX(calc(-50% - 7px)) }
+    75% { transform: translateX(calc(-50% + 7px)) }
+  }
+
+  /* ─── The bank of parts ─── */
+
+  .bank-head {
+    font-size: 11px; font-weight: 600; letter-spacing: .14em; color: var(--muted);
+    text-transform: uppercase; text-align: center; margin: 20px 0 10px;
+  }
+  .bank { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .piece {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    background: var(--paper); border: 2px solid var(--line); border-radius: 10px;
+    padding: 8px 10px 6px; min-width: 74px; cursor: pointer;
+  }
+  .piece:hover { border-color: var(--ink); }
+  .piece.sel { border-color: var(--ink); background: #fff; box-shadow: 0 0 0 3px rgba(31,31,31,.12); }
+  .piece.used { opacity: .25; pointer-events: none; }
+  .piece .pc { font-size: 34px; line-height: 1.05; }
+  .piece .pz { font-size: 12px; color: var(--accent); }
+  .piece .pg { font-size: 11px; color: var(--muted); line-height: 1.25; text-align: center; }
+
+  .hookline {
+    text-align: center; font-size: 15px; color: var(--muted);
+    max-width: 460px; margin: 12px auto 0; min-height: 44px;
+  }
+  .hookline b { color: var(--ink); }
+  .hookline .s-sense { color: var(--sense); font-weight: 600; }
+  .hookline .s-sound { color: var(--sound); font-weight: 600; }
+
+  .ask-target { text-align: center; margin-bottom: 12px; }
+  .ask-target .zy { font-size: 40px; color: var(--accent); letter-spacing: .06em; }
+  .ask-target .m { font-size: 20px; margin-top: 2px; }
+
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 13px; margin-top: 10px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+  .legend i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+  .legend .k-sense { background: var(--sense-bg); border: 2px solid var(--sense); }
+  .legend .k-sound { background: var(--sound-bg); border: 2px solid var(--sound); }
+
+  .explain {
+    border-top: 1px solid var(--line-soft); margin-top: 18px; padding-top: 16px;
+    font-size: 16px; line-height: 1.55;
+  }
+  .explain .row { margin-bottom: 8px; }
+  .explain .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .1em; border-radius: 999px; padding: 2px 9px; margin-right: 7px;
+  }
+  .explain .tag-sense { background: var(--sense-bg); color: var(--sense); }
+  .explain .tag-sound { background: var(--sound-bg); color: var(--sound); }
+  .explain .part { font-size: 22px; vertical-align: -3px; }
+  .explain .why { color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+  /* ─── The parts table ─── */
+
   .rad-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .rad-tile {
     border: 1px solid var(--line); background: var(--paper); border-radius: 8px;
@@ -30,23 +145,10 @@
   }
   .ex-char { font-size: 46px; line-height: 1; }
   .ex-sum { font-size: 26px; color: var(--muted); }
-  .ex-sum .hit { color: var(--accent); }
+  .ex-sum .hit { color: var(--sense); }
   .ex-info { font-size: 15px; }
   .ex-info .zy { color: var(--accent); font-size: 17px; }
   .ex-info .m { color: var(--muted); }
-
-  .q-char { font-size: clamp(88px, 26vw, 140px); line-height: 1.05; text-align: center; margin: 8px 0 20px; }
-  .opt-row { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
-  .opt {
-    min-height: 96px; border: 2px solid var(--line); background: var(--paper);
-    border-radius: 10px; padding: 10px 6px;
-  }
-  .opt .g { font-size: 36px; line-height: 1.1; display: block; }
-  .opt .m { font-size: 12px; color: var(--muted); display: block; margin-top: 4px; line-height: 1.25; }
-  .opt:disabled { opacity: 1; }
-  .opt.right { border-color: var(--correct); background: var(--correct-soft); }
-  .opt.wrong { border-color: var(--accent); background: var(--accent-soft); }
-  .verdict { text-align: center; font-size: 17px; margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -60,22 +162,81 @@
     </div>
   </header>
 
-  <!-- ─── Browse ─── -->
-  <div id="screen-list">
+  <!-- ─── Home ─── -->
+  <div id="screen-home">
     <div class="card">
-      <p class="teach">Most characters are built from parts. One part usually tells you
-        what the character is <b>about</b>. That part is called the 部首 (radical).</p>
-      <p class="hint">Tap a part to see what it means and where it turns up.</p>
+      <p class="teach">Most characters are built from two parts. Usually one part
+        tells you what the character <b>means</b>, and the other tells you how to
+        <b>say</b> it.</p>
+      <div class="legend">
+        <span><i class="k-sense"></i> tells the meaning</span>
+        <span><i class="k-sound"></i> tells the sound</span>
+      </div>
     </div>
 
-    <div class="rad-grid" id="rad-grid" style="margin-top:16px"></div>
-
-    <div class="btn-row" style="margin-top:22px">
-      <button id="quiz-btn" class="btn-primary">Try some questions</button>
+    <div class="tiles" style="margin-top:16px">
+      <a class="tile" id="go-build" href="#">
+        <div class="glyph cjk">媽</div>
+        <h2>Build characters</h2>
+        <p>Put the parts in the right places and watch the character come together.</p>
+      </a>
+      <a class="tile" id="go-list" href="#">
+        <div class="glyph cjk">氵</div>
+        <h2>The parts table</h2>
+        <p>All the meaning parts, what each one means, and where you see it.</p>
+      </a>
     </div>
   </div>
 
-  <!-- ─── One radical ─── -->
+  <!-- ─── Build ─── -->
+  <div id="screen-build" class="hidden">
+    <div class="progress-row">
+      <span><span id="prog-done">0</span> built</span>
+      <span><span id="prog-left">0</span> to go</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+
+    <div class="card">
+      <div class="stage-instruction">Build this character</div>
+      <div class="ask-target">
+        <div class="zy cjk" id="ask-zy"></div>
+        <div class="m" id="ask-m"></div>
+      </div>
+
+      <div class="frame-wrap"><div class="frame" id="frame"></div></div>
+
+      <div class="hookline" id="hook"></div>
+
+      <div id="bank-wrap">
+        <div class="bank-head">Parts</div>
+        <div class="bank" id="bank"></div>
+      </div>
+
+      <div id="explain" class="explain hidden"></div>
+
+      <div class="btn-row hidden" id="next-row" style="margin-top:18px">
+        <button id="next-btn" class="btn-primary">Next</button>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-small go-home">← Back</button>
+    </div>
+  </div>
+
+  <!-- ─── Parts table ─── -->
+  <div id="screen-list" class="hidden">
+    <div class="card">
+      <p class="teach">These are the parts that carry the meaning. Tap one to see
+        what it means and which characters it turns up in.</p>
+    </div>
+    <div class="rad-grid" id="rad-grid" style="margin-top:16px"></div>
+    <div class="btn-row" style="margin-top:22px">
+      <button class="btn btn-small go-home">← Back</button>
+    </div>
+  </div>
+
+  <!-- ─── One part ─── -->
   <div id="screen-detail" class="hidden">
     <div class="card">
       <div class="detail-head">
@@ -91,29 +252,6 @@
     </div>
     <div class="btn-row" style="margin-top:20px">
       <button id="d-back" class="btn btn-small">← All the parts</button>
-    </div>
-  </div>
-
-  <!-- ─── Questions ─── -->
-  <div id="screen-quiz" class="hidden">
-    <div class="progress-row">
-      <span><span id="prog-done">0</span> done</span>
-      <span><span id="prog-left">0</span> to go</span>
-    </div>
-    <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
-
-    <div class="card">
-      <div class="stage-instruction">Which part tells you what this is about?</div>
-      <div class="q-char cjk" id="q-char"></div>
-      <div class="opt-row" id="q-options"></div>
-      <div class="verdict hidden" id="q-verdict"></div>
-      <div class="btn-row hidden" id="q-next-row" style="margin-top:18px">
-        <button id="q-next" class="btn-primary">Next</button>
-      </div>
-    </div>
-
-    <div class="btn-row" style="margin-top:20px">
-      <button id="q-back" class="btn btn-small">← All the parts</button>
     </div>
   </div>
 
@@ -133,18 +271,188 @@
 </div>
 
 <script src="data/radicals.js"></script>
+<script src="data/build.js"></script>
 <script src="app.js"></script>
 <script>
-const SCREENS = ['list', 'detail', 'quiz', 'done'];
-const IDC = /[⿰-⿻]/g;      // the ⿰ ⿱ … marks that say how parts are arranged
-
-/* Turn "⿰女馬" into the parts, so a child sees 媽 = 女 + 馬. */
-function parts(decomposition) {
-  if (!decomposition) return [];
-  return decomposition.replace(IDC, '').split('').filter(ch => ch !== '？' && ch !== '?');
+const SCREENS = ['home', 'build', 'list', 'detail', 'done'];
+const IDC = /[⿰-⿻]/g;
+function parts(dec) {
+  if (!dec) return [];
+  return dec.replace(IDC, '').split('').filter(c => c !== '？' && c !== '?');
 }
 
-/* ─── Browse ─── */
+document.querySelectorAll('.go-home').forEach(b =>
+  b.addEventListener('click', () => showScreen('home', SCREENS)));
+document.getElementById('go-list').addEventListener('click', e => {
+  e.preventDefault(); showScreen('list', SCREENS);
+});
+document.getElementById('go-build').addEventListener('click', e => {
+  e.preventDefault(); startBuild();
+});
+
+/* ─────────── Build ───────────
+
+   The frame is the character's real shape: ⿰ puts the parts side by side, ⿱
+   stacks them, and so on. A part only goes in if it belongs in that place, and
+   when it lands the slot takes the colour of the job it is doing. */
+
+const ALL_PARTS = (() => {
+  const seen = new Map();
+  BUILDABLE.forEach(b => b.parts.forEach(p => { if (!seen.has(p.p)) seen.set(p.p, p); }));
+  return [...seen.values()];
+})();
+
+let pool = null, filled = [], sel = null, locked = false;
+
+function startBuild() {
+  pool = new Pool(shuffle(BUILDABLE.slice()));
+  showScreen('build', SCREENS);
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+  nextItem();
+}
+
+function nextItem() {
+  if (!pool.next()) {
+    document.getElementById('done-line').textContent =
+      'You built ' + pool.done.length + ' characters.';
+    showScreen('done', SCREENS);
+    return;
+  }
+  const b = pool.current;
+  filled = [null, null];
+  sel = null;
+  locked = false;
+
+  document.getElementById('ask-zy').textContent = b.zy;
+  document.getElementById('ask-m').textContent = '“' + b.m + '”';
+  document.getElementById('explain').classList.add('hidden');
+  document.getElementById('next-row').classList.add('hidden');
+  document.getElementById('bank-wrap').classList.remove('hidden');
+  document.getElementById('hook').innerHTML =
+    'Tap a part, then tap the box it goes in.';
+
+  const frame = document.getElementById('frame');
+  frame.className = 'frame ' + b.layout;
+  frame.innerHTML = '';
+  b.parts.forEach((p, i) => {
+    const s = el('div', 'slot cjk');
+    s.dataset.s = i;
+    s.addEventListener('click', () => tryPlace(i));
+    s.addEventListener('dragover', e => { e.preventDefault(); s.classList.add('over'); });
+    s.addEventListener('dragleave', () => s.classList.remove('over'));
+    s.addEventListener('drop', e => {
+      e.preventDefault(); s.classList.remove('over');
+      sel = Number(e.dataTransfer.getData('text/plain'));
+      tryPlace(i);
+    });
+    frame.appendChild(s);
+  });
+
+  renderBank(b);
+}
+
+/* The bank holds the parts this character needs, plus a few that it does not. */
+function renderBank(b) {
+  const need = b.parts.map(p => ({ ...p }));
+  const decoys = shuffle(ALL_PARTS.filter(p => !b.parts.some(q => q.p === p.p))).slice(0, 3);
+  const items = shuffle(need.concat(decoys.map(p => ({ ...p, decoy: true }))));
+
+  const bank = document.getElementById('bank');
+  bank.innerHTML = '';
+  items.forEach((p, i) => {
+    const el2 = el('div', 'piece');
+    el2.draggable = true;
+    el2.dataset.i = i;
+    el2.innerHTML = '<span class="pc cjk">' + p.p + '</span>' +
+                    '<span class="pz cjk">' + p.zy + '</span>' +
+                    '<span class="pg">' + p.g + '</span>';
+    el2.addEventListener('click', () => {
+      if (locked) return;
+      const already = el2.classList.contains('sel');
+      document.querySelectorAll('.piece').forEach(x => x.classList.remove('sel'));
+      if (already) { sel = null; return; }
+      el2.classList.add('sel');
+      sel = i;
+    });
+    el2.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', String(i)));
+    bank.appendChild(el2);
+  });
+  bank._items = items;
+}
+
+function tryPlace(slotIndex) {
+  if (locked || sel === null) return;
+  const b = pool.current;
+  const bank = document.getElementById('bank');
+  const piece = bank._items[sel];
+  const slot = document.querySelector('.slot[data-s="' + slotIndex + '"]');
+  if (!piece || !slot || filled[slotIndex]) return;
+
+  if (piece.p !== b.parts[slotIndex].p) {
+    slot.classList.add('shake');
+    setTimeout(() => slot.classList.remove('shake'), 420);
+    document.getElementById('hook').innerHTML =
+      '<b>' + piece.p + '</b> does not go there. Look at where the parts sit in the character.';
+    return;
+  }
+
+  const role = b.parts[slotIndex].role;
+  slot.textContent = piece.p;
+  slot.classList.add('filled', 'lit-' + role);
+  filled[slotIndex] = piece;
+
+  const usedEl = bank.querySelector('.piece[data-i="' + sel + '"]');
+  usedEl.classList.add('used');
+  usedEl.classList.remove('sel');
+  sel = null;
+
+  document.getElementById('hook').innerHTML = role === 'sense'
+    ? '<b>' + piece.p + '</b> is the <span class="s-sense">meaning</span> part — ' + piece.g + '.'
+    : '<b>' + piece.p + '</b> is the <span class="s-sound">sound</span> part — it is said ' +
+      '<span class="cjk">' + piece.zy + '</span>.';
+
+  if (filled.every(Boolean)) setTimeout(fuse, 520);
+}
+
+function fuse() {
+  locked = true;
+  const b = pool.current;
+  const frame = document.getElementById('frame');
+  frame.className = 'frame fused';
+  frame.innerHTML = '<span class="fused-char cjk">' + b.c + '</span>';
+  document.getElementById('bank-wrap').classList.add('hidden');
+  document.getElementById('hook').innerHTML =
+    '<b class="cjk" style="font-size:20px">' + b.c + '</b> — ' + b.zy + ' — “' + b.m + '”';
+
+  const sense = b.parts.filter(p => p.role === 'sense');
+  const sound = b.parts.find(p => p.role === 'sound');
+  let html = '';
+  sense.forEach(p => {
+    html += '<div class="row"><span class="tag tag-sense">meaning</span>' +
+            '<span class="part cjk">' + p.p + '</span> — ' + p.g + '</div>';
+  });
+  if (sound) {
+    html += '<div class="row"><span class="tag tag-sound">sound</span>' +
+            '<span class="part cjk">' + sound.p + '</span> is said <span class="cjk">' + sound.zy +
+            '</span>, and <span class="cjk">' + b.c + '</span> is <span class="cjk">' + b.zy + '</span>.</div>';
+  } else {
+    html += '<div class="why">Both parts give the meaning here — no part is telling you the sound.</div>';
+  }
+  if (b.hint) html += '<div class="why">' + b.hint + '</div>';
+  const ex = document.getElementById('explain');
+  ex.innerHTML = html;
+  ex.classList.remove('hidden');
+
+  document.getElementById('next-row').classList.remove('hidden');
+  pool.keep();
+  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
+}
+
+document.getElementById('next-btn').addEventListener('click', nextItem);
+document.getElementById('again-btn').addEventListener('click', startBuild);
+
+/* ─────────── Parts table ─────────── */
+
 function renderList() {
   const box = document.getElementById('rad-grid');
   box.innerHTML = '';
@@ -170,14 +478,12 @@ function openDetail(i) {
   box.innerHTML = '';
   r.ex.forEach(e => {
     const row = el('div', 'ex-row');
-    const ch = el('div', 'ex-char cjk', e.c);
-    row.appendChild(ch);
+    row.appendChild(el('div', 'ex-char cjk', e.c));
 
     /* Only break the character up when the part we are teaching is one of the
        pieces. Splitting 火 into 丷 + 人 would teach the wrong thing. */
     const ps = parts(e.dec);
-    const shows = ps.some(p => p === r.r || p === r.v);
-    if (ps.length > 1 && shows) {
+    if (ps.length > 1 && ps.some(p => p === r.r || p === r.v)) {
       const sum = el('div', 'ex-sum cjk');
       sum.innerHTML = '= ' + ps.map(p =>
         (p === r.r || p === r.v) ? '<span class="hit">' + p + '</span>' : p).join(' + ');
@@ -193,85 +499,6 @@ function openDetail(i) {
 }
 
 document.getElementById('d-back').addEventListener('click', () => showScreen('list', SCREENS));
-document.getElementById('q-back').addEventListener('click', () => showScreen('list', SCREENS));
-
-/* ─── Questions ───
-   Every question is a real character from the examples, asked against its real
-   radical. The two wrong choices are other radicals that this character does
-   not contain. */
-
-let pool = null, answered = false;
-
-function buildQuestions() {
-  const qs = [];
-  RADICALS.forEach(r => {
-    r.ex.forEach(e => {
-      const has = parts(e.dec);
-      const wrong = shuffle(RADICALS.filter(o =>
-        o.r !== r.r && !has.includes(o.r) && !(o.v && has.includes(o.v)))).slice(0, 2);
-      if (wrong.length === 2) qs.push({ ch: e.c, right: r, wrong: wrong, meaning: e.m });
-    });
-  });
-  return shuffle(qs).slice(0, 12);
-}
-
-document.getElementById('quiz-btn').addEventListener('click', startQuiz);
-document.getElementById('again-btn').addEventListener('click', startQuiz);
-
-function startQuiz() {
-  pool = new Pool(buildQuestions());
-  showScreen('quiz', SCREENS);
-  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
-  askNext();
-}
-
-function askNext() {
-  if (!pool.next()) {
-    document.getElementById('done-line').textContent =
-      'You worked through ' + pool.done.length + ' characters.';
-    showScreen('done', SCREENS);
-    return;
-  }
-  answered = false;
-  const q = pool.current;
-  document.getElementById('q-char').textContent = q.ch;
-  document.getElementById('q-verdict').classList.add('hidden');
-  document.getElementById('q-next-row').classList.add('hidden');
-
-  const box = document.getElementById('q-options');
-  box.innerHTML = '';
-  shuffle([q.right].concat(q.wrong)).forEach(opt => {
-    const b = el('button', 'opt');
-    b.innerHTML = '<span class="g cjk">' + opt.r + '</span><span class="m">' + opt.m + '</span>';
-    b.addEventListener('click', () => choose(b, opt, q));
-    box.appendChild(b);
-  });
-}
-
-function choose(btn, opt, q) {
-  if (answered) return;
-  answered = true;
-  const right = opt.r === q.right.r;
-  document.querySelectorAll('.opt').forEach(b => {
-    b.disabled = true;
-    const isRight = b.querySelector('.g').textContent === q.right.r;
-    if (isRight) b.classList.add('right');
-  });
-  if (!right) btn.classList.add('wrong');
-
-  const v = document.getElementById('q-verdict');
-  v.innerHTML = right
-    ? '<b>Yes.</b> ' + q.ch + ' means “' + q.meaning + '” — and ' + q.right.r + ' means ' + q.right.m + '.'
-    : '<b>Not this time.</b> It is ' + q.right.r + ', which means ' + q.right.m +
-      '. ' + q.ch + ' means “' + q.meaning + '”.';
-  v.classList.remove('hidden');
-  document.getElementById('q-next-row').classList.remove('hidden');
-
-  if (right) pool.keep(); else pool.again();
-  pool.paint({ fill: 'progress-fill', done: 'prog-done', left: 'prog-left' });
-}
-
-document.getElementById('q-next').addEventListener('click', askNext);
 
 renderList();
 </script>

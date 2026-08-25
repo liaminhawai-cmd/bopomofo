@@ -50,6 +50,15 @@ open(ROOT+'/data/radicals.js','w',encoding='utf-8').write(
    note='r=radical v=form it takes inside a character m=meaning t=teaching line ex=examples.\n   Every example was checked against the stroke dictionary at build time.')
  +'const RADICALS = '+json.dumps(rd,ensure_ascii=False,separators=(',',':'))+';\n')
 
+# ---- characters you can fuse from their parts ----
+bd=json.load(open('build-built.json',encoding='utf-8'))
+open(ROOT+'/data/build.js','w',encoding='utf-8').write(
+ HDR.format(name='Characters a child can build from their parts.',
+   note='layout = how the parts sit (lr left-right, tb top-bottom, kamae enclosed, tare corner).\n'
+        '   parts are listed in that same order. role: sense = carries the meaning,\n'
+        '   sound = carries the reading. hint is only present when it matches the parts shown.')
+ +'const BUILDABLE = '+json.dumps(bd,ensure_ascii=False,separators=(',',':'))+';\n')
+
 # ---- han strokes ----------------------------------------------------------
 hs=json.load(open('han-strokes.json',encoding='utf-8'))
 open(ROOT+'/data/han-strokes.js','w',encoding='utf-8').write(

@@ -105,11 +105,11 @@ function showHome() {
       h('div', { class: 'cz cjk' }, e.zh || ''),
       h('div', { class: 'cs' }, es.done ? '✓ read' + (es.done > 1 ? ' ×' + es.done : '') : going ? '▸ keep going' : e === next ? 'next!' : '')));
   });
-  const side = h('div', { class: 'side' },
+  const side = h('div', { class: 'side' }, dailyBars(),
     h('button', { class: 'sideb', onclick: () => openLibrary() }, h('span', { class: 'pe' }, '📖'), h('b', {}, 'Library'), h('span', { class: 'small' }, booksLeft())),
     h('button', { class: 'sideb', onclick: () => treeTask(null) }, h('span', { class: 'pe' }, '🌳'), h('b', {}, 'Grandpa Tree'), h('span', { class: 'small' }, todayHz() + ' 中文')),
     h('button', { class: 'sideb', onclick: () => teaTask() }, h('span', { class: 'pe' }, '🧋'), h('b', {}, 'Tea shop'), h('span', { class: 'small' }, 'ㄅㄆㄇ')),
-    h('button', { class: 'sideb', onclick: () => appleTask() }, h('span', { class: 'pe' }, '🍎'), h('b', {}, 'Granny Smith'), h('span', { class: 'small' }, 'riddles')),
+    h('button', { class: 'sideb', onclick: () => appleTask() }, h('span', { class: 'pe' }, '🍏'), h('b', {}, 'Granny Smith'), h('span', { class: 'small' }, 'riddles')),
     h('button', { class: 'sideb', onclick: () => { S.mode = 'town'; showMap(); } }, h('span', { class: 'pe' }, '🏘️'), h('b', {}, 'The town'), h('span', { class: 'small' }, 'jobs'))
   );
   st.append(h('div', { class: 'homegrid' }, h('div', {}, h('h2', { class: 'shelfh' }, '📚 Butterfly\'s Big Adventures'), shelf), side));
@@ -532,7 +532,25 @@ function rubyHTML(text, extra) {
 }
 
 /* ─────────── Skill tracking (shown on the Grown-ups page) ─────────── */
+const DAILY = { en: 8, zh: 8, bonus: 15 };
+function dailyTick(skill) {
+  const k = /^(en:|sound:)/.test(skill) ? 'en' : /^(zy:|hz:|zh:)/.test(skill) ? 'zh' : null;
+  if (!k || skill.startsWith('sound:')) return;
+  const d = day(); d.do = d.do || { en: 0, zh: 0 };
+  d.do[k] = (d.do[k] || 0) + 1;
+  if (!d.bonus && d.do.en >= DAILY.en && d.do.zh >= DAILY.zh) {
+    d.bonus = true; save();
+    setTimeout(() => { const g = earn(DAILY.bonus, 'Daily bonus: English and Chinese both done'); say(BF, 'You did your English AND your Chinese today! +' + g + ' 🪙 bonus.', { zh: '今天英文和中文都做完了！好棒！' }); }, 600);
+  }
+}
+function dailyBars() {
+  const d = day(), dn = d.do || { en: 0, zh: 0 };
+  const bar = (k, label) => h('div', { class: 'dbar' }, h('span', { class: 'dl' + (k === 'zh' ? ' cjk' : '') }, label),
+    h('span', { class: 'dt' }, h('span', { class: 'df ' + k, style: 'width:' + Math.min(100, 100 * (dn[k] || 0) / DAILY[k]) + '%' })), h('span', { class: 'dn' }, Math.min(dn[k] || 0, DAILY[k]) + '/' + DAILY[k]));
+  return h('div', { class: 'daily' }, h('b', {}, 'Today ' + (d.bonus ? '✓' : '(bonus ' + DAILY.bonus + ' 🪙)')), bar('en', 'English'), bar('zh', '中文'));
+}
 function track(skill, ok, item) {
+  dailyTick(skill);
   S.skills = S.skills || {};
   const s = S.skills[skill] = S.skills[skill] || { ok: 0, n: 0, recent: [] };
   s.n++; if (ok) s.ok++;

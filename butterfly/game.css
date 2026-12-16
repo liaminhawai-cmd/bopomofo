@@ -226,3 +226,9 @@ button.choice { text-align: left; font-size: 20px; }
 .peek { display: flex; flex-direction: column; gap: 6px; font-size: 24px; max-height: 50dvh; overflow: auto; }
 .peek.cjk { font-size: 30px; }
 .peek .pp { display: inline-block; width: 90px; }
+.daily { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 6px 10px; font-size: 15px; }
+.dbar { display: grid; grid-template-columns: 54px 1fr 34px; gap: 6px; align-items: center; }
+.dt { height: 12px; background: #f1e8ec; border-radius: 6px; overflow: hidden; }
+.df { display: block; height: 100%; background: #e48ab0; }
+.df.zh { background: #6fae86; }
+.dn { font-size: 13px; color: var(--muted); }

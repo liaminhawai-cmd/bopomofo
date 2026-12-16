@@ -418,7 +418,7 @@ function appleTask() {
   const pool = C.apples.filter(a => !a.after || S.jobsDone[a.after]);
   const a = pool[(S.appleN * 7) % pool.length];
   let paidRead = false;
-  openPanel('🍎 A talking apple', p => {
+  openPanel('🍏 Granny Smith\'s riddle', p => {
     p.append(h('div', { class: 'note' }, a.q));
     p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (paidRead || spend(CFG.readCost, 'Apple read aloud')) { paidRead = true; en(a.q); } } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
     const tb = typeBox(p, a.a, (ok, tries, v) => {
@@ -598,7 +598,7 @@ function treeTask(plotIndex) {
       p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { art.play(); zh(c.c + '，' + c.w); } }, '🔁 Again'),
         h('button', { class: 'go', onclick: () => {
           S.hz[c.c] = { box: 1, due: addDays(today(), 1) }; S.newOn[today()] = (S.newOn[today()] || 0) + 1;
-          water(); const g = earn(4, 'New character: ' + c.c); closePanel(); say(BF, '', { html: 'New word: <span class="cjk bigc">' + c.c + '</span> ' + esc(c.m) + '. +' + g + ' 🪙' + (plotIndex != null ? ' Your tree is watered 💧' : '') }); refreshPlace();
+          water(); track('hz:meet', true, c.c); const g = earn(4, 'New character: ' + c.c); closePanel(); say(BF, '', { html: 'New word: <span class="cjk bigc">' + c.c + '</span> ' + esc(c.m) + '. +' + g + ' 🪙' + (plotIndex != null ? ' Your tree is watered 💧' : '') }); refreshPlace();
         } }, 'I know it now ✓')));
     });
     return;

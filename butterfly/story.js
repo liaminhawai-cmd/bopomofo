@@ -243,13 +243,15 @@ function showLine(l) {
   const next = h('button', { class: 'go nextb', onclick: nextLine }, '▸');
   const body = h('div', { class: 'words' });
   if (who !== '_') body.append(h('div', { class: 'who' }, c.n));
+  let lineEl = null, speakBtn = null;
   if (typeof what === 'string') {
-    body.append(h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
+    body.append(lineEl = h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
     const paid = (S.story.heard = S.story.heard || {});
     const key = EP.id + ':' + what.slice(0, 40);
-    body.append(h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { paid[key] = 1; save(); en(what); } } }, paid[key] ? '🔊' : '🔊 1🪙'));
+    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { paid[key] = 1; save(); en(what); } } }, paid[key] ? '🔊' : '🔊 1🪙'));
   } else if (what.zh) {
-    body.append(h('div', { class: 'line zhbig cjk' }, what.zh, ' ', h('button', { class: 'mini', onclick: () => zh(what.zh) }, '🔊')), h('div', { class: 'line small' }, what.en));
+    lineEl = h('span', {}, what.zh);
+    body.append(h('div', { class: 'line zhbig cjk' }, lineEl, ' ', h('button', { class: 'mini', onclick: () => zh(what.zh) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => zh(what.zh), 150);
   } else if (what.hok) {
     const ph = C.hokkien.find(p => p.id === what.hok);
@@ -261,6 +263,7 @@ function showLine(l) {
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : c.img ? h('img', { class: 'face', src: c.img }) : h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + c.c }, c.e);
   t.append(face, body, h('div', { class: 'btns' }, next));
+  if (lineEl) decorateLine(l, lineEl, next, speakBtn); else placeTail(who);
   next.focus({ preventScroll: true });
 }
 

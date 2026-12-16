@@ -248,3 +248,26 @@ button.choice { text-align: left; font-size: 20px; }
 .cash .big { font-size: 34px; }
 /* Chinese inside an English line: bigger, so the bopomofo can be read */
 .rb > .cjk { font-size: 1.3em; }
+
+/* ─── Story checks and speech bubble ─── */
+#talk .line { font-size: 24px; line-height: 1.45; }
+#talk .zhbig { font-size: 30px; }
+#talk { margin-top: 0; border-width: 3px; }
+.tail { position: absolute; bottom: -2px; width: 0; height: 0; transform: translateX(-50%); border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 26px solid var(--pink); pointer-events: none; }
+.blank { display: inline-block; min-width: 3.2em; border-bottom: 3px dashed var(--pink); background: #fff3c4; border-radius: 6px; text-align: center; padding: 0 6px; margin: 0 2px; }
+.blank.picgap { min-width: 2.4em; color: var(--muted); }
+.blank.filled { border-bottom: 3px solid var(--go); background: #e2f4e6; font-weight: bold; }
+.blank.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.chkrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.chk { font-size: 24px; min-width: 90px; min-height: 54px; touch-action: none; }
+.chk.pic { font-size: 40px; min-width: 76px; cursor: grab; }
+.chk.zh { font-size: 34px; }
+.chk.wrong { opacity: .35; }
+.chkhint { margin-top: 6px; }
+.ghost { position: fixed; z-index: 99; font-size: 54px; transform: translate(-50%, -50%); pointer-events: none; }
+#talk .nextb.wait { position: relative; overflow: hidden; }
+#talk .nextb.wait::after { content: ''; position: absolute; left: 0; bottom: 0; height: 5px; background: #fff; opacity: .8; animation: fillup var(--d) linear forwards; }
+@keyframes fillup { from { width: 0; } to { width: 100%; } }
+.zhbig .blank { min-width: 1.1em; height: 1.15em; vertical-align: -0.15em; padding: 0; }
+.zhbig .blank.filled { height: auto; vertical-align: baseline; background: none; }

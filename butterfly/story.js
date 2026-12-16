@@ -98,6 +98,7 @@ const ITEMS = {
   library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', open: () => openLibrary() },
   map:      { e: '🗺️', n: 'A map of the town', d: 'Jobs for Mr Mack\'s friends around town.', open: () => { S.mode = 'town'; closePanel(); showMap(); } },
   phone:    { e: '📱', n: 'Waipo\'s old phone', d: 'Ring Waipo. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
+  torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', open: () => { closeBag(); document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 2500); } },
   seed:     { e: '🥭', n: 'A mango seed', d: 'Waigong\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
   tea:      { e: '🧋', n: 'A bubble tea card', d: 'Auntie Lin\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
 };
@@ -143,7 +144,7 @@ function showHome() {
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
   st.append(h('div', { class: 'restgrid' }, h('div', { class: 'baggrid' }, ...bagItems())));
-  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.add('hidden');
+  $('homeBtn').classList.add('hidden');
   say(BF, 'That is all of my story for now. More is coming! You can still use the things in your bag.', { zh: '還有更多故事喔！' });
 }
 function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
@@ -155,7 +156,7 @@ function startEpisode(id, fresh) {
   const es = epState(id);
   if (fresh || !S.story.cur || S.story.cur.ep !== id) S.story.cur = { ep: id, scene: EP.start, line: 0, flags: {}, count: {}, leads: {} };
   cur = S.story.cur; S.mode = 'story'; save();
-  $('homeBtn').classList.add('hidden'); $('mapBtn').classList.add('hidden'); paintTop();
+  $('homeBtn').classList.add('hidden'); paintTop();
   playScene(cur.scene, cur.line);
 }
 function sceneOf(id) { const s = EP.scenes[id]; if (!s) throw new Error('No scene ' + id); return s; }
@@ -190,6 +191,8 @@ function playScene(id, from) {
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
   if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
+  // A flight: the world map first (only when the scene starts, not on a reload mid-scene).
+  if (sc.travel && !from) { $('talk').innerHTML = ''; return flyTo(sc.travel).then(nextLine); }
   nextLine();
 }
 function nextLine() {
@@ -248,6 +251,10 @@ function showLine(l) {
     body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊'), huh),
       tease, zhEl);
     hokSay(ph).then(had => { if (had) huh.classList.remove('hidden'); else if (ph && ph.zh) zhEl.classList.remove('hidden'); });
+  } else if (what.es) {
+    // Ama's bits of Spanish: heard, with the meaning underneath. Not reading practice.
+    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => es(what.es) }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));
+    setTimeout(() => es(what.es), 150);
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => ja(what.ja), 150);
@@ -304,7 +311,7 @@ function endEpisode(end) {
 /* ─────────── Little choices that come back later ───────────
    { pick: 'fish', ask: 'Name the fish!', opts: ['Winky', 'Bubbles'] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { fish: 'Winky', fishzh: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: 'Winky', fishzh: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);

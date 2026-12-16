@@ -49,7 +49,7 @@ EPISODES.push({
       ['bf', 'Give back Mr Mack\'s chocs!'],
       ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!']
     ], go: 'airport' },
-    airport: { bg: 'twair', cast: ['bf', 'pa'], lines: [
+    airport: { travel: 'tw', bg: 'twair', cast: ['bf', 'pa'], lines: [
       ['_', 'The plane lands in Taiwan. Butterfly waits at the door of the plane. She will grab the Baron!'],
       ['pa', { zh: '歡迎來到台灣！', en: 'Welcome to Taiwan!' }],
       ['pa', 'Welcome to Taiwan!'],

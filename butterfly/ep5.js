@@ -20,7 +20,7 @@ EPISODES.push({
       ['bao', { zh: '颱風快來了！', en: 'The typhoon is coming soon!' }],
       ['_', 'They land in Taiwan. It is raining. The rain is so big that it goes sideways!']
     ], go: 'news' },
-    news: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
+    news: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
       ['_', 'Waipo pulls them all inside. Then she turns on the TV news.']
     ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！',
@@ -28,6 +28,9 @@ EPISODES.push({
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
+      ['bf', { zh: '外婆，奶奶給我吃了{amafoodzh}！', en: 'Waipo, Ama gave me {amafoodshort}!' }],
+      ['ama', { hok: 'ketsiah', en: 'Eat a bit more!' }],
+      ['ama', { zh: '不夠！你太瘦了！再吃一碗飯！', en: 'Not enough! You are too thin! Eat one more bowl of rice!' }],
       ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy lots and lots of noodles.'],
       ['ama', { zh: '去買東西！水、麵、蠟燭！', en: 'Go and buy things! Water, noodles, candles!' }],
       ['cocoa', 'And we must find the Baron. He wants to fly in the storm. But why?']
@@ -94,6 +97,7 @@ EPISODES.push({
 
     kite: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
       ['_', 'They run up the hill. The wind is so strong. Captain Cocoa holds on to his hat.'],
+      ['_', 'It is very dark. Butterfly gets Grandad\'s old torch out of her bag. Click! Now she can see.'],
       ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.'],
       ['baron', 'Mwa ha ha! When the typhoon blows, my kite will fly over ALL of Taiwan!'],
       ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!'],

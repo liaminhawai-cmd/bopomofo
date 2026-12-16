@@ -5,10 +5,13 @@ Object.assign(CAST, {
   officer: { n: 'Officer Jones', e: '👮🏽‍♀️', c: '#dfe6f5', bio: 'Works at the airport with Biscuit. Has heard every excuse. Has a big sticker book.' },
   gary:    { n: 'Gary', e: '🐦', c: '#eef1f4', bio: 'A seagull. Leader of the Chip Gang. Only says "Mine!" Says it a lot.' },
   kylie:   { n: 'Kylie', e: '🏊🏼‍♀️', c: '#d6f0fa', bio: 'A lifeguard at the beach. Has a whistle and uses it.' },
+  bmama:   { n: 'Ama', e: '👵🏼', c: '#f6e0e6', bio: 'Butterfly\'s grandma in Bacchus Marsh. Says a little bit in Spanish. Thinks everyone is too thin. (So does Waipo.)' },
+  grandad: { n: 'Grandad', e: '👴🏼', c: '#e3ecdc', bio: 'Butterfly\'s grandad in Bacchus Marsh. Has an old ute, an old torch and a lot of apple trees.' },
   ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'Six and a half. Wanted a choc ice cream. Got broccoli. Very, very cross.' }
 });
 Object.assign(BG, {
   beach: { sky: '#bde6ff', ground: '#f3dfa2', props: ['☀️', '🌊', '⛱️', '🐦', '🌊'], where: 'The beach, Melbourne' },
+  marsh: { sky: '#cfe8ff', ground: '#c9d98f', props: ['🍎', '🌳', '🍏', '🦘', '🌳', '🍎'], where: 'Ama and Grandad\'s house, Bacchus Marsh' },
   van:   { sky: '#bde6ff', ground: '#f3dfa2', props: ['🚐', '🥦', '🍦', '🥦'], where: 'The ice cream van' }
 });
 
@@ -16,7 +19,7 @@ EPISODES.push({
   id: 'ep4', title: 'The Ice Cream Van of Doom', zh: '可怕的冰淇淋車', flag: '🇦🇺', cover: '🍦', color: '#d4ecf7',
   start: 'customs',
   scenes: {
-    customs: { bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
+    customs: { travel: 'au', bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
       ['_', 'Butterfly lands back in Melbourne. Bao Bao hides in her bag. Shh!'],
       ['_', 'Then a beagle trots up to the bag. Sniff, sniff, SNIFF!'],
       ['biscuit', 'Woof! Food! There is FOOD in that bag! I am never wrong!'],
@@ -169,6 +172,46 @@ EPISODES.push({
       ['bao', { zh: '他要回台灣！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear a hat!'],
+    ], go: 'marsh' },
+
+    marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [
+      ['_', 'The plane to Taiwan goes tomorrow. So today they go to see Ama and Grandad. They live in Bacchus Marsh.'],
+      ['_', 'Ama and Grandad have a big garden with lots and lots of apple trees. It is very hot.'],
+      ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
+      ['bmama', 'Come in, come in! Get out of the sun!'],
+      ['grandad', 'G\'day, Butterfly. Who are your mates?'],
+      ['bf', 'This is Captain Cocoa. And this is Bao Bao.'],
+      ['grandad', 'A choc and a dumpling. Righto. Keep the choc in the shade, then.'],
+      ['bmama', { es: '¡Qué calor!', en: 'It is so hot!' }],
+      ['cocoa', 'I agree with this lady. I do not know what she said. But I agree.'],
+      ['_', 'Grandad goes up a ladder into an apple tree. He shouts down to them.']
+    ], task: { kind: 'act', who: 'grandad', lang: 'en', title: '🍎 Grandad is up the tree', intro: 'You cannot see Grandad. He is in the leaves! Listen and do what he says.',
+      things: [{ id: 'red', e: '🍎' }, { id: 'green', e: '🍏' }, { id: 'pear', e: '🍐' }, { id: 'water', e: '💧' }],
+      spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao', e: '🥟' }, { id: 'box', e: '📦' }, { id: 'cocoa', e: '🍫' }],
+      steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to Bao Bao!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is melting!', drag: 'water', to: 'cocoa' }] },
+      then: 'marsh2' },
+    marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], lines: [
+      ['grandad', 'Good on ya. That is a lot of apples.'],
+      ['bmama', 'Now, lunch. Sit down. Look at you! You are too thin.'],
+      ['bf', 'Waipo says that too!'],
+      ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
+      { pick: 'amafood', e: '🍽️', ask: 'Ama has made lots of food. What will Butterfly have?', opts: [
+        { t: 'tortilla (a Spanish egg cake)', also: { amafoodshort: 'tortilla', amafoodzh: '蛋餅' } },
+        { t: 'apple pie', also: { amafoodshort: 'apple pie', amafoodzh: '蘋果派' } },
+        { t: 'a sausage in bread', also: { amafoodshort: 'a sausage', amafoodzh: '香腸' } }] },
+      ['_', 'Butterfly eats {amafood}. Then she eats some more. Ama keeps putting more on her plate.'],
+      ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
+      ['grandad', 'Now. About this Baron. He is in the paper.']
+    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."',
+      ask: 'What fell out of his bag?', options: [{ e: '🌱', ok: true, why: 'Yes. Seeds fell out of the hole in his bag.' }, { e: '🍫', why: 'Not chocs. Read it again: what fell out of the hole?' }, { e: '🧦', why: 'Not socks. Read it again: what fell out of the hole?' }] },
+      then: 'marsh3' },
+    marsh3: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [
+      ['bf', 'Seeds? What does the Baron want with seeds?'],
+      ['grandad', 'Dunno. But here. Take my old torch. Typhoons are dark.'],
+      { give: 'torch' },
+      ['bmama', { es: '¡Cuidado, cariño!', en: 'Be careful, darling!' }],
+      ['bmama', 'And say hello to Waipo and Waigong for us.'],
+      ['_', 'The next day, Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.']
     ], end: { coins: 25, text: 'Next time: a typhoon in Taiwan.' } }
   }
 });

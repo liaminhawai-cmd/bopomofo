@@ -5,7 +5,7 @@ const SCENE_KIND = {
   street: 'city', taxi: 'city', twstreet: 'city', market: 'city', temple: 'temple',
   park: 'hills', twpark: 'hills', beach: 'beach', van: 'beach',
   sky: 'flying', plane: 'flying', night: 'night', claw: 'night', stall: 'night',
-  storm: 'storm', rainy: 'rain'
+  storm: 'storm', rainy: 'rain', marsh: 'hills', twair: 'indoor'
 };
 function rnd(a, b) { return a + Math.random() * (b - a); }
 function clouds(n, fast) {

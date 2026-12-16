@@ -87,7 +87,7 @@ function speak(text, lang, rate) {
   return true;
 }
 if (window.speechSynthesis) speechSynthesis.getVoices();
-const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => speak(t, 'ja-JP', 0.85);
+const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => speak(t, 'ja-JP', 0.85), es = t => speak(t, 'es-ES', 0.85);
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function listen(lang, done) {
@@ -243,6 +243,8 @@ function paintTop() {
   $('bagBtn').classList.toggle('hidden', !it.bag);
   $('penBtn').classList.toggle('hidden', !it.pen);
   $('jobBtn').classList.toggle('hidden', !S.job || S.mode !== 'town');
+  // The town map is always there, except on the map itself.
+  $('mapBtn').classList.toggle('hidden', S.mode === 'town' && !S.place);
 }
 function paintSun() {
   if (!$('sun')) return;
@@ -306,7 +308,7 @@ function showMap() {
     const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
     placeWander(ws[Math.floor(Math.random() * ws.length)]);
   }, 2200);
-  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.remove('hidden'); S.mode = 'town'; paintTop();
+  $('homeBtn').classList.remove('hidden'); S.mode = 'town'; paintTop();
   if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
   else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
   else bf('map');

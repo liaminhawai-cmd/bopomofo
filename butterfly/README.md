@@ -86,3 +86,25 @@ Copy `ch1.js` to `ch2.js`, change the content, and add
 people, jobs, apples, diary pages, characters and phrases from every chapter
 are merged into one town. A job with `needs: 'car'` only appears once the
 taxi job is done; `gives: 'something'` sets a flag later jobs can need.
+
+## Family
+
+- **Waipo 外婆 and Waigong 外公** live in Taiwan and speak Taiwanese first (see HOKKIEN.md for the
+  phrases to record, and the messages to send them). Zoe can tap 🤷 聽不懂 on any Taiwanese line for free.
+  They tease her, then say it in Mandarin.
+- **Ama and Grandad** live in Bacchus Marsh (chapter 4). Ama drops in a little Spanish (spoken, with the
+  meaning shown). Grandad gives Butterfly his old torch 🔦 for the typhoon.
+
+## Getting around
+
+- 🗺️ **Map** is always in the top bar (except on the map itself). It opens the town; "Back to the story" returns.
+- **Flights:** a scene with `travel: 'tw'` or `travel: 'au'` first shows the world map (travel.js): the plane
+  flies Melbourne ⇄ Taiwan, then zooms into Taoyuan airport or Melbourne airport.
+
+## Other parts
+
+- **Talking pen 點讀筆** (pen.js): tap a word, hear it, pay 1 coin.
+- **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
+- **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (put torn characters back together).
+- **Choices that come back:** `{ pick: 'key', ... }` lines save a name (the case, the fish, the snack, Ama's lunch);
+  later lines use `{key}`.

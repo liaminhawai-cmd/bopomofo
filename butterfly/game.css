@@ -422,3 +422,32 @@ body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px
 .actspot { min-width: 130px; min-height: 120px; border: 3px dashed #c8b28a; border-radius: 20px; background: #fffaf0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; }
 .actspot .ae { font-size: 56px; }
 .saidlog { font-size: 20px; color: var(--muted); }
+
+/* World map flights (travel.js) */
+.travel { position: fixed; inset: 0; z-index: 60; background: radial-gradient(circle at 50% 40%, #bfe3f7, #7fb6dc); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; animation: tin .4s ease; }
+.travel.out { opacity: 0; transition: opacity .35s; }
+@keyframes tin { from { opacity: 0; } }
+.travel .tcap { font-size: 26px; font-weight: bold; color: #24425c; background: #fffc; padding: 6px 18px; border-radius: 30px; }
+.travel .tbox { position: relative; width: min(92vw, 70dvh); aspect-ratio: 760 / 820; overflow: hidden; border-radius: 24px; background: #8cc4e6; box-shadow: 0 10px 30px #0003; }
+.worldsvg { width: 100%; height: 100%; display: block; }
+.worldsvg .zoomer { transform-box: view-box; transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.5,0,.3,1); }
+.worldsvg .land { fill: #cfe3a8; stroke: #8aa96a; stroke-width: 2; stroke-linejoin: round; }
+.worldsvg .land.taiwan { fill: #f7c97a; stroke: #c9913c; }
+.worldsvg .land.australia, .worldsvg .land.tassie { fill: #f0c9a0; stroke: #c48d5a; }
+.worldsvg .cname { font: bold 26px system-ui, sans-serif; fill: #4b5b3a; opacity: .75; }
+.worldsvg .cname.small { font-size: 16px; }
+.worldsvg .city { fill: #e5484d; stroke: #fff; stroke-width: 3; }
+.worldsvg .city-l { font: bold 18px system-ui, sans-serif; fill: #3a2a2a; }
+.worldsvg .trail { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .9; }
+.travel .wplane { position: absolute; font-size: 44px; pointer-events: none; filter: drop-shadow(0 4px 3px #0004); transition: font-size .8s, opacity .8s; }
+.travel .wplane.landed { font-size: 20px; opacity: 0; }
+.travel .tpin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; font-size: 46px; animation: pinDrop .5s cubic-bezier(.3,1.6,.5,1); }
+.travel .tpin b { font-size: 18px; background: #fff; padding: 4px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 3px 8px #0002; }
+@keyframes pinDrop { from { transform: translate(-50%, -260%); opacity: 0; } }
+.travel .tbtns { min-height: 52px; }
+.worldsvg .land, .worldsvg .trail, .worldsvg .city { vector-effect: non-scaling-stroke; }
+.worldsvg .cname, .worldsvg .city-l, .worldsvg .city { transition: opacity .6s; }
+.worldsvg .zoomer.zoom .cname, .worldsvg .zoomer.zoom .city-l, .worldsvg .zoomer.zoom .city { opacity: 0; }
+/* Grandad's torch: a beam of light sweeps the screen */
+body.torchlit::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff8 0 14%, #000c 34%); animation: torch 2.5s ease; }
+@keyframes torch { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }

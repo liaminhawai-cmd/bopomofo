@@ -157,8 +157,8 @@ table.days td { padding: 0 10px 0 0; font-size: 16px; }
 .cover .cz { font-size: 15px; color: var(--muted); }
 .cover .cs { font-size: 14px; color: var(--go); font-weight: bold; min-height: 1.2em; }
 .side { display: flex; flex-direction: column; gap: 10px; }
-.sideb { display: grid; grid-template-columns: 50px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; column-gap: 8px; }
-.sideb .pe { font-size: 38px; grid-row: span 2; }
+.sideb { display: grid; grid-template-columns: 46px 1fr; grid-template-rows: auto auto; align-items: center; text-align: left; column-gap: 8px; padding: 4px 10px; line-height: 1.2; }
+.sideb .pe { font-size: 34px; grid-row: span 2; }
 
 /* ─── Story stage ─── */
 #stage.story { background: linear-gradient(var(--sky) 0 62%, var(--ground) 62% 100%); }
@@ -209,3 +209,20 @@ button.choice { text-align: left; font-size: 20px; }
 .skills th { text-align: left; font-size: 14px; color: var(--muted); padding-right: 10px; }
 @media (max-width: 800px) { .homegrid { grid-template-columns: 1fr; } .side { flex-direction: row; flex-wrap: wrap; } .cover { width: 140px; height: 190px; } .av > img, .av > .ae { width: 80px; height: 80px; font-size: 48px; line-height: 72px; } }
 @media (max-height: 700px) { .av > img, .av > .ae { width: 84px; height: 84px; font-size: 50px; line-height: 76px; } .props { font-size: 42px; } }
+
+/* ─── Library ─── */
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.book { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px; position: relative; background: #fffdf3; }
+.book.next { border-color: #e0679a; box-shadow: 0 0 0 3px #f8c9d8; }
+.book.done { background: #eef6ef; }
+.book .bc { font-size: 46px; }
+.book .focus { position: absolute; top: 6px; right: 8px; background: #fff3c4; border-radius: 8px; padding: 0 6px; font-size: 15px; font-weight: bold; }
+.bookpage { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; }
+.bookpic { font-size: 96px; line-height: 1.1; }
+.bookt { font-size: 40px; text-align: center; line-height: 1.4; }
+.bookt.cjk { font-size: 50px; }
+.bookbtns { justify-content: center; }
+.bookbtns button { min-width: 80px; font-size: 24px; }
+.peek { display: flex; flex-direction: column; gap: 6px; font-size: 24px; max-height: 50dvh; overflow: auto; }
+.peek.cjk { font-size: 30px; }
+.peek .pp { display: inline-block; width: 90px; }

@@ -106,6 +106,7 @@ function showHome() {
       h('div', { class: 'cs' }, es.done ? '✓ read' + (es.done > 1 ? ' ×' + es.done : '') : going ? '▸ keep going' : e === next ? 'next!' : '')));
   });
   const side = h('div', { class: 'side' },
+    h('button', { class: 'sideb', onclick: () => openLibrary() }, h('span', { class: 'pe' }, '📖'), h('b', {}, 'Library'), h('span', { class: 'small' }, booksLeft())),
     h('button', { class: 'sideb', onclick: () => treeTask(null) }, h('span', { class: 'pe' }, '🌳'), h('b', {}, 'Grandpa Tree'), h('span', { class: 'small' }, todayHz() + ' 中文')),
     h('button', { class: 'sideb', onclick: () => teaTask() }, h('span', { class: 'pe' }, '🧋'), h('b', {}, 'Tea shop'), h('span', { class: 'small' }, 'ㄅㄆㄇ')),
     h('button', { class: 'sideb', onclick: () => appleTask() }, h('span', { class: 'pe' }, '🍎'), h('b', {}, 'Granny Smith'), h('span', { class: 'small' }, 'riddles')),
@@ -119,6 +120,7 @@ function showHome() {
   else if (next) say(BF, 'Next story: ' + next.title + '. Or water Grandpa Tree first' + (due ? ' — ' + due + ' words to check today.' : '.'));
   else say(BF, 'You read all my stories! More are coming. 還有更多故事喔！');
 }
+function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
 function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x => x.due <= t).length; const fresh = Math.max(0, CFG.newHanziPerDay - (S.newOn[t] || 0)); return due + fresh ? (due + fresh) + ' to do' : 'all done'; }
 
 /* ─────────── Playing ─────────── */
@@ -281,9 +283,9 @@ const TASKS = {
         const b = h('button', { class: 'pickbig', onclick: () => {
           if (b.disabled) return;
           if (o.ok) { chosen.add(i); b.classList.add('right'); b.disabled = true;
-            if (chosen.size === need) { track('en:read', tries === 0, t.ask); const g = reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + t.ask); fb.innerHTML = (o.why ? esc(o.why) + ' ' : 'Yes! ') + '+' + g + ' 🪙'; row.querySelectorAll('button').forEach(x => x.disabled = true); contBtn(p, done, true); }
+            if (chosen.size === need) { track(t.skill || 'en:read', tries === 0, t.ask); const g = reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + t.ask); fb.innerHTML = (o.why ? esc(o.why) + ' ' : 'Yes! ') + '+' + g + ' 🪙'; row.querySelectorAll('button').forEach(x => x.disabled = true); contBtn(p, done, true); }
             else fb.textContent = 'Yes! ' + (need - chosen.size) + ' more.';
-          } else { tries++; b.classList.add('wrong'); fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track('en:read', false, t.ask); row.querySelectorAll('button').forEach(x => { x.disabled = true; }); t.options.forEach((q, j) => { if (q.ok) row.children[j].classList.add('right'); }); contBtn(p, done, false); } }
+          } else { tries++; b.classList.add('wrong'); fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track(t.skill || 'en:read', false, t.ask); row.querySelectorAll('button').forEach(x => { x.disabled = true; }); t.options.forEach((q, j) => { if (q.ok) row.children[j].classList.add('right'); }); contBtn(p, done, false); } }
         } }, o.e, o.label ? h('span', { class: 'pl' }, o.label) : null);
         row.append(b);
       });
@@ -571,6 +573,64 @@ function skillReport() {
   const tr = Object.entries(S.trouble || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
   if (tr.length) box.append(h('p', { class: 'small' }, h('b', {}, 'Missed most: '), tr.map(([k, n]) => k.split('|')[1] + ' ×' + n).join(' · ')));
   return box;
+}
+
+/* ─────────── The Library ─────────── */
+function openLibrary(lang) {
+  lang = lang || S.libLang || 'en'; S.libLang = lang; save();
+  S.books = S.books || {};
+  const list = (window.BOOKS || []).filter(b => b.lang === lang);
+  const next = list.find(b => !S.books[b.id]);
+  openPanel('📖 The Library', p => {
+    p.append(h('div', { class: 'btns' },
+      h('button', { class: lang === 'en' ? 'go' : '', onclick: () => openLibrary('en') }, 'English books'),
+      h('button', { class: 'cjk ' + (lang === 'zh' ? 'go' : ''), onclick: () => openLibrary('zh') }, '中文書')));
+    p.append(h('div', { class: 'books' }, ...list.map(b => h('button', { class: 'book' + (b === next ? ' next' : '') + (S.books[b.id] ? ' done' : ''), onclick: () => readBook(b.id, 0) },
+      h('span', { class: 'bc' }, b.cover), h('b', { class: lang === 'zh' ? 'cjk' : '' }, b.title), b.en ? h('span', { class: 'small' }, b.en) : null,
+      b.focus ? h('span', { class: 'focus' }, b.focus) : null, S.books[b.id] ? h('span', { class: 'small' }, '✓ ' + (S.books[b.id] > 1 ? '×' + S.books[b.id] : '')) : null))));
+  });
+}
+function readBook(id, page) {
+  const b = BOOKS.find(x => x.id === id);
+  const n = b.pages.length;
+  const pg = b.pages[page];
+  openPanel((b.lang === 'zh' ? '' : '') + b.title + '  ·  ' + (page + 1) + '/' + n, p => {
+    const text = b.lang === 'zh' ? h('div', { class: 'bookt cjk', html: rubyHTML(pg.t) }) : h('div', { class: 'bookt' }, pg.t);
+    S.bookHeard = S.bookHeard || {};
+    const hk = id + ':' + page;
+    p.append(h('div', { class: 'bookpage' }, h('div', { class: 'bookpic' }, pg.pic), text));
+    p.append(h('div', { class: 'btns bookbtns' },
+      h('button', { disabled: page === 0, onclick: () => readBook(id, page - 1) }, '◀'),
+      h('button', { onclick: () => { if (S.bookHeard[hk] || spend(1, 'Book page read aloud')) { S.bookHeard[hk] = 1; save(); b.lang === 'zh' ? zh(pg.t) : en(pg.t); } } }, S.bookHeard[hk] ? '🔊' : '🔊 1🪙'),
+      h('button', { class: 'go', onclick: () => page + 1 < n ? readBook(id, page + 1) : bookQuiz(b, 0, 0) }, page + 1 < n ? '▶' : 'Questions ▶')));
+  });
+}
+function bookQuiz(b, i, right) {
+  S.books = S.books || {};
+  const first = !S.books[b.id];
+  const reward = (ok, coins, what) => earn(first ? coins : Math.max(1, Math.floor(coins / 4)), what + ' (' + b.title + ')');
+  if (i >= b.quiz.length) {
+    S.books[b.id] = (S.books[b.id] || 0) + 1; save();
+    const g = first ? earn(5, 'Finished book: ' + b.title) : 0;
+    track(b.lang === 'zh' ? 'zh:book' : 'en:book', right === b.quiz.length, b.title);
+    openPanel('📖 The end!', p => {
+      p.append(h('p', {}, b.title + ': ' + right + ' of ' + b.quiz.length + ' right first time.' + (g ? ' +' + g + ' 🪙 for finishing.' : '')));
+      p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => openLibrary(b.lang) }, '📖 Another book'), h('button', { onclick: () => readBook(b.id, 0) }, 'Read it again'), h('button', { onclick: closePanel }, 'Done')));
+    });
+    return;
+  }
+  const q = b.quiz[i];
+  const next = ok => bookQuiz(b, i + 1, right + (ok ? 1 : 0));
+  const back = h('button', { class: 'mini', onclick: () => readBook(b.id, 0) }, '📖 look back');
+  if (q.type) TASKS.type({ title: '✏️ ' + b.title, ask: q.ask, a: q.type, coins: 6 }, reward, next);
+  else TASKS.readpick({ title: '❓ ' + b.title, ask: q.ask, options: q.options, coins: 5, skill: b.lang === 'zh' ? 'zh:read' : 'en:read' }, reward, next);
+  $('panelBody').append(h('p', { class: 'small' }, 'Forgot? ', h('button', { class: 'mini', onclick: () => peekBook(b, i, right) }, '📖 Look at the book again')));
+}
+function peekBook(b, i, right) {
+  openPanel(b.title, p => {
+    p.append(h('div', { class: 'peek' + (b.lang === 'zh' ? ' cjk' : '') }, ...b.pages.map(pg => h('div', {}, h('span', { class: 'pp' }, pg.pic), b.lang === 'zh' ? h('span', { html: rubyHTML(pg.t) }) : h('span', {}, pg.t)))));
+    p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => bookQuiz(b, i, right) }, 'Back to the question')));
+  });
 }
 
 /* ─────────── Wire into the page ─────────── */

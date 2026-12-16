@@ -28,7 +28,7 @@ EPISODES.push({
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
-      ['bf', { zh: '外婆，奶奶給我吃了{amafoodzh}！', en: 'Waipo, Ama gave me {amafoodshort}!' }],
+      ['bf', { zh: '外婆，阿嬤給我吃了{amafoodzh}！', en: 'Waipo, Ama gave me {amafoodshort}!' }],
       ['ama', { hok: 'ketsiah', en: 'Eat a bit more!' }],
       ['ama', { zh: '不夠！你太瘦了！再吃一碗飯！', en: 'Not enough! You are too thin! Eat one more bowl of rice!' }],
       ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy lots and lots of noodles.'],

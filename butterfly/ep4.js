@@ -5,7 +5,7 @@ Object.assign(CAST, {
   officer: { n: 'Officer Jones', e: '👮🏽‍♀️', c: '#dfe6f5', bio: 'Works at the airport with Biscuit. Has heard every excuse. Has a big sticker book.' },
   gary:    { n: 'Gary', e: '🐦', c: '#eef1f4', bio: 'A seagull. Leader of the Chip Gang. Only says "Mine!" Says it a lot.' },
   kylie:   { n: 'Kylie', e: '🏊🏼‍♀️', c: '#d6f0fa', bio: 'A lifeguard at the beach. Has a whistle and uses it.' },
-  bmama:   { n: 'Ama', e: '👵🏼', c: '#f6e0e6', bio: 'Butterfly\'s grandma in Bacchus Marsh. Says a little bit in Spanish. Thinks everyone is too thin. (So does Waipo.)' },
+  bmama:   { n: 'Ama', e: '👵🏼', c: '#f6e0e6', zh: '阿嬤', bio: 'Butterfly\'s grandma in Bacchus Marsh. Says a little bit in Spanish. Thinks everyone is too thin. (So does Waipo.)' },
   grandad: { n: 'Grandad', e: '👴🏼', c: '#e3ecdc', bio: 'Butterfly\'s grandad in Bacchus Marsh. Has an old ute, an old torch and a lot of apple trees.' },
   ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'Six and a half. Wanted a choc ice cream. Got broccoli. Very, very cross.' }
 });

@@ -57,7 +57,7 @@ EPISODES.push({
       ['pip', 'Keep the case book. A detective must write down new words.'],
       { give: 'casebook' },
       ['pip', 'Now I need a nap. Detective work is hard.'],
-      ['_', 'Pip falls asleep. His front end sleeps first. His back end sleeps a bit after.']
+      ['_', 'Pip falls asleep. His head sleeps first. His bum sleeps a bit after.']
     ], back: true },
 
     granny: { bg: 'park', cast: ['bf', 'granny'], lines: [

@@ -846,6 +846,7 @@ function grownPanel() {
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
         h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
     const rec = h('div', { class: 'rec' }, h('h3', {}, 'Ah-ma\'s Taiwanese (record each phrase)'));
+    let lastWho = null;
     C.hokkien.forEach(ph => {
       const st = h('span', { class: 'small' }, '');
       DB.get('hok:' + ph.id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; });
@@ -860,7 +861,10 @@ function grownPanel() {
           mr.start(); btn.textContent = '■ Stop';
         } catch (e) { st.textContent = 'microphone blocked'; }
       } }, '🎙 Record');
-      rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
+      // or load a voice message someone sent (m4a / mp3 / wav / ogg)
+      const file = h('input', { type: 'file', accept: 'audio/*', class: 'hidden', onchange: async () => { const f = file.files[0]; if (!f) return; await DB.put('hok:' + ph.id, f); st.textContent = '✓ loaded'; playClip(ph.id); } });
+      if (ph.who !== lastWho) { lastWho = ph.who; rec.append(h('h4', {}, ph.who === 'agong' ? 'Ah-gong (grandpa)' : 'Ah-ma (grandma)')); }
+      rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => file.click() }, '📁 Load'), file, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
     p.append(rec);
     if (window.skillReport) p.append(skillReport());

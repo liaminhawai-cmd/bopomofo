@@ -24,8 +24,7 @@ EPISODES.push({
       ['bf', 'Hi! I am Butterfly. I can help! 我來幫忙！'],
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
-      ['mack', 'Then I will pay you for every clue. You will need a bag for clues. Take my old choc bag.'],
-      { give: 'bag' },
+      ['mack', 'Then I will pay you for every clue. Put the clues in your bag.'],
       ['mack', 'And here is a wallet. I will put the coins in it.'],
       { give: 'wallet' },
       ['mack', 'Now look at this! The robber left a note.']

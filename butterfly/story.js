@@ -90,7 +90,7 @@ const G = {
    No menus up front. Each thing turns up in the story ({give:'id'} lines),
    then sits in the bag and opens its own bit of practice. */
 const ITEMS = {
-  bag:      { e: '🎒', n: 'A bag', d: 'Mr Mack\'s old choc bag. It smells of chocs. Tap 🎒 at the top to look in it.' },
+  bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
   wallet:   { e: '👛', n: 'A wallet', d: 'Mr Mack pays you for clues. Your coins go in here. Your ID card is in it too.' },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'Detectives write words down. New words go in here.', open: () => notebook() },
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
@@ -101,44 +101,15 @@ const ITEMS = {
   tea:      { e: '🧋', n: 'A bubble tea card', d: 'Auntie Lin\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
 };
 function hasItem(id) { return !!(S.items && S.items[id]); }
-function giveItem(id, then) {
-  S.items = S.items || {};
-  const it = ITEMS[id]; if (!it) return then();
-  const fresh = !S.items[id];
-  S.items[id] = S.items[id] || today(); save(); paintTop();
-  if (!fresh) return then();
-  const t = $('talk'); t.innerHTML = '';
-  const b = h('button', { class: 'go nextb', onclick: then }, '▸');
-  t.append(h('div', { class: 'face emoji got' }, it.e),
-    h('div', { class: 'words' }, h('div', { class: 'who' }, 'You got...'), h('div', { class: 'line' }, h('b', {}, it.n + '!')), h('div', { class: 'small' }, it.d)),
-    h('div', { class: 'btns' }, b));
-  const pill = id === 'wallet' ? $('wallet') : $('bagBtn');
-  if (pill) { pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop'); }
-  b.focus({ preventScroll: true });
-}
 // Saves from before items existed: hand over what earlier chapters gave.
 function catchUpItems() {
   S.items = S.items || {};
+  S.items.bag = S.items.bag || today();   // her own bag: always there
   (window.EPISODES || []).forEach(e => {
     if (!epState(e.id).done) return;
     Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
   });
   save();
-}
-function bagItems() {
-  return Object.keys(ITEMS).filter(id => hasItem(id) && ITEMS[id].open).map(id => {
-    const it = ITEMS[id];
-    return h('button', { class: 'sideb', onclick: it.open }, h('span', { class: 'pe' }, it.e), h('b', {}, it.n),
-      h('span', { class: 'small' }, id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''));
-  });
-}
-function openBag() {
-  openPanel('🎒 Your bag', body => {
-    body.append(dailyBars());
-    const items = bagItems();
-    body.append(items.length ? h('div', { class: 'baggrid' }, ...items) : h('p', {}, 'Nothing in here yet. Just a choc wrapper.'));
-    if (S.mode !== 'story') body.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); continueStory(); } }, '📖 Back to the story')));
-  });
 }
 function openWallet() {
   const started = S.items && S.items.wallet;
@@ -195,7 +166,7 @@ function paintBackdrop(sc) {
   const props = h('div', { class: 'props' }, ...(sc.props || bg.props).map((p, i) => h('span', { style: 'animation-delay:' + (i * 0.7) + 's' }, p)));
   const cast = h('div', { class: 'castrow' });
   (sc.cast || []).forEach(id => cast.append(avatar(id)));
-  st.append(h('div', { class: 'where' }, bg.where), props, cast);
+  st.append(scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
 }
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
@@ -766,4 +737,4 @@ function peekBook(b, i, right) {
 
 /* ─────────── Wire into the page ─────────── */
 $('homeBtn').onclick = continueStory;
-$('bagBtn').onclick = openBag;
+$('bagBtn').onclick = () => openBag();

@@ -271,3 +271,28 @@ button.choice { text-align: left; font-size: 20px; }
 @keyframes fillup { from { width: 0; } to { width: 100%; } }
 .zhbig .blank { min-width: 1.1em; height: 1.15em; vertical-align: -0.15em; padding: 0; }
 .zhbig .blank.filled { height: auto; vertical-align: baseline; background: none; }
+/* match a word and a picture */
+.tw.tap, .zc.tap { cursor: pointer; border-radius: 6px; box-shadow: inset 0 -3px 0 #f1d2dd; }
+.tw.tap:active, .zc.tap:active { background: #ffe9a8; }
+.hl { background: #ffe27a; border-radius: 6px; padding: 0 3px; }
+.hl.ok { background: #cdeed6; }
+.wrong.tw, .wrong.zc { color: #c44; }
+.shake { animation: shake .4s; }
+.gotpic { font-size: 1.1em; margin: 0 2px; }
+.chkask { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 18px; color: var(--muted); }
+.bigpic { font-size: 54px; line-height: 1; animation: pop .6s ease; }
+/* wrong answer: locked for a bit */
+.locked { position: relative; pointer-events: none; opacity: .55; }
+.locked::after { content: ''; position: absolute; left: 0; bottom: -8px; height: 5px; border-radius: 3px; background: var(--pink); animation: fillup var(--d) linear forwards; }
+/* conversations */
+.chat { display: flex; flex-direction: column; gap: 8px; max-height: 46dvh; overflow: auto; margin-bottom: 10px; }
+.bubble.mine { flex-direction: row-reverse; text-align: right; background: #eef6ff; margin-left: 12%; }
+.chat .bubble:not(.mine) { margin-right: 12%; }
+.typing { letter-spacing: 4px; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+/* wrong ㄅㄆㄇ: what she wrote, wrong parts red */
+.cmp { display: grid; gap: 6px; margin-top: 6px; }
+.cmprow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.zbs { display: inline-flex; gap: 4px; }
+.zb { display: inline-block; min-width: 1.6em; text-align: center; font-size: 28px; border: 2px solid var(--line); border-radius: 8px; padding: 0 4px; background: #fff; }
+.zb.bad { border-color: #d65; color: #c33; background: #ffecec; }

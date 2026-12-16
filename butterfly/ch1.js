@@ -214,11 +214,11 @@ window.CHAPTERS.push({
      Butterfly says what it means instead. `say` is a reminder for whoever
      records it. */
   hokkien: [
-    { id: 'jiapa',  say: 'Tsia̍h-pá buē? (食飽未)', en: 'Have you eaten yet?', pick: '🍚' },
-    { id: 'tosia',  say: 'To-siā (多謝)', en: 'Thank you!', pick: '🙏' },
-    { id: 'suiah',  say: 'Suí sí ah (媠死矣)', en: 'So pretty!', pick: '🌸' },
-    { id: 'kinlai', say: 'Kín lâi! (緊來)', en: 'Come here quickly!', pick: '🏃‍♀️' },
-    { id: 'hoo',    say: 'Hó-tsia̍h (好食)', en: 'Delicious!', pick: '😋' }
+    { id: 'jiapa', zh: '吃飽了沒？',  say: 'Tsia̍h-pá buē? (食飽未)', en: 'Have you eaten yet?', pick: '🍚' },
+    { id: 'tosia', zh: '謝謝！',  say: 'To-siā (多謝)', en: 'Thank you!', pick: '🙏' },
+    { id: 'suiah', zh: '好漂亮！',  say: 'Suí sí ah (媠死矣)', en: 'So pretty!', pick: '🌸' },
+    { id: 'kinlai', zh: '快來！', say: 'Kín lâi! (緊來)', en: 'Come here quickly!', pick: '🏃‍♀️' },
+    { id: 'hoo', zh: '好吃！',    say: 'Hó-tsia̍h (好食)', en: 'Delicious!', pick: '😋' }
   ],
 
   /* ---------- What Butterfly says (English first, then Mandarin) ---------- */

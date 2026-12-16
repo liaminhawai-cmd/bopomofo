@@ -255,8 +255,11 @@ function showLine(l) {
     setTimeout(() => zh(what.zh), 150);
   } else if (what.hok) {
     const ph = C.hokkien.find(p => p.id === what.hok);
-    body.append(h('div', { class: 'line' }, h('i', {}, '(in Taiwanese) '), h('button', { class: 'mini', onclick: () => playClip(what.hok) }, '🔊')), h('div', { class: 'line small' }, what.en || (ph && ph.en)));
-    playClip(what.hok);
+    const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
+    const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
+    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊')),
+      zhEl, h('div', { class: 'line small' }, what.en || (ph && ph.en)));
+    hokSay(ph).then(had => { if (!had && ph && ph.zh) zhEl.classList.remove('hidden'); });
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => ja(what.ja), 150);
@@ -345,8 +348,9 @@ const TASKS = {
           if (o.ok) { chosen.add(i); b.classList.add('right'); b.disabled = true;
             if (chosen.size === need) { track(t.skill || 'en:read', tries === 0, t.ask); const g = reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + t.ask); fb.innerHTML = (o.why ? esc(o.why) + ' ' : 'Yes! ') + '+' + g + ' 🪙'; row.querySelectorAll('button').forEach(x => x.disabled = true); contBtn(p, done, true); }
             else fb.textContent = 'Yes! ' + (need - chosen.size) + ' more.';
-          } else { tries++; b.classList.add('wrong'); fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track(t.skill || 'en:read', false, t.ask); row.querySelectorAll('button').forEach(x => { x.disabled = true; }); t.options.forEach((q, j) => { if (q.ok) row.children[j].classList.add('right'); }); contBtn(p, done, false); } }
+          } else { tries++; b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track(t.skill || 'en:read', false, t.ask); row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.ok) x.classList.add('right'); }); contBtn(p, done, false); } else oops(row, tries); }
         } }, o.e, o.label ? h('span', { class: 'pl' }, o.label) : null);
+        if (o.ok) b.dataset.ok = 1;
         row.append(b);
       });
       p.append(row, fb);
@@ -408,7 +412,7 @@ const TASKS = {
           if (!ok) log('Bopomofo ' + c.c + ' ' + c.zy + ' — wrote ' + got, 0, false);
           pad.checkBtn.disabled = true; contBtn(p, done, ok); return;
         }
-        fb.innerHTML = 'Not quite. ' + esc(zyFeedback(got, c.zy)[0] || '') + ' Listen again.'; zh(order);
+        fb.innerHTML = ''; fb.append(zyCompare(got, c.zy, c.c));
       });
       p.append(fb); setTimeout(() => zh(order), 300);
     });
@@ -430,7 +434,7 @@ const TASKS = {
           fb.innerHTML = (ok ? 'Yes! ' : 'It is ') + '<span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + (ok ? ' +' + reward(true, tries === 1 ? 6 : 3, 'Read ' + c.c) + ' 🪙' : '<br>' + zyFeedback(got, c.zy).map(esc).join('<br>'));
           pad.checkBtn.disabled = true; contBtn(p, done, ok); return;
         }
-        fb.innerHTML = 'Not quite. ' + esc(zyFeedback(got, c.zy)[0] || '') + ' Try again.';
+        fb.innerHTML = ''; fb.append(zyCompare(got, c.zy, c.c));
       });
       p.append(fb);
     });
@@ -447,7 +451,7 @@ const TASKS = {
         const b = h('button', { class: 'pickbig cjk', onclick: () => {
           tries++;
           if (x === t.c) { track('hz:pick', tries === 1, t.c); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! <span class="cjk">' + c.c + ' ' + c.zy + '</span> — ' + esc(c.m) + ' +' + reward(true, tries === 1 ? 4 : 2, 'Found ' + c.c) + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; const o = CHAR[x]; fb.innerHTML = 'That is <span class="cjk">' + x + (o ? ' ' + o.zy + '</span> — ' + esc(o.m) : '</span>') + '. Try again.'; if (tries >= 2) track('hz:pick', false, t.c); }
+          else { b.classList.add('wrong'); b.disabled = true; const o = CHAR[x]; fb.innerHTML = 'That is <span class="cjk">' + x + (o ? ' ' + o.zy + '</span> — ' + esc(o.m) : '</span>') + '. Try again.'; if (tries >= 2) track('hz:pick', false, t.c); oops(row, tries); }
         } }, x);
         row.append(b);
       });
@@ -530,7 +534,7 @@ const TASKS = {
         const b = h('button', { class: 'pickbig', onclick: () => {
           tries++;
           if (o.ok) { track('zh:read', tries === 1, t.text.slice(0, 12)); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! ' + (o.why ? esc(o.why) + ' ' : '') + '+' + reward(true, tries === 1 ? (t.coins || 8) : 3, 'Chinese story') + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track('zh:read', false, t.text.slice(0, 12)); row.querySelectorAll('button').forEach(q => q.disabled = true); contBtn(p, done, false); } }
+          else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track('zh:read', false, t.text.slice(0, 12)); row.querySelectorAll('button').forEach(q => q.disabled = true); contBtn(p, done, false); } else oops(row, tries); }
         } }, o.e);
         row.append(b);
       });
@@ -539,29 +543,47 @@ const TASKS = {
   },
   /* Someone says something; pick a good reply. In English, or Chinese with ㄅㄆㄇ. */
   reply(t, reward, done) {
-    const who = CAST[t.who] || CAST.bf;
+    const who = CAST[t.who] || CAST.bf, me = CAST.bf, zhTalk = !!t.line.zh;
     let tries = 0;
+    const face = c => h('span', { class: 'bface' }, c.img ? h('img', { src: c.img }) : c.e);
+    const bubble = (c, content, mine) => h('div', { class: 'bubble' + (mine ? ' mine' : '') }, face(c), h('div', {}, h('div', { class: 'small' }, c.n), content));
+    const HUH = zhTalk ? ['蛤？', '什麼？', '嗯……？', '你說什麼？'] : ['Huh?', 'Um... what?', 'What?!', 'That is a bit weird.'];
     openPanel(t.title || '💬 What do you say?', p => {
-      const said = t.line.zh ? h('span', { class: 'cjk', html: rubyHTML(t.line.zh, t.zy) }) : t.line;
-      p.append(h('div', { class: 'bubble' }, h('span', { class: 'bface' }, who.img ? h('img', { src: who.img }) : who.e), h('div', {}, h('div', { class: 'small' }, who.n), said,
-        t.line.zh ? h('button', { class: 'mini', onclick: () => zh(t.line.zh) }, '🔊') : null)));
-      if (t.line.zh) setTimeout(() => zh(t.line.zh), 250);
-      const fb = h('div', { class: 'fb' }), list = h('div', { class: 'replies' });
+      const said = zhTalk ? h('span', { class: 'cjk', html: rubyHTML(t.line.zh, t.zy) }) : t.line;
+      const chat = h('div', { class: 'chat' }, bubble(who, h('div', {}, said, zhTalk ? h('button', { class: 'mini', onclick: () => zh(t.line.zh) }, '🔊') : null)));
+      if (zhTalk) setTimeout(() => zh(t.line.zh), 250);
+      const list = h('div', { class: 'replies' });
+      const scroll = () => chat.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       shuffle(t.options).forEach(o => {
         const b = h('button', { class: 'reply' + (o.zh ? ' cjk' : ''), html: o.zh ? rubyHTML(o.zh, t.zy) : esc(o.t), onclick: () => {
           tries++;
+          list.classList.add('hidden');
+          chat.append(bubble(me, o.zh ? h('span', { class: 'cjk', html: rubyHTML(o.zh, t.zy) }) : o.t, true)); scroll();
           if (o.zh) zh(o.zh);
-          if (o.ok) { track(o.zh ? 'zh:reply' : 'en:reply', tries === 1, t.line.zh || t.line); b.classList.add('right'); list.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = (o.why ? esc(o.why) + ' ' : 'Good answer! ') + '+' + reward(true, tries === 1 ? (t.coins || 6) : 2, 'Conversation') + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Hmm. That does not fit. Read it again.'); }
+          const dots = bubble(who, h('span', { class: 'typing' }, '•••'));
+          setTimeout(() => { chat.append(dots); scroll(); }, 900);
+          setTimeout(() => {
+            dots.remove();
+            if (o.ok) {
+              track(o.zh ? 'zh:reply' : 'en:reply', tries === 1, t.line.zh || t.line);
+              const g = reward(true, tries === 1 ? (t.coins || 6) : 1, 'Conversation');
+              chat.append(bubble(who, h('div', {}, o.back || (zhTalk ? '好！' : 'Yes!') + ' 😄', h('div', { class: 'small' }, (o.why ? o.why + ' ' : '') + '+' + g + ' 🪙'))));
+              scroll(); contBtn(p, done, true);
+            } else {
+              b.classList.add('wrong'); b.disabled = true;
+              chat.append(bubble(who, h('div', {}, o.back || HUH[(tries - 1) % HUH.length], h('div', { class: 'small' }, o.why || 'That does not fit. Read it again.'))));
+              list.classList.remove('hidden'); oops(list, tries); scroll();
+            }
+          }, 2300);
         } });
         list.append(b);
       });
-      p.append(list, fb);
+      p.append(chat, list);
     });
   },
   /* Listen to Japanese or Hokkien and pick what it means. Spoken only. */
   listen(t, reward, done) {
-    const play = () => t.lang === 'ja' ? ja(t.say) : playClip(t.say);
+    const play = () => t.lang === 'ja' ? ja(t.say) : hokSay(C.hokkien.find(p => p.id === t.say));
     openPanel(t.title || '👂 What did they say?', p => {
       p.append(h('div', { class: 'order' }, h('button', { class: 'go', onclick: play }, '🔊 Listen')));
       const fb = h('div', { class: 'fb' }), row = h('div', { class: 'picks' });
@@ -570,7 +592,7 @@ const TASKS = {
         const b = h('button', { class: 'pickbig', onclick: () => {
           tries++;
           if (o.ok) { track('listen:' + t.lang, tries === 1, t.say); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! “' + esc(o.label) + '” +' + reward(true, 3, 'Listening (' + t.lang + ')') + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; fb.textContent = 'Not that. Listen again.'; }
+          else { b.classList.add('wrong'); b.disabled = true; fb.textContent = 'Not that. Listen again.'; oops(row, tries); }
         } }, o.e, h('span', { class: 'pl' }, o.label));
         row.append(b);
       });
@@ -580,7 +602,7 @@ const TASKS = {
 };
 
 /* Characters with their ㄅㄆㄇ on top. extra: { '字': 'ㄗˋ' } for characters not in the list. */
-const ZY_EXTRA = { '的': '˙ㄉㄜ', '了': '˙ㄌㄜ', '嗎': '˙ㄇㄚ', '呢': '˙ㄋㄜ', '吧': '˙ㄅㄚ', '個': '˙ㄍㄜ', '這': 'ㄓㄜˋ', '那': 'ㄋㄚˋ', '隻': 'ㄓ', '狗': 'ㄍㄡˇ', '吃': 'ㄔ', '喜': 'ㄒㄧˇ', '歡': 'ㄏㄨㄢ', '飯': 'ㄈㄢˋ', '謝': 'ㄒㄧㄝˋ', '對': 'ㄉㄨㄟˋ', '沒': 'ㄇㄟˊ', '哪': 'ㄋㄚˇ', '裡': 'ㄌㄧˇ', '什': 'ㄕㄣˊ', '麼': '˙ㄇㄜ', '請': 'ㄑㄧㄥˇ', '杯': 'ㄅㄟ', '茶': 'ㄔㄚˊ', '豆': 'ㄉㄡˋ', '腐': 'ㄈㄨˇ', '臭': 'ㄔㄡˋ', '綠': 'ㄌㄩˋ', '菜': 'ㄘㄞˋ', '再': 'ㄗㄞˋ', '見': 'ㄐㄧㄢˋ', '餓': 'ㄜˋ', '飽': 'ㄅㄠˇ', '還': 'ㄏㄞˊ', '給': 'ㄍㄟˇ', '把': 'ㄅㄚˇ', '放': 'ㄈㄤˋ', '桌': 'ㄓㄨㄛ', '包': 'ㄅㄠ', '糖': 'ㄊㄤˊ', '果': 'ㄍㄨㄛˇ', '在': 'ㄗㄞˋ', '睡': 'ㄕㄨㄟˋ', '覺': 'ㄐㄧㄠˋ', '找': 'ㄓㄠˇ', '球': 'ㄑㄧㄡˊ', '帽': 'ㄇㄠˋ', '車': 'ㄔㄜ', '飛': 'ㄈㄟ', '機': 'ㄐㄧ', '阿': 'ㄚ', '嬤': 'ㄇㄚˋ', '公': 'ㄍㄨㄥ', '快': 'ㄎㄨㄞˋ', '樂': 'ㄌㄜˋ', '可': 'ㄎㄜˇ', '以': 'ㄧˇ', '巧': 'ㄑㄧㄠˇ', '克': 'ㄎㄜˋ', '力': 'ㄌㄧˋ', '花': 'ㄏㄨㄚ', '椰': 'ㄧㄝˊ', '奶': 'ㄋㄞˇ', '珍': 'ㄓㄣ', '珠': 'ㄓㄨ', '冰': 'ㄅㄧㄥ', '熱': 'ㄖㄜˋ', '喔': 'ㄛ', '啊': '˙ㄚ', '哇': 'ㄨㄚ', '嗨': 'ㄏㄞ', '您': 'ㄋㄧㄣˊ', '早': 'ㄗㄠˇ', '安': 'ㄢ', '候': 'ㄏㄡˋ', '偷': 'ㄊㄡ', '灣': 'ㄨㄢ', '台': 'ㄊㄞˊ' };
+const ZY_EXTRA = { '的': '˙ㄉㄜ', '了': '˙ㄌㄜ', '嗎': '˙ㄇㄚ', '呢': '˙ㄋㄜ', '吧': '˙ㄅㄚ', '這': 'ㄓㄜˋ', '那': 'ㄋㄚˋ', '隻': 'ㄓ', '狗': 'ㄍㄡˇ', '吃': 'ㄔ', '喜': 'ㄒㄧˇ', '歡': 'ㄏㄨㄢ', '飯': 'ㄈㄢˋ', '謝': 'ㄒㄧㄝˋ', '對': 'ㄉㄨㄟˋ', '沒': 'ㄇㄟˊ', '哪': 'ㄋㄚˇ', '裡': 'ㄌㄧˇ', '什': 'ㄕㄣˊ', '麼': '˙ㄇㄜ', '請': 'ㄑㄧㄥˇ', '杯': 'ㄅㄟ', '茶': 'ㄔㄚˊ', '豆': 'ㄉㄡˋ', '腐': 'ㄈㄨˇ', '臭': 'ㄔㄡˋ', '綠': 'ㄌㄩˋ', '菜': 'ㄘㄞˋ', '再': 'ㄗㄞˋ', '見': 'ㄐㄧㄢˋ', '餓': 'ㄜˋ', '飽': 'ㄅㄠˇ', '還': 'ㄏㄞˊ', '給': 'ㄍㄟˇ', '把': 'ㄅㄚˇ', '放': 'ㄈㄤˋ', '桌': 'ㄓㄨㄛ', '包': 'ㄅㄠ', '糖': 'ㄊㄤˊ', '果': 'ㄍㄨㄛˇ', '在': 'ㄗㄞˋ', '睡': 'ㄕㄨㄟˋ', '找': 'ㄓㄠˇ', '球': 'ㄑㄧㄡˊ', '帽': 'ㄇㄠˋ', '車': 'ㄔㄜ', '飛': 'ㄈㄟ', '機': 'ㄐㄧ', '阿': 'ㄚ', '嬤': 'ㄇㄚˋ', '公': 'ㄍㄨㄥ', '快': 'ㄎㄨㄞˋ', '樂': 'ㄌㄜˋ', '可': 'ㄎㄜˇ', '以': 'ㄧˇ', '巧': 'ㄑㄧㄠˇ', '克': 'ㄎㄜˋ', '力': 'ㄌㄧˋ', '花': 'ㄏㄨㄚ', '椰': 'ㄧㄝˊ', '奶': 'ㄋㄞˇ', '珍': 'ㄓㄣ', '珠': 'ㄓㄨ', '冰': 'ㄅㄧㄥ', '熱': 'ㄖㄜˋ', '喔': 'ㄛ', '啊': '˙ㄚ', '哇': 'ㄨㄚ', '嗨': 'ㄏㄞ', '您': 'ㄋㄧㄣˊ', '早': 'ㄗㄠˇ', '安': 'ㄢ', '候': 'ㄏㄡˋ', '偷': 'ㄊㄡ', '灣': 'ㄨㄢ', '台': 'ㄊㄞˊ' };
 function zyOf(chars, i, extra) {
   const ch = chars[i];
   if (extra && extra[ch]) return extra[ch];

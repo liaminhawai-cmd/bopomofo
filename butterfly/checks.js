@@ -1,11 +1,11 @@
 /* Little reading checks inside the story.
    Made from the story lines themselves, so new chapters get them for free.
-   About one line in three (never two in a row) has a gap to fill:
-   - a thing in the sentence is missing: drag (or tap) the right picture into the gap
-   - a word with a digraph is missing: pick it from look-alike real words (shop/chop/ship)
-   - a Chinese line is missing a character she knows: pick it from three
+   The whole line is always there to read: nothing is hidden or guessed.
+   About one line in three (never two in a row) asks her to match a word and a picture:
+   - a picture pops up: tap the word in the line that says it
+   - a word in the line lights up: pick its picture (the wrong pictures look alike: ship/shop)
+   - the same with Chinese characters that have a picture (魚 🐟, 花 🌸, 雨 🌧️)
    Every line also needs a moment before ▸ works, so tapping through does not work. */
-
 const PICS = {
   choc: '🍫', chocs: '🍫', shop: '🏪', cheese: '🧀', dog: '🐕', dogs: '🐕', sock: '🧦', socks: '🧦', fish: '🐟', ship: '🚢', bag: '🎒',
   sun: '☀️', hat: '🎩', van: '🚐', car: '🚗', taxi: '🚕', plane: '✈️', tree: '🌳', moon: '🌙', cat: '🐈', duck: '🦆', ducks: '🦆',
@@ -17,6 +17,10 @@ const PICS = {
   nose: '👃', spoon: '🥄', bowl: '🥣', box: '📦', key: '🔑', cup: '☕', pig: '🐷', frog: '🐸', chick: '🐥', bird: '🐦', seagulls: '🐦',
   scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💳', ball: '⚽', sticker: '🏷️', freezer: '🧊', gun: '🔫', puddle: '💧'
 };
+const ZH_PICS = { 魚: '🐟', 貓: '🐈', 狗: '🐕', 鳥: '🐦', 花: '🌸', 雨: '🌧️', 水: '💧', 山: '⛰️', 日: '☀️', 月: '🌙', 樹: '🌳', 木: '🪵',
+  車: '🚗', 書: '📖', 牛: '🐄', 羊: '🐑', 馬: '🐴', 手: '✋', 口: '👄', 目: '👁️', 火: '🔥', 雲: '☁️', 門: '🚪', 雞: '🐔', 蛋: '🥚',
+  茶: '🍵', 飯: '🍚', 麵: '🍜', 球: '⚽', 帽: '🎩', 糖: '🍬', 海: '🌊', 家: '🏠', 風: '🌬️', 杯: '🥤', 碗: '🥣', 人: '🧍', 錢: '💰',
+  菜: '🥬', 機: '✈️', 卡: '💳', 星: '⭐', 雪: '❄️', 蟲: '🐛', 豬: '🐷', 兔: '🐰', 蛇: '🐍', 龍: '🐉', 米: '🍚', 瓜: '🍉', 刀: '🔪', 椅: '🪑', 燈: '💡' };
 const SWAPS = [['sh', 'ch', 'th', 'wh'], ['ee', 'ea', 'e'], ['ai', 'ay', 'a'], ['oo', 'ow', 'ou', 'o'], ['oa', 'ow', 'o'], ['ar', 'or', 'er', 'ir', 'ur'], ['ck', 'k', 'g'], ['ng', 'nk'], ['igh', 'i'], ['oi', 'oy']];
 const TRICKY = new Set('the was said are you your they there were what where who come some one two does have give live put want watch could would should here very said into onto'.split(' '));
 let WORDS = null;
@@ -43,6 +47,16 @@ function lookalikes(w) {
 function hashStr(s) { let x = 7; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0; return x; }
 function wordsOf(s) { return s.match(/[A-Za-z']+/g) || []; }
 
+// Pictures that look like a trap for this word: ship → shop, sheep, chick …
+function picDecoys(w, right, avoid) {
+  const keys = Object.keys(PICS).filter(k => PICS[k] !== right && !avoid.includes(PICS[k]));
+  const alike = new Set(lookalikes(w));
+  const score = k => (alike.has(k) ? 4 : 0) + (k[0] === w[0] ? 2 : 0) + (k.slice(0, 2) === w.slice(0, 2) ? 2 : 0) + (k.slice(-2) === w.slice(-2) ? 1 : 0) + Math.random();
+  const out = [];
+  keys.sort((a, b) => score(b) - score(a)).forEach(k => { if (out.length < 2 && !out.includes(PICS[k])) out.push(PICS[k]); });
+  return out;
+}
+
 // Decide if (and how) this line gets a check.
 function pickCheck(who, what) {
   const key = typeof what === 'string' ? what : what && what.zh;
@@ -51,25 +65,19 @@ function pickCheck(who, what) {
   if (hsh % 3 !== 0) return null;
   if (cur && cur.lastCheck === cur.scene + ':' + (cur.line - 2)) return null;
   if (typeof what === 'string') {
-    const ws = wordsOf(what); if (ws.length < 4) return null;
-    const pic = ws.find(w => PICS[w.toLowerCase()]);
-    const dig = ws.filter(w => w.length >= 3 && w === w.toLowerCase() && !TRICKY.has(w)).map(w => ({ w, alts: lookalikes(w) })).filter(x => x.alts.length >= 2);
-    dig.sort((a, b) => units(b.w).filter(u => u.length > 1).length - units(a.w).filter(u => u.length > 1).length);
-    const usePic = pic && (!dig.length || hsh % 5 < 2);
-    if (usePic) {
-      const right = PICS[pic.toLowerCase()];
-      const others = shuffle([...new Set(Object.values(PICS))].filter(e => e !== right && !ws.some(w => PICS[w.toLowerCase()] === e))).slice(0, 2);
-      return { kind: 'pic', word: pic, right, opts: shuffle([right, ...others]) };
-    }
-    if (dig.length) { const d = dig[hsh % Math.min(2, dig.length)]; return { kind: 'word', word: d.w, right: d.w, opts: shuffle([d.w, ...shuffle(d.alts).slice(0, 2)]) }; }
-    return null;
+    const ws = wordsOf(what);
+    const pics = [...new Set(ws.map(w => w.toLowerCase()).filter(w => PICS[w]))];
+    if (!pics.length) return null;
+    const w = pics[hsh % pics.length], right = PICS[w];
+    if ((hsh >> 3) % 2) return { kind: 'tapword', word: w, pic: right };
+    return { kind: 'tappic', word: w, right, opts: shuffle([right, ...picDecoys(w, right, ws.map(x => PICS[x.toLowerCase()]).filter(Boolean))]) };
   }
-  const chars = [...what.zh].filter(c => CHAR[c]);
+  const chars = [...new Set([...what.zh].filter(c => ZH_PICS[c]))];
   if (!chars.length) return null;
-  const c = chars[hsh % chars.length], u = CHAR[c].u;
-  let pool = CHARACTERS.filter(x => x.c !== c && x.u === u && !what.zh.includes(x.c)).map(x => x.c);
-  if (pool.length < 2) pool = CHARACTERS.filter(x => x.c !== c && !what.zh.includes(x.c)).map(x => x.c);
-  return { kind: 'zh', word: c, right: c, opts: shuffle([c, ...shuffle(pool).slice(0, 2)]) };
+  const c = chars[hsh % chars.length], right = ZH_PICS[c];
+  if ((hsh >> 3) % 2) return { kind: 'zhtap', word: c, pic: right };
+  const others = shuffle([...new Set(Object.values(ZH_PICS))].filter(e => e !== right && ![...what.zh].some(x => ZH_PICS[x] === e))).slice(0, 2);
+  return { kind: 'zhpic', word: c, right, opts: shuffle([right, ...others]) };
 }
 
 // Called by showLine after it has drawn the line.
@@ -79,39 +87,50 @@ function decorateLine(l, lineEl, next, speakBtn) {
   const chk = cur && pickCheck(who, what);
   if (!chk) return readWait(next, what);
   cur.lastCheck = cur.scene + ':' + (cur.line - 1); window.__chk = chk;
-  const text = typeof what === 'string' ? what : what.zh;
-  const at = chk.kind === 'zh' ? text.indexOf(chk.word) : text.search(new RegExp('\\b' + chk.word + '\\b'));
-  const blank = h('span', { class: 'blank' + (chk.kind === 'pic' ? ' picgap' : '') }, chk.kind === 'pic' ? '?' : ' ');
+  const zhLine = chk.kind.startsWith('zh'), text = zhLine ? what.zh : what;
+  // Lay the line out as tappable words (or characters).
+  const bits = [];
   lineEl.textContent = '';
-  lineEl.append(text.slice(0, at), blank, text.slice(at + chk.word.length));
-  if (speakBtn && chk.kind !== 'zh') speakBtn.classList.add('hidden');
+  if (zhLine) {
+    lineEl.innerHTML = rubyHTML(text);
+    [...lineEl.children].forEach((sp, i) => { const ch = [...text][i]; if (/[㐀-鿿]/.test(ch)) bits.push({ el: sp, w: ch }); });
+  } else {
+    text.split(/([A-Za-z']+)/).forEach((part, i) => {
+      if (i % 2) { const sp = h('span', { class: 'tw' }, part); lineEl.append(sp); bits.push({ el: sp, w: part.toLowerCase() }); }
+      else lineEl.append(part);
+    });
+  }
+  const target = bits.find(b => b.w === chk.word);
   next.classList.add('hidden');
-  let tries = 0;
-  const row = h('div', { class: 'chkrow noruby' });
-  const choose = (o, b) => {
-    if (o === chk.right) {
-      blank.className = 'blank filled'; blank.textContent = chk.word;
-      if (chk.kind === 'pic') blank.append(h('span', { class: 'gotpic' }, ' ' + o));
-      row.remove(); hint.remove(); next.classList.remove('hidden'); if (speakBtn) speakBtn.classList.remove('hidden');
-      track(chk.kind === 'zh' ? 'zh:read' : 'en:read', tries === 0, chk.word);
-      if (tries === 0) earn(1, 'Story check: ' + chk.word);
-      if (chk.kind === 'zh') rubyText(blank.parentElement);
-      next.focus({ preventScroll: true });
-    } else {
-      tries++; b.classList.add('wrong'); b.disabled = true;
-      blank.classList.remove('shake'); void blank.offsetWidth; blank.classList.add('shake');
-      if (chk.kind === 'zh' && tries === 1) zh(text);
-    }
+  let tries = 0, hint, row = null;
+  const win = () => {
+    bits.forEach(b => { b.el.classList.remove('tap'); b.el.onclick = null; });
+    target.el.classList.add('hl', 'ok');
+    if (row) row.remove(); hint.remove();
+    target.el.after(h('span', { class: 'gotpic' }, chk.right || chk.pic));
+    next.classList.remove('hidden');
+    track(zhLine ? 'zh:read' : 'en:read', tries === 0, chk.word);
+    if (tries === 0) earn(1, 'Story check: ' + chk.word);
+    next.focus({ preventScroll: true });
   };
-  chk.opts.forEach(o => {
-    const b = h('button', { class: 'chk ' + chk.kind + (chk.kind === 'zh' ? ' cjk' : '') }, o);
-    if (chk.kind === 'pic') dragPick(b, blank, () => choose(o, b)); else b.onclick = () => choose(o, b);
-    row.append(b);
-  });
-  const hint = h('div', { class: 'small chkhint' }, chk.kind === 'pic' ? 'Drag the picture into the gap.' : chk.kind === 'zh' ? '哪一個字？ Which one goes in the gap?' : 'Which word goes in the gap?');
-  lineEl.closest('.words').append(hint, row);
+  const miss = el => { tries++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake', 'wrong'); oops(row || lineEl, tries, !!row); };
+  if (chk.kind === 'tapword' || chk.kind === 'zhtap') {
+    hint = h('div', { class: 'chkask' }, h('span', { class: 'bigpic' }, chk.pic), zhLine ? '點一點這個字。 Tap the character for this.' : 'Tap the word for this.');
+    bits.forEach(b => { b.el.classList.add('tap'); b.el.onclick = () => b.w === chk.word ? win() : miss(b.el); });
+    lineEl.closest('.words').append(hint);
+  } else {
+    target.el.classList.add('hl');
+    hint = h('div', { class: 'small chkhint' }, zhLine ? '黃色的字是哪一個？ Which picture is the yellow character?' : 'Which picture is the yellow word?');
+    row = h('div', { class: 'chkrow noruby' });
+    chk.opts.forEach(o => {
+      const b = h('button', { class: 'chk pic' }, o);
+      dragPick(b, target.el, () => o === chk.right ? win() : (miss(b), b.disabled = true));
+      row.append(b);
+    });
+    lineEl.closest('.words').append(hint, row);
+  }
 }
-// Tap or drag a picture into the gap.
+// Tap a picture, or drag it onto the word.
 function dragPick(b, target, pick) {
   b.onpointerdown = e => {
     e.preventDefault();
@@ -129,6 +148,22 @@ function dragPick(b, target, pick) {
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   };
+}
+/* A wrong answer costs a coin and a wait that gets longer each time (3s, 4.5s, 6s…).
+   The buttons come back in a new order, so the next guess is not a free click. */
+function oops(box, tries, reorder = true) {
+  if (window.__fast) return;
+  if (S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); bump('−1'); }
+  const ms = 1500 + 1500 * Math.min(tries, 4);
+  const bs = [...box.querySelectorAll('button')], was = bs.map(b => b.disabled);
+  bs.forEach(b => b.disabled = true);
+  box.classList.remove('locked'); void box.offsetWidth;
+  box.classList.add('locked'); box.style.setProperty('--d', ms + 'ms');
+  clearTimeout(box._t);
+  box._t = setTimeout(() => {
+    box.classList.remove('locked'); bs.forEach((b, i) => b.disabled = was[i]);
+    if (reorder && bs.length > 1) shuffle(bs).forEach(b => box.append(b));
+  }, ms);
 }
 // ▸ wakes up after about the time it takes to read the line.
 function readWait(next, what) {

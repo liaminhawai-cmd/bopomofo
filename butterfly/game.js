@@ -129,6 +129,39 @@ async function playTone(vowel, tone) {
     src.connect(g).connect(TAC.destination); src.start(t0); src.stop(t0 + len + 0.05);
   } catch (e) { console.warn(e); }
 }
+/* A wrong ㄅㄆㄇ answer: show what she wrote (wrong parts in red) and sound it out,
+   symbol by symbol, then the whole syllable if some character says it.
+   Then sound out the right one and say the character. No English telling-off. */
+const TONE_MARK = ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'];
+function zySyms(zy) { const p = zyParts(zy); return [p.ini, p.med, p.fin].filter(Boolean).concat(p.tone > 1 ? [TONE_MARK[p.tone]] : []); }
+function charFor(zy) {
+  const k = zyKey(zy), c = CHARACTERS.find(x => zyKey(x.zy) === k);
+  if (c) return c.c;
+  if (typeof ZY_READ !== 'undefined') { const e = Object.entries(ZY_READ).find(([, v]) => zyKey(v) === k); if (e) return e[0]; }
+  return null;
+}
+let soundT = [];
+function soundOut(zy, then) {
+  const syms = zySyms(zy); let at = 0;
+  syms.forEach((s, i) => { soundT.push(setTimeout(() => TONES[s] ? playTone(lastVowel(syms.slice(0, i)), s) : playSym(s), at)); at += 700; });
+  const c = charFor(zy);
+  if (c) { soundT.push(setTimeout(() => zh(c), at + 150)); at += 1100; }
+  if (then) soundT.push(setTimeout(then, at + 500));
+}
+function stopSound() { soundT.forEach(clearTimeout); soundT = []; }
+function zyCompare(got, want, ch) {
+  const g = zyParts(got), w = zyParts(want);
+  const box = (s, bad) => h('b', { class: 'zb' + (bad ? ' bad' : '') }, s);
+  const mine = h('span', { class: 'zbs cjk' });
+  ['ini', 'med', 'fin'].forEach(k => { if (g[k]) mine.append(box(g[k], g[k] !== w[k])); else if (w[k]) mine.append(box('＿', true)); });
+  mine.append(box(TONE_MARK[g.tone] || 'ˉ', g.tone !== w.tone));
+  const right = () => { stopSound(); soundOut(want, () => zh(ch)); };
+  const yours = () => { stopSound(); soundOut(got); };
+  stopSound(); soundOut(got, right);
+  return h('div', { class: 'cmp' },
+    h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: yours }, '🔊'), h('span', { class: 'small' }, 'You wrote'), mine),
+    h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: right }, '🔊'), h('span', { class: 'small' }, 'Listen to the right one, then fix the red parts.')));
+}
 function lastVowel(arr) { for (let i = arr.length - 1; i >= 0; i--) if (ZY_VOWELS.includes(arr[i])) return arr[i]; return 'ㄚ'; }
 
 /* ─────────── Little DOM helper ─────────── */
@@ -410,12 +443,17 @@ function typeBox(p, accept, onDone) {
     const want = accept[0];
     if (tries >= 2) {
       fb.innerHTML = 'You wrote <b class="w">' + unitHTML(v, want) + '</b>. It is <b class="w">' + unitHTML(want, v) + '</b>.';
+      en(v); setTimeout(() => speak(want, 'en-AU', 0.6), 1700);
       onDone(false, tries, v); return;
     }
     const close = Math.abs(v.length - want.length) <= 2 && [...v].filter((c, i) => want[i] === c).length >= want.length / 2;
-    fb.innerHTML = close
-      ? 'Close! You wrote <b class="w">' + unitHTML(v, want) + '</b>. The pink part is not right. Sound it out and try again.'
-      : 'Not that one. Read it again and have one more go.';
+    // Hear what she wrote; if it is nearly right, then hear the right word slowly.
+    const hers = () => en(v), right = () => speak(want, 'en-AU', 0.6);
+    fb.innerHTML = '';
+    fb.append(h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: hers }, '🔊'), h('span', { class: 'small' }, 'You wrote'), h('b', { class: 'w', html: unitHTML(v, want) })));
+    if (close) fb.append(h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: right }, '🔊'), h('span', { class: 'small' }, 'Listen to the right one. Fix the pink part.')));
+    else fb.append(h('div', { class: 'small' }, 'Read the riddle again.'));
+    hers(); if (close) setTimeout(right, 1700);
     inp.select();
   };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
@@ -574,7 +612,7 @@ function teaTask(onWin, label) {
         return;
       }
       const lines = zyFeedback(got, c.zy);
-      if (tries < 3) { fb.innerHTML = 'Not quite. ' + esc(lines[0] || '') + ' Listen again and fix it.'; zh(order); return; }
+      if (tries < 3) { fb.innerHTML = ''; fb.append(zyCompare(got, c.zy, c.c)); return; }
       trackZy(got, c.zy, 'zy:listen');
       log('Bopomofo: ' + c.c + ' ' + c.zy + ' — wrote ' + got, 0, false);
       fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> (' + c.c + ', ' + esc(c.m) + ').<br>' + lines.map(esc).join('<br>');
@@ -635,7 +673,7 @@ function treeTask(plotIndex) {
         if (!got) return;
         tries++;
         const ok = zyKey(got) === zyKey(c.zy);
-        if (!ok && tries < 2) { fb.innerHTML = 'Not quite. ' + esc(zyFeedback(got, c.zy)[0] || '') + ' Try again.'; return; }
+        if (!ok && tries < 2) { fb.innerHTML = ''; fb.append(zyCompare(got, c.zy, c.c)); return; }
         hzResult(c.c, ok); trackZy(got, c.zy, 'zy:read'); pad.checkBtn.disabled = true; zh(c.c + '，' + c.w);
         if (ok) { water(); fb.innerHTML = 'Yes! <span class="cjk">' + c.zy + '</span> — ' + esc(c.m) + '. +' + earn(pay(tries === 1 ? 6 : 3), 'Read ' + c.c + ' as ' + c.zy) + ' 🪙' + (plotIndex != null ? ' 💧' : ''); }
         else { log('Read ' + c.c + ' — wrote ' + got + ', is ' + c.zy, 0, false); fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + ' (' + c.w + ').<br>' + zyFeedback(got, c.zy).map(esc).join('<br>') + '<br>It will come back soon.'; }
@@ -740,11 +778,13 @@ const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.ope
   async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
   async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
 async function playClip(id) { try { const b = await DB.get('hok:' + id); if (b) { new Audio(URL.createObjectURL(b)).play(); return true; } } catch (e) {} return false; }
+// Ah-ma's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
+async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph.id); if (!had && ph.zh) zh(ph.zh); return had; }
 async function hokkienTask(x) {
   const face = { e: x.e, n: x.n };
   const ph = C.hokkien[Math.floor(Math.random() * C.hokkien.length)];
   const has = await playClip(ph.id);
-  if (!has) { say(face, '', { html: '<i>(Ah-ma says something in Taiwanese.)</i><br>Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No recording yet — a grown-up can record Ah-ma\'s words.</span>' }); return; }
+  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so Ah-ma said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
   if (!S.heard['hok:' + ph.id]) {
     S.heard['hok:' + ph.id] = 1; save();
     say(face, '', { html: '<i>(Ah-ma says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });

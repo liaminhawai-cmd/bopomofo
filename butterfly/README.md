@@ -1,13 +1,54 @@
-# Butterfly's Town · 蝴蝶的小鎮
+# Butterfly · 蝴蝶
 
-A reading game for one child (Zoe, start of Grade 2). Butterfly lives in a
-strange little town full of talking chocolates, dogs, talking apples and fruit
-trees. The reading happens inside the jobs and silly crimes she does there.
+A daily reading and writing game for one child (Zoe, start of Grade 2), in
+English and Chinese (Traditional, bopomofo). About 30 minutes a day over the
+holidays.
 
 Open `index.html` (it needs the rest of this repo next to it: it reuses
 `../data/*.js` and `../app.js` from the bopomofo app).
 
-## What is in Chapter 1
+## How it plays
+
+One long story. Butterfly flies between Melbourne and Taiwan chasing Baron von
+Broccoli. The chapter files (`ep1.js` … `ep5.js`) play in order, with a
+"Keep going" break between them. There is no menu up front: the top bar only
+shows what the story has handed her.
+
+| Thing | Given by | Opens |
+|---|---|---|
+| 👛 Wallet | Mr Mack (ch. 1) | Detective ID card, coins and their real-money value |
+| 🎒 Bag | Mr Mack (ch. 1) | Today's English / 中文 goal and everything below |
+| 📒 Case book | Detective Pip | Word notebook |
+| 🍏 Riddle card | Granny Smith | Read a riddle, type the answer |
+| 📖 Library card | Captain Cocoa | 32 short phonics books (English and 中文), a question after each |
+| 🗺️ Town map | Captain Cocoa | The town and its jobs (the original Chapter 1 game) |
+| 🥭 Mango seed | Ah-gong (ch. 2) | Grandpa Tree: 2 new characters a day plus review |
+| 📱 Ah-ma's phone | Ah-ma (ch. 2) | Taiwanese (Hokkien) listening, from a grown-up's recording |
+| 🧋 Tea card | Auntie Lin (ch. 3) | Hear an order, spell it in ㄅㄆㄇ |
+
+Inside the story:
+
+- **Reading checks** (`checks.js`). About one line in three has a gap: drag
+  the right picture in, pick the word from real look-alikes (shop / chop /
+  top), or pick the missing character. They are made from the story text, so
+  new chapters get them with no extra work. ▸ also needs a moment on each
+  line, so she cannot tap straight through.
+- **Tasks** between scenes: read a note and tap what it says, build a
+  sentence, type a word, ㄅㄆㄇ, write a character, reply to someone, listen.
+- **Bopomofo** sits beside every Chinese character on screen, except where the
+  character is the question. Readings come from `../data/characters.js`, then
+  `readings.js`. After adding new Chinese lines, rebuild that file with
+  `tools/readings.js` (see the top of that file) and check new words by eye.
+- On the ㄅㄆㄇ pad, a tone key says the last vowel in that tone.
+
+### Adding a chapter
+
+Copy an `ep*.js` file, give it a new id, add its `<script>` line to
+`index.html` after the others. Write lines like a phonics reader: whole
+sentences, words she can sound out, things happening. `{ give: 'id' }` in a
+scene's lines hands over a new item (see `ITEMS` in `story.js`).
+
+## The town (the 🗺️ map)
 
 | Where | What she does | Skill |
 |---|---|---|

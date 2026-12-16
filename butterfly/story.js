@@ -59,6 +59,23 @@ const BG = {
   seven:   { sky: '#eaf6ea', ground: '#d7dfd7', props: ['🍙', '🧃', '🍜', '🥤'], where: '7-Eleven, Taiwan' }
 };
 
+/* ─────────── Little sounds ─────────── */
+let AC = null;
+function tune(notes, step) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  let t0 = AC.currentTime + 0.05;
+  notes.forEach(n => {
+    if (n) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (n - 69) / 12);
+      g.gain.setValueAtTime(0.12, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + step * 0.95); o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + step); }
+    t0 += step;
+  });
+}
+const SOUNDS = {
+  // The rubbish truck: every truck in Taiwan plays this.
+  elise: () => tune([76, 75, 76, 75, 76, 71, 74, 72, 69, 0, 60, 64, 69, 71, 0, 64, 68, 71, 72], 0.2),
+  ta: () => tune([72, 76, 79, 84], 0.12)
+};
+
 /* ─────────── Player state ─────────── */
 let EP = null;           // the episode being played
 let cur = null;          // S.story.cur
@@ -143,6 +160,7 @@ function playScene(id, from) {
   cur.scene = id; cur.line = from || 0; save();
   if (sc.flag) G.flag(sc.flag);
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
+  if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
   nextLine();
 }

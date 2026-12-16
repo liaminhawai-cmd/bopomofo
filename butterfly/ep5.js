@@ -15,10 +15,10 @@ EPISODES.push({
   scenes: {
     plane: { bg: 'sky', cast: ['bf', 'bao', 'cocoa'], lines: [
       ['_', 'This time they go on a real plane. Captain Cocoa has a seat. Bao Bao has a seat. Butterfly sits on the wing for fun.'],
-      ['_', 'Bump. Bump. BUMP. The sky is getting dark.'],
+      ['_', 'The plane bumps and shakes. The sky gets dark.'],
       ['cocoa', 'Is this plane meant to go up and down like this?'],
       ['bao', { zh: '颱風快來了！', en: 'The typhoon is coming soon!' }],
-      ['_', 'They land in Taiwan. It is raining. Not little rain. BIG rain. Rain that goes sideways.']
+      ['_', 'They land in Taiwan. It is raining. The rain is so big that it goes sideways!']
     ], go: 'news' },
     news: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
@@ -28,7 +28,7 @@ EPISODES.push({
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
-      ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy a LOT of noodles.'],
+      ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy lots and lots of noodles.'],
       ['ama', { zh: '去買東西！水、麵、蠟燭！', en: 'Go and buy things! Water, noodles, candles!' }],
       ['cocoa', 'And we must find the Baron. He wants to fly in the storm. But why?']
     ], leads: { ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'kite', thenT: 'Look out the window... ▸',
@@ -37,7 +37,7 @@ EPISODES.push({
     seven: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['_', 'The 7-Eleven is FULL. Everyone in town is buying noodles.'],
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~ (he sings it. Badly.)' }],
-      ['_', 'Mr Chen sings everything. "Here is your change~" "Have a nice day~" "Typhoon is coming~"'],
+      ['_', 'Mr Chen sings all the time. "Here is your change! Have a nice day! The typhoon is coming!"'],
       ['bf', 'Ah-ma says get water. There are three signs on the shelf.']
     ], task: { kind: 'zhpick', c: '水', from: ['水', '火', '木'], hear: false, ask: 'Which sign says WATER? (Not fire! Not wood!)' }, then: 'seven2' },
     seven2: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
@@ -55,7 +55,7 @@ EPISODES.push({
     temple2: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
       ['_', 'Mochi gets up. Mochi walks to the roof. Mochi looks at the hill. Then Mochi looks at Butterfly.'],
       ['bf', 'Mochi wants us to look at the hill!'],
-      ['_', 'On the hill, in the rain, there is something big. And green. And shaped like a kite.'],
+      ['_', 'Up on the hill, there is something big and green. It looks like a kite.'],
       ['keeper', { zh: '那隻貓很聰明。', en: 'That cat is very clever.' }]
     ], back: true },
 
@@ -65,7 +65,7 @@ EPISODES.push({
     ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for Ah-gong.' }, then: 'agong2' },
     agong2: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
       ['agong', { zh: '很好！門關好了。現在……', en: 'Very good! The door is shut. Now...' }],
-      ['_', 'Ah-gong is asleep again. The typhoon cannot wake him. Nothing can wake him.']
+      ['_', 'Ah-gong is asleep again. The typhoon cannot wake him up. Nothing can.']
     ], back: true },
 
     lesson: { bg: 'amahouse', cast: ['bao', 'cocoa'], lines: [
@@ -80,7 +80,7 @@ EPISODES.push({
 
     kite: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
       ['_', 'They run up the hill. The wind is so strong. Captain Cocoa holds on to his hat.'],
-      ['_', 'And there is the Baron. He has a GIANT broccoli kite. It is full of seeds.'],
+      ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.'],
       ['baron', 'Mwa ha ha! When the typhoon blows, my kite will fly over ALL of Taiwan!'],
       ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!'],
       ['bao', { zh: '不要！', en: 'No!' }]
@@ -89,22 +89,22 @@ EPISODES.push({
       { t: '🙏 Ask the typhoon to stop', go: 'ask' }] },
     ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
       ['bf', 'Please stop, typhoon!'],
-      ['_', 'The typhoon does not stop. Typhoons do not listen. A bucket flies past. Then a chair. Then a duck, who waves.'],
+      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then a duck flies past and waves.'],
       ['bf', 'OK. That did not work.']
     ], ask: 'Try something else!', choose: [{ t: '✂️ Cut the kite string', go: 'cut' }] },
     cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', lines: [
-      ['_', 'Butterfly flies into the wind. It is the hardest flying of her life. Flap. FLAP. FLAP!'],
+      ['_', 'Butterfly flies into the wind. She flaps and flaps as hard as she can.'],
       ['_', 'Captain Cocoa throws her his hat. It has a sharp bit on the top. Snip!'],
       ['baron', 'My kite! Come back!'],
       ['_', 'The kite flies away. With the Baron still holding on! Wheeeee!'],
-      ['_', 'Over the hill. Over the temple. Over the 7-Eleven. And down... into Ah-ma\'s back garden.']
+      ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into Ah-ma\'s back garden.']
     ], go: 'ama' },
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'They run back. The Baron is in Ah-ma\'s garden. Ah-ma is looking at him.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['baron', 'What? Eaten? I... no. I have not.'],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
-      ['_', 'Ah-ma feeds the Baron. Rice. Soup. Fish. Dumplings (not Bao Bao). More rice. More soup.'],
+      ['_', 'Ah-ma feeds the Baron rice and soup and fish. She gives him dumplings, but not Bao Bao. Then she gives him more rice.'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
       ['ama', { zh: '再吃一碗！', en: 'Have another bowl!' }]
     ], go: 'speech' },
@@ -122,7 +122,7 @@ EPISODES.push({
     fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
       ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. Bao Bao has a sticker. And Ah-ma has broccoli.'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],
-      ['_', 'THE END of Season 1. (Butterfly will be back...)']
+      ['_', 'The end. For now!']
     ], end: { coins: 30, text: 'Season 1 is done! Butterfly will be back with more adventures.' } }
   }
 });

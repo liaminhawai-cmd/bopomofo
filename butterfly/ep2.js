@@ -18,23 +18,23 @@ EPISODES.push({
   start: 'fly',
   scenes: {
     fly: { bg: 'sky', cast: ['bf'], lines: [
-      ['_', 'Butterfly flies over the sea. Flap. Flap. Flap.'],
+      ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
-      ['_', 'She lands on the wing. Then she looks in a window. Seat 7B.'],
+      ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.'],
-      ['_', 'It is the Baron! He is eating a bowl of broccoli. With a spoon. For fun.']
+      ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.']
     ], ask: 'What will Butterfly do?', choose: [
       { t: '😝 Pull a silly face at the window', go: 'face' },
       { t: '✊ Knock on the window', go: 'knock' }] },
     face: { bg: 'plane', cast: ['bf', 'baron'], lines: [
-      ['_', 'Butterfly pulls the silliest face in the world. Tongue out. Eyes crossed.'],
+      ['_', 'Butterfly sticks out her tongue and crosses her eyes. It is the silliest face in the world.'],
       ['baron', 'AAAH! A face! On the WING!'],
       ['_', 'The Baron jumps. The broccoli goes up. It lands on his head.'],
       ['baron', 'My monocle! My snack! My DIGNITY!']
     ], go: 'land' },
     knock: { bg: 'plane', cast: ['bf', 'baron'], lines: [
-      ['_', 'Knock knock knock.'],
+      ['_', 'Butterfly knocks on the window. Knock, knock, knock!'],
       ['baron', 'Who is there?'],
       ['bf', 'Butterfly!'],
       ['baron', 'Butterfly who?'],
@@ -42,12 +42,12 @@ EPISODES.push({
       ['_', 'The Baron is so cross, he sits on his broccoli. Squish.']
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
-      ['_', 'Taiwan! Hot and sticky. Scooters zoom past. Beep beep!'],
+      ['_', 'Butterfly lands in Taiwan. It is hot and sticky. Scooters zoom past. Beep, beep!'],
       ['_', 'Butterfly flies down a little street to Ah-ma\'s house.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', { zh: '阿嬤！我還沒吃！', en: 'Ah-ma! I have not eaten yet!' }],
       ['ama', { zh: '太瘦了！快來吃！', en: 'Too thin! Come and eat, quick!' }],
-      ['_', 'Ah-ma thinks everyone is too thin. Even the fridge.']
+      ['_', 'Ah-ma thinks that everyone is too thin. She thinks the fridge is too thin.']
     ], go: 'table' },
 
     table: { bg: 'amahouse', cast: ['bf', 'ama'], lines: [
@@ -59,7 +59,7 @@ EPISODES.push({
       then: 'bao' },
 
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
-      ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun... talks.'],
+      ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!'],
       ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }],
       ['bf', 'AAAH! A talking bun!'],
       ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am Bao Bao!' }],
@@ -72,7 +72,7 @@ EPISODES.push({
     ], go: 'market' },
 
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
-      ['_', 'The morning market. It is loud. It is busy. It smells of fish and flowers and fried things.'],
+      ['_', 'Butterfly and Bao Bao go to the morning market. It is loud and busy. It smells of fish and flowers.'],
       ['bao', { zh: '好多人！', en: 'So many people!' }],
       ['bf', 'Ah-ma\'s list says: fish, flowers, and ask Ah-gong. Let\'s go!']
     ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask Mrs Tsai about the green man ▸',
@@ -102,9 +102,9 @@ EPISODES.push({
     ], back: true },
 
     agong: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
-      ['_', 'Ah-gong is under a big mango tree. He is playing chess with... nobody.'],
+      ['_', 'Ah-gong sits under a big mango tree. He is playing chess, but there is no one with him.'],
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
-      ['_', 'Ah-gong falls asleep in the middle of his sentence. Zzzz.'],
+      ['_', 'Ah-gong falls asleep as he is talking. Zzzz.'],
       ['bao', 'Zzzz?'],
       ['bf', 'A fruit tree! That means it is time for Chinese.'],
       ['_', 'Ah-gong wakes up.'],
@@ -123,7 +123,7 @@ EPISODES.push({
       ['bf', 'A choc bar with a cape. You would like him. He melts a lot.']
     ], task: { kind: 'build', title: '✉️ A postcard home', ask: 'Make the postcard say: I am in Taiwan with Ah-ma.', answer: 'I am in Taiwan with Ah-ma', decoys: ['the', 'fish'] }, then: 'card2' },
     card2: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
-      ['_', 'Butterfly posts the card. Far away, in Melbourne, Captain Cocoa is still under the shelf.']
+      ['_', 'Butterfly sends the card. Back in Melbourne, Captain Cocoa is still under the shelf.']
     ], back: true },
 
     cai: { bg: 'market', cast: ['bf', 'bao', 'cai'], props: ['🥬', '🥕', '🌽', '🥦', '🍆'], lines: [
@@ -137,9 +137,9 @@ EPISODES.push({
       then: 'truck' },
 
     truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'elise', lines: [
-      ['_', 'They walk back to Ah-ma\'s house. Then they hear music. Da-da-da-da-da...'],
+      ['_', 'They walk back to Ah-ma\'s house. Then they hear a song. Da-da-da-da-da!'],
       ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],
-      ['_', 'In Taiwan, the rubbish truck plays music. Then EVERYONE runs out with their rubbish bags.'],
+      ['_', 'In Taiwan, the rubbish truck plays a song. When it comes, everyone runs out with a bag of rubbish.'],
       ['ama', { zh: '快！快！', en: 'Quick! Quick!' }]
     ], ask: 'What will you do?', choose: [
       { t: '🗑️ Grab Ah-ma\'s rubbish bag and run!', go: 'runbag' },
@@ -152,14 +152,13 @@ EPISODES.push({
     hide: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['_', 'Butterfly hides under the table. Ah-ma finds her in one second.'],
       ['ama', { zh: '出來！', en: 'Come out!' }],
-      ['_', 'Ah-ma runs to the truck with the bag AND Butterfly. She throws in the bag. Just the bag. Phew.']
+      ['_', 'Ah-ma runs to the truck with the bag and with Butterfly. She throws in the bag, but not Butterfly. Phew!']
     ], go: 'night' },
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['bf', 'Ah-ma, the Baron is going to the night market. We must go too!'],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
-      ['_', 'To be continued...']
     ], end: { coins: 20, text: 'Tonight: the night market.' } }
   }
 });

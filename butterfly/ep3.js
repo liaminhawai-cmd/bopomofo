@@ -15,8 +15,8 @@ EPISODES.push({
   start: 'mrt',
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
-      ['_', 'Taipei. Night. Butterfly and Bao Bao go on the MRT, the fast train under the city.'],
-      ['_', 'It is very clean. It is very quiet. There is a line on the floor. Everyone stands on the line.'],
+      ['_', 'At night, Butterfly and Bao Bao take the MRT. It is a fast train that runs under the city.'],
+      ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
       ['bao', { zh: '我餓了。', en: 'I am hungry.' }],
       ['_', 'Bao Bao gets out a snack. A lady looks at him. She looks at him a LOT.'],
       ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
@@ -30,7 +30,7 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '出', from: ['出', '入'], ask: 'Two signs: 出口 and 入口. Which one is the way OUT?' }, then: 'arrive' },
 
     arrive: { bg: 'night', cast: ['bf', 'bao'], lines: [
-      ['_', 'The night market! Lights. Smoke. Noise. A hundred smells all at once.'],
+      ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
       ['bao', { zh: '哇！好香！', en: 'Wow! It smells so good!' }],
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
       ['bao', { zh: '十個！', en: 'Ten snacks!' }]
@@ -39,7 +39,7 @@ EPISODES.push({
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],
-      ['_', 'Auntie Lin remembers every order anyone ever made. She once remembered an order from 1987.'],
+      ['_', 'Auntie Lin can keep every order in her head. She still has an order from 1987 in there.'],
       ['bao', { zh: '我要一杯大的！', en: 'I want a big one!' }],
       ['lin', { zh: '寫下來。', en: 'Write it down.' }]
     ], task: { kind: 'zy', c: '大', ask: 'Bao Bao wants a BIG one. Write 大 in ㄅㄆㄇ on Auntie Lin\'s order slip.' }, then: 'tea2' },
@@ -66,7 +66,7 @@ EPISODES.push({
     ], back: true },
 
     claw: { bg: 'claw', cast: ['bf', 'bao'], lines: [
-      ['_', 'A shop full of claw machines. Inside one is a green sock. Then Butterfly looks again.'],
+      ['_', 'Next is a shop with claw machines. In one of them is a green sock. Butterfly looks at it again.'],
       ['bf', 'That is one of the Baron\'s ten socks! It is a clue!'],
       ['bao', { zh: '我們抓它！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
@@ -77,9 +77,9 @@ EPISODES.push({
       then: 'claw2' },
     claw2: { bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
-      ['_', 'Then it grabs... Bao Bao.'],
+      ['_', 'Then it grabs Bao Bao!'],
       ['bao', { zh: '救命啊！', en: 'Help!' }],
-      ['_', 'Bao Bao comes out of the slot with the sock. He is fine. He is a bit squashed.'],
+      ['_', 'Bao Bao drops out of the slot with the sock. He is fine, but he is a bit squashed.'],
       ['bf', 'The sock smells of stinky tofu. He went that way!']
     ], back: true },
 
@@ -92,8 +92,8 @@ EPISODES.push({
     ], back: true },
 
     chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
-      ['_', 'The stinky tofu stall. The smell is so big it has its own weather.'],
-      ['_', 'Mr Chou cannot smell anything any more. He is the happiest man in Taipei.'],
+      ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
+      ['_', 'Mr Chou cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
     ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer Mr Chou',
       options: [{ zh: '好，我要一個！', ok: true, why: '好，我要一個 — OK, I want one! Good plan. You will need it.' }, { zh: '我是魚。', why: '我是魚 means "I am a fish." Mr Chou gives you a funny look.' }, { zh: '我去學校。', why: '我去學校 means "I go to school." At night? At a tofu stall?' }] },
@@ -134,11 +134,10 @@ EPISODES.push({
       ['baron', 'I am sorry I took the chocs. There. I said it.'],
       ['_', 'Then he jumps out of the bucket and onto a scooter.'],
       ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!'],
-      ['_', 'Zoom. He is gone. There is a fish ball stuck to his monocle.'],
+      ['_', 'Zoom! He is gone. A fish ball is stuck on his monocle.'],
       ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
       ['bf', 'Then so are we. Bao Bao, do you want to come to Melbourne?'],
       ['bao', { zh: '好！可是我要先吃一個雞排。', en: 'Yes! But first I want a fried chicken.' }],
-      ['_', 'To be continued...']
     ], end: { coins: 25, text: 'The Baron is heading back to Melbourne. What is his next plan?' } }
   }
 });

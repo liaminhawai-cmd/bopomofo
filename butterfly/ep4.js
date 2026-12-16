@@ -17,8 +17,8 @@ EPISODES.push({
   start: 'customs',
   scenes: {
     customs: { bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
-      ['_', 'Melbourne Airport. Butterfly is back. Bao Bao is in her bag. Shh.'],
-      ['_', 'Then a beagle trots up. Sniff. Sniff sniff. SNIFF.'],
+      ['_', 'Butterfly lands back in Melbourne. Bao Bao hides in her bag. Shh!'],
+      ['_', 'Then a beagle trots up to the bag. Sniff, sniff, SNIFF!'],
       ['biscuit', 'Woof! Food! There is FOOD in that bag! I am never wrong!'],
       ['officer', 'Good dog, Biscuit. Hello, miss. Do you have any food in your bag?']
     ], task: { kind: 'reply', who: 'officer', line: 'Do you have any food in your bag?', title: '💬 Tell the truth!',
@@ -45,13 +45,13 @@ EPISODES.push({
     shop2: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Sun! 日! That is my enemy! I will learn ALL the Chinese!'],
       ['mack', 'Butterfly! Look at the news!'],
-      ['_', 'On the TV: a big green van at the beach. Kids are in a long line. They look sad.'],
+      ['_', 'On the TV, there is a big green van at the beach. Kids wait in a long line. They look sad.'],
       ['ruby', '(on the TV) I wanted CHOC! I got BROCCOLI!'],
       ['bf', 'The Baron! He has an ice cream van! To the beach!']
     ], go: 'beach' },
 
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
-      ['_', 'The beach. Hot sand. Cold sea. Seagulls. So many seagulls.'],
+      ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
     ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
@@ -65,9 +65,9 @@ EPISODES.push({
       ['bf', 'We need to send them away. I will write a sign.']
     ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', decoys: ['no', 'here'] }, then: 'gulls2' },
     gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], lines: [
-      ['_', 'Gary reads the sign. Gary can read. Who knew?'],
+      ['_', 'Gary reads the sign. Gary can read! Who knew?'],
       ['gary', 'MINE!!!'],
-      ['_', 'The whole Chip Gang flies off to the far end. Right where the Baron\'s van is. Hee hee.']
+      ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
     ], back: true },
 
     flags: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], props: ['🚩', '🌊', '🏊', '🌊', '🚩'], lines: [
@@ -100,7 +100,7 @@ EPISODES.push({
       ['bao', { zh: '海水好冷！', en: 'The sea is so cold!' }]
     ], task: { kind: 'zy', c: '海', ask: 'Bao Bao wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
     sea2: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
-      ['_', 'A wave comes and washes the word away. A crab reads it first. The crab is impressed.']
+      ['_', 'Then a wave washes the word away. A crab reads it first. The crab is very impressed.']
     ], back: true },
 
     van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
@@ -127,7 +127,7 @@ EPISODES.push({
       ['_', 'Bao Bao climbs on the van. He gets very, very hot. Steam! Steam everywhere!'],
       ['baron', 'I cannot see! My monocle is all foggy!'],
       ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.'],
-      ['_', 'Butterfly flies in the back of the van. There is a freezer. In the freezer is...'],
+      ['_', 'Butterfly flies into the back of the van. She opens the freezer and looks in.'],
       ['bf', 'All of Mr Mack\'s chocs! And they are COLD! They did not melt!'],
       ['cocoa', 'My friends! You are safe!'],
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
@@ -137,11 +137,10 @@ EPISODES.push({
     end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], lines: [
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
       ['ruby', 'This is the BEST day of my life!'],
-      ['_', 'But when they look back at the van... the Baron is gone. Only his monocle is left in the sand.'],
+      ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.'],
       ['bao', { zh: '他要回台灣！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear a hat!'],
-      ['_', 'To be continued...']
     ], end: { coins: 25, text: 'Next time: a typhoon in Taiwan.' } }
   }
 });

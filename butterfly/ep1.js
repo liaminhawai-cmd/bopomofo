@@ -6,21 +6,21 @@ EPISODES.push({
   start: 'open',
   scenes: {
     open: { bg: 'shop', cast: ['mack'], lines: [
-      ['_', 'Melbourne. Monday. A little shop on a hill.'],
-      ['_', 'It is the best choc shop in the land.'],
+      ['_', 'Mr Mack has a shop at the top of a hill.'],
+      ['_', 'It is a choc shop. It has lots and lots of chocs.'],
       ['mack', 'Help! HELP! My chocs! They are all gone!'],
-      ['_', 'This is Mr Mack. He loves chocs a lot.'],
+      ['_', 'Mr Mack loves his chocs more than his own kids. He has no kids.'],
       ['mack', 'The shelf is bare! Not one choc! Not one chip!'],
-      ['_', 'Then a voice comes from under the shelf.']
+      ['_', 'Then a little voice yells from under the shelf.']
     ], go: 'cocoa' },
 
     cocoa: { bg: 'shop', cast: ['mack', 'cocoa'], lines: [
-      ['cocoa', 'Fear not! I am CAPTAIN COCOA!'],
+      ['cocoa', 'Do not panic! I am CAPTAIN COCOA!'],
       ['_', 'Captain Cocoa is a choc bar. He has a cape. He thinks he is a hero.'],
       ['cocoa', 'I will catch the robber! I will... um...'],
       ['cocoa', 'I will hide back under the shelf. Bye!'],
       ['mack', 'Oh no. We need real help.'],
-      ['_', 'Flap flap flap. In through the window comes...'],
+      ['_', 'Then something flaps in the window. Flap, flap, flap!'],
       ['bf', 'Hi! I am Butterfly. I can help! 我來幫忙！'],
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
@@ -89,9 +89,9 @@ EPISODES.push({
     fly: { bg: 'sky', cast: ['bf', 'cocoa'], lines: [
       ['_', 'Butterfly flaps up high. Captain Cocoa hangs on to her feet.'],
       ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.'],
-      ['_', 'But the sun is hot. Very hot.'],
+      ['_', 'But the sun is hot. It is very, very hot.'],
       ['cocoa', 'Um. Butterfly? I am getting a bit... drippy.'],
-      ['_', 'Drip. Drip. Drip. Captain Cocoa lands in the cheese shop as a puddle.'],
+      ['_', 'Drip, drip, drip! Captain Cocoa lands in the cheese shop as a puddle.'],
       ['cocoa', 'I am fine! Put me in the fridge for a bit!']
     ], go: 'shop2' },
     taxi: { bg: 'taxi', cast: ['bf', 'cocoa', 'gaz'], lines: [
@@ -105,9 +105,9 @@ EPISODES.push({
     ], go: 'shop2' },
 
     shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], lines: [
-      ['_', 'The cheese shop. And there, with a big sack of cheese...'],
-      ['baron', 'Mwa ha ha! It is I! BARON VON BROCCOLI!'],
-      ['_', 'He is a broccoli. He has a monocle. He is very green.'],
+      ['_', 'They get to the cheese shop. A man is in the shop with a big sack of cheese.'],
+      ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!'],
+      ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
       ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!'],
       ['cocoa', 'Not the chocs! Not ME!'],
       ['_', 'Captain Cocoa faints.'],
@@ -140,9 +140,8 @@ EPISODES.push({
       ['ama', { zh: '好！快來吃飯！', en: 'Good! Come quick and eat!' }],
       ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
-      ['_', 'Butterfly packs a bag. Socks. A toothbrush. A snack for the trip.'],
+      ['_', 'Butterfly packs her bag. She packs socks, a toothbrush and a snack for the trip.'],
       ['bf', 'Next stop: Taiwan! 台灣，我來了！'],
-      ['_', 'To be continued...']
     ], end: { coins: 20, text: 'The Baron is off to Taiwan. So is Butterfly.' } }
   }
 });

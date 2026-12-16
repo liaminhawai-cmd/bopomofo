@@ -24,7 +24,11 @@ EPISODES.push({
       ['bf', 'Hi! I am Butterfly. I can help! 我來幫忙！'],
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
-      ['mack', 'Then look at this! The robber left a note.']
+      ['mack', 'Then I will pay you for every clue. You will need a bag for clues. Take my old choc bag.'],
+      { give: 'bag' },
+      ['mack', 'And here is a wallet. I will put the coins in it.'],
+      { give: 'wallet' },
+      ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 
     note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
@@ -50,6 +54,8 @@ EPISODES.push({
     ], task: { kind: 'build', ask: 'Write Pip\'s clue in his case book.', answer: 'the robber is green', decoys: ['red', 'a'], say: 'The robber is green.' }, then: 'pip2' },
     pip2: { bg: 'street', cast: ['bf', 'pip'], lines: [
       ['pip', 'Good. The robber is green. That is clue one.'],
+      ['pip', 'Keep the case book. A detective must write down new words.'],
+      { give: 'casebook' },
       ['pip', 'Now I need a nap. Detective work is hard.'],
       ['_', 'Pip falls asleep. His front end sleeps first. His back end sleeps a bit after.']
     ], back: true },
@@ -59,13 +65,15 @@ EPISODES.push({
       ['granny', 'Hmph. A butterfly. What do you want?'],
       ['bf', 'Do you know the Big Green Boss?'],
       ['granny', 'I might. But first you must answer my riddle. Then I will tell you.']
-    ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I roll off your plate. Kids do not like me. What am I?', ask: 'Type the answer.', a: ['peas', 'pea'] }, then: 'granny2' },
+    ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I live in a pod. I roll off your plate. What am I?', ask: 'Type the answer.', a: ['peas', 'pea'] }, then: 'granny2' },
     granny2: { bg: 'park', cast: ['bf', 'granny'], lines: [
       ['granny', 'Peas. Hmph. Not bad.'],
       ['granny', 'Something green has been in town. Something like peas, but bossy. With a stalk.'],
       ['granny', 'It went past me this morning with a big sack. It said "Mwa ha ha" a lot.'],
       ['bf', 'Thank you, Granny Smith!'],
-      ['granny', 'Hmph. Now go. The ducks need frowning at.']
+      ['granny', 'Take this riddle card. It gets a new riddle each day. Hmph.'],
+      { give: 'riddles' },
+      ['granny', 'Now go. The ducks need frowning at.']
     ], back: true },
 
     goldie: { bg: 'park', cast: ['bf', 'goldie'], lines: [
@@ -140,6 +148,10 @@ EPISODES.push({
       ['ama', { zh: '好！快來吃飯！', en: 'Good! Come quick and eat!' }],
       ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
+      ['cocoa', 'Take my library card. You can read books on the plane.'],
+      { give: 'library' },
+      ['cocoa', 'And take this map of the town. When you get back, Mr Mack has jobs for you.'],
+      { give: 'map' },
       ['_', 'Butterfly packs her bag. She packs socks, a toothbrush and a snack for the trip.'],
       ['bf', 'Next stop: Taiwan! 台灣，我來了！'],
     ], end: { coins: 20, text: 'The Baron is off to Taiwan. So is Butterfly.' } }

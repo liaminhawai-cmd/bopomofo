@@ -232,3 +232,19 @@ button.choice { text-align: left; font-size: 20px; }
 .df { display: block; height: 100%; background: #e48ab0; }
 .df.zh { background: #6fae86; }
 .dn { font-size: 13px; color: var(--muted); }
+
+/* ─── Things Butterfly carries ─── */
+#mapBtn { margin-left: auto; }
+.pill.pop { animation: pop .7s ease; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); box-shadow: 0 0 0 6px #ffd76a; } 100% { transform: scale(1); } }
+.face.got { font-size: 54px; background: #fff3c4; display: grid; place-items: center; animation: pop .7s ease; }
+.baggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.baggrid .sideb { min-height: 64px; }
+.restgrid { padding: 20px; max-width: 900px; margin: 0 auto; }
+.idcard { display: flex; gap: 14px; align-items: center; background: linear-gradient(135deg, #e7f1ff, #fde9f1); border: 2px solid #b9cbe6; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+.idcard img { width: 90px; height: 120px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; }
+.idcard b { font-size: 24px; }
+.cash { background: #fff7d9; border-radius: 14px; padding: 12px; text-align: center; }
+.cash .big { font-size: 34px; }
+/* Chinese inside an English line: bigger, so the bopomofo can be read */
+.rb > .cjk { font-size: 1.3em; }

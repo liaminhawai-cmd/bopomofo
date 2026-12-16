@@ -47,7 +47,9 @@ EPISODES.push({
       ['_', 'Auntie Lin makes a bubble tea as big as Bao Bao. Bao Bao climbs in.'],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
       ['bf', 'Ten green teas! What a weird snack.'],
-      ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }]
+      ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }],
+      ['lin', { zh: '這張卡給你。下次再來！', en: 'Take this card. Come again!' }],
+      { give: 'tea' }
     ], back: true },
 
     yuki: { bg: 'night', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [

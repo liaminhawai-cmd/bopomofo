@@ -86,39 +86,93 @@ const G = {
   n: f => (cur && cur.count[f]) || 0
 };
 
-/* ─────────── The shelf (home) ─────────── */
+/* ─────────── Things Butterfly carries ───────────
+   No menus up front. Each thing turns up in the story ({give:'id'} lines),
+   then sits in the bag and opens its own bit of practice. */
+const ITEMS = {
+  bag:      { e: '🎒', n: 'A bag', d: 'Mr Mack\'s old choc bag. It smells of chocs. Tap 🎒 at the top to look in it.' },
+  wallet:   { e: '👛', n: 'A wallet', d: 'Mr Mack pays you for clues. Your coins go in here. Your ID card is in it too.' },
+  casebook: { e: '📒', n: 'Pip\'s case book', d: 'Detectives write words down. New words go in here.', open: () => notebook() },
+  riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
+  library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', open: () => openLibrary() },
+  map:      { e: '🗺️', n: 'A map of the town', d: 'Jobs for Mr Mack\'s friends around town.', open: () => { S.mode = 'town'; closePanel(); showMap(); } },
+  phone:    { e: '📱', n: 'Ah-ma\'s old phone', d: 'Ring Ah-ma. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
+  seed:     { e: '🥭', n: 'A mango seed', d: 'Ah-gong\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
+  tea:      { e: '🧋', n: 'A bubble tea card', d: 'Auntie Lin\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
+};
+function hasItem(id) { return !!(S.items && S.items[id]); }
+function giveItem(id, then) {
+  S.items = S.items || {};
+  const it = ITEMS[id]; if (!it) return then();
+  const fresh = !S.items[id];
+  S.items[id] = S.items[id] || today(); save(); paintTop();
+  if (!fresh) return then();
+  const t = $('talk'); t.innerHTML = '';
+  const b = h('button', { class: 'go nextb', onclick: then }, '▸');
+  t.append(h('div', { class: 'face emoji got' }, it.e),
+    h('div', { class: 'words' }, h('div', { class: 'who' }, 'You got...'), h('div', { class: 'line' }, h('b', {}, it.n + '!')), h('div', { class: 'small' }, it.d)),
+    h('div', { class: 'btns' }, b));
+  const pill = id === 'wallet' ? $('wallet') : $('bagBtn');
+  if (pill) { pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop'); }
+  b.focus({ preventScroll: true });
+}
+// Saves from before items existed: hand over what earlier chapters gave.
+function catchUpItems() {
+  S.items = S.items || {};
+  (window.EPISODES || []).forEach(e => {
+    if (!epState(e.id).done) return;
+    Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
+  });
+  save();
+}
+function bagItems() {
+  return Object.keys(ITEMS).filter(id => hasItem(id) && ITEMS[id].open).map(id => {
+    const it = ITEMS[id];
+    return h('button', { class: 'sideb', onclick: it.open }, h('span', { class: 'pe' }, it.e), h('b', {}, it.n),
+      h('span', { class: 'small' }, id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''));
+  });
+}
+function openBag() {
+  openPanel('🎒 Your bag', body => {
+    body.append(dailyBars());
+    const items = bagItems();
+    body.append(items.length ? h('div', { class: 'baggrid' }, ...items) : h('p', {}, 'Nothing in here yet. Just a choc wrapper.'));
+    if (S.mode !== 'story') body.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); continueStory(); } }, '📖 Back to the story')));
+  });
+}
+function openWallet() {
+  const started = S.items && S.items.wallet;
+  openPanel('👛 Your wallet', body => {
+    body.append(
+      h('div', { class: 'idcard' },
+        h('img', { src: 'butterfly.jpg' }),
+        h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly 蝴蝶'),
+          h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'),
+          h('div', { class: 'small' }, 'Since: ' + (started || today())))),
+      h('div', { class: 'cash' }, h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')));
+  });
+}
+
+/* ─────────── One long story ───────────
+   The episode files are chapters. They play in order, one after the next. */
+function nextChapter() { return (window.EPISODES || []).find(e => !epState(e.id).done); }
+function continueStory() {
+  clearInterval(wanderT);
+  S.story = S.story || { eps: {}, cur: null };
+  if (S.story.cur && window.EPISODES.some(e => e.id === S.story.cur.ep)) return startEpisode(S.story.cur.ep, false);
+  const n = nextChapter();
+  if (n) return startEpisode(n.id, true);
+  showHome();
+}
+// Only seen when every chapter is read: Butterfly waits for the next one.
 function showHome() {
   clearInterval(wanderT);
-  S.place = null; S.mode = 'home'; save();
+  S.place = null; S.mode = 'home'; save(); paintTop();
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
-  const shelf = h('div', { class: 'shelf' });
-  const eps = window.EPISODES;
-  const next = eps.find(e => !epState(e.id).done);
-  eps.forEach((e, i) => {
-    const es = epState(e.id);
-    const going = S.story.cur && S.story.cur.ep === e.id;
-    shelf.append(h('button', { class: 'cover' + (e === next ? ' next' : '') + (es.done ? ' done' : ''), style: '--c:' + (e.color || '#f6d8e4'), onclick: () => startEpisode(e.id, !going) },
-      h('div', { class: 'num' }, 'Episode ' + (i + 1) + ' ' + (e.flag || '')),
-      h('div', { class: 'ce' }, e.cover),
-      h('div', { class: 'ct' }, e.title),
-      h('div', { class: 'cz cjk' }, e.zh || ''),
-      h('div', { class: 'cs' }, es.done ? '✓ read' + (es.done > 1 ? ' ×' + es.done : '') : going ? '▸ keep going' : e === next ? 'next!' : '')));
-  });
-  const side = h('div', { class: 'side' }, dailyBars(),
-    h('button', { class: 'sideb', onclick: () => openLibrary() }, h('span', { class: 'pe' }, '📖'), h('b', {}, 'Library'), h('span', { class: 'small' }, booksLeft())),
-    h('button', { class: 'sideb', onclick: () => treeTask(null) }, h('span', { class: 'pe' }, '🌳'), h('b', {}, 'Grandpa Tree'), h('span', { class: 'small' }, todayHz() + ' 中文')),
-    h('button', { class: 'sideb', onclick: () => teaTask() }, h('span', { class: 'pe' }, '🧋'), h('b', {}, 'Tea shop'), h('span', { class: 'small' }, 'ㄅㄆㄇ')),
-    h('button', { class: 'sideb', onclick: () => appleTask() }, h('span', { class: 'pe' }, '🍏'), h('b', {}, 'Granny Smith'), h('span', { class: 'small' }, 'riddles')),
-    h('button', { class: 'sideb', onclick: () => { S.mode = 'town'; showMap(); } }, h('span', { class: 'pe' }, '🏘️'), h('b', {}, 'The town'), h('span', { class: 'small' }, 'jobs'))
-  );
-  st.append(h('div', { class: 'homegrid' }, h('div', {}, h('h2', { class: 'shelfh' }, '📚 Butterfly\'s Big Adventures'), shelf), side));
-  $('mapBtn').classList.add('hidden');
-  $('homeBtn').classList.add('hidden');
-  const due = Object.values(S.hz).filter(x => x.due <= today()).length;
-  if (!S.metButterfly) { S.metButterfly = true; save(); say(BF, 'Hi! I am Butterfly. I can fly. I can talk in English and in Chinese. Pick a story!', { zh: '嗨！我是蝴蝶。我會飛，也會說英文和中文。選一個故事吧！' }); }
-  else if (next) say(BF, 'Next story: ' + next.title + '. Or water Grandpa Tree first' + (due ? ' — ' + due + ' words to check today.' : '.'));
-  else say(BF, 'You read all my stories! More are coming. 還有更多故事喔！');
+  st.append(h('div', { class: 'restgrid' }, h('div', { class: 'baggrid' }, ...bagItems())));
+  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.add('hidden');
+  say(BF, 'That is all of my story for now. More is coming! You can still use the things in your bag.', { zh: '還有更多故事喔！' });
 }
 function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
 function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x => x.due <= t).length; const fresh = Math.max(0, CFG.newHanziPerDay - (S.newOn[t] || 0)); return due + fresh ? (due + fresh) + ' to do' : 'all done'; }
@@ -129,7 +183,7 @@ function startEpisode(id, fresh) {
   const es = epState(id);
   if (fresh || !S.story.cur || S.story.cur.ep !== id) S.story.cur = { ep: id, scene: EP.start, line: 0, flags: {}, count: {}, leads: {} };
   cur = S.story.cur; S.mode = 'story'; save();
-  $('homeBtn').classList.remove('hidden'); $('mapBtn').classList.add('hidden');
+  $('homeBtn').classList.add('hidden'); $('mapBtn').classList.add('hidden'); paintTop();
   playScene(cur.scene, cur.line);
 }
 function sceneOf(id) { const s = EP.scenes[id]; if (!s) throw new Error('No scene ' + id); return s; }
@@ -173,6 +227,7 @@ function nextLine() {
     let l = lines[cur.line];
     if (typeof l === 'function') l = l(G);
     if (l && l.flag) { G.flag(l.flag); cur.line++; continue; }
+    if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
     cur.line++; save();
     showLine(l);
@@ -246,8 +301,10 @@ function endEpisode(end) {
   es.done++; S.story.cur = null; save();
   const got = first ? earn(end.coins || 20, 'Finished episode: ' + EP.title) : 0;
   const t = $('talk'); t.innerHTML = '';
-  t.append(h('img', { class: 'face', src: 'butterfly.jpg' }), h('div', { class: 'words' }, h('div', { class: 'line' }, 'The end! ' + (end.text || '')), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙 for finishing')) : h('div', { class: 'small' }, 'You read this one before.')),
-    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: showHome }, '📚 Stories')));
+  const more = nextChapter();
+  t.append(h('img', { class: 'face', src: 'butterfly.jpg' }), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
+      more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
+    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, more ? 'Keep going ▸' : '▸')));
 }
 
 /* ─────────── Tasks ─────────── */
@@ -521,15 +578,46 @@ const TASKS = {
 
 /* Characters with their ㄅㄆㄇ on top. extra: { '字': 'ㄗˋ' } for characters not in the list. */
 const ZY_EXTRA = { '的': '˙ㄉㄜ', '了': '˙ㄌㄜ', '嗎': '˙ㄇㄚ', '呢': '˙ㄋㄜ', '吧': '˙ㄅㄚ', '個': '˙ㄍㄜ', '這': 'ㄓㄜˋ', '那': 'ㄋㄚˋ', '隻': 'ㄓ', '狗': 'ㄍㄡˇ', '吃': 'ㄔ', '喜': 'ㄒㄧˇ', '歡': 'ㄏㄨㄢ', '飯': 'ㄈㄢˋ', '謝': 'ㄒㄧㄝˋ', '對': 'ㄉㄨㄟˋ', '沒': 'ㄇㄟˊ', '哪': 'ㄋㄚˇ', '裡': 'ㄌㄧˇ', '什': 'ㄕㄣˊ', '麼': '˙ㄇㄜ', '請': 'ㄑㄧㄥˇ', '杯': 'ㄅㄟ', '茶': 'ㄔㄚˊ', '豆': 'ㄉㄡˋ', '腐': 'ㄈㄨˇ', '臭': 'ㄔㄡˋ', '綠': 'ㄌㄩˋ', '菜': 'ㄘㄞˋ', '再': 'ㄗㄞˋ', '見': 'ㄐㄧㄢˋ', '餓': 'ㄜˋ', '飽': 'ㄅㄠˇ', '還': 'ㄏㄞˊ', '給': 'ㄍㄟˇ', '把': 'ㄅㄚˇ', '放': 'ㄈㄤˋ', '桌': 'ㄓㄨㄛ', '包': 'ㄅㄠ', '糖': 'ㄊㄤˊ', '果': 'ㄍㄨㄛˇ', '在': 'ㄗㄞˋ', '睡': 'ㄕㄨㄟˋ', '覺': 'ㄐㄧㄠˋ', '找': 'ㄓㄠˇ', '球': 'ㄑㄧㄡˊ', '帽': 'ㄇㄠˋ', '車': 'ㄔㄜ', '飛': 'ㄈㄟ', '機': 'ㄐㄧ', '阿': 'ㄚ', '嬤': 'ㄇㄚˋ', '公': 'ㄍㄨㄥ', '快': 'ㄎㄨㄞˋ', '樂': 'ㄌㄜˋ', '可': 'ㄎㄜˇ', '以': 'ㄧˇ', '巧': 'ㄑㄧㄠˇ', '克': 'ㄎㄜˋ', '力': 'ㄌㄧˋ', '花': 'ㄏㄨㄚ', '椰': 'ㄧㄝˊ', '奶': 'ㄋㄞˇ', '珍': 'ㄓㄣ', '珠': 'ㄓㄨ', '冰': 'ㄅㄧㄥ', '熱': 'ㄖㄜˋ', '喔': 'ㄛ', '啊': '˙ㄚ', '哇': 'ㄨㄚ', '嗨': 'ㄏㄞ', '您': 'ㄋㄧㄣˊ', '早': 'ㄗㄠˇ', '安': 'ㄢ', '候': 'ㄏㄡˋ', '偷': 'ㄊㄡ', '灣': 'ㄨㄢ', '台': 'ㄊㄞˊ' };
+function zyOf(chars, i, extra) {
+  const ch = chars[i];
+  if (extra && extra[ch]) return extra[ch];
+  if (typeof ZY_WORDS !== 'undefined') {
+    const w1 = ZY_WORDS[ch + (chars[i + 1] || '')], w0 = ZY_WORDS[(chars[i - 1] || '') + ch];
+    if (w1 && w1[0]) return w1[0];
+    if (w0 && w0[1]) return w0[1];
+  }
+  return (CHAR[ch] && CHAR[ch].zy) || ZY_EXTRA[ch] || (typeof ZY_READ !== 'undefined' && ZY_READ[ch]);
+}
+const CJK = /[\u3400-\u9fff]/;
 function rubyHTML(text, extra) {
-  return [...text].map(ch => {
-    const zy = (extra && extra[ch]) || (CHAR[ch] && CHAR[ch].zy) || ZY_EXTRA[ch];
+  const chars = [...text];
+  return chars.map((ch, i) => {
+    if (!CJK.test(ch)) return '<span class="zp">' + esc(ch) + '</span>';
+    const zy = zyOf(chars, i, extra);
     if (!zy) return '<span class="zp">' + esc(ch) + '</span>';
     const p = zyParts(zy), body = p.ini + p.med + p.fin, mark = ['', '', 'ˊ', 'ˇ', 'ˋ', ''][p.tone];
     const syms = [...body].map((s, i, arr) => '<b>' + esc(s) + (i === arr.length - 1 && mark ? '<i class="tm">' + mark + '</i>' : '') + '</b>').join('');
     return '<span class="zc"><span class="zh">' + esc(ch) + '</span><span class="zz n' + [...body].length + '">' + (p.tone === 5 ? '<b class="lt">˙</b>' : '') + syms + '</span></span>';
   }).join('');
 }
+/* Bopomofo beside every Chinese character on screen, wherever it comes from.
+   Left off where the character IS the question (say it, type its ㄅㄆㄇ, pick it). */
+const NO_RUBY = '.noruby, .zc, .rb, .answer, .pickbig, .pick, .square, .zypad, .zyshow, .zy, .meet, .q, .nb, .zk, #top, input, textarea, script, style, option';
+function rubyText(root) {
+  if (!root || !CJK.test(root.textContent || '')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => CJK.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(NO_RUBY)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const hits = []; while (w.nextNode()) hits.push(w.currentNode);
+  hits.forEach(n => {
+    const parts = n.nodeValue.split(/([\u3400-\u9fff\u3000-\u303f\uff01-\uff5e]+)/);
+    const span = document.createElement('span'); span.className = 'rb';
+    span.innerHTML = parts.map((p, i) => i % 2 ? '<span class="cjk">' + rubyHTML(p) + '</span>' : esc(p)).join('');
+    n.replaceWith(span);
+  });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+  if (n.nodeType === 1) { if (!n.closest(NO_RUBY)) rubyText(n); }
+  else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(NO_RUBY) && CJK.test(n.nodeValue)) rubyText(n.parentElement);
+}))).observe(document.body, { childList: true, subtree: true });
 
 /* ─────────── Skill tracking (shown on the Grown-ups page) ─────────── */
 const DAILY = { en: 8, zh: 8, bonus: 15 };
@@ -540,7 +628,7 @@ function dailyTick(skill) {
   d.do[k] = (d.do[k] || 0) + 1;
   if (!d.bonus && d.do.en >= DAILY.en && d.do.zh >= DAILY.zh) {
     d.bonus = true; save();
-    setTimeout(() => { const g = earn(DAILY.bonus, 'Daily bonus: English and Chinese both done'); say(BF, 'You did your English AND your Chinese today! +' + g + ' 🪙 bonus.', { zh: '今天英文和中文都做完了！好棒！' }); }, 600);
+    setTimeout(() => { const g = earn(DAILY.bonus, 'Daily bonus: English and Chinese both done'); if (S.mode === 'story') toast('English and 中文 done today! +' + g + ' 🪙 bonus'); else say(BF, 'You did your English AND your Chinese today! +' + g + ' 🪙 bonus.', { zh: '今天英文和中文都做完了！好棒！' }); }, 600);
   }
 }
 function dailyBars() {
@@ -652,4 +740,5 @@ function peekBook(b, i, right) {
 }
 
 /* ─────────── Wire into the page ─────────── */
-$('homeBtn').onclick = showHome;
+$('homeBtn').onclick = continueStory;
+$('bagBtn').onclick = openBag;

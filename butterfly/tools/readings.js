@@ -1,0 +1,63 @@
+/* Rebuilds ../readings.js: bopomofo for every Chinese character in the game files.
+   Needs Node and two packages:  npm i pinyin-pro opencc-js   (in this folder)
+   Run:  node readings.js
+   Each string is read in context (as simplified Chinese, so word splitting works),
+   turned into bopomofo, then the Taiwan fixes below are applied. Check new words by eye. */
+const fs = require('fs'), path = require('path');
+const { pinyin } = require('pinyin-pro'); const OpenCC = require('opencc-js');
+const t2s = OpenCC.Converter({ from: 'tw', to: 'cn' });
+const dir = path.join(__dirname, '..');
+const INI = { b:'ㄅ',p:'ㄆ',m:'ㄇ',f:'ㄈ',d:'ㄉ',t:'ㄊ',n:'ㄋ',l:'ㄌ',g:'ㄍ',k:'ㄎ',h:'ㄏ',j:'ㄐ',q:'ㄑ',x:'ㄒ',zh:'ㄓ',ch:'ㄔ',sh:'ㄕ',r:'ㄖ',z:'ㄗ',c:'ㄘ',s:'ㄙ' };
+const FIN = { a:'ㄚ',o:'ㄛ',e:'ㄜ',ê:'ㄝ',ai:'ㄞ',ei:'ㄟ',ao:'ㄠ',ou:'ㄡ',an:'ㄢ',en:'ㄣ',ang:'ㄤ',eng:'ㄥ',ong:'ㄨㄥ',er:'ㄦ',
+  i:'ㄧ',ia:'ㄧㄚ',ie:'ㄧㄝ',iao:'ㄧㄠ',iu:'ㄧㄡ',iou:'ㄧㄡ',ian:'ㄧㄢ',in:'ㄧㄣ',iang:'ㄧㄤ',ing:'ㄧㄥ',iong:'ㄩㄥ',io:'ㄧㄛ',
+  u:'ㄨ',ua:'ㄨㄚ',uo:'ㄨㄛ',uai:'ㄨㄞ',ui:'ㄨㄟ',uei:'ㄨㄟ',uan:'ㄨㄢ',un:'ㄨㄣ',uen:'ㄨㄣ',uang:'ㄨㄤ',ueng:'ㄨㄥ',
+  ü:'ㄩ',üe:'ㄩㄝ',üan:'ㄩㄢ',ün:'ㄩㄣ' };
+function zy(py) {
+  let m = py.match(/^([a-zü]+)(\d)$/); if (!m) return null;
+  let [, s, t] = m; s = s.replace(/v/g, 'ü');
+  if (s === 'er') return wrap('ㄦ', t);
+  if (/^(m|n|ng|hm|hng)$/.test(s)) return null;
+  let ini = '';
+  if (s.startsWith('y')) s = s.startsWith('yu') ? 'ü' + s.slice(2) : s.startsWith('yi') ? 'i' + s.slice(2) : 'i' + s.slice(1);
+  else if (s.startsWith('w')) s = s.startsWith('wu') ? 'u' + s.slice(2) : 'u' + s.slice(1);
+  else { const i = ['zh','ch','sh'].find(x => s.startsWith(x)) || s[0]; if (INI[i]) { ini = INI[i]; s = s.slice(i.length); } }
+  if (/^[ㄓㄔㄕㄖㄗㄘㄙ]$/.test(ini) && s === 'i') return wrap(ini, t);
+  if (/^[ㄐㄑㄒ]$/.test(ini) && s.startsWith('u')) s = 'ü' + s.slice(1);
+  if (s === 'ue') s = 'üe';
+  const f = FIN[s]; if (f === undefined) return null;
+  return wrap(ini + f, t);
+}
+function wrap(b, t) { return t === '0' || t === '5' ? '˙' + b : b + ['', '', 'ˊ', 'ˇ', 'ˋ'][+t]; }
+const counts = {};
+for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js') && f !== 'readings.js')) {
+  const src = fs.readFileSync(path.join(dir, f), 'utf8');
+  for (const m of src.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) {
+    const s = m[1]; if (!/[㐀-鿿]/.test(s)) continue;
+    const z = t2s(s); if ([...z].length !== [...s].length) { console.error('len', s); continue; }
+    const pys = pinyin(z, { type: 'array', toneType: 'num', toneSandhi: false });
+    const chars = [...s];
+    if (pys.length !== chars.length) { console.error('align', s); continue; }
+    chars.forEach((c, i) => { if (!/[㐀-鿿]/.test(c)) return; const r = zy(pys[i]); if (!r) { console.error('nozy', c, pys[i]); return; } (counts[c] = counts[c] || {})[r] = (counts[c][r] || 0) + 1; });
+  }
+}
+const c = counts;
+const multi = Object.entries(counts).filter(([c, o]) => Object.keys(o).length > 1);
+console.log(Object.keys(counts).length, 'chars;', multi.length, 'with >1 reading');
+console.log(multi.map(([c, o]) => c + JSON.stringify(o)).join('\n'));
+
+// Taiwan readings and words where context changes the sound.
+const FIX = { 嬤: 'ㄇㄚˋ', 垃: 'ㄌㄜˋ', 圾: 'ㄙㄜˋ', 歡: 'ㄏㄨㄢ', 覺: 'ㄐㄩㄝˊ', 個: 'ㄍㄜˋ', 明: 'ㄇㄧㄥˊ', 伯: 'ㄅㄛˊ', 婆: 'ㄆㄛˊ',
+  腐: 'ㄈㄨˇ', 宜: 'ㄧˊ', 誰: 'ㄕㄟˊ', 種: 'ㄓㄨㄥˋ', 教: 'ㄐㄧㄠ', 嗨: 'ㄏㄞ', 喔: 'ㄛ', 媽: 'ㄇㄚ', 爸: 'ㄅㄚˋ', 哥: 'ㄍㄜ', 妹: 'ㄇㄟˋ', 了: '˙ㄌㄜ' };
+const SKIP = '媠矣';   // written Taiwanese, not Mandarin
+const out = {};
+Object.keys(c).sort().forEach(k => { if (SKIP.includes(k)) return; out[k] = FIX[k] || Object.entries(c[k]).sort((a, b) => b[1] - a[1])[0][0]; });
+const WORDS = { 喜歡: [0, '˙ㄏㄨㄢ'], 睡覺: [0, 'ㄐㄧㄠˋ'], 便宜: [0, '˙ㄧ'], 豆腐: [0, '˙ㄈㄨ'], 媽媽: [0, '˙ㄇㄚ'], 爸爸: [0, '˙ㄅㄚ'], 哥哥: [0, '˙ㄍㄜ'],
+  妹妹: [0, '˙ㄇㄟ'], 姐姐: [0, '˙ㄐㄧㄝ'], 弟弟: [0, '˙ㄉㄧ'], 謝謝: [0, '˙ㄒㄧㄝ'], 奶奶: [0, '˙ㄋㄞ'], 爺爺: [0, '˙ㄧㄝ'], 什麼: [0, '˙ㄇㄜ'], 怎麼: [0, '˙ㄇㄜ'], 朋友: [0, '˙ㄧㄡ'], 東西: [0, '˙ㄒㄧ'], 聰明: [0, '˙ㄇㄧㄥ'], 漂亮: [0, '˙ㄌㄧㄤ'], 了解: ['ㄌㄧㄠˇ', 0] };
+fs.writeFileSync(path.join(dir, 'readings.js'), `/* Bopomofo for every character the game shows (Taiwan readings).
+   Made by tools/readings.js from the game's own text: run it again after adding
+   new Chinese lines. CHARACTERS (../data) and ZY_EXTRA win over this list.
+   ZY_WORDS fixes words where one character changes sound, e.g. 媽媽 = ㄇㄚ ˙ㄇㄚ. */
+const ZY_READ = ${JSON.stringify(out)};
+const ZY_WORDS = ${JSON.stringify(WORDS)};
+`);
+console.log(Object.keys(out).length);

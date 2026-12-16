@@ -114,7 +114,10 @@ EPISODES.push({
       ['agong', { zh: '很好！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
       ['bf', 'Ah-gong, did you see a green man?'],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
-      ['_', 'Ah-gong is asleep again. A mango falls on his head. He does not wake up.']
+      ['_', 'Ah-gong is asleep again. A mango falls on his head. He does not wake up.'],
+      ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.'],
+      { give: 'seed' },
+      ['bao', { zh: '種下去，它會長大！', en: 'Plant it and it will grow!' }]
     ], back: true },
 
     card: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
@@ -159,6 +162,8 @@ EPISODES.push({
       ['bf', 'Ah-ma, the Baron is going to the night market. We must go too!'],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
+      ['ama', { zh: '這個手機給你。要打電話給阿嬤喔！', en: 'This phone is for you. Ring Ah-ma!' }],
+      { give: 'phone' },
     ], end: { coins: 20, text: 'Tonight: the night market.' } }
   }
 });

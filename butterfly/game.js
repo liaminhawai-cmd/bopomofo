@@ -109,6 +109,27 @@ function loadZyAudio() {
 function playSym(sym) {
   if (zyAudioState === 2 && typeof ZHUYIN_AUDIO !== 'undefined' && ZHUYIN_AUDIO[sym]) { new Audio(ZHUYIN_AUDIO[sym]).play().catch(() => {}); }
 }
+/* Tone keys: say the last vowel again, bent into that tone.
+   The recordings are flat (tone 1), so the pitch is moved over the clip:
+   1 flat, 2 up, 3 down then up, 4 down, ˙ short and light. */
+const ZY_VOWELS = 'ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ';
+const TONE_SHAPE = { 'ˉ': [1, 1, 1], 'ˊ': [0.86, 0.95, 1.16], 'ˇ': [0.9, 0.74, 0.96], 'ˋ': [1.2, 1.0, 0.76], '˙': [0.95, 0.9, 0.88] };
+let TAC = null; const toneBufs = {};
+async function playTone(vowel, tone) {
+  if (zyAudioState !== 2 || typeof ZHUYIN_AUDIO === 'undefined' || !ZHUYIN_AUDIO[vowel]) return;
+  try {
+    TAC = TAC || new (window.AudioContext || window.webkitAudioContext)();
+    if (TAC.state === 'suspended') TAC.resume();
+    if (!toneBufs[vowel]) { const bin = atob(ZHUYIN_AUDIO[vowel].split(',')[1]); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); toneBufs[vowel] = await TAC.decodeAudioData(u.buffer); }
+    const buf = toneBufs[vowel], src = TAC.createBufferSource(); src.buffer = buf;
+    const sh = TONE_SHAPE[tone] || TONE_SHAPE['ˉ'], t0 = TAC.currentTime + 0.02;
+    const len = tone === '˙' ? Math.min(buf.duration, 0.35) : buf.duration, r = src.playbackRate;
+    r.setValueAtTime(sh[0], t0); r.linearRampToValueAtTime(sh[1], t0 + len * 0.5); r.linearRampToValueAtTime(sh[2], t0 + len);
+    const g = TAC.createGain(); g.gain.setValueAtTime(tone === '˙' ? 0.7 : 1, t0); g.gain.setValueAtTime(tone === '˙' ? 0.7 : 1, t0 + len * 0.85); g.gain.linearRampToValueAtTime(0, t0 + len);
+    src.connect(g).connect(TAC.destination); src.start(t0); src.stop(t0 + len + 0.05);
+  } catch (e) { console.warn(e); }
+}
+function lastVowel(arr) { for (let i = arr.length - 1; i >= 0; i--) if (ZY_VOWELS.includes(arr[i])) return arr[i]; return 'ㄚ'; }
 
 /* ─────────── Little DOM helper ─────────── */
 function h(tag, attrs, ...kids) {
@@ -184,11 +205,13 @@ function zyFeedback(got, want) {
 /* ─────────── Top bar ─────────── */
 function paintTop() {
   $('coins').textContent = S.coins;
-  $('jobBtn').classList.toggle('hidden', !S.job);
-  $('nbBtn').querySelector('b').textContent = S.owned.length + Object.values(S.hz).filter(x => x.box >= 3).length;
-  paintSun();
+  const it = S.items || {};
+  $('wallet').classList.toggle('hidden', !it.wallet);
+  $('bagBtn').classList.toggle('hidden', !it.bag);
+  $('jobBtn').classList.toggle('hidden', !S.job || S.mode !== 'town');
 }
 function paintSun() {
+  if (!$('sun')) return;
   const f = Math.min(1, day().min / CFG.dayGoal);
   $('sunDot').style.left = (f * 100) + '%';
   $('sun').classList.toggle('night', day().min >= CFG.dayGoal);
@@ -249,7 +272,7 @@ function showMap() {
     const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
     placeWander(ws[Math.floor(Math.random() * ws.length)]);
   }, 2200);
-  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.remove('hidden'); S.mode = 'town';
+  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.remove('hidden'); S.mode = 'town'; paintTop();
   if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
   else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
   else bf('map');
@@ -503,7 +526,7 @@ function zyPad(p, onCheck) {
   let val = [];
   const show = h('div', { class: 'zyshow cjk' });
   const paint = () => { show.textContent = val.join('') || ' '; };
-  const add = s => { if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); } };
+  const add = s => { if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); else playTone(lastVowel(val), s); } };
   const pad = h('div', { class: 'zypad cjk' });
   ZY_ROWS.forEach(r => pad.append(h('div', { class: 'zyrow' }, ...[...r].map(s => h('button', { class: 'zk', onclick: () => add(s) }, s)))));
   pad.lastChild.append(...['ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'].map(t => h('button', { class: 'zk tone', onclick: () => add(t) }, t)),
@@ -797,7 +820,7 @@ function grownPanel() {
           mr.start(); btn.textContent = '■ Stop';
         } catch (e) { st.textContent = 'microphone blocked'; }
       } }, '🎙 Record');
-      rec.append(h('div', { class: 'recrow' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
+      rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
     p.append(rec);
     if (window.skillReport) p.append(skillReport());

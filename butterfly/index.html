@@ -11,12 +11,11 @@
 <div id="app">
   <header id="top">
     <img src="butterfly.jpg" class="avatar" alt="Butterfly">
-    <button id="wallet" class="pill">🪙 <b id="coins">0</b><span id="bump"></span></button>
+    <button id="wallet" class="pill hidden">👛 <b id="coins">0</b><span id="bump"></span></button>
+    <button id="bagBtn" class="pill hidden">🎒 Bag</button>
     <button id="jobBtn" class="pill hidden">📜 Note</button>
-    <button id="nbBtn" class="pill">📒 <b>0</b></button>
-    <div id="sun" title="Today"><div class="track"><div id="sunDot">☀️</div></div></div>
     <button id="mapBtn" class="pill hidden">🗺️ Map</button>
-    <button id="homeBtn" class="pill hidden">📚 Stories</button>
+    <button id="homeBtn" class="pill hidden">📖 Back to the story</button>
   </header>
   <main id="stage"></main>
   <section id="talk"></section>
@@ -33,6 +32,7 @@
 <script src="ch1.js"></script>
 <!-- Engine -->
 <script src="game.js"></script>
+<script src="readings.js"></script>
 <script src="story.js"></script>
 <!-- Story episodes, in order -->
 <script src="ep1.js"></script>

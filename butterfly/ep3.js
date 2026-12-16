@@ -1,0 +1,144 @@
+/* Episode 3 — Night Market Showdown (Taipei)
+   A mix: MRT signs and orders in Chinese, a claw machine and a wanted poster
+   in English, Japanese tourists (listening only), and the big finish. */
+Object.assign(CAST, {
+  lady: { n: 'MRT Lady', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'Rides the MRT every day. Knows every rule. Enjoys the rules.' }
+});
+Object.assign(BG, {
+  claw: { sky: '#ffe3f1', ground: '#e6c7dc', props: ['🧸', '🕹️', '🧸', '🎀', '🕹️'], where: 'A claw machine shop, Taipei' },
+  stall: { sky: '#3a2f5c', ground: '#5a4a66', props: ['🏮', '🍢', '🏮', '💨', '🏮'], where: 'The stinky tofu stall', dark: true }
+});
+Object.assign(ZY_EXTRA, { '捷': 'ㄐㄧㄝˊ', '運': 'ㄩㄣˋ', '能': 'ㄋㄥˊ', '西': 'ㄒㄧ', '東': 'ㄉㄨㄥ', '要': 'ㄧㄠˋ' });
+
+EPISODES.push({
+  id: 'ep3', title: 'Night Market Showdown', zh: '夜市大對決', flag: '🇹🇼', cover: '🏮', color: '#d9d2f2',
+  start: 'mrt',
+  scenes: {
+    mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
+      ['_', 'Taipei. Night. Butterfly and Bao Bao go on the MRT, the fast train under the city.'],
+      ['_', 'It is very clean. It is very quiet. There is a line on the floor. Everyone stands on the line.'],
+      ['bao', { zh: '我餓了。', en: 'I am hungry.' }],
+      ['_', 'Bao Bao gets out a snack. A lady looks at him. She looks at him a LOT.'],
+      ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
+    ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, title: '💬 What does Bao Bao say?',
+      options: [{ zh: '對不起！', ok: true, why: '對不起 — sorry! That is the right thing to say.' }, { zh: '我要吃！', why: '我要吃 means "I want to eat!" The lady gets even more cross.' }, { zh: '你好！', why: '你好 is hello. She did not say hello. She is cross.' }] },
+      then: 'mrt2' },
+    mrt2: { bg: 'mrt', cast: ['bf', 'bao', 'lady'], lines: [
+      ['bao', { zh: '對不起……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
+      ['_', 'The lady thinks about this for a very long time. Then she gets off the train.'],
+      ['bf', 'This is our stop. Which way is out?']
+    ], task: { kind: 'zhpick', c: '出', from: ['出', '入'], ask: 'Two signs: 出口 and 入口. Which one is the way OUT?' }, then: 'arrive' },
+
+    arrive: { bg: 'night', cast: ['bf', 'bao'], lines: [
+      ['_', 'The night market! Lights. Smoke. Noise. A hundred smells all at once.'],
+      ['bao', { zh: '哇！好香！', en: 'Wow! It smells so good!' }],
+      ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
+      ['bao', { zh: '十個！', en: 'Ten snacks!' }]
+    ], leads: { ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell to the stinky tofu ▸',
+      list: [{ id: 'tea', t: '🧋 Auntie Lin\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }] } },
+
+    tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
+      ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],
+      ['_', 'Auntie Lin remembers every order anyone ever made. She once remembered an order from 1987.'],
+      ['bao', { zh: '我要一杯大的！', en: 'I want a big one!' }],
+      ['lin', { zh: '寫下來。', en: 'Write it down.' }]
+    ], task: { kind: 'zy', c: '大', ask: 'Bao Bao wants a BIG one. Write 大 in ㄅㄆㄇ on Auntie Lin\'s order slip.' }, then: 'tea2' },
+    tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
+      ['_', 'Auntie Lin makes a bubble tea as big as Bao Bao. Bao Bao climbs in.'],
+      ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
+      ['bf', 'Ten green teas! What a weird snack.'],
+      ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }]
+    ], back: true },
+
+    yuki: { bg: 'night', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      ['_', 'Two kids from Japan are on holiday. Yuki takes a photo of every snack. Kenji eats every snack.'],
+      ['yuki', { ja: 'おいしい！', en: '' }],
+      ['bf', 'I think she likes the food.']
+    ], task: { kind: 'listen', lang: 'ja', say: 'おいしい！', title: '👂 What did Yuki say?',
+      options: [{ e: '😋', label: 'Yummy!', ok: true }, { e: '😴', label: 'I am sleepy.' }, { e: '😡', label: 'I am cross!' }] },
+      then: 'yuki2' },
+    yuki2: { bg: 'night', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      ['kenji', 'Hello! We speak a bit of English. We saw a big green man!'],
+      ['yuki', 'He had a big net. And green paint. He said "Mwa ha ha" a lot.'],
+      ['kenji', 'He went to the stinky tofu. I think he likes bad smells.'],
+      ['yuki', { ja: 'さようなら！', en: 'Goodbye!' }],
+      ['_', 'Kenji eats his twelfth bubble tea and waves.']
+    ], back: true },
+
+    claw: { bg: 'claw', cast: ['bf', 'bao'], lines: [
+      ['_', 'A shop full of claw machines. Inside one is a green sock. Then Butterfly looks again.'],
+      ['bf', 'That is one of the Baron\'s ten socks! It is a clue!'],
+      ['bao', { zh: '我們抓它！', en: 'Let\'s grab it!' }],
+      ['_', 'There is a sign on the machine.']
+    ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
+      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.',
+      ask: 'Which button do you push?',
+      options: [{ e: '🟢', ok: true, why: 'Yes! "Then push the green button."' }, { e: '🔴', why: 'It says do NOT push the red button!' }, { e: '🔵', why: 'The sign does not say a blue button.' }] },
+      then: 'claw2' },
+    claw2: { bg: 'claw', cast: ['bf', 'bao'], lines: [
+      ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
+      ['_', 'Then it grabs... Bao Bao.'],
+      ['bao', { zh: '救命啊！', en: 'Help!' }],
+      ['_', 'Bao Bao comes out of the slot with the sock. He is fine. He is a bit squashed.'],
+      ['bf', 'The sock smells of stinky tofu. He went that way!']
+    ], back: true },
+
+    poster: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
+      ['_', 'Butterfly makes a WANTED poster. She stands on a chair. She must read it out loud to the crowd.']
+    ], task: { kind: 'say', title: '📢 Read the poster out loud', text: 'Have you seen this broccoli? He is green and mean. He has a monocle.' }, then: 'poster2' },
+    poster2: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
+      ['_', 'The crowd claps. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
+      ['bao', { zh: '謝謝！', en: 'Thank you!' }]
+    ], back: true },
+
+    chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
+      ['_', 'The stinky tofu stall. The smell is so big it has its own weather.'],
+      ['_', 'Mr Chou cannot smell anything any more. He is the happiest man in Taipei.'],
+      ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
+    ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer Mr Chou',
+      options: [{ zh: '好，我要一個！', ok: true, why: '好，我要一個 — OK, I want one! Good plan. You will need it.' }, { zh: '我是魚。', why: '我是魚 means "I am a fish." Mr Chou gives you a funny look.' }, { zh: '我去學校。', why: '我去學校 means "I go to school." At night? At a tofu stall?' }] },
+      then: 'baron' },
+
+    baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], lines: [
+      ['_', 'Then they see him. The Baron is on top of the bubble tea stall with a paint gun.'],
+      ['baron', 'Mwa ha ha! I will paint the WHOLE night market green! Then it will all be broccoli!'],
+      ['_', 'Splat! A stall goes green. Splat! A dog goes green. The dog is fine with it.'],
+      ['bao', { zh: '怎麼辦？', en: 'What do we do?' }],
+      ['bf', 'I have a plan. I think.']
+    ], go: 'plan' },
+    plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], lines: [],
+      ask: 'What is the plan?', choose: [
+        { t: '🍢 Throw the stinky tofu at him', go: 'tofu' },
+        { t: '🧋 Give him a bubble tea', go: 'teaPlan' },
+        { t: '🪶 Tickle him', go: 'tickle' }] },
+    teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], lines: [
+      ['_', 'Butterfly gives the Baron a bubble tea.'],
+      ['baron', 'Oh. Thank you. That is very kind.'],
+      ['_', 'He drinks it. He likes it. Then he paints Butterfly green.'],
+      ['bf', 'Hmm. That plan did not work.']
+    ], go: 'plan' },
+    tickle: { bg: 'night', cast: ['bf', 'bao', 'baron'], lines: [
+      ['_', 'Butterfly flies up and tickles the Baron with her wing.'],
+      ['baron', 'Hee! Hee hee! Stop! Broccoli are not TICKLISH! Hee hee!'],
+      ['_', 'He laughs so much he paints his own face green. But he is already green. So nothing happens.'],
+      ['bf', 'Hmm. Not that one.']
+    ], go: 'plan' },
+    tofu: { bg: 'stall', cast: ['bf', 'bao', 'baron'], sound: 'ta', lines: [
+      ['_', 'Butterfly throws the stinky tofu. It flies through the air. It lands on the Baron\'s nose.'],
+      ['baron', 'What is that SMELL?! It is worse than ME!'],
+      ['_', 'The Baron goes white. Then yellow. Then green again. Then he faints into a bucket of fish balls.'],
+      ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }],
+      ['bf', 'Now, Baron. You must say sorry.']
+    ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', decoys: ['not', 'cheese'] }, then: 'escape' },
+    escape: { bg: 'night', cast: ['bf', 'bao', 'baron'], lines: [
+      ['baron', 'I am sorry I took the chocs. There. I said it.'],
+      ['_', 'Then he jumps out of the bucket and onto a scooter.'],
+      ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!'],
+      ['_', 'Zoom. He is gone. There is a fish ball stuck to his monocle.'],
+      ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
+      ['bf', 'Then so are we. Bao Bao, do you want to come to Melbourne?'],
+      ['bao', { zh: '好！可是我要先吃一個雞排。', en: 'Yes! But first I want a fried chicken.' }],
+      ['_', 'To be continued...']
+    ], end: { coins: 25, text: 'The Baron is heading back to Melbourne. What is his next plan?' } }
+  }
+});

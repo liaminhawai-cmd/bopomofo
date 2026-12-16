@@ -91,6 +91,7 @@ const G = {
    then sits in the bag and opens its own bit of practice. */
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
+  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'Tap the pen at the top, then tap a word you don\'t know. It reads it out. Each word costs 1 coin.', open: () => { closeBag(); setPen(true); } },
   wallet:   { e: '👛', n: 'A wallet', d: 'Mr Mack pays you for clues. Your coins go in here. Your ID card is in it too.' },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'Detectives write words down. New words go in here.', open: () => notebook() },
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
@@ -221,9 +222,16 @@ function showLine(l) {
     const key = EP.id + ':' + what.slice(0, 40);
     body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { paid[key] = 1; save(); en(what); } } }, paid[key] ? '🔊' : '🔊 1🪙'));
   } else if (what.zh) {
+    // Read it first. Hearing it or seeing the English costs a coin (once per line).
     lineEl = h('span', {}, what.zh);
-    body.append(h('div', { class: 'line zhbig cjk' }, lineEl, ' ', h('button', { class: 'mini', onclick: () => zh(what.zh) }, '🔊')), h('div', { class: 'line small' }, what.en));
-    setTimeout(() => zh(what.zh), 150);
+    const paid = (S.story.heard = S.story.heard || {}), key = EP.id + ':' + what.zh;
+    const meaning = h('div', { class: 'line small hidden' }, what.en || '');
+    const buy = (k, fn) => () => { if (paid[k] || spend(1, k.startsWith('en:') ? 'English meaning' : 'Chinese line read aloud')) { paid[k] = 1; save(); fn(); } };
+    const hear = h('button', { class: 'mini', onclick: buy(key, () => { zh(what.zh); hear.textContent = '🔊'; }) }, paid[key] ? '🔊' : '🔊 1🪙');
+    const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English 1🪙') : null;
+    if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
+    body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
+    speakBtn = hear;
   } else if (what.hok) {
     const ph = C.hokkien.find(p => p.id === what.hok);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
@@ -427,7 +435,7 @@ const TASKS = {
         row.append(b);
       });
       p.append(row, fb);
-      if (t.hear !== false) setTimeout(() => zh(t.say || c.c + '，' + c.w), 300);
+
     });
   },
   /* Write a character with a finger; check against the real one. */
@@ -522,7 +530,7 @@ const TASKS = {
     openPanel(t.title || '💬 What do you say?', p => {
       const said = zhTalk ? h('span', { class: 'cjk', html: rubyHTML(t.line.zh, t.zy) }) : t.line;
       const chat = h('div', { class: 'chat' }, bubble(who, h('div', {}, said, zhTalk ? h('button', { class: 'mini', onclick: () => zh(t.line.zh) }, '🔊') : null)));
-      if (zhTalk) setTimeout(() => zh(t.line.zh), 250);
+
       const list = h('div', { class: 'replies' });
       const scroll = () => chat.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       shuffle(t.options).forEach(o => {
@@ -530,7 +538,7 @@ const TASKS = {
           tries++;
           list.classList.add('hidden');
           chat.append(bubble(me, o.zh ? h('span', { class: 'cjk', html: rubyHTML(o.zh, t.zy) }) : o.t, true)); scroll();
-          if (o.zh) zh(o.zh);
+
           const dots = bubble(who, h('span', { class: 'typing' }, '•••'));
           setTimeout(() => { chat.append(dots); scroll(); }, 900);
           setTimeout(() => {
@@ -738,3 +746,4 @@ function peekBook(b, i, right) {
 /* ─────────── Wire into the page ─────────── */
 $('homeBtn').onclick = continueStory;
 $('bagBtn').onclick = () => openBag();
+$('penBtn').onclick = () => setPen(!penOn);

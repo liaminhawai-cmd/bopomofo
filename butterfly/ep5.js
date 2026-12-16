@@ -32,7 +32,19 @@ EPISODES.push({
       ['ama', { zh: '去買東西！水、麵、蠟燭！', en: 'Go and buy things! Water, noodles, candles!' }],
       ['cocoa', 'And we must find the Baron. He wants to fly in the storm. But why?']
     ], leads: { ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'kite', thenT: 'Look out the window... ▸',
-      list: [{ id: 'seven', t: '🏪 The 7-Eleven', go: 'seven' }, { id: 'temple', t: '🏮 The temple', go: 'temple' }, { id: 'agong', t: '👴🏻 Help Ah-gong', go: 'agong' }, { id: 'cocoa', t: '🍫 Captain Cocoa wants a Chinese lesson', go: 'lesson' }] } },
+      list: [{ id: 'seven', t: '🏪 The 7-Eleven', go: 'seven' }, { id: 'temple', t: '🏮 The temple', go: 'temple' }, { id: 'agong', t: '👴🏻 Help Ah-gong', go: 'agong' }, { id: 'cocoa', t: '🍫 Captain Cocoa wants a Chinese lesson', go: 'lesson' }, { id: 'note', t: '📜 A wet note blows in the window', go: 'note' }] } },
+
+    note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], lines: [
+      ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.'],
+      ['cocoa', 'Get it off! Get it off!'],
+      ['_', 'The rain has broken it into little bits.']
+    ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Put the bits back together. Each yellow box is one character.',
+      chars: [{ c: '我', parts: ['我'], lay: 'one' }, { c: '在', parts: ['在'], lay: 'one' }, { c: '森', parts: ['木', '木', '木'], lay: 'tri' }, { c: '林', parts: ['木', '木'], lay: 'lr' }],
+      extra: ['口', '人'], meaning: 'I am in the forest.' }, then: 'note2' },
+    note2: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], lines: [
+      ['bao', { zh: '森林？這裡沒有森林！', en: 'A forest? There is no forest here!' }],
+      ['bf', 'There are lots of trees on the hill. Maybe that is his forest.']
+    ], back: true },
 
     seven: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['_', 'The 7-Eleven is FULL. Everyone in town is buying noodles.'],

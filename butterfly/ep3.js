@@ -35,7 +35,17 @@ EPISODES.push({
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
       ['bao', { zh: '十個！', en: 'Ten snacks!' }]
     ], leads: { ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell to the stinky tofu ▸',
-      list: [{ id: 'tea', t: '🧋 Auntie Lin\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }] } },
+      list: [{ id: 'tea', t: '🧋 Auntie Lin\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }, { id: 'note', t: '📜 A torn-up note on the ground', go: 'note' }] } },
+
+    note: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
+      ['_', 'Bao Bao finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
+      ['bao', { zh: '是綠色的人的！', en: 'It is the green man\'s!' }]
+    ], task: { kind: 'radicals', title: '🧩 The Baron\'s torn note', intro: 'Put the bits back together. Each yellow box is one character.',
+      chars: [{ c: '好', parts: ['女', '子'], lay: 'lr' }, { c: '吃', parts: ['口', '乞'], lay: 'lr' }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
+    note2: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
+      ['bao', { zh: '好吃？什麼好吃？', en: 'Yummy? What is yummy?' }],
+      ['bf', 'The Baron only likes green things... and smelly things. Hmm.']
+    ], back: true },
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],

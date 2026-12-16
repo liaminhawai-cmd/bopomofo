@@ -21,12 +21,15 @@ EPISODES.push({
       ['cocoa', 'I will hide back under the shelf. Bye!'],
       ['mack', 'Oh no. We need real help.'],
       ['_', 'Then something flaps in the window. Flap, flap, flap!'],
-      ['bf', 'Hi! I am Butterfly. I can help! 我來幫忙！'],
+      ['bf', 'Hi! I am Butterfly. I can fly, and I can help!'],
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
       ['mack', 'Then I will pay you for every clue. Put the clues in your bag.'],
       ['mack', 'And here is a wallet. I will put the coins in it.'],
       { give: 'wallet' },
+      ['cocoa', 'And take my talking pen! Tap it, then tap a word. It reads the word out loud.'],
+      ['cocoa', 'But watch out. It eats coins. One coin for every word!'],
+      { give: 'pen' },
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 

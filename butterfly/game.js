@@ -241,6 +241,7 @@ function paintTop() {
   const it = S.items || {};
   $('wallet').classList.toggle('hidden', !it.wallet);
   $('bagBtn').classList.toggle('hidden', !it.bag);
+  $('penBtn').classList.toggle('hidden', !it.pen);
   $('jobBtn').classList.toggle('hidden', !S.job || S.mode !== 'town');
 }
 function paintSun() {

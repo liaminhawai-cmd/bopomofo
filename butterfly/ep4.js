@@ -55,7 +55,22 @@ EPISODES.push({
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
     ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
-      list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 Bao Bao wants to see the sea', go: 'sea' }] } },
+      list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 Bao Bao wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }] } },
+
+    diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
+      ['gary', 'Squawk! I keep a chip diary. I write down every chip I see.'],
+      ['gary', 'But my words are all broken. Seagulls are bad at word endings. Can you fix it?'],
+      ['bf', 'Then you can tell us what the Baron did!']
+    ], task: { kind: 'morph', title: '📓 Fix Gary\'s chip diary', intro: 'Pick the ending that makes each sentence sound right.',
+      items: [{ s: 'Yesterday, the gulls ___ at the chips.', base: 'peck', end: 'ed' },
+        { s: 'Now Gary is ___ for more chips.', base: 'look', end: 'ing' },
+        { s: 'Every day, the Baron ___ green ice cream.', base: 'sell', end: 's' },
+        { s: 'Last week, Ruby ___ a green ice cream. Yuck!', base: 'lick', end: 'ed' },
+        { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '' }] }, then: 'diary2' },
+    diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
+      ['gary', 'Thanks! Now I can read it. The Baron sells green ice cream every day. And he keeps the chocs cold in the back.'],
+      ['cocoa', 'In the BACK of the van? My friends are in there!']
+    ], back: true },
 
     gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['🐦', '🍟', '🐦', '🐦'], lines: [
       ['_', 'Gary the seagull lands. Then ten more seagulls land. This is the Chip Gang.'],

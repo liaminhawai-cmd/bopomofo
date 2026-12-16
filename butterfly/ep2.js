@@ -4,11 +4,14 @@
 Object.assign(CAST, {
   wang: { n: 'Uncle Wang', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'Sells fish at the morning market. Shouts the price of everything, even when nobody asks.' },
   hua:  { n: 'Auntie Hua', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'Sells flowers. Talks to every flower by name. The flowers do not answer. Yet.' },
+  pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6', bio: 'Says everything twice: once in Chinese, once in English. Never says it a third time.' },
+  celery: { n: 'Granny with a bag', zh: '老奶奶', e: '👵🏻', c: '#f1e6d6', bio: 'Brought her own celery from home. Do not touch the celery.' },
   cai:  { n: 'Mrs Tsai', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'Sells vegetables. Knows everything that happens in the market. Tells everyone.' }
 });
 Object.assign(BG, {
   plane:    { sky: '#bfe0ff', ground: '#e9eef3', props: ['☁️', '🪟', '✈️', '☁️'], where: 'Next to a plane, over the sea' },
   twstreet: { sky: '#ffeccc', ground: '#c9c1b6', props: ['🛵', '🏮', '🛵', '🏪', '🛵'], where: 'Ah-ma\'s street, Taiwan' },
+  twair:    { sky: '#e3eefa', ground: '#cfd6de', props: ['🛄', '🧳', '✈️', '🧳', '🪧'], where: 'Taoyuan Airport, Taiwan' },
   twpark:   { sky: '#e1f5d9', ground: '#b8d99a', props: ['🌳', '🥭', '🌳', '♟️'], where: 'The little park, Taiwan' }
 });
 ZY_EXTRA['做'] = 'ㄗㄨㄛˋ'; ZY_EXTRA['夜'] = 'ㄧㄝˋ'; ZY_EXTRA['市'] = 'ㄕˋ'; ZY_EXTRA['買'] = 'ㄇㄞˇ'; ZY_EXTRA['杯'] = 'ㄅㄟ'; ZY_EXTRA['兩'] = 'ㄌㄧㄤˇ'; ZY_EXTRA['條'] = 'ㄊㄧㄠˊ';
@@ -31,27 +34,50 @@ EPISODES.push({
       ['_', 'Butterfly sticks out her tongue and crosses her eyes. It is the silliest face in the world.'],
       ['baron', 'AAAH! A face! On the WING!'],
       ['_', 'The Baron jumps. The broccoli goes up. It lands on his head.'],
-      ['baron', 'My monocle! My snack! My DIGNITY!']
-    ], go: 'land' },
+      ['baron', 'My monocle! My snack! My DIGNITY!'],
+      ['bf', 'Stop, Baron! Give back the chocs!'],
+      ['baron', 'Never! You cannot catch me. I am on a plane and you are a bug!'],
+      ['bf', 'I am NOT a bug!']
+    ], go: 'airport' },
     knock: { bg: 'plane', cast: ['bf', 'baron'], lines: [
       ['_', 'Butterfly knocks on the window. Knock, knock, knock!'],
       ['baron', 'Who is there?'],
       ['bf', 'Butterfly!'],
       ['baron', 'Butterfly who?'],
       ['bf', 'Butterfly... is going to STOP you!'],
-      ['_', 'The Baron is so cross, he sits on his broccoli. Squish.']
+      ['_', 'The Baron is so cross, he sits on his broccoli. Squish.'],
+      ['bf', 'Give back Mr Mack\'s chocs!'],
+      ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!']
+    ], go: 'airport' },
+    airport: { bg: 'twair', cast: ['bf', 'pa'], lines: [
+      ['_', 'The plane lands in Taiwan. Butterfly waits at the door of the plane. She will grab the Baron!'],
+      ['pa', { zh: '歡迎來到台灣！', en: 'Welcome to Taiwan!' }],
+      ['pa', 'Welcome to Taiwan!'],
+      ['_', 'People get off the plane. A man with a bag. A kid with a big hat. A granny. But no Baron!'],
+      ['bf', 'Where is he? He did not get off!'],
+      ['_', 'Then Butterfly looks at the bags going round and round. One bag has a green stalk sticking out of the top.'],
+      ['bf', 'Got you, Baron!'],
+      ['_', 'She grabs the stalk and pulls. It is not the Baron. It is celery!'],
+      ['celery', { zh: '那是我的菜！', en: 'That is my vegetable!' }],
+      ['bf', { zh: '對不起，奶奶！', en: 'Sorry, Granny!' }],
+      ['_', 'Then a scooter zooms past the window. Beep, beep! A green man is on it, with his bag of chocs.'],
+      ['baron', 'Bye bye, little bug! Mwa ha ha!'],
+      ['bf', 'Oh no. He got away. I will find him. But first... Ah-ma!']
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
-      ['_', 'Butterfly lands in Taiwan. It is hot and sticky. Scooters zoom past. Beep, beep!'],
-      ['_', 'Butterfly flies down a little street to Ah-ma\'s house.'],
+      ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
+      ['_', { zh: '蝴蝶飛到阿嬤家。', en: 'Butterfly flies to Ah-ma\'s house.' }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', { zh: '阿嬤！我還沒吃！', en: 'Ah-ma! I have not eaten yet!' }],
       ['ama', { zh: '太瘦了！快來吃！', en: 'Too thin! Come and eat, quick!' }],
-      ['_', 'Ah-ma thinks that everyone is too thin. She thinks the fridge is too thin.']
+      ['_', 'Ah-ma thinks that everyone is too thin. She thinks the fridge is too thin.'],
+      ['bf', { zh: '阿嬤，我看到一個綠色的人！', en: 'Ah-ma, I saw a green man!' }],
+      ['ama', { zh: '先吃飯！', en: 'Eat first!' }]
     ], go: 'table' },
 
     table: { bg: 'amahouse', cast: ['bf', 'ama'], lines: [
-      ['_', 'Ah-ma has made a LOT of food.']
+      ['_', { zh: '阿嬤做了很多菜。', en: 'Ah-ma made lots of food.' }],
+      ['bf', 'Wow. That is a LOT of food.']
     ], task: { kind: 'zhstory', title: '📖 Ah-ma\'s table',
       text: '阿嬤做了很多菜。有一條大魚，有三個小包子，還有一杯水。',
       ask: { zh: '什麼是大的？' },
@@ -61,11 +87,11 @@ EPISODES.push({
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
       ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!'],
       ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }],
-      ['bf', 'AAAH! A talking bun!'],
+      ['bf', { zh: '啊！包子會說話！', en: 'Ah! The bun can talk!' }],
       ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am Bao Bao!' }],
       ['_', 'Bao Bao is a soup dumpling. He jumped out of the steamer and never went back.'],
       ['bao', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
-      ['bf', 'The Baron! Where?'],
+      ['bf', 'The Baron! He got off the scooter? Where is he?'],
       ['bao', { zh: '在市場！', en: 'At the market!' }],
       ['ama', { zh: '好啊，去市場。幫阿嬤買東西。', en: 'Good, go to the market. Buy things for Ah-ma.' }],
       ['_', 'Ah-ma gives Butterfly a list. It is in Chinese.']
@@ -74,7 +100,8 @@ EPISODES.push({
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
       ['_', 'Butterfly and Bao Bao go to the morning market. It is loud and busy. It smells of fish and flowers.'],
       ['bao', { zh: '好多人！', en: 'So many people!' }],
-      ['bf', 'Ah-ma\'s list says: fish, flowers, and ask Ah-gong. Let\'s go!']
+      ['_', { zh: '阿嬤要一條魚和一些花。', en: 'Ah-ma wants a fish and some flowers.' }],
+      ['bf', 'A fish, some flowers... and Ah-gong is in the park. Let\'s go!']
     ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask Mrs Tsai about the green man ▸',
       list: [{ id: 'fish', t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find Ah-gong in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
 

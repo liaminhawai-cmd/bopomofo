@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butterfly's Town · 蝴蝶的小鎮</title>
+<link rel="icon" href="butterfly.jpg">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <img src="butterfly.jpg" class="avatar" alt="Butterfly">
+    <button id="wallet" class="pill">🪙 <b id="coins">0</b><span id="bump"></span></button>
+    <button id="jobBtn" class="pill hidden">📜 Note</button>
+    <button id="nbBtn" class="pill">📒 <b>0</b></button>
+    <div id="sun" title="Today"><div class="track"><div id="sunDot">☀️</div></div></div>
+    <button id="mapBtn" class="pill hidden">🗺️ Map</button>
+  </header>
+  <main id="stage"></main>
+  <section id="talk"></section>
+  <button id="grownBtn">Grown-ups</button>
+</div>
+<div id="panel" class="hidden"><div class="card"><button id="panelX" aria-label="Close">✕</button><div id="panelBody"></div></div></div>
+
+<!-- Shared with the bopomofo app -->
+<script src="../data/characters.js"></script>
+<script src="../data/zhuyin.js"></script>
+<script src="../data/han-strokes.js"></script>
+<script src="../app.js"></script>
+<!-- Chapters: add new ones here, in order -->
+<script src="ch1.js"></script>
+<!-- Engine -->
+<script src="game.js"></script>
+</body>
+</html>

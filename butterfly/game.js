@@ -1,0 +1,815 @@
+/* ============================================================================
+   Butterfly's Town — the engine.
+   Content lives in ch1.js (and later chapter files). This file only knows
+   how to show places, run jobs and tasks, and keep the wallet.
+
+   Uses from ../app.js: Strokes, TracePad, gridLines, shuffle.
+   Uses from ../data:   CHARACTERS, HAN_STROKES, ZHUYIN (+ ZHUYIN_AUDIO, lazy).
+   ========================================================================== */
+
+/* ─────────── Settings a grown-up might change ─────────── */
+const CFG = {
+  coinsPerCent: 10,     // 10 coins = 1 real cent, so ~150 coins ≈ 15c for a half hour
+  dayGoal: 30,          // minutes; the sun sets after this
+  lateAfter: 45,        // minutes; after this, rewards are halved
+  readCost: 3,          // coins to have Butterfly read a note aloud
+  hintCost: 2,          // coins for a bopomofo hint
+  newHanziPerDay: 2,
+  ownAfter: 3,          // correct typings before a word goes in the notebook
+  pwHash: 'e423d48c'    // grown-up password (hashed; see README)
+};
+
+/* ─────────── Merge all chapters into one town ─────────── */
+const C = { places: {}, people: {}, wanderers: [], jobs: [], apples: [], readAloud: [], diary: [],
+            hanzi: [], japanese: [], hokkien: [], seeds: [], chatter: {}, butterfly: {} };
+(window.CHAPTERS || []).forEach(ch => {
+  Object.assign(C.places, ch.places); Object.assign(C.people, ch.people);
+  Object.assign(C.chatter, ch.chatter); Object.assign(C.butterfly, ch.butterfly);
+  ['wanderers', 'jobs', 'apples', 'readAloud', 'diary', 'hanzi', 'japanese', 'hokkien', 'seeds']
+    .forEach(k => { if (ch[k]) C[k] = C[k].concat(ch[k]); });
+});
+const CHAR = {}; CHARACTERS.forEach(c => { CHAR[c.c] = c; });
+
+/* ─────────── Saved state ─────────── */
+const KEY = 'butterfly-town-v1';
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+
+function freshState() {
+  return { coins: 0, earned: 0, paidOut: 0, flags: {}, jobsDone: {}, job: null, jobMiss: 0, jobStep: 0,
+           diaryDone: {}, appleN: 0, en: {}, owned: [], hz: {}, newOn: {}, days: {},
+           plots: [null, null, null, null], inv: {}, heard: {}, log: [], place: null, metButterfly: false };
+}
+let S;
+try { S = Object.assign(freshState(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = freshState(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function day() { const t = today(); if (!S.days[t]) S.days[t] = { min: 0, coins: 0 }; return S.days[t]; }
+function log(what, coins, ok) {
+  S.log.push({ t: new Date().toISOString().slice(0, 16).replace('T', ' '), what, coins: coins || 0, ok: ok !== false });
+  if (S.log.length > 400) S.log.splice(0, S.log.length - 400);
+}
+
+/* ─────────── Money ─────────── */
+function earn(n, what) {
+  if (day().min >= CFG.lateAfter) n = Math.ceil(n / 2);
+  S.coins += n; S.earned += n; day().coins += n;
+  log(what, n, true); save(); paintTop(); bump('+' + n);
+  return n;
+}
+function spend(n, what) {
+  if (S.coins < n) { say(null, 'You need ' + n + ' coins for that. You have ' + S.coins + '.'); return false; }
+  S.coins -= n; log(what, -n, true); save(); paintTop(); bump('−' + n);
+  return true;
+}
+const cents = c => '$' + (c / CFG.coinsPerCent / 100).toFixed(2);
+
+/* ─────────── Time on task (only counts when the tab is visible and used) ─────────── */
+let lastInput = Date.now();
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, true));
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || Date.now() - lastInput > 120000) return;
+  const d = day(), before = d.min;
+  d.min += 0.25; save(); paintSun();
+  if (before < CFG.dayGoal && d.min >= CFG.dayGoal) bf('sunset');
+  if (before < CFG.lateAfter && d.min >= CFG.lateAfter) bf('late');
+}, 15000);
+
+/* ─────────── Voices ─────────── */
+function speak(text, lang, rate) {
+  if (!window.speechSynthesis) return false;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = rate || 0.9;
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.startsWith(lang.slice(0, 2)));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+  return true;
+}
+if (window.speechSynthesis) speechSynthesis.getVoices();
+const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => speak(t, 'ja-JP', 0.85);
+
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+function listen(lang, done) {
+  const r = new Rec(); r.lang = lang; r.interimResults = false; r.maxAlternatives = 3;
+  let got = false;
+  r.onresult = e => { got = true; done(Array.from(e.results[0]).map(a => a.transcript)); };
+  r.onerror = () => { if (!got) { got = true; done(null); } };
+  r.onend = () => { if (!got) done([]); };
+  r.start();
+  return r;
+}
+
+let zyAudioState = 0;
+function loadZyAudio() {
+  if (zyAudioState) return; zyAudioState = 1;
+  const s = document.createElement('script'); s.src = '../data/zhuyin-audio.js';
+  s.onload = () => { zyAudioState = 2; }; document.head.appendChild(s);
+}
+function playSym(sym) {
+  if (zyAudioState === 2 && typeof ZHUYIN_AUDIO !== 'undefined' && ZHUYIN_AUDIO[sym]) { new Audio(ZHUYIN_AUDIO[sym]).play().catch(() => {}); }
+}
+
+/* ─────────── Little DOM helper ─────────── */
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat().forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ─────────── Phonics: split a word into its spelling units ─────────── */
+const PH_UNITS = ['tch', 'igh', 'air', 'ear', 'sh', 'ch', 'th', 'ck', 'ng', 'wh', 'ph', 'qu', 'ee', 'ea', 'oo', 'ai', 'ay',
+               'oa', 'ow', 'ou', 'oi', 'oy', 'ar', 'or', 'er', 'ir', 'ur', 'aw', 'ew', 'ie', 'll', 'ss', 'ff', 'zz'];
+function units(w) {
+  const out = []; w = w.toLowerCase(); let i = 0;
+  while (i < w.length) {
+    const u = PH_UNITS.find(u => w.startsWith(u, i)) || w[i];
+    out.push(u); i += u.length;
+  }
+  return out;
+}
+/* Show the word in sound units; units in `mark` are highlighted. */
+function unitHTML(w, other) {
+  const a = units(w), b = other ? units(other) : [];
+  return a.map((u, i) => '<span class="u' + (u.length > 1 ? ' di' : '') + (other && b[i] !== u ? ' diff' : '') + '">' + esc(u) + '</span>').join('');
+}
+
+/* ─────────── Bopomofo parsing ─────────── */
+const TONES = { 'ˉ': 1, 'ˊ': 2, 'ˇ': 3, 'ˋ': 4, '˙': 5 };
+const INITIALS = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', MEDIALS = 'ㄧㄨㄩ';
+function zyParts(s) {
+  const syms = [...s.replace(/\s/g, '')];
+  let tone = 1; const body = [];
+  syms.forEach(c => { if (TONES[c]) tone = TONES[c]; else body.push(c); });
+  const p = { ini: '', med: '', fin: '', tone };
+  body.forEach(c => { if (INITIALS.includes(c) && !p.ini && !p.med) p.ini = c; else if (MEDIALS.includes(c) && !p.med && !p.fin) p.med = c; else p.fin += c; });
+  return p;
+}
+const zyKey = s => { const p = zyParts(s); return p.ini + p.med + p.fin + p.tone; };
+const TONE_NAME = ['', 'first tone (no mark)', 'second tone ˊ', 'third tone ˇ', 'fourth tone ˋ', 'light tone ˙'];
+const LOOKALIKE = {
+  'ㄕㄙ': 'ㄕ is the curled-tongue "sh"; ㄙ is the flat "s".',
+  'ㄓㄗ': 'ㄓ is the curled-tongue "zh"; ㄗ is the flat "z".',
+  'ㄔㄘ': 'ㄔ is the curled-tongue "ch"; ㄘ is the flat "ts".',
+  'ㄣㄥ': 'ㄣ ends at the front of the mouth (-n); ㄥ ends at the back (-ng).',
+  'ㄢㄤ': 'ㄢ ends with -n; ㄤ ends with -ng.',
+  'ㄛㄡ': 'ㄛ is "o"; ㄡ is "ou".', 'ㄝㄟ': 'ㄝ is "eh"; ㄟ is "ei".',
+  'ㄅㄆ': 'ㄅ has no puff of air; ㄆ has a puff.', 'ㄉㄊ': 'ㄉ has no puff of air; ㄊ has a puff.',
+  'ㄍㄎ': 'ㄍ has no puff of air; ㄎ has a puff.'
+};
+function zyFeedback(got, want) {
+  const g = zyParts(got), w = zyParts(want), out = [];
+  const name = { ini: 'start sound', med: 'middle sound', fin: 'end sound' };
+  ['ini', 'med', 'fin'].forEach(k => {
+    if (g[k] === w[k]) return;
+    let line = 'The ' + name[k] + ' is ' + (w[k] || 'empty') + ', not ' + (g[k] || 'empty') + '.';
+    const pair = Object.keys(LOOKALIKE).find(p => p.includes(g[k]) && p.includes(w[k]) && g[k] && w[k]);
+    if (pair) line += ' ' + LOOKALIKE[pair];
+    out.push(line);
+  });
+  if (g.tone !== w.tone) out.push('The tone is the ' + TONE_NAME[w.tone] + ', not the ' + TONE_NAME[g.tone] + '.');
+  return out;
+}
+
+/* ─────────── Top bar ─────────── */
+function paintTop() {
+  $('coins').textContent = S.coins;
+  $('jobBtn').classList.toggle('hidden', !S.job);
+  $('nbBtn').querySelector('b').textContent = S.owned.length + Object.values(S.hz).filter(x => x.box >= 3).length;
+  paintSun();
+}
+function paintSun() {
+  const f = Math.min(1, day().min / CFG.dayGoal);
+  $('sunDot').style.left = (f * 100) + '%';
+  $('sun').classList.toggle('night', day().min >= CFG.dayGoal);
+}
+let bumpT;
+function bump(t) { const b = $('bump'); b.textContent = t; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); clearTimeout(bumpT); bumpT = setTimeout(() => b.classList.remove('go'), 1400); }
+
+/* ─────────── The talk box ─────────── */
+function say(who, text, opts) {
+  opts = opts || {};
+  const t = $('talk'); t.innerHTML = '';
+  const face = who && who.img ? h('img', { src: who.img, class: 'face' }) : h('div', { class: 'face emoji', style: who && who.style || '' }, who ? who.e : '');
+  if (!who) face.replaceWith();
+  const body = h('div', { class: 'words' });
+  if (who) body.append(h('div', { class: 'who' }, who.n));
+  body.append(h('div', { class: 'line', html: opts.html || esc(text) }));
+  if (opts.zh) body.append(h('div', { class: 'line zhline cjk' }, opts.zh, ' ', h('button', { class: 'mini', onclick: () => zh(opts.zh) }, '🔊')));
+  const btns = h('div', { class: 'btns' }, ...(opts.buttons || []));
+  t.append(who ? (who.img ? h('img', { src: who.img, class: 'face' }) : h('div', { class: 'face emoji', style: who.style || '' }, who.e)) : h('div', { class: 'face' }), body, btns);
+}
+const BF = { n: 'Butterfly', img: 'butterfly.jpg' };
+function bf(key, extra) { const l = C.butterfly[key]; if (l) say(BF, l[0], Object.assign({ zh: l[1] }, extra || {})); }
+
+/* ─────────── Panel (for tasks) ─────────── */
+let panelClose = null, keyHandler = null;
+function openPanel(title, build, onClose) {
+  const p = $('panelBody'); p.innerHTML = '';
+  p.append(h('h2', {}, title));
+  build(p);
+  $('panel').classList.remove('hidden');
+  panelClose = onClose || null;
+}
+function closePanel() {
+  $('panel').classList.add('hidden'); $('panelBody').innerHTML = '';
+  keyHandler = null; if (window.speechSynthesis) speechSynthesis.cancel();
+  const f = panelClose; panelClose = null; if (f) f();
+}
+addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
+
+/* ─────────── Map ─────────── */
+let wanderT;
+function showMap() {
+  S.place = null; save();
+  const st = $('stage'); st.innerHTML = ''; st.className = 'map';
+  st.append(h('div', { class: 'road r1' }), h('div', { class: 'road r2' }), h('div', { class: 'pond' }));
+  Object.entries(C.places).forEach(([id, p]) => {
+    st.append(h('button', { class: 'place', style: `left:${p.x}%;top:${p.y}%`, onclick: () => go(id) },
+      h('span', { class: 'pe' }, p.e), h('span', { class: 'pn' }, p.n), h('span', { class: 'pz cjk' }, p.zh)));
+  });
+  C.wanderers.forEach(w => {
+    const b = h('button', { class: 'wander ' + (w.breed || '') + ' ' + (w.tint || ''), 'data-id': w.id, onclick: () => meet(w) },
+      h('span', { class: 'we' }, w.e), (jobFor(w) || (S.job && S.job.from === w.id)) ? h('span', { class: 'bang' }, '!') : null);
+    st.append(b); placeWander(b, true);
+  });
+  if (S.flags.car) st.append(h('div', { id: 'myTaxi', class: 'mytaxi' }, '🚕'));
+  clearInterval(wanderT);
+  wanderT = setInterval(() => {
+    const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
+    placeWander(ws[Math.floor(Math.random() * ws.length)]);
+  }, 2200);
+  $('mapBtn').classList.add('hidden');
+  if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
+  else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
+  else bf('map');
+}
+function placeWander(b, first) {
+  const x = 6 + Math.random() * 86, y = 10 + Math.random() * 78;
+  if (first) b.style.transition = 'none';
+  b.style.left = x + '%'; b.style.top = y + '%';
+  b.classList.toggle('flip', Math.random() < 0.5);
+  if (first) { void b.offsetWidth; b.style.transition = ''; }
+}
+
+function go(id) {
+  const p = C.places[id];
+  const taxi = $('myTaxi');
+  if (S.flags.car && taxi) {
+    taxi.style.left = p.x + '%'; taxi.style.top = p.y + '%';
+    setTimeout(() => showPlace(id), 650);
+  } else showPlace(id);
+}
+
+/* ─────────── A place ─────────── */
+function showPlace(id) {
+  clearInterval(wanderT);
+  S.place = id; save();
+  const p = C.places[id];
+  const st = $('stage'); st.innerHTML = ''; st.className = 'placeview';
+  st.style.setProperty('--bg', p.bg || '#f4efe6');
+  st.append(h('div', { class: 'ptitle' }, p.e + ' ', h('b', {}, p.n), ' ', h('span', { class: 'cjk' }, p.zh)));
+  const row = h('div', { class: 'things' });
+  (p.items || []).forEach(it => row.append(h('button', { class: 'thing', onclick: () => tapItem(id, it) }, it.e)));
+  st.append(row);
+  const ppl = h('div', { class: 'people' });
+  Object.entries(C.people).filter(([, x]) => x.place === id).forEach(([pid, x]) =>
+    ppl.append(h('button', { class: 'person', onclick: () => talkTo(pid, x) }, h('span', { class: 'pe' }, x.e), h('span', { class: 'pn' }, x.n))));
+  st.append(ppl);
+  if (p.special === 'orchard') paintOrchard(st);
+  $('mapBtn').classList.remove('hidden');
+  if (p.special === 'orchard') bf('trees');
+  else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
+  else say(BF, 'This is the ' + p.n + '.');
+}
+
+function tapItem(placeId, it) {
+  const j = S.job;
+  if (!j) { say(BF, 'A ' + it.n + '.', { html: 'It is a <b>' + esc(it.n) + '</b>.' }); return; }
+  const step = j.steps[S.jobStep];
+  if (step.place === placeId && step.item === it.n) {
+    S.jobStep++; save();
+    if (S.jobStep >= j.steps.length) return finishJob();
+    say(BF, 'Yes! The ' + it.n + '. What does the note say next?', { buttons: [h('button', { onclick: showNote }, '📜 Note')] });
+    return;
+  }
+  S.jobMiss++; save();
+  let html;
+  if (step.place === placeId) {
+    html = 'That is the <b class="w">' + unitHTML(it.n, step.item) + '</b>. The note says <b class="w">' + unitHTML(step.item, it.n) + '</b>.<br><span class="from">“' + esc(step.say) + '”</span>';
+  } else if (C.places[step.place] && C.places[step.place].items.some(x => x.n === it.n)) {
+    html = 'Right thing, wrong place? The note says to go to the <b>' + esc(C.places[step.place].n) + '</b>.<br><span class="from">“' + esc(step.say) + '”</span>';
+  } else {
+    html = 'The note does not say <b class="w">' + unitHTML(it.n) + '</b> yet. Read the next part again.<br><span class="from">“' + esc(step.say) + '”</span>';
+  }
+  say(BF, '', { html });
+}
+
+/* ─────────── Wanderers and jobs ─────────── */
+function jobFor(w) {
+  if (S.job) return null;
+  return C.jobs.find(j => j.from === w.id && !S.jobsDone[j.id] && (!j.needs || S.flags[j.needs]) &&
+    C.jobs.filter(x => x.from === w.id).every(x => x === j || S.jobsDone[x.id] || C.jobs.indexOf(x) > C.jobs.indexOf(j)));
+}
+function wface(w) { const b = document.querySelector('.wander[data-id="' + w.id + '"]'); return { e: w.e, n: w.n, style: b ? getComputedStyle(b.querySelector('.we')).filter !== 'none' ? 'filter:' + getComputedStyle(b.querySelector('.we')).filter : '' : '' }; }
+function meet(w) {
+  const face = wface(w);
+  if (S.job && S.job.from === w.id) { showNote(); return; }
+  const j = jobFor(w);
+  if (j) {
+    say(face, w.kind === 'dog' ? 'Woof! I have a job for you.' : 'Psst! I have a job for you.',
+      { buttons: [h('button', { class: 'go', onclick: () => takeJob(j) }, '📜 Read the note'), h('button', { onclick: () => say(face, 'Fine. Later.') }, 'Not now')] });
+    return;
+  }
+  const lines = C.chatter[w.kind] || ['Hi.'];
+  say(face, lines[Math.floor(Math.random() * lines.length)]);
+}
+function takeJob(j) {
+  S.job = { id: j.id, title: j.title, from: j.from, note: j.note, steps: j.steps, reward: j.reward, done: j.done, gives: j.gives };
+  S.jobStep = 0; S.jobMiss = 0; S.jobRead = false; save(); paintTop(); showNote();
+  document.querySelectorAll('.wander .bang').forEach(b => b.remove());
+}
+function showNote() {
+  const j = S.job; if (!j) return;
+  openPanel('📜 ' + j.title, p => {
+    const noteEl = h('div', { class: 'note' }, j.note);
+    p.append(noteEl);
+    if (S.jobStep > 0) p.append(h('p', { class: 'small' }, 'Done so far: ' + j.steps.slice(0, S.jobStep).map(s => s.item).join(', ')));
+    p.append(h('div', { class: 'btns' },
+      h('button', { class: 'go', onclick: closePanel }, 'Go!'),
+      h('button', { onclick: () => { if (S.jobRead || spend(CFG.readCost, 'Butterfly read a note')) { S.jobRead = true; save(); en(j.note); } } },
+        '🔊 Butterfly reads it' + (S.jobRead ? '' : ' (' + CFG.readCost + ' 🪙)'))));
+  });
+}
+function finishJob() {
+  const j = S.job;
+  const pay = Math.max(Math.ceil(j.reward * 0.4), j.reward - S.jobMiss * 2);
+  S.jobsDone[j.id] = (S.jobsDone[j.id] || 0) + 1;
+  if (j.gives) S.flags[j.gives] = true;
+  S.job = null; save();
+  const got = earn(pay, 'Job: ' + j.title + (S.jobMiss ? ' (' + S.jobMiss + ' wrong taps)' : ''));
+  paintTop();
+  const d = C.diary.find(d => d.after === j.id);
+  say(BF, '', { html: esc(j.done) + '<br><b>+' + got + ' 🪙</b>' + (S.jobMiss ? ' <span class="small">(' + S.jobMiss + ' wrong taps cost ' + (j.reward - got) + ')</span>' : '') +
+    (d ? '<br><span class="small">I wrote about it in my diary. It is on the bookshelf at home.</span>' : '') });
+}
+
+/* ─────────── People in places ─────────── */
+function talkTo(pid, x) {
+  if (x.kind === 'tree') return treeTask(null);
+  if (x.kind === 'tea') return teaTask();
+  if (x.kind === 'apples') return appleTask();
+  if (x.kind === 'seeds') return seedShop();
+  if (x.kind === 'japanese') return japaneseTask(x);
+  if (x.kind === 'hokkien') return hokkienTask(x);
+}
+
+/* ─────────── Typing a word (apples, diary) ─────────── */
+function typeBox(p, accept, onDone) {
+  const inp = h('input', { class: 'type', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+  const fb = h('div', { class: 'fb' });
+  let tries = 0;
+  const check = () => {
+    const v = inp.value.trim().toLowerCase().replace(/[.!?]/g, '');
+    if (!v) { fb.innerHTML = 'Type a word first.'; inp.focus(); return; }
+    tries++;
+    if (accept.includes(v)) { onDone(true, tries, v); return; }
+    const want = accept[0];
+    if (tries >= 2) {
+      fb.innerHTML = 'You wrote <b class="w">' + unitHTML(v, want) + '</b>. It is <b class="w">' + unitHTML(want, v) + '</b>.';
+      onDone(false, tries, v); return;
+    }
+    const close = Math.abs(v.length - want.length) <= 2 && [...v].filter((c, i) => want[i] === c).length >= want.length / 2;
+    fb.innerHTML = close
+      ? 'Close! You wrote <b class="w">' + unitHTML(v, want) + '</b>. The pink part is not right. Sound it out and try again.'
+      : 'Not that one. Read it again and have one more go.';
+    inp.select();
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  p.append(h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: check }, 'Check')), fb);
+  if (S.owned.length) {
+    p.append(h('div', { class: 'nbrow' }, h('span', { class: 'small' }, '📒 '),
+      ...S.owned.slice(-14).map(w => h('button', { class: 'chip', onclick: () => { inp.value = w; inp.focus(); } }, w))));
+  }
+  setTimeout(() => inp.focus(), 50);
+  return { fb, inp };
+}
+function countWord(w) {
+  if (S.owned.includes(w)) return false;
+  S.en[w] = (S.en[w] || 0) + 1;
+  if (S.en[w] >= CFG.ownAfter) { S.owned.push(w); save(); return true; }
+  save(); return false;
+}
+
+/* ─────────── Talking apples ─────────── */
+function appleTask() {
+  S.appleN++; save();
+  if (Rec && S.appleN % 3 === 0) return readAloudTask();
+  const pool = C.apples.filter(a => !a.after || S.jobsDone[a.after]);
+  const a = pool[(S.appleN * 7) % pool.length];
+  let paidRead = false;
+  openPanel('🍎 A talking apple', p => {
+    p.append(h('div', { class: 'note' }, a.q));
+    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (paidRead || spend(CFG.readCost, 'Apple read aloud')) { paidRead = true; en(a.q); } } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
+    const tb = typeBox(p, a.a, (ok, tries, v) => {
+      const w = a.a[0];
+      if (ok) {
+        const got = earn(tries === 1 ? 8 : 4, 'Apple: ' + w + (tries > 1 ? ' (2nd try)' : ''));
+        const own = (v === w) && countWord(w);
+        tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(w) + '</b> +' + got + ' 🪙' + (own ? '<br>📒 <b>' + esc(w) + '</b> is in your notebook now. Tap it next time.' : '');
+      } else {
+        log('Apple: ' + w + ' — wrote "' + v + '"', 0, false);
+        tb.fb.innerHTML += '<br>Type <b>' + esc(w) + '</b> to finish.';
+        tb.inp.value = ''; tb.inp.onkeydown = null;
+        const again = () => { if (tb.inp.value.trim().toLowerCase() === w) { earn(1, 'Apple: copied ' + w); tb.fb.innerHTML = 'Got it. That one will come back another day.'; } };
+        tb.inp.addEventListener('keyup', again);
+      }
+      paintTop();
+      p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: appleTask }, 'Next apple 🍎'), h('button', { onclick: closePanel }, 'Done')));
+    });
+  });
+}
+function readAloudTask() {
+  const s = C.readAloud[(S.appleN * 5) % C.readAloud.length];
+  openPanel('🍎 "Read it to me!"', p => {
+    const words = s.replace(/[.,!?]/g, '').toLowerCase().split(/\s+/);
+    const line = h('div', { class: 'note big' }, ...s.split(/\s+/).map(w => h('span', { class: 'rw' }, w + ' ')));
+    const fb = h('div', { class: 'fb' });
+    const btn = h('button', { class: 'go' }, '🎤 Tap, then read it out loud');
+    btn.onclick = () => {
+      btn.disabled = true; btn.textContent = '👂 Listening…'; fb.textContent = '';
+      listen('en-AU', alts => {
+        btn.disabled = false; btn.textContent = '🎤 Try again';
+        if (alts === null) { fb.innerHTML = 'The microphone is not working here. A grown-up can check the browser lets this page use it.'; return; }
+        if (!alts.length) { fb.textContent = 'I did not hear anything. Tap and read it out loud.'; return; }
+        const heard = alts.join(' ').toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
+        let hit = 0;
+        line.querySelectorAll('.rw').forEach((sp, i) => { const ok = heard.includes(words[i]); sp.classList.toggle('ok', ok); sp.classList.toggle('miss', !ok); if (ok) hit++; });
+        const ok = hit / words.length >= 0.8;
+        fb.innerHTML = 'I heard: <i>“' + esc(alts[0]) + '”</i><br>' + (ok ? 'Yes! +' + earn(6, 'Read aloud: ' + s) + ' 🪙' : 'The pink words I did not hear. Read it again, nice and clear.');
+        if (ok) btn.remove();
+      });
+    };
+    p.append(line, h('div', { class: 'btns' }, btn, h('button', { onclick: appleTask }, 'Next apple 🍎')), fb,
+      h('p', { class: 'small' }, 'The computer listens, but it can get it wrong. It shows you what it heard.'));
+  });
+}
+
+/* ─────────── Butterfly's diary (home bookshelf) ─────────── */
+function diaryShelf() {
+  const pages = C.diary.filter(d => S.jobsDone[d.after]);
+  openPanel('📚 Butterfly\'s diary', p => {
+    if (!pages.length) { p.append(h('p', {}, 'No pages yet. Do a job for a chocolate or a dog, and Butterfly will write about it.')); return; }
+    p.append(h('div', { class: 'pages' }, ...pages.map((d, i) => h('button', { class: 'pagebtn' + (S.diaryDone[d.after] ? ' read' : ''), onclick: () => diaryPage(d) },
+      'Page ' + (i + 1), S.diaryDone[d.after] ? ' ✓' : ''))));
+  });
+}
+function diaryPage(d) {
+  let paidRead = false;
+  openPanel('📖 Diary', p => {
+    p.append(h('div', { class: 'note diary' }, d.text));
+    p.append(h('div', { class: 'q' }, d.q));
+    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (paidRead || spend(CFG.readCost, 'Diary read aloud')) { paidRead = true; en(d.text); } } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
+    const tb = typeBox(p, d.a, (ok, tries) => {
+      const first = !S.diaryDone[d.after];
+      if (ok) {
+        S.diaryDone[d.after] = true; save();
+        tb.fb.innerHTML = 'Yes! ' + (first ? '+' + earn(tries === 1 ? 15 : 8, 'Diary page: ' + d.after) + ' 🪙' : '(You read this page before, so no coins this time.)');
+      } else { log('Diary: ' + d.after + ' — missed', 0, false); tb.fb.innerHTML += '<br>Look in the story for the answer.'; }
+      p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: diaryShelf }, 'Back to the shelf')));
+    });
+  });
+}
+
+/* ─────────── Bopomofo pad ─────────── */
+const ZY_ROWS = ['ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ', 'ㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', 'ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡ', 'ㄢㄣㄤㄥㄦ'];
+const DACHEN = { '1': 'ㄅ', q: 'ㄆ', a: 'ㄇ', z: 'ㄈ', '2': 'ㄉ', w: 'ㄊ', s: 'ㄋ', x: 'ㄌ', e: 'ㄍ', d: 'ㄎ', c: 'ㄏ', r: 'ㄐ', f: 'ㄑ', v: 'ㄒ',
+  '5': 'ㄓ', t: 'ㄔ', g: 'ㄕ', b: 'ㄖ', y: 'ㄗ', h: 'ㄘ', n: 'ㄙ', u: 'ㄧ', j: 'ㄨ', m: 'ㄩ', '8': 'ㄚ', i: 'ㄛ', k: 'ㄜ', ',': 'ㄝ',
+  '9': 'ㄞ', o: 'ㄟ', l: 'ㄠ', '.': 'ㄡ', '0': 'ㄢ', p: 'ㄣ', ';': 'ㄤ', '/': 'ㄥ', '-': 'ㄦ', '6': 'ˊ', '3': 'ˇ', '4': 'ˋ', '7': '˙', ' ': 'ˉ' };
+function zyPad(p, onCheck) {
+  loadZyAudio();
+  let val = [];
+  const show = h('div', { class: 'zyshow cjk' });
+  const paint = () => { show.textContent = val.join('') || ' '; };
+  const add = s => { if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); } };
+  const pad = h('div', { class: 'zypad cjk' });
+  ZY_ROWS.forEach(r => pad.append(h('div', { class: 'zyrow' }, ...[...r].map(s => h('button', { class: 'zk', onclick: () => add(s) }, s)))));
+  pad.lastChild.append(...['ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'].map(t => h('button', { class: 'zk tone', onclick: () => add(t) }, t)),
+    h('button', { class: 'zk del', onclick: () => { val.pop(); paint(); } }, '⌫'));
+  const checkBtn = h('button', { class: 'go', onclick: () => onCheck(val.join('')) }, 'Check');
+  p.append(h('div', { class: 'zyline' }, show, checkBtn), pad);
+  keyHandler = e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'Backspace') { val.pop(); paint(); e.preventDefault(); return; }
+    if (e.key === 'Enter') { onCheck(val.join('')); e.preventDefault(); return; }
+    const s = DACHEN[e.key.toLowerCase()] || ([...ZY_ROWS.join('')].includes(e.key) || TONES[e.key] ? e.key : null);
+    if (s) { add(s); e.preventDefault(); }
+  };
+  paint();
+  return { clear() { val = []; paint(); }, get value() { return val.join(''); }, checkBtn };
+}
+
+/* ─────────── Auntie Lin's tea shop: hear an order, write it in bopomofo ─────────── */
+function pickTeaChar() {
+  const seen = Object.keys(S.hz).filter(c => CHAR[c]);
+  const g1 = CHARACTERS.filter(c => c.g === 1);
+  const pool = seen.length && Math.random() < 0.6 ? seen.map(c => CHAR[c]) : g1;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function teaTask(onWin, label) {
+  const c = pickTeaChar();
+  const order = c.c + '，' + c.w + '的' + c.c;
+  let tries = 0, hinted = false;
+  openPanel(label || '🧋 Auntie Lin: "Write the order!"', p => {
+    p.append(h('div', { class: 'order' }, h('button', { class: 'big go', onclick: () => zh(order) }, '🔊 Hear the order'),
+      h('button', { onclick: () => { if (!hinted && spend(CFG.hintCost, 'Bopomofo hint')) { hinted = true; playSym([...c.zy.replace('˙', '')][0]); hintEl.textContent = 'It starts with ' + [...c.zy.replace('˙', '')][0]; } } }, '💡 Hint (' + CFG.hintCost + ' 🪙)')));
+    const hintEl = h('div', { class: 'small cjk' });
+    const fb = h('div', { class: 'fb' });
+    p.append(hintEl);
+    const pad = zyPad(p, got => {
+      if (!got) { fb.textContent = 'Tap the symbols first.'; return; }
+      tries++;
+      if (zyKey(got) === zyKey(c.zy)) {
+        const pay = earn(tries === 1 ? 6 : 3, 'Bopomofo: ' + c.c + ' ' + c.zy + (tries > 1 ? ' (try ' + tries + ')' : ''));
+        fb.innerHTML = '<span class="cjk bigc">' + c.c + '</span> <span class="cjk">' + c.zy + '</span> — ' + esc(c.m) + '. Right! +' + pay + ' 🪙';
+        pad.checkBtn.disabled = true;
+        if (onWin) onWin();
+        p.append(h('div', { class: 'btns' }, onWin ? h('button', { class: 'go', onclick: closePanel }, 'Done') : h('button', { class: 'go', onclick: () => teaTask() }, 'Next order 🧋'), onWin ? null : h('button', { onclick: closePanel }, 'Done')));
+        return;
+      }
+      const lines = zyFeedback(got, c.zy);
+      if (tries < 3) { fb.innerHTML = 'Not quite. ' + esc(lines[0] || '') + ' Listen again and fix it.'; zh(order); return; }
+      log('Bopomofo: ' + c.c + ' ' + c.zy + ' — wrote ' + got, 0, false);
+      fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> (' + c.c + ', ' + esc(c.m) + ').<br>' + lines.map(esc).join('<br>');
+      pad.checkBtn.disabled = true;
+      p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => teaTask(onWin, label) }, 'Another one')));
+    });
+    p.append(fb);
+    setTimeout(() => zh(order), 300);
+  });
+}
+
+/* ─────────── Fruit trees: Chinese characters ─────────── */
+const BOX_DAYS = [0, 1, 2, 4, 7, 14];
+function nextHanzi() {
+  const t = today();
+  const due = Object.entries(S.hz).filter(([, x]) => x.due <= t).map(([c]) => c);
+  if (due.length) return { c: shuffle(due)[0], mode: Math.random() < 0.5 ? 'read' : 'write' };
+  if ((S.newOn[t] || 0) < CFG.newHanziPerDay) {
+    const c = C.hanzi.find(c => !S.hz[c] && CHAR[c]);
+    if (c) return { c, mode: 'meet' };
+  }
+  const known = Object.keys(S.hz);
+  if (known.length) return { c: shuffle(known)[0], mode: Math.random() < 0.5 ? 'read' : 'write', extra: true };
+  return { c: C.hanzi[0], mode: 'meet' };
+}
+function hzResult(c, ok) {
+  const x = S.hz[c] || { box: 0 };
+  x.box = ok ? Math.min(BOX_DAYS.length - 1, x.box + 1) : 1;
+  x.due = addDays(today(), ok ? BOX_DAYS[x.box] : 0);
+  S.hz[c] = x; save();
+}
+function treeTask(plotIndex) {
+  const n = nextHanzi(), c = CHAR[n.c];
+  const tree = plotIndex == null ? '🌳 Grandpa Tree' : '🍊 Your tree';
+  const water = () => { if (plotIndex != null) { const pl = S.plots[plotIndex]; if (pl && !pl.water.includes(today())) { pl.water.push(today()); save(); } } };
+  const pay = v => n.extra ? Math.ceil(v / 2) : v;
+  if (n.mode === 'meet') {
+    openPanel(tree + ' teaches you a new word', p => {
+      const anim = h('div', { class: 'square small' });
+      p.append(h('div', { class: 'meet' }, h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c), h('div', { class: 'zy cjk' }, c.zy), h('div', {}, c.m), h('div', { class: 'small cjk' }, c.w + ' — ' + c.wm)), anim));
+      const art = Strokes(anim, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true });
+      setTimeout(() => art.play(), 300);
+      zh(c.c + '，' + c.w);
+      p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { art.play(); zh(c.c + '，' + c.w); } }, '🔁 Again'),
+        h('button', { class: 'go', onclick: () => {
+          S.hz[c.c] = { box: 1, due: addDays(today(), 1) }; S.newOn[today()] = (S.newOn[today()] || 0) + 1;
+          water(); const g = earn(4, 'New character: ' + c.c); closePanel(); say(BF, '', { html: 'New word: <span class="cjk bigc">' + c.c + '</span> ' + esc(c.m) + '. +' + g + ' 🪙' + (plotIndex != null ? ' Your tree is watered 💧' : '') }); refreshPlace();
+        } }, 'I know it now ✓')));
+    });
+    return;
+  }
+  if (n.mode === 'read') {
+    let tries = 0;
+    openPanel(tree + ': "How do you say this? Write it in ㄅㄆㄇ."', p => {
+      p.append(h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c)));
+      const fb = h('div', { class: 'fb' });
+      const pad = zyPad(p, got => {
+        if (!got) return;
+        tries++;
+        const ok = zyKey(got) === zyKey(c.zy);
+        if (!ok && tries < 2) { fb.innerHTML = 'Not quite. ' + esc(zyFeedback(got, c.zy)[0] || '') + ' Try again.'; return; }
+        hzResult(c.c, ok); pad.checkBtn.disabled = true; zh(c.c + '，' + c.w);
+        if (ok) { water(); fb.innerHTML = 'Yes! <span class="cjk">' + c.zy + '</span> — ' + esc(c.m) + '. +' + earn(pay(tries === 1 ? 6 : 3), 'Read ' + c.c + ' as ' + c.zy) + ' 🪙' + (plotIndex != null ? ' 💧' : ''); }
+        else { log('Read ' + c.c + ' — wrote ' + got + ', is ' + c.zy, 0, false); fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + ' (' + c.w + ').<br>' + zyFeedback(got, c.zy).map(esc).join('<br>') + '<br>It will come back soon.'; }
+        p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); if (plotIndex == null) treeTask(null); } }, plotIndex == null ? 'Next 🌳' : 'Done')));
+      });
+      p.append(fb);
+    }, refreshPlace);
+    return;
+  }
+  // write
+  openPanel(tree + ': "Write this character."', p => {
+    const square = h('div', { class: 'square' }), ink = h('div', { class: 'inklayer' });
+    square.append(ink); square.insertBefore(gridLines(square), ink);
+    const fb = h('div', { class: 'fb' });
+    p.append(h('div', { class: 'writewrap' },
+      h('div', { class: 'prompt' }, h('div', { class: 'zy cjk' }, c.zy), h('div', {}, c.m), h('div', { class: 'small cjk' }, c.w.replace(c.c, '＿')), h('button', { onclick: () => zh(c.c + '，' + c.w) }, '🔊')),
+      square, fb));
+    let pad; setTimeout(() => { pad = TracePad(square); }, 0);
+    const check = h('button', { class: 'go', onclick: () => {
+      if (!pad || !pad.used) { fb.textContent = 'Write it in the box first.'; return; }
+      check.remove(); clearBtn.remove();
+      const model = h('div', { class: 'square small' });
+      fb.innerHTML = ''; fb.append(h('div', {}, 'Here it is. Does yours match?'), model);
+      const art = Strokes(model, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true }); art.play();
+      fb.append(h('div', { class: 'btns' },
+        h('button', { class: 'go', onclick: () => { hzResult(c.c, true); water(); const g = earn(pay(5), 'Wrote ' + c.c + ' (self-checked)'); closePanel(); say(BF, '', { html: '<span class="cjk bigc">' + c.c + '</span> +' + g + ' 🪙' + (plotIndex != null ? ' 💧' : '') }); } }, '✓ Mine matches'),
+        h('button', { onclick: () => { hzResult(c.c, false); log('Wrote ' + c.c + ' — said it did not match', 0, false); closePanel(); say(BF, 'Good checking. ' + c.c + ' will come back soon.'); } }, '✗ Not yet')));
+    } }, 'Check');
+    const clearBtn = h('button', { onclick: () => pad && pad.clear() }, 'Clear');
+    p.append(h('div', { class: 'btns' }, check, clearBtn));
+  }, refreshPlace);
+}
+
+/* ─────────── The orchard ─────────── */
+function plotStage(pl) {
+  const seed = C.seeds.find(s => s.id === pl.seed);
+  const n = pl.water.length;
+  if (n >= seed.grow) return { e: seed.e, ripe: true, seed };
+  return { e: n === 0 ? '🌱' : '🌿', ripe: false, seed, left: seed.grow - n };
+}
+function paintOrchard(st) {
+  const g = h('div', { class: 'plots' });
+  S.plots.forEach((pl, i) => {
+    if (!pl) { g.append(h('button', { class: 'plot empty', onclick: () => plant(i) }, '🟫', h('span', { class: 'pn' }, 'plant'))); return; }
+    const s = plotStage(pl), wet = pl.water.includes(today());
+    g.append(h('button', { class: 'plot', onclick: () => tapPlot(i) }, h('span', { class: 'pe' }, s.e), h('span', { class: 'pn' }, wet ? '💧' : (s.ripe ? 'ripe!' : s.left + ' days'))));
+  });
+  st.append(g);
+}
+function refreshPlace() { if (S.place) showPlace(S.place); }
+function plant(i) {
+  const have = C.seeds.filter(s => (S.inv[s.id] || 0) > 0);
+  if (!have.length) { say({ e: '🧔🏻', n: 'Mr Mack' }, 'No seeds? I sell them at the shop.'); return; }
+  say(BF, 'What will you plant?', { buttons: have.map(s => h('button', { onclick: () => {
+    S.inv[s.id]--; S.plots[i] = { seed: s.id, planted: today(), water: [], picked: '' }; log('Planted ' + s.n, 0); save(); refreshPlace();
+    say(BF, 'Planted! Fruit trees need Chinese to grow. Tap it every day.'); } }, s.e + ' ' + s.n + ' (' + S.inv[s.id] + ')')) });
+}
+function tapPlot(i) {
+  const pl = S.plots[i], s = plotStage(pl), wet = pl.water.includes(today());
+  if (!wet) {
+    if (s.seed.id === 'orange') return treeTask(i);
+    return teaTask(() => { if (!pl.water.includes(today())) { pl.water.push(today()); save(); } }, '🌼 The flower whispers a word. Write it in ㄅㄆㄇ to water it.');
+  }
+  if (s.ripe && pl.picked !== today()) {
+    pl.picked = today(); save();
+    const g = earn(s.seed.pays, 'Picked ' + s.seed.n);
+    say(BF, '', { html: 'You picked ' + s.seed.e + s.seed.e + s.seed.e + ' and sold them. +' + g + ' 🪙' }); refreshPlace(); return;
+  }
+  say(BF, s.ripe ? 'All picked for today. Come back tomorrow.' : 'Watered today. ' + s.left + ' more days of water and it will be ready.');
+}
+function seedShop() {
+  openPanel('🧔🏻 Mr Mack sells seeds', p => {
+    C.seeds.forEach(s => p.append(h('div', { class: 'seedrow' }, h('span', { class: 'pe' }, s.e),
+      h('div', {}, h('b', {}, s.n), h('div', { class: 'small' }, 'Water it ' + s.grow + ' days with Chinese. Then it pays ' + s.pays + ' 🪙 every day you water it. You have ' + (S.inv[s.id] || 0) + '.')),
+      h('button', { class: 'go', onclick: () => { if (spend(s.cost, 'Bought ' + s.n + ' seed')) { S.inv[s.id] = (S.inv[s.id] || 0) + 1; save(); seedShop(); } } }, 'Buy ' + s.cost + ' 🪙'))));
+    p.append(h('p', { class: 'small' }, 'Plant seeds in the garden 🍊 on the map.'));
+  });
+}
+
+/* ─────────── Japanese (spoken only) ─────────── */
+function jaOpts(seen, j) { const o = shuffle(seen.filter(x => x !== j)).slice(0, 3); o.push(j); return shuffle(o); }
+function japaneseTask(x) {
+  const seen = C.japanese.filter(j => S.heard['ja:' + j.ja]);
+  const fresh = C.japanese.find(j => !S.heard['ja:' + j.ja]);
+  if (fresh && (seen.length < 2 || Math.random() < 0.3)) {
+    S.heard['ja:' + fresh.ja] = 1; save(); ja(fresh.ja);
+    say({ e: x.e, n: x.n }, '', { html: '<i>(Yuki says something in Japanese)</i> 🔊<br>Butterfly: “That means <b>' + esc(fresh.en) + '</b>”', buttons: [h('button', { onclick: () => ja(fresh.ja) }, '🔊 Again')] });
+    return;
+  }
+  const j = shuffle(seen)[0];
+  ja(j.ja);
+  say({ e: x.e, n: x.n }, '', { html: '<i>(Yuki says something in Japanese)</i> What did she say?',
+    buttons: [h('button', { onclick: () => ja(j.ja) }, '🔊'), ...jaOpts(seen, j).map(o =>
+      h('button', { class: 'pick', onclick: () => {
+        if (o === j) { say({ e: x.e, n: x.n }, '', { html: 'Yes! <b>' + esc(j.en) + '</b> +' + earn(3, 'Japanese: ' + j.en) + ' 🪙' }); }
+        else say({ e: x.e, n: x.n }, '', { html: 'No, she said <b>' + esc(j.en) + '</b>. Listen again next time.', buttons: [h('button', { onclick: () => ja(j.ja) }, '🔊')] });
+      } }, o.pick))] });
+}
+
+/* ─────────── Hokkien (spoken only, recorded by a grown-up) ─────────── */
+const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.open('butterfly-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = rej; }); },
+  async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
+  async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
+async function playClip(id) { try { const b = await DB.get('hok:' + id); if (b) { new Audio(URL.createObjectURL(b)).play(); return true; } } catch (e) {} return false; }
+async function hokkienTask(x) {
+  const face = { e: x.e, n: x.n };
+  const ph = C.hokkien[Math.floor(Math.random() * C.hokkien.length)];
+  const has = await playClip(ph.id);
+  if (!has) { say(face, '', { html: '<i>(Ah-ma says something in Taiwanese.)</i><br>Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No recording yet — a grown-up can record Ah-ma\'s words.</span>' }); return; }
+  if (!S.heard['hok:' + ph.id]) {
+    S.heard['hok:' + ph.id] = 1; save();
+    say(face, '', { html: '<i>(Ah-ma says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
+    return;
+  }
+  const opts = shuffle(C.hokkien).slice(0, 4); if (!opts.includes(ph)) opts[0] = ph;
+  say(face, '', { html: '<i>(Ah-ma says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
+    ...shuffle(opts).map(o => h('button', { class: 'pick', onclick: () => {
+      if (o === ph) say(face, '', { html: 'Yes! <b>' + esc(ph.en) + '</b> +' + earn(3, 'Hokkien: ' + ph.en) + ' 🪙' });
+      else say(face, '', { html: 'Ah-ma said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
+    } }, o.pick))] });
+}
+
+/* ─────────── Home: the bookshelf and the piggy bank ─────────── */
+const _tapItem = tapItem;
+tapItem = function (placeId, it) {
+  if (!S.job && placeId === 'home' && it.n === 'books') return diaryShelf();
+  if (!S.job && placeId === 'home' && it.n === 'pig') return say(BF, '', { html: '🐷 You have <b>' + S.coins + ' 🪙</b>. That is <b>' + cents(S.coins) + '</b> in real money.' });
+  return _tapItem(placeId, it);
+};
+
+/* ─────────── Notebook ─────────── */
+function notebook() {
+  openPanel('📒 My notebook', p => {
+    const known = Object.entries(S.hz).filter(([, x]) => x.box >= 3).map(([c]) => c);
+    const learning = Object.entries(S.en).filter(([w]) => !S.owned.includes(w));
+    p.append(h('h3', {}, 'English words'),
+      S.owned.length ? h('div', { class: 'nb' }, ...S.owned.map(w => h('button', { class: 'chip', onclick: () => en(w) }, w))) : h('p', { class: 'small' }, 'Spell a word right ' + CFG.ownAfter + ' times and it goes in here.'),
+      learning.length ? h('p', { class: 'small' }, 'Nearly: ' + learning.map(([w, n]) => w + ' ' + '●'.repeat(n) + '○'.repeat(CFG.ownAfter - n)).join('   ')) : null,
+      h('h3', {}, '中文'),
+      known.length ? h('div', { class: 'nb cjk' }, ...known.map(c => h('button', { class: 'chip big', onclick: () => zh(c + '，' + CHAR[c].w) }, c))) : h('p', { class: 'small' }, 'Characters you know well go in here.'),
+      Object.keys(S.hz).length > known.length ? h('p', { class: 'small cjk' }, 'Learning: ' + Object.keys(S.hz).filter(c => !known.includes(c)).join(' ')) : null);
+  });
+}
+
+/* ─────────── Grown-ups ─────────── */
+function hash(s) { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); }
+function grownUps() {
+  openPanel('Grown-ups', p => {
+    const inp = h('input', { type: 'password', class: 'type', placeholder: 'password' });
+    const go = () => { if (hash('butterfly-salt:' + inp.value.trim().toLowerCase()) === CFG.pwHash) grownPanel(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    p.append(h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: go }, 'Open')));
+    setTimeout(() => inp.focus(), 50);
+  });
+}
+function grownPanel() {
+  openPanel('Grown-ups', p => {
+    const days = Object.entries(S.days).slice(-7).reverse();
+    p.append(h('div', { class: 'gu' },
+      h('div', {}, h('h3', {}, 'Wallet'),
+        h('p', {}, h('b', {}, S.coins + ' coins = ' + cents(S.coins)), ' (' + CFG.coinsPerCent + ' coins = 1c)'),
+        h('p', { class: 'small' }, 'Earned all time: ' + S.earned + ' coins. Paid out: ' + cents(S.paidOut * 1) ),
+        h('button', { class: 'go', onclick: () => {
+          if (!S.coins) return; if (!confirm('Pay out ' + cents(S.coins) + ' and set the wallet to 0?')) return;
+          log('Paid out ' + cents(S.coins) + ' in real money', -S.coins); S.paidOut += S.coins; S.coins = 0; save(); paintTop(); grownPanel(); } }, 'Pay out and reset to 0'),
+        h('h3', {}, 'Last 7 days'),
+        h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
+      h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
+        h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
+    const rec = h('div', { class: 'rec' }, h('h3', {}, 'Ah-ma\'s Taiwanese (record each phrase)'));
+    C.hokkien.forEach(ph => {
+      const st = h('span', { class: 'small' }, '');
+      DB.get('hok:' + ph.id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; });
+      let mr = null, chunks = [];
+      const btn = h('button', { onclick: async () => {
+        if (mr) { mr.stop(); return; }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mr = new MediaRecorder(stream); chunks = [];
+          mr.ondataavailable = e => chunks.push(e.data);
+          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); await DB.put('hok:' + ph.id, new Blob(chunks, { type: mr.mimeType })); mr = null; btn.textContent = '🎙 Record'; st.textContent = '✓ recorded'; };
+          mr.start(); btn.textContent = '■ Stop';
+        } catch (e) { st.textContent = 'microphone blocked'; }
+      } }, '🎙 Record');
+      rec.append(h('div', { class: 'recrow' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
+    });
+    p.append(rec);
+    const box = h('textarea', { class: 'savebox', placeholder: 'Paste a save here to load it' });
+    p.append(h('div', { class: 'btns' },
+      h('button', { onclick: () => { box.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); box.select(); } }, 'Copy save (to move to another device)'),
+      h('button', { onclick: () => { try { S = Object.assign(freshState(), JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))))); save(); location.reload(); } catch (e) { box.value = 'That did not load.'; } } }, 'Load save'),
+      h('button', { onclick: () => { if (confirm('Start the whole game again? Coins go to 0.')) { localStorage.removeItem(KEY); location.reload(); } } }, 'Start again')), box);
+  });
+}
+
+/* ─────────── Start ─────────── */
+$('mapBtn').onclick = showMap;
+$('jobBtn').onclick = showNote;
+$('nbBtn').onclick = notebook;
+$('wallet').onclick = () => say(BF, '', { html: 'You have <b>' + S.coins + ' 🪙</b> = <b>' + cents(S.coins) + '</b> in real money.' });
+$('grownBtn').onclick = grownUps;
+$('panelX').onclick = closePanel;
+paintTop();
+if (S.place && C.places[S.place]) showPlace(S.place); else showMap();

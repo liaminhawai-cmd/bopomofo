@@ -1,23 +1,23 @@
-/* Episode 2 — Waipo's Kitchen (Taiwan)
+/* Episode 2 — 外婆's Kitchen (Taiwan)
    Mostly Chinese: bopomofo, characters, a little story in characters, and
    a conversation. One English bit (a postcard home). */
 Object.assign(CAST, {
-  wang: { n: 'Uncle Wang', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'Sells fish at the morning market. Shouts the price of everything, even when nobody asks.' },
-  hua:  { n: 'Auntie Hua', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'Sells flowers. Talks to every flower by name. The flowers do not answer. Yet.' },
+  wang: { n: '王伯伯', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'Sells fish at the morning market. Shouts the price of everything, even when nobody asks.' },
+  hua:  { n: '花阿姨', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'Sells flowers. Talks to every flower by name. The flowers do not answer. Yet.' },
   pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6', bio: 'Says everything twice: once in Chinese, once in English. Never says it a third time.' },
-  celery: { n: 'Granny with a bag', zh: '老奶奶', e: '👵🏻', c: '#f1e6d6', bio: 'Brought her own celery from home. Do not touch the celery.' },
-  cai:  { n: 'Mrs Tsai', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'Sells vegetables. Knows everything that happens in the market. Tells everyone.' }
+  celery: { n: '老奶奶', zh: '老奶奶', e: '👵🏻', c: '#f1e6d6', bio: 'Brought her own celery from home. Do not touch the celery.' },
+  cai:  { n: '蔡太太', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'Sells vegetables. Knows everything that happens in the market. Tells everyone.' }
 });
 Object.assign(BG, {
   plane:    { sky: '#bfe0ff', ground: '#e9eef3', props: ['☁️', '🪟', '✈️', '☁️'], where: 'Next to a plane, over the sea' },
-  twstreet: { sky: '#ffeccc', ground: '#c9c1b6', props: ['🛵', '🏮', '🛵', '🏪', '🛵'], where: 'Waipo\'s street, Taiwan' },
+  twstreet: { sky: '#ffeccc', ground: '#c9c1b6', props: ['🛵', '🏮', '🛵', '🏪', '🛵'], where: '外婆\'s street, Taiwan' },
   twair:    { sky: '#e3eefa', ground: '#cfd6de', props: ['🛄', '🧳', '✈️', '🧳', '🪧'], where: 'Taoyuan Airport, Taiwan' },
   twpark:   { sky: '#e1f5d9', ground: '#b8d99a', props: ['🌳', '🥭', '🌳', '♟️'], where: 'The little park, Taiwan' }
 });
 ZY_EXTRA['做'] = 'ㄗㄨㄛˋ'; ZY_EXTRA['夜'] = 'ㄧㄝˋ'; ZY_EXTRA['市'] = 'ㄕˋ'; ZY_EXTRA['買'] = 'ㄇㄞˇ'; ZY_EXTRA['杯'] = 'ㄅㄟ'; ZY_EXTRA['兩'] = 'ㄌㄧㄤˇ'; ZY_EXTRA['條'] = 'ㄊㄧㄠˊ';
 
 EPISODES.push({
-  id: 'ep2', title: 'Waipo\'s Kitchen', zh: '外婆的廚房', flag: '🇹🇼', cover: '🥟', color: '#fde3cf',
+  id: 'ep2', title: '外婆\'s Kitchen', zh: '外婆的廚房', flag: '🇹🇼', cover: '🥟', color: '#fde3cf',
   start: 'fly',
   scenes: {
     fly: { bg: 'sky', cast: ['bf'], lines: [
@@ -62,24 +62,24 @@ EPISODES.push({
       ['bf', { zh: '對不起，奶奶！', en: 'Sorry, Granny!' }],
       ['_', 'Then a scooter zooms past the window. Beep, beep! A green man is on it, with his bag of chocs.'],
       ['baron', 'Bye bye, little bug! Mwa ha ha!'],
-      ['bf', 'Oh no. He got away. I will find him. But first... Waipo!']
+      ['bf', 'Oh no. He got away. I will find him. But first... 外婆!']
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
       ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
-      ['_', { zh: '蝴蝶飛到外婆家。', en: 'Butterfly flies to Waipo\'s house.' }],
+      ['_', { zh: 'Butterfly飛到外婆家。', en: 'Butterfly flies to 外婆\'s house.' }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
-      ['bf', { zh: '外婆！我還沒吃！', en: 'Waipo! I have not eaten yet!' }],
+      ['bf', { zh: '外婆！我還沒吃！', en: '外婆! I have not eaten yet!' }],
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
-      ['_', 'Waipo thinks that everyone is too thin. She thinks the fridge is too thin.'],
-      ['bf', { zh: '外婆，我看到一個綠色的人！', en: 'Waipo, I saw a green man!' }],
+      ['_', '外婆 thinks that everyone is too thin. She thinks the fridge is too thin.'],
+      ['bf', { zh: '外婆，我看到一個綠色的人！', en: '外婆, I saw a green man!' }],
       ['ama', { zh: '先吃飯！', en: 'Eat first!' }]
     ], go: 'table' },
 
     table: { bg: 'amahouse', cast: ['bf', 'ama'], lines: [
-      ['_', { zh: '外婆做了很多菜。', en: 'Waipo made lots of food.' }],
+      ['_', { zh: '外婆做了很多菜。', en: '外婆 made lots of food.' }],
       ['bf', 'Wow. That is a LOT of food.']
-    ], task: { kind: 'zhstory', title: '📖 Waipo\'s table',
+    ], task: { kind: 'zhstory', title: '📖 外婆\'s table',
       text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。',
       ask: { zh: '什麼是大的？' },
       options: [{ e: '🐟', ok: true, why: '大魚 — a big fish.' }, { e: '🥟', why: '小包子 — the buns are 小, little.' }, { e: '💧', why: '一杯水 is a cup of water. Not big.' }] },
@@ -89,75 +89,75 @@ EPISODES.push({
       ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!'],
       ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }],
       ['bf', { zh: '啊！包子會說話！', en: 'Ah! The bun can talk!' }],
-      ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am Bao Bao!' }],
-      ['_', 'Bao Bao is a soup dumpling. He jumped out of the steamer and never went back.'],
+      ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am 包包!' }],
+      ['_', '包包 is a soup dumpling. He jumped out of the steamer and never went back.'],
       ['bao', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
       ['bf', 'The Baron! He got off the scooter? Where is he?'],
       ['bao', { zh: '在市場！', en: 'At the market!' }],
-      ['ama', { zh: '好啊，去市場。幫外婆買東西。', en: 'Good, go to the market. Buy things for Waipo.' }],
-      ['_', 'Waipo gives Butterfly a list. It is in Chinese.']
+      ['ama', { zh: '好啊，去市場。幫外婆買東西。', en: 'Good, go to the market. Buy things for 外婆.' }],
+      ['_', '外婆 gives Butterfly a list. It is in Chinese.']
     ], go: 'help' },
 
     help: { bg: 'amahouse', cast: ['bf', 'bao'], props: ['🍳', '🫖', '🍚', '🥢'], lines: [
-      ['_', 'But before they go, Waipo calls from the kitchen. She is cooking. You cannot see her, but you can hear her!'],
+      ['_', 'But before they go, 外婆 calls from the kitchen. She is cooking. You cannot see her, but you can hear her!'],
       ['ama', { hok: 'kinlai' }],
-      ['ama', { zh: '蝴蝶，來幫我！', en: 'Butterfly, come and help me!' }]
-    ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '👂 Waipo is calling from the kitchen', intro: 'Listen to Waipo. Do what she says.',
+      ['ama', { zh: 'Butterfly，來幫我！', en: 'Butterfly, come and help me!' }]
+    ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '👂 外婆 is calling from the kitchen', intro: 'Listen to 外婆. Do what she says.',
       things: [{ id: 'bowl', e: '🥣' }, { id: 'cup', e: '🥤' }, { id: 'tea', e: '🫖' }, { id: 'rice', e: '🍚' }],
       spots: [{ id: 'table', e: '🍽️' }, { id: 'bao', e: '🥟' }, { id: 'door', e: '🚪' }],
       steps: [{ say: '把碗放在桌子上。', drag: 'bowl', to: 'table' }, { say: '給包包一杯水。', drag: 'cup', to: 'bao' }, { say: '把茶放在門口，外公要回家了。', drag: 'tea', to: 'door' }] }, then: 'market' },
 
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
-      ['_', 'Butterfly and Bao Bao go to the morning market. It is loud and busy. It smells of fish and flowers.'],
+      ['_', 'Butterfly and 包包 go to the morning market. It is loud and busy. It smells of fish and flowers.'],
       ['bao', { zh: '好多人！', en: 'So many people!' }],
-      ['_', { zh: '外婆要一條魚和一些花。', en: 'Waipo wants a fish and some flowers.' }],
-      ['bf', 'A fish, some flowers... and Waigong is in the park. Let\'s go!']
-    ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask Mrs Tsai about the green man ▸',
-      list: [{ id: 'fish', t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find Waigong in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
+      ['_', { zh: '外婆要一條魚和一些花。', en: '外婆 wants a fish and some flowers.' }],
+      ['bf', 'A fish, some flowers... and 外公 is in the park. Let\'s go!']
+    ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask 蔡太太 about the green man ▸',
+      list: [{ id: 'fish', t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find 外公 in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
 
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '魚！魚！便宜的魚！', en: 'Fish! Fish! Cheap fish!' }],
-      ['_', 'Uncle Wang shouts very loud. A fish on the table winks at Butterfly.'],
+      ['_', '王伯伯 shouts very loud. A fish on the table winks at Butterfly.'],
       ['bf', 'Did that fish just wink?'],
       ['wang', { zh: '你要什麼？', en: 'What do you want?' }]
-    ], task: { kind: 'zy', c: '魚', ask: 'Write Waipo\'s order in ㄅㄆㄇ so Uncle Wang can read it.' }, then: 'fish2' },
+    ], task: { kind: 'zy', c: '魚', ask: 'Write 外婆\'s order in ㄅㄆㄇ so 王伯伯 can read it.' }, then: 'fish2' },
     fish2: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '好！一條大魚！', en: 'Good! One big fish!' }],
-      ['_', 'He wraps it up. The fish winks again. Bao Bao winks back.'],
+      ['_', 'He wraps it up. The fish winks again. 包包 winks back.'],
       ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }],
       ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.'],
-      { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ t: 'Winky', also: { fishzh: '眨眨' } }, { t: 'Mr Fishy', also: { fishzh: '魚先生' } }, { t: 'Bubbles', also: { fishzh: '泡泡' } }] },
-      ['bao', { zh: '{fishzh}，你好！', en: 'Hello, {fish}!' }],
-      ['_', '{fish} winks. Bao Bao winks back.']
+      { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }, { zh: '胖胖' }] },
+      ['bao', { zh: '{fish}，你好！', en: 'Hello, {fish}!' }],
+      ['_', '{fish} winks. 包包 winks back.']
     ], back: true },
 
     flower: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '早安！你好！', en: 'Good morning! Hello!' }],
-      ['_', 'Auntie Hua talks to all her flowers. "Good morning, Rose. Good morning, Lily."'],
-      ['bf', 'Waipo needs flowers for the temple.']
-    ], task: { kind: 'zhpick', c: '花', from: ['花', '草', '樹'], ask: 'Auntie Hua has three signs. Which one says flower?' }, then: 'flower2' },
+      ['_', '花阿姨 talks to all her flowers. "Good morning, Rose. Good morning, Lily."'],
+      ['bf', '外婆 needs flowers for the temple.']
+    ], task: { kind: 'zhpick', c: '花', from: ['花', '草', '樹'], ask: '花阿姨 has three signs. Which one says flower?' }, then: 'flower2' },
     flower2: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '你很好！', en: 'You are very good!' }],
-      ['_', 'She gives Butterfly a big bunch of flowers. Bao Bao sneezes. Achoo!'],
+      ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!'],
       ['bao', { zh: '我不喜歡花！', en: 'I don\'t like flowers!' }]
     ], back: true },
 
     agong: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
-      ['_', 'Waigong sits under a big mango tree. He is playing chess, but there is no one with him.'],
+      ['_', '外公 sits under a big mango tree. He is playing chess, but there is no one with him.'],
       ['agong', { hok: 'lihoo' }],
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
-      ['_', 'Waigong falls asleep as he is talking. Zzzz.'],
+      ['_', '外公 falls asleep as he is talking. Zzzz.'],
       ['bao', 'Zzzz?'],
       ['bf', 'A fruit tree! That means it is time for Chinese.'],
-      ['_', 'Waigong wakes up.'],
+      ['_', '外公 wakes up.'],
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
-    ], task: { kind: 'hanzi', c: '木', show: true, ask: 'Waigong wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
+    ], task: { kind: 'hanzi', c: '木', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
       ['agong', { hok: 'khiau' }],
       ['agong', { zh: '很好！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
-      ['bf', 'Waigong, did you see a green man?'],
+      ['bf', '外公, did you see a green man?'],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
-      ['_', 'Waigong is asleep again. A mango falls on his head. He does not wake up.'],
+      ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.'],
       ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.'],
       { give: 'seed' },
       ['bao', { zh: '種下去，它會長大！', en: 'Plant it and it will grow!' }]
@@ -165,51 +165,51 @@ EPISODES.push({
 
     card: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
       ['bf', 'I will send a postcard to Captain Cocoa. He will be worried.'],
-      ['bao', { zh: '可可是誰？', en: 'Who is Cocoa?' }],
+      ['bao', { zh: 'Captain Cocoa是誰？', en: 'Who is Cocoa?' }],
       ['bf', 'A choc bar with a cape. You would like him. He melts a lot.']
-    ], task: { kind: 'build', title: '✉️ A postcard home', ask: 'Make the postcard say: I am in Taiwan with Waipo.', answer: 'I am in Taiwan with Waipo', decoys: ['the', 'fish'] }, then: 'card2' },
+    ], task: { kind: 'build', title: '✉️ A postcard home', ask: 'Make the postcard say: I am in Taiwan with 外婆.', answer: 'I am in Taiwan with 外婆', decoys: ['the', 'fish'] }, then: 'card2' },
     card2: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
       ['_', 'Butterfly sends the card. Back in Melbourne, Captain Cocoa is still under the shelf.']
     ], back: true },
 
     cai: { bg: 'market', cast: ['bf', 'bao', 'cai'], props: ['🥬', '🥕', '🌽', '🥦', '🍆'], lines: [
-      ['_', 'Mrs Tsai sells vegetables. She knows everything that happens in the market.'],
+      ['_', '蔡太太 sells vegetables. She knows everything that happens in the market.'],
       ['cai', { zh: '你們找綠色的人嗎？', en: 'Are you looking for the green man?' }],
-      ['_', 'She shows them her notebook. Mrs Tsai writes everything down.']
-    ], task: { kind: 'zhstory', title: '📖 Mrs Tsai\'s notebook',
+      ['_', 'She shows them her notebook. 蔡太太 writes everything down.']
+    ], task: { kind: 'zhstory', title: '📖 蔡太太\'s notebook',
       text: '今天早上，一個綠色的大人來了。他買了很多菜。他說：「我要去夜市！」',
       ask: 'Where is the green man going? (Read the ㄅㄆㄇ: ㄧㄝˋ ㄕˋ)',
       options: [{ e: '🏮', ok: true, why: '夜市 — the night market!' }, { e: '🏫', why: 'School is 學校. It does not say that.' }, { e: '🌊', why: 'The sea is 海. It does not say that.' }] },
       then: 'truck' },
 
     truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'elise', lines: [
-      ['_', 'They walk back to Waipo\'s house. Then they hear a song. Da-da-da-da-da!'],
+      ['_', 'They walk back to 外婆\'s house. Then they hear a song. Da-da-da-da-da!'],
       ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],
       ['_', 'In Taiwan, the rubbish truck plays a song. When it comes, everyone runs out with a bag of rubbish.'],
       ['ama', { hok: 'kinlai' }]
     ], ask: 'What will you do?', choose: [
-      { t: '🗑️ Grab Waipo\'s rubbish bag and run!', go: 'runbag' },
+      { t: '🗑️ Grab 外婆\'s rubbish bag and run!', go: 'runbag' },
       { t: '🙈 Hide under the table', go: 'hide' }] },
     runbag: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], lines: [
-      ['_', 'Butterfly grabs the bag and runs. Bao Bao runs too. Waipo runs too, in her slippers.'],
+      ['_', 'Butterfly grabs the bag and runs. 包包 runs too. 外婆 runs too, in her slippers.'],
       ['_', 'They throw the bag in the truck just in time.'],
       ['ama', { hok: 'kuaisun' }],
       ['ama', { zh: '再吃一碗！', en: 'Eat another bowl!' }]
     ], go: 'night' },
     hide: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
-      ['_', 'Butterfly hides under the table. Waipo finds her in one second.'],
+      ['_', 'Butterfly hides under the table. 外婆 finds her in one second.'],
       ['ama', { zh: '出來！', en: 'Come out!' }],
-      ['_', 'Waipo runs to the truck with the bag and with Butterfly. She throws in the bag, but not Butterfly. Phew!']
+      ['_', '外婆 runs to the truck with the bag and with Butterfly. She throws in the bag, but not Butterfly. Phew!']
     ], go: 'night' },
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
-      ['bf', 'Waipo, the Baron is going to the night market. We must go too!'],
+      ['bf', '外婆, the Baron is going to the night market. We must go too!'],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
       ['ama', { zh: '魚呢？', en: 'Where is the fish?' }],
-      ['bf', '{fish} is in the bucket, Waipo. He is our friend now. Please do not cook him.'],
-      ['ama', { zh: '好啦，不吃{fishzh}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
-      ['ama', { zh: '這個手機給你。要打電話給外婆喔！', en: 'This phone is for you. Ring Waipo!' }],
+      ['bf', '{fish} is in the bucket, 外婆. He is our friend now. Please do not cook him.'],
+      ['ama', { zh: '好啦，不吃{fish}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
+      ['ama', { zh: '這個手機給你。要打電話給外婆喔！', en: 'This phone is for you. Ring 外婆!' }],
       { give: 'phone' },
     ], end: { coins: 20, text: 'Tonight: the night market.' } }
   }

@@ -1,11 +1,11 @@
 /* Episode 5 — Typhoon Day (Taiwan). Season finale.
    Mostly Chinese; one English read-aloud and one English sentence. */
 Object.assign(CAST, {
-  keeper: { n: 'Temple Auntie', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'Looks after the temple. Has seen a hundred typhoons. Not scared of any of them.' }
+  keeper: { n: '廟婆婆', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'Looks after the temple. Has seen a hundred typhoons. Not scared of any of them.' }
 });
 Object.assign(BG, {
   storm: { sky: '#7c8ea3', ground: '#5d6f61', props: ['🌧️', '🌀', '🌧️', '💨', '🌧️'], where: 'A hill in the typhoon', dark: true },
-  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', props: ['🌧️', '☂️', '🛵', '🌧️'], where: 'Waipo\'s street, Taiwan' }
+  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', props: ['🌧️', '☂️', '🛵', '🌧️'], where: '外婆\'s street, Taiwan' }
 });
 Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ', '朋': 'ㄆㄥˊ' });
 
@@ -14,7 +14,7 @@ EPISODES.push({
   start: 'plane',
   scenes: {
     plane: { bg: 'sky', cast: ['bf', 'bao', 'cocoa'], lines: [
-      ['_', 'This time they go on a real plane. Captain Cocoa has a seat. Bao Bao has a seat. Butterfly sits on the wing for fun.'],
+      ['_', 'This time they go on a real plane. Captain Cocoa has a seat. 包包 has a seat. Butterfly sits on the wing for fun.'],
       ['_', 'The plane bumps and shakes. The sky gets dark.'],
       ['cocoa', 'Is this plane meant to go up and down like this?'],
       ['bao', { zh: '颱風快來了！', en: 'The typhoon is coming soon!' }],
@@ -22,20 +22,20 @@ EPISODES.push({
     ], go: 'news' },
     news: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
-      ['_', 'Waipo pulls them all inside. Then she turns on the TV news.']
+      ['_', '外婆 pulls them all inside. Then she turns on the TV news.']
     ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！',
       ask: 'Do kids go to school tomorrow?', options: [{ e: '👎', ok: true, why: '不用上學 — no need to go to school! A typhoon day!' }, { e: '👍', why: '不用上學 means NO need to go to school.' }] },
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
-      ['bf', { zh: '外婆，阿嬤給我吃了{amafoodzh}！', en: 'Waipo, Ama gave me {amafoodshort}!' }],
+      ['bf', { zh: '外婆，Ama給我吃了{amafoodzh}！', en: '外婆, Ama gave me {amafoodshort}!' }],
       ['ama', { hok: 'ketsiah', en: 'Eat a bit more!' }],
       ['ama', { zh: '不夠！你太瘦了！再吃一碗飯！', en: 'Not enough! You are too thin! Eat one more bowl of rice!' }],
       ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy lots and lots of noodles.'],
       ['ama', { zh: '去買東西！水、麵、蠟燭！', en: 'Go and buy things! Water, noodles, candles!' }],
       ['cocoa', 'And we must find the Baron. He wants to fly in the storm. But why?']
     ], leads: { ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'kite', thenT: 'Look out the window... ▸',
-      list: [{ id: 'seven', t: '🏪 The 7-Eleven', go: 'seven' }, { id: 'temple', t: '🏮 The temple', go: 'temple' }, { id: 'agong', t: '👴🏻 Help Waigong', go: 'agong' }, { id: 'cocoa', t: '🍫 Captain Cocoa wants a Chinese lesson', go: 'lesson' }, { id: 'note', t: '📜 A wet note blows in the window', go: 'note' }] } },
+      list: [{ id: 'seven', t: '🏪 The 7-Eleven', go: 'seven' }, { id: 'temple', t: '🏮 The temple', go: 'temple' }, { id: 'agong', t: '👴🏻 Help 外公', go: 'agong' }, { id: 'cocoa', t: '🍫 Captain Cocoa wants a Chinese lesson', go: 'lesson' }, { id: 'note', t: '📜 A wet note blows in the window', go: 'note' }] } },
 
     note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], lines: [
       ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.'],
@@ -52,41 +52,41 @@ EPISODES.push({
     seven: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['_', 'The 7-Eleven is FULL. Everyone in town is buying noodles.'],
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~ (he sings it. Badly.)' }],
-      ['_', 'Mr Chen sings all the time. "Here is your change! Have a nice day! The typhoon is coming!"'],
-      ['bf', 'Waipo says get water. There are three signs on the shelf.']
+      ['_', '陳先生 sings all the time. "Here is your change! Have a nice day! The typhoon is coming!"'],
+      ['bf', '外婆 says get water. There are three signs on the shelf.']
     ], task: { kind: 'zhpick', c: '水', from: ['水', '火', '木'], hear: false, ask: 'Which sign says WATER? (Not fire! Not wood!)' }, then: 'seven2' },
     seven2: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['chen', { zh: '謝謝～～下次再來～～♪', en: 'Thank you~~ come again~~' }],
-      ['_', 'Bao Bao buys a tea egg. Captain Cocoa hides in the fridge. It is the best part of his day.']
+      ['_', '包包 buys a tea egg. Captain Cocoa hides in the fridge. It is the best part of his day.']
     ], back: true },
 
     temple: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
       ['_', 'The temple is red and gold. Smoke goes up from the incense. A cat sits on the step.'],
-      ['_', 'This is Mochi. Mochi sees everything. Mochi says nothing.'],
+      ['_', 'This is 麻糬. 麻糬 sees everything. 麻糬 says nothing.'],
       ['keeper', { zh: '颱風來了，要小心！', en: 'The typhoon is coming. Be careful!' }]
-    ], task: { kind: 'reply', who: 'keeper', line: { zh: '颱風來了，要小心！' }, title: '💬 Answer the Temple Auntie',
-      options: [{ zh: '好，謝謝！', ok: true, why: '好，謝謝 — OK, thank you! Very polite.' }, { zh: '我要去海邊！', why: '我要去海邊 means "I want to go to the beach!" In a typhoon?!' }, { zh: '我不要。', why: '我不要 means "I don\'t want to." That is rude to the Temple Auntie.' }] },
+    ], task: { kind: 'reply', who: 'keeper', line: { zh: '颱風來了，要小心！' }, title: '💬 Answer the 廟婆婆',
+      options: [{ zh: '好，謝謝！', ok: true, why: '好，謝謝 — OK, thank you! Very polite.' }, { zh: '我要去海邊！', why: '我要去海邊 means "I want to go to the beach!" In a typhoon?!' }, { zh: '我不要。', why: '我不要 means "I don\'t want to." That is rude to the 廟婆婆.' }] },
       then: 'temple2' },
     temple2: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
-      ['_', 'Mochi gets up. Mochi walks to the roof. Mochi looks at the hill. Then Mochi looks at Butterfly.'],
-      ['bf', 'Mochi wants us to look at the hill!'],
+      ['_', '麻糬 gets up. 麻糬 walks to the roof. 麻糬 looks at the hill. Then 麻糬 looks at Butterfly.'],
+      ['bf', '麻糬 wants us to look at the hill!'],
       ['_', 'Up on the hill, there is something big and green. It looks like a kite.'],
       ['keeper', { zh: '那隻貓很聰明。', en: 'That cat is very clever.' }]
     ], back: true },
 
     agong: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
-      ['_', 'Waigong is putting tape on the windows. He is also asleep. He is very good at both.'],
+      ['_', '外公 is putting tape on the windows. He is also asleep. He is very good at both.'],
       ['agong', { hok: 'lohhoo' }],
       ['agong', { zh: '幫我寫一個字：「門」。我們要關門。', en: 'Help me write a character: 門 (door). We need to shut the door.' }]
-    ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for Waigong.' }, then: 'agong2' },
+    ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for 外公.' }, then: 'agong2' },
     agong2: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
       ['agong', { hok: 'khiau' }],
       ['agong', { zh: '門關好了。現在……', en: 'Very good! The door is shut. Now...' }],
-      ['_', 'Waigong is asleep again. The typhoon cannot wake him up. Nothing can.']
+      ['_', '外公 is asleep again. The typhoon cannot wake him up. Nothing can.']
     ], back: true },
 
     lesson: { bg: 'amahouse', cast: ['bao', 'cocoa'], lines: [
-      ['cocoa', 'Bao Bao! Teach me the Chinese for this weather!'],
+      ['cocoa', '包包! Teach me the Chinese for this weather!'],
       ['bao', { zh: '雨！', en: 'Rain!' }],
       ['cocoa', 'Yǔ! I got it! Wait. How do I write it in those little symbols?']
     ], task: { kind: 'zyread', c: '雨', ask: 'Help Captain Cocoa. How do you say 雨? Write it in ㄅㄆㄇ.' }, then: 'lesson2' },
@@ -115,33 +115,33 @@ EPISODES.push({
       ['_', 'Captain Cocoa throws her his hat. It has a sharp bit on the top. Snip!'],
       ['baron', 'My kite! Come back!'],
       ['_', 'The kite flies away. With the Baron still holding on! Wheeeee!'],
-      ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into Waipo\'s back garden.']
+      ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into 外婆\'s back garden.']
     ], go: 'ama' },
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
-      ['_', 'They run back. The Baron is in Waipo\'s garden. Waipo is looking at him.'],
+      ['_', 'They run back. The Baron is in 外婆\'s garden. 外婆 is looking at him.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['baron', 'What? Eaten? I... no. I have not.'],
       ['ama', { hok: 'jiapa' }],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
-      ['_', 'Waipo feeds the Baron rice and soup and fish. She gives him dumplings, but not Bao Bao. Then she gives him more rice.'],
+      ['_', '外婆 feeds the Baron rice and soup and fish. She gives him dumplings, but not 包包. Then she gives him more rice.'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
       ['ama', { hok: 'ketsiah' }],
     ], go: 'speech' },
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.']
-    ], task: { kind: 'say', title: '📢 Read the Baron\'s speech out loud', text: 'I am sorry. I will not make the chocs green. I will grow food for Waipo.' }, then: 'garden' },
+    ], task: { kind: 'say', title: '📢 Read the Baron\'s speech out loud', text: 'I am sorry. I will not make the chocs green. I will grow food for 外婆.' }, then: 'garden' },
     garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], lines: [
-      ['_', 'And so the Baron plants his seeds in Waipo\'s garden. Broccoli. Lots of it.'],
+      ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
-      ['_', 'Waipo is the only person in the world who is happy about the broccoli. But she is very happy.'],
-      ['cocoa', 'I did it! I saved the day! Well, the hat did. And Waipo.'],
-      ['bao', { zh: '還有蝴蝶！', en: 'And Butterfly!' }],
+      ['_', '外婆 is the only person in the world who is happy about the broccoli. But she is very happy.'],
+      ['cocoa', 'I did it! I saved the day! Well, the hat did. And 外婆.'],
+      ['bao', { zh: '還有Butterfly！', en: 'And Butterfly!' }],
       ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
       ['_', 'Butterfly writes the last line of her diary. Case closed: {caseName}!']
     ], task: { kind: 'build', title: '📔 Butterfly\'s diary', ask: 'Write the last line of the diary.', answer: 'the Baron is not bad now', decoys: ['green', 'sad'] }, then: 'fin' },
     fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
-      ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. Bao Bao has a sticker. And Waipo has broccoli.'],
+      ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. 包包 has a sticker. And 外婆 has broccoli.'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],
       ['_', 'The end. For now!']
     ], end: { coins: 30, text: 'Season 1 is done! Butterfly will be back with more adventures.' } }

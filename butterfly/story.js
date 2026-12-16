@@ -21,8 +21,8 @@ window.EPISODES = window.EPISODES || [];
 /* ─────────── The cast ─────────── */
 const CAST = {
   _:      { n: '', e: '' },
-  bf:     { n: 'Butterfly', zh: '蝴蝶', img: 'butterfly.jpg', c: '#f4d6e2' },
-  cocoa:  { n: 'Captain Cocoa', zh: '可可隊長', e: '🍫', c: '#e9d2bf', bio: 'A choc bar with a cape. Thinks he is a superhero. Melts when scared, which is often.' },
+  bf:     { n: 'Butterfly', img: 'butterfly.jpg', c: '#f4d6e2' },
+  cocoa:  { n: 'Captain Cocoa', e: '🍫', c: '#e9d2bf', bio: 'A choc bar with a cape. Thinks he is a superhero. Melts when scared, which is often.' },
   pip:    { n: 'Detective Pip', e: '🐕', c: '#ead9c4', cls: 'sausage', bio: 'A sausage dog detective. His nose is very good. His ideas are not.' },
   goldie: { n: 'Goldie', e: '🦮', c: '#f6e3b0', cls: 'golden', bio: 'A golden retriever. The happiest dog in Melbourne. Always right by accident.' },
   fifi:   { n: 'Fifi', e: '🐩', c: '#efe0f0', bio: 'A poodle with very big hair. Very fancy. Very dramatic.' },
@@ -31,15 +31,15 @@ const CAST = {
   mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'Runs the corner shop. Loves chocs more than his own children. Has no children.' },
   gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Taxi driver. Says "no worries" about everything, including worrying things.' },
   baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'Wants to turn every choc in the world into broccoli. Has a monocle. Hates fun.' },
-  ama:    { n: 'Waipo', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Speaks Taiwanese and Chinese. Thinks everyone is too thin.' },
-  agong:  { n: 'Waigong', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Grandpa. Plays chess in the park. Falls asleep in the middle of his own sentences.' },
-  bao:    { n: 'Bao Bao', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling who jumped out of a steamer and never went back. Speaks Chinese. Very brave, very hot.' },
-  lin:    { n: 'Auntie Lin', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'Runs a bubble tea stall. Remembers every order anyone has ever made.' },
-  chen:   { n: 'Mr Chen', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'Works at the 7-Eleven. Sings while he works. Sings very badly.' },
-  chou:   { n: 'Mr Chou', zh: '周老闆', e: '👨🏻‍🍳', c: '#f2e4d0', bio: 'Sells stinky tofu. Cannot smell anything any more. Very happy.' },
+  ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Speaks Taiwanese and Chinese. Thinks everyone is too thin.' },
+  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Grandpa. Plays chess in the park. Falls asleep in the middle of his own sentences.' },
+  bao:    { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling who jumped out of a steamer and never went back. Speaks Chinese. Very brave, very hot.' },
+  lin:    { n: '林阿姨', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'Runs a bubble tea stall. Remembers every order anyone has ever made.' },
+  chen:   { n: '陳先生', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'Works at the 7-Eleven. Sings while he works. Sings very badly.' },
+  chou:   { n: '周老闆', zh: '周老闆', e: '👨🏻‍🍳', c: '#f2e4d0', bio: 'Sells stinky tofu. Cannot smell anything any more. Very happy.' },
   yuki:   { n: 'Yuki', e: '👩🏻', c: '#f9e1ea', bio: 'On holiday in Taiwan from Japan. Takes photos of everything, especially food.' },
   kenji:  { n: 'Kenji', e: '👦🏻', c: '#e1eaf9', bio: 'Yuki\'s little brother. Has eaten eleven bubble teas today.' },
-  mochi:  { n: 'Mochi', zh: '麻糬', e: '🐈', c: '#f1ece4', bio: 'The temple cat. Sees everything. Says nothing. Probably in charge.' }
+  mochi:  { n: '麻糬', zh: '麻糬', e: '🐈', c: '#f1ece4', bio: 'The temple cat. Sees everything. Says nothing. Probably in charge.' }
 };
 
 /* ─────────── Backdrops ─────────── */
@@ -51,7 +51,7 @@ const BG = {
   taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', props: ['🚕', '🚦', '🏢'], where: 'Melbourne' },
   airport: { sky: '#cfe6ff', ground: '#d9d9d9', props: ['✈️', '🧳', '🛄', '🧳'], where: 'Melbourne Airport' },
   sky:     { sky: '#9fd0ff', ground: '#6fb3e8', props: ['☁️', '✈️', '☁️', '🐟', '☁️'], where: 'Over the sea' },
-  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: 'Waipo\'s house, Taiwan' },
+  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: '外婆\'s house, Taiwan' },
   market:  { sky: '#fff4dc', ground: '#cfb79a', props: ['🐟', '🥬', '🌸', '🥭', '🍉'], where: 'The morning market, Taiwan' },
   temple:  { sky: '#ffe7c7', ground: '#c8a27a', props: ['🏮', '⛩️', '🏮', '🐈'], where: 'The temple, Taiwan' },
   mrt:     { sky: '#e6eef5', ground: '#9aa7b3', props: ['🚇', '🚇', '🪧'], where: 'The MRT, Taipei' },
@@ -97,10 +97,10 @@ const ITEMS = {
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
   library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', open: () => openLibrary() },
   map:      { e: '🗺️', n: 'A map of the town', d: 'Jobs for Mr Mack\'s friends around town.', open: () => { S.mode = 'town'; closePanel(); showMap(); } },
-  phone:    { e: '📱', n: 'Waipo\'s old phone', d: 'Ring Waipo. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
+  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Ring 外婆. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
   torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', open: () => { closeBag(); document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 2500); } },
-  seed:     { e: '🥭', n: 'A mango seed', d: 'Waigong\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
-  tea:      { e: '🧋', n: 'A bubble tea card', d: 'Auntie Lin\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
+  seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
+  tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
 };
 function hasItem(id) { return !!(S.items && S.items[id]); }
 // Saves from before items existed: hand over what earlier chapters gave.
@@ -119,7 +119,7 @@ function openWallet() {
     body.append(
       h('div', { class: 'idcard' },
         h('img', { src: 'butterfly.jpg' }),
-        h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly 蝴蝶'),
+        h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly'),
           h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'),
           h('div', { class: 'small' }, 'Since: ' + (started || today())))),
       h('div', { class: 'cash' }, h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')));
@@ -309,9 +309,9 @@ function endEpisode(end) {
 }
 
 /* ─────────── Little choices that come back later ───────────
-   { pick: 'fish', ask: 'Name the fish!', opts: ['Winky', 'Bubbles'] } in a scene's lines.
+   { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: 'Winky', fishzh: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);

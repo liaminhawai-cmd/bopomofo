@@ -75,15 +75,33 @@ setInterval(() => {
 }, 15000);
 
 /* ─────────── Voices ─────────── */
+// Names keep their own language: 外婆 in an English line is read by the Chinese
+// voice, and Butterfly in a Chinese line by the English one. So a mixed line is
+// split into runs, each spoken in its own voice, one after another.
 function speak(text, lang, rate) {
   if (!window.speechSynthesis) return false;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang; u.rate = rate || 0.9;
   const vs = speechSynthesis.getVoices();
-  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.startsWith(lang.slice(0, 2)));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  const say1 = (t, lg, r) => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = lg; u.rate = r;
+    const v = vs.find(v => v.lang.replace('_', '-') === lg) || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+  const r = rate || 0.9, isZh = lang.startsWith('zh');
+  if (lang.startsWith('en') || isZh) {
+    const parts = String(text).split(isZh ? /([A-Za-z][A-Za-z' ]*[A-Za-z]|[A-Za-z])/ : /([\u3400-\u9fff]+)/);
+    if (parts.length > 1) {
+      parts.forEach((t, i) => {
+        if (!/[A-Za-z\u3400-\u9fff]/.test(t)) return;
+        const other = i % 2 === 1;
+        say1(t, other ? (isZh ? 'en-AU' : 'zh-TW') : lang, other ? (isZh ? 0.85 : 0.8) : r);
+      });
+      return true;
+    }
+  }
+  say1(text, lang, r);
   return true;
 }
 if (window.speechSynthesis) speechSynthesis.getVoices();
@@ -585,7 +603,7 @@ function zyPad(p, onCheck) {
   return { clear() { val = []; paint(); }, get value() { return val.join(''); }, checkBtn };
 }
 
-/* ─────────── Auntie Lin's tea shop: hear an order, write it in bopomofo ─────────── */
+/* ─────────── 林阿姨's tea shop: hear an order, write it in bopomofo ─────────── */
 function pickTeaChar() {
   const seen = Object.keys(S.hz).filter(c => CHAR[c]);
   const g1 = CHARACTERS.filter(c => c.g === 1);
@@ -596,7 +614,7 @@ function teaTask(onWin, label) {
   const c = pickTeaChar();
   const order = c.c + '，' + c.w + '的' + c.c;
   let tries = 0, hinted = false;
-  openPanel(label || '🧋 Auntie Lin: "Write the order!"', p => {
+  openPanel(label || '🧋 林阿姨: "Write the order!"', p => {
     p.append(h('div', { class: 'order' }, h('button', { class: 'big go', onclick: () => zh(order) }, '🔊 Hear the order'),
       h('button', { onclick: () => { if (!hinted && spend(CFG.hintCost, 'Bopomofo hint')) { hinted = true; playSym([...c.zy.replace('˙', '')][0]); hintEl.textContent = 'It starts with ' + [...c.zy.replace('˙', '')][0]; } } }, '💡 Hint (' + CFG.hintCost + ' 🪙)')));
     const hintEl = h('div', { class: 'small cjk' });
@@ -781,7 +799,7 @@ const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.ope
   async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
   async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
 async function playClip(id) { try { const b = await DB.get('hok:' + id); if (b) { new Audio(URL.createObjectURL(b)).play(); return true; } } catch (e) {} return false; }
-// Waipo's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
+// 外婆's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
 /* One long voice message → one clip per phrase.
    Finds the quiet gaps and cuts at the longest (n − 1) of them, so the
    grandparents can say all their phrases in one recording with a pause between. */
@@ -824,17 +842,17 @@ async function hokkienTask(x) {
   const face = { e: x.e, n: x.n };
   const ph = C.hokkien[Math.floor(Math.random() * C.hokkien.length)];
   const has = await playClip(ph.id);
-  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so Waipo said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
+  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so 外婆 said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
   if (!S.heard['hok:' + ph.id]) {
     S.heard['hok:' + ph.id] = 1; save();
-    say(face, '', { html: '<i>(Waipo says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
+    say(face, '', { html: '<i>(外婆 says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
     return;
   }
   const opts = shuffle(C.hokkien).slice(0, 4); if (!opts.includes(ph)) opts[0] = ph;
-  say(face, '', { html: '<i>(Waipo says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
+  say(face, '', { html: '<i>(外婆 says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
     ...shuffle(opts).map(o => h('button', { class: 'pick', onclick: () => {
       if (o === ph) say(face, '', { html: 'Yes! <b>' + esc(ph.en) + '</b> +' + earn(3, 'Hokkien: ' + ph.en) + ' 🪙' });
-      else say(face, '', { html: 'Waipo said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
+      else say(face, '', { html: '外婆 said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
     } }, o.pick))] });
 }
 
@@ -885,7 +903,7 @@ function grownPanel() {
         h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
         h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
-    const rec = h('div', { class: 'rec' }, h('h3', {}, 'Waipo & Waigong\'s Taiwanese (record each phrase)'));
+    const rec = h('div', { class: 'rec' }, h('h3', {}, '外婆 & 外公\'s Taiwanese (record each phrase)'));
     let lastWho = null;
     const RECS = [...C.hokkien.filter(p => p.who === 'ama'), ...HOK_EXTRA, ...C.hokkien.filter(p => p.who !== 'ama')];
     RECS.forEach(ph => {
@@ -907,7 +925,7 @@ function grownPanel() {
       if (ph.who !== lastWho) {
         lastWho = ph.who;
         const group = RECS.filter(x => x.who === ph.who);
-        rec.append(h('h4', {}, ph.who === 'agong' ? 'Waigong (grandpa) — Baba' : 'Waipo (grandma) — Ma'));
+        rec.append(h('h4', {}, ph.who === 'agong' ? '外公 (grandpa) — Baba' : '外婆 (grandma) — Ma'));
         if (group.length > 1) {
           const msg = h('span', { class: 'small' }, '');
           const long = h('input', { type: 'file', accept: 'audio/*', class: 'hidden', onchange: async () => {

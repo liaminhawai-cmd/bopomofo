@@ -2,7 +2,7 @@
    A mix: MRT signs and orders in Chinese, a claw machine and a wanted poster
    in English, Japanese tourists (listening only), and the big finish. */
 Object.assign(CAST, {
-  lady: { n: 'MRT Lady', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'Rides the MRT every day. Knows every rule. Enjoys the rules.' }
+  lady: { n: '捷運阿姨', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'Rides the MRT every day. Knows every rule. Enjoys the rules.' }
 });
 Object.assign(BG, {
   claw: { sky: '#ffe3f1', ground: '#e6c7dc', props: ['🧸', '🕹️', '🧸', '🎀', '🕹️'], where: 'A claw machine shop, Taipei' },
@@ -15,12 +15,12 @@ EPISODES.push({
   start: 'mrt',
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
-      ['_', 'At night, Butterfly and Bao Bao take the MRT. It is a fast train that runs under the city.'],
+      ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train that runs under the city.'],
       ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
       ['bao', { zh: '我餓了。', en: 'I am hungry.' }],
-      ['_', 'Bao Bao gets out a snack. A lady looks at him. She looks at him a LOT.'],
+      ['_', '包包 gets out a snack. A lady looks at him. She looks at him a LOT.'],
       ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
-    ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, title: '💬 What does Bao Bao say?',
+    ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, title: '💬 What does 包包 say?',
       options: [{ zh: '對不起！', ok: true, why: '對不起 — sorry! That is the right thing to say.' }, { zh: '我要吃！', why: '我要吃 means "I want to eat!" The lady gets even more cross.' }, { zh: '你好！', why: '你好 is hello. She did not say hello. She is cross.' }] },
       then: 'mrt2' },
     mrt2: { bg: 'mrt', cast: ['bf', 'bao', 'lady'], lines: [
@@ -36,12 +36,12 @@ EPISODES.push({
       ['bao', { zh: '十個！', en: 'Ten snacks!' }],
       { pick: 'snack', e: '🍢', ask: 'Butterfly can have ONE snack. Which one?', opts: [{ t: 'Stinky tofu', also: { snackzh: '臭豆腐' } }, { t: 'A fish ball', also: { snackzh: '魚丸' } }, { t: 'Bubble tea', also: { snackzh: '珍珠奶茶' } }] },
       ['bf', 'Yum! {snack}! Now let\'s find the Baron.'],
-      ['bao', { zh: '{fishzh}在家等我們。', en: '{fish} is waiting for us at home.' }]
+      ['bao', { zh: '{fish}在家等我們。', en: '{fish} is waiting for us at home.' }]
     ], leads: { ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell to the stinky tofu ▸',
-      list: [{ id: 'tea', t: '🧋 Auntie Lin\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }, { id: 'note', t: '📜 A torn-up note on the ground', go: 'note' }] } },
+      list: [{ id: 'tea', t: '🧋 林阿姨\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }, { id: 'note', t: '📜 A torn-up note on the ground', go: 'note' }] } },
 
     note: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
-      ['_', 'Bao Bao finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
+      ['_', '包包 finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
       ['bao', { zh: '是綠色的人的！', en: 'It is the green man\'s!' }]
     ], task: { kind: 'radicals', title: '🧩 The Baron\'s torn note', intro: 'Put the bits back together. Each yellow box is one character.',
       chars: [{ c: '好', parts: ['女', '子'], lay: 'lr' }, { c: '吃', parts: ['口', '乞'], lay: 'lr' }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
@@ -52,12 +52,12 @@ EPISODES.push({
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],
-      ['_', 'Auntie Lin can keep every order in her head. She still has an order from 1987 in there.'],
+      ['_', '林阿姨 can keep every order in her head. She still has an order from 1987 in there.'],
       ['bao', { zh: '我要一杯大的！', en: 'I want a big one!' }],
       ['lin', { zh: '寫下來。', en: 'Write it down.' }]
-    ], task: { kind: 'zy', c: '大', ask: 'Bao Bao wants a BIG one. Write 大 in ㄅㄆㄇ on Auntie Lin\'s order slip.' }, then: 'tea2' },
+    ], task: { kind: 'zy', c: '大', ask: '包包 wants a BIG one. Write 大 in ㄅㄆㄇ on 林阿姨\'s order slip.' }, then: 'tea2' },
     tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
-      ['_', 'Auntie Lin makes a bubble tea as big as Bao Bao. Bao Bao climbs in.'],
+      ['_', '林阿姨 makes a bubble tea as big as 包包. 包包 climbs in.'],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
       ['bf', 'Ten green teas! What a weird snack.'],
       ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }],
@@ -92,9 +92,9 @@ EPISODES.push({
       then: 'claw2' },
     claw2: { bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
-      ['_', 'Then it grabs Bao Bao!'],
+      ['_', 'Then it grabs 包包!'],
       ['bao', { zh: '救命啊！', en: 'Help!' }],
-      ['_', 'Bao Bao drops out of the slot with the sock. He is fine, but he is a bit squashed.'],
+      ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.'],
       ['bf', 'The sock smells of stinky tofu. He went that way!']
     ], back: true },
 
@@ -108,10 +108,10 @@ EPISODES.push({
 
     chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
-      ['_', 'Mr Chou cannot smell a thing. He is the happiest man in Taipei.'],
+      ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
-    ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer Mr Chou',
-      options: [{ zh: '好，我要一個！', ok: true, why: '好，我要一個 — OK, I want one! Good plan. You will need it.' }, { zh: '我是魚。', why: '我是魚 means "I am a fish." Mr Chou gives you a funny look.' }, { zh: '我去學校。', why: '我去學校 means "I go to school." At night? At a tofu stall?' }] },
+    ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer 周老闆',
+      options: [{ zh: '好，我要一個！', ok: true, why: '好，我要一個 — OK, I want one! Good plan. You will need it.' }, { zh: '我是魚。', why: '我是魚 means "I am a fish." 周老闆 gives you a funny look.' }, { zh: '我去學校。', why: '我去學校 means "I go to school." At night? At a tofu stall?' }] },
       then: 'baron' },
 
     baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], lines: [
@@ -151,7 +151,7 @@ EPISODES.push({
       ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!'],
       ['_', 'Zoom! He is gone. A fish ball is stuck on his monocle.'],
       ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
-      ['bf', 'Then so are we. Bao Bao, do you want to come to Melbourne?'],
+      ['bf', 'Then so are we. 包包, do you want to come to Melbourne?'],
       ['bao', { zh: '好！可是我要先吃一個雞排。', en: 'Yes! But first I want a fried chicken.' }],
     ], end: { coins: 25, text: 'The Baron is heading back to Melbourne. What is his next plan?' } }
   }

@@ -143,14 +143,14 @@ window.BOOKS = [
     quiz: [{ ask: 'Who came?', options: [{ e: '🐈', ok: true }, { e: '🐕', why: '貓 is cat. 狗 is dog.' }, { e: '🐟', why: '貓 is cat. 魚 is fish.' }] },
            { ask: 'What did the birds do?', options: [{ e: '💨', label: 'flew away', ok: true }, { e: '💤', label: 'slept', why: '飛走了 — flew away.' }, { e: '🎵', label: 'sang', why: '飛走了 — flew away.' }] }] },
 
-  { id: 'z-ama', lang: 'zh', title: '外婆的家', en: 'Waipo\'s House', cover: '🏡', pages: [
+  { id: 'z-ama', lang: 'zh', title: '外婆的家', en: '外婆\'s House', cover: '🏡', pages: [
     { pic: '⛰️🏡', t: '外婆的家在山下。' },
     { pic: '🐕', t: '家裡有一隻狗。' },
     { pic: '🐕‍🦺', t: '狗的名字是小黑。' },
     { pic: '🐕🥟', t: '小黑喜歡吃包子。' },
     { pic: '👵🏻☝️', t: '外婆說：「小黑，不可以！」' }],
     quiz: [{ ask: 'What is the dog\'s name?', options: [{ e: '', label: '小黑', ok: true }, { e: '', label: '小白', why: 'Read page 3 again: 小黑.' }, { e: '', label: '小花', why: 'Read page 3 again: 小黑.' }] },
-           { ask: 'Where is Waipo\'s house?', options: [{ e: '⛰️', label: 'below a mountain', ok: true }, { e: '🌊', label: 'by the sea', why: '山下 — at the bottom of the mountain.' }, { e: '🏙️', label: 'in the city', why: '山下 — at the bottom of the mountain.' }] }] }
+           { ask: 'Where is 外婆\'s house?', options: [{ e: '⛰️', label: 'below a mountain', ok: true }, { e: '🌊', label: 'by the sea', why: '山下 — at the bottom of the mountain.' }, { e: '🏙️', label: 'in the city', why: '山下 — at the bottom of the mountain.' }] }] }
 ];
 Object.assign(ZY_EXTRA, { '牠': 'ㄊㄚ', '都': 'ㄉㄡ', '到': 'ㄉㄠˋ', '亮': 'ㄌㄧㄤˋ', '兩': 'ㄌㄧㄤˇ' });
 
@@ -237,14 +237,14 @@ BOOKS.push(
     quiz: [{ ask: 'What was on top of the hat?', options: [{ e: '🍒', ok: true }, { e: '🍓', why: 'Not a strawberry. Read page 3.' }, { e: '🍌', why: 'Not a banana. Read page 3.' }] },
            { ask: 'Who ate it?', options: [{ e: '🐦', ok: true }, { e: '🍫', why: 'Cocoa did not eat it. Read the last page.' }, { e: '🐕', why: 'No dog. Read the last page.' }] }] },
 
-  { id: 'b-bao', lang: 'en', focus: 'mix', title: 'Bao Bao at the Beach', cover: '🥟', pages: [
-    { pic: '🥟🏖️', t: 'Bao Bao is at the beach.' },
+  { id: 'b-bao', lang: 'en', focus: 'mix', title: '包包 at the Beach', cover: '🥟', pages: [
+    { pic: '🥟🏖️', t: '包包 is at the beach.' },
     { pic: '🦀', t: 'He sees a crab.' },
     { pic: '🦀🥟', t: 'The crab pinches his toe.' },
-    { pic: '🥟😫', t: 'Ouch! yells Bao Bao. Steam comes out of his top.' },
+    { pic: '🥟😫', t: 'Ouch! yells 包包. Steam comes out of his top.' },
     { pic: '🥟🦀', t: 'Then the crab says sorry. Now they are best friends.' }],
-    quiz: [{ ask: 'What pinched Bao Bao?', options: [{ e: '🦀', ok: true }, { e: '🐟', why: 'Read page 3.' }, { e: '🐦', why: 'Read page 3.' }] },
-           { ask: 'What did Bao Bao yell?', type: ['ouch'] }] },
+    quiz: [{ ask: 'What pinched 包包?', options: [{ e: '🦀', ok: true }, { e: '🐟', why: 'Read page 3.' }, { e: '🐦', why: 'Read page 3.' }] },
+           { ask: 'What did 包包 yell?', type: ['ouch'] }] },
 
   /* ---------- More Chinese ---------- */
   { id: 'z-home', lang: 'zh', title: '我的家', en: 'My Family', cover: '👨‍👩‍👧‍👦', pages: [
@@ -274,14 +274,14 @@ BOOKS.push(
     quiz: [{ ask: 'When do you say 早安?', options: [{ e: '☀️', label: 'morning', ok: true }, { e: '🌙', label: 'night', why: '早上 (morning) → 早安. 晚上 (night) → 晚安.' }] },
            { ask: 'What comes out at night?', options: [{ e: '🌙', ok: true }, { e: '☀️', why: '晚上，月亮出來了 — the moon.' }] }] },
 
-  { id: 'z-bao', lang: 'zh', title: '包包去學校', en: 'Bao Bao Goes to School', cover: '🥟', pages: [
+  { id: 'z-bao', lang: 'zh', title: '包包去學校', en: '包包 Goes to School', cover: '🥟', pages: [
     { pic: '🥟🏫', t: '包包去學校。' },
     { pic: '👩‍🏫', t: '老師說：「你好！」' },
     { pic: '👧👦👀', t: '同學看包包。' },
     { pic: '👧👦😋', t: '同學說：「好香！」' },
     { pic: '🥟💨🏠', t: '包包快快跑回家！' }],
-    quiz: [{ ask: 'What did the other kids say?', options: [{ e: '😋', label: 'Smells good!', ok: true }, { e: '😠', label: 'Go away!', why: '好香 — smells good! (Too good. Run, Bao Bao!)' }, { e: '👋', label: 'Bye!', why: '好香 — smells good!' }] },
-           { ask: 'What did Bao Bao do at the end?', options: [{ e: '🏃', label: 'ran home', ok: true }, { e: '💤', label: 'slept', why: '跑回家 — ran home.' }, { e: '📖', label: 'read a book', why: '跑回家 — ran home.' }] }] },
+    quiz: [{ ask: 'What did the other kids say?', options: [{ e: '😋', label: 'Smells good!', ok: true }, { e: '😠', label: 'Go away!', why: '好香 — smells good! (Too good. Run, 包包!)' }, { e: '👋', label: 'Bye!', why: '好香 — smells good!' }] },
+           { ask: 'What did 包包 do at the end?', options: [{ e: '🏃', label: 'ran home', ok: true }, { e: '💤', label: 'slept', why: '跑回家 — ran home.' }, { e: '📖', label: 'read a book', why: '跑回家 — ran home.' }] }] },
 
   { id: 'z-hand', lang: 'zh', title: '手和口', en: 'Hands and Mouth', cover: '✋', pages: [
     { pic: '🙌', t: '我有兩隻手。' },

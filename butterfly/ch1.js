@@ -45,8 +45,8 @@ window.CHAPTERS.push({
   people: {
     grandpaTree: { place: 'park', e: '🌳', n: 'Grandpa Tree', kind: 'tree' },
     tourist:     { place: 'park', e: '👩🏻', n: 'Yuki', kind: 'japanese' },
-    ahma:        { place: 'street', e: '👵🏻', n: 'Waipo', kind: 'hokkien' },
-    auntieLin:   { place: 'tea', e: '👩🏻‍🍳', n: 'Auntie Lin', kind: 'tea' },
+    ahma:        { place: 'street', e: '👵🏻', n: '外婆', kind: 'hokkien' },
+    auntieLin:   { place: 'tea', e: '👩🏻‍🍳', n: '林阿姨', kind: 'tea' },
     shopkeeper:  { place: 'shop', e: '🧔🏻', n: 'Mr Mack', kind: 'seeds' },
     apples:      { place: 'orchard', e: '🍎', n: 'the apples', kind: 'apples' }
   },
@@ -208,13 +208,13 @@ window.CHAPTERS.push({
     { ja: 'さようなら', en: 'Goodbye!', pick: '🚶‍♀️' }
   ],
 
-  /* ---------- Hokkien (Taiwanese): Waipo on the street ----------
+  /* ---------- Hokkien (Taiwanese): 外婆 on the street ----------
      Spoken only. No browser voice speaks Hokkien, so these play a grown-up's
      recording (made in the Grown-ups page). Until a phrase is recorded,
      Butterfly says what it means instead. `say` is a reminder for whoever
      records it. */
   hokkien: [
-    // Waipo (grandma's voice)
+    // 外婆 (grandma's voice)
     { id: 'jiapa',  who: 'ama', zh: '吃飽了沒？', say: 'Tsia̍h-pá buē? (食飽未)', en: 'Have you eaten yet?', pick: '🍚' },
     { id: 'kinlai', who: 'ama', zh: '快來！', say: 'Kín lâi! (緊來)', en: 'Come here quickly!', pick: '🏃‍♀️' },
     { id: 'suiah',  who: 'ama', zh: '好漂亮！', say: 'Suí sí ah! (媠死矣)', en: 'So pretty!', pick: '🌸' },
@@ -225,7 +225,7 @@ window.CHAPTERS.push({
     { id: 'mthang', who: 'ama', zh: '不可以！', say: 'M̄-thang! (毋通)', en: 'Don\'t do that!', pick: '🙅‍♀️' },
     { id: 'siunn',  who: 'ama', zh: '我好想你！', say: 'Guá tsiok siūnn--lí! (我足想你)', en: 'I miss you so much!', pick: '💗' },
     { id: 'khun',   who: 'ama', zh: '快去睡覺！', say: 'Kín khì khùn! (緊去睏)', en: 'Go to sleep!', pick: '😴' },
-    // Waigong (grandpa's voice)
+    // 外公 (grandpa's voice)
     { id: 'tosia',  who: 'agong', zh: '謝謝！', say: 'To-siā! (多謝)', en: 'Thank you!', pick: '🙏' },
     { id: 'lihoo',  who: 'agong', zh: '你好！', say: 'Lí hó! (你好)', en: 'Hello!', pick: '👋' },
     { id: 'holah',  who: 'agong', zh: '好啦好啦。', say: 'Hó--lah, hó--lah. (好啦好啦)', en: 'OK, OK.', pick: '👌' },
@@ -240,7 +240,7 @@ window.CHAPTERS.push({
 
   /* ---------- What Butterfly says (English first, then Mandarin) ---------- */
   butterfly: {
-    hello:   ['Hi! I am Butterfly. This is my town. It is a bit strange.', '嗨！我是蝴蝶。這是我的小鎮，有一點奇怪喔。'],
+    hello:   ['Hi! I am Butterfly. This is my town. It is a bit strange.', '嗨！我是Butterfly。這是我的小鎮，有一點奇怪喔。'],
     map:     ['Tap a place to go there. The chocolates and dogs walk about. Tap them!', '點一個地方就可以去。巧克力和狗狗會走來走去，點點看！'],
     trees:   ['When you see a fruit tree, it is time for Chinese!', '看到果樹，就是學中文的時間！'],
     sunset:  ['The sun is going down. That was a big day.', '太陽下山了。今天好忙喔！'],

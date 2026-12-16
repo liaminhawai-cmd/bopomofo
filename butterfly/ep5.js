@@ -73,10 +73,12 @@ EPISODES.push({
 
     agong: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
       ['_', 'Ah-gong is putting tape on the windows. He is also asleep. He is very good at both.'],
+      ['agong', { hok: 'lohhoo' }],
       ['agong', { zh: '幫我寫一個字：「門」。我們要關門。', en: 'Help me write a character: 門 (door). We need to shut the door.' }]
     ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for Ah-gong.' }, then: 'agong2' },
     agong2: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
-      ['agong', { zh: '很好！門關好了。現在……', en: 'Very good! The door is shut. Now...' }],
+      ['agong', { hok: 'khiau' }],
+      ['agong', { zh: '門關好了。現在……', en: 'Very good! The door is shut. Now...' }],
       ['_', 'Ah-gong is asleep again. The typhoon cannot wake him up. Nothing can.']
     ], back: true },
 
@@ -115,21 +117,24 @@ EPISODES.push({
       ['_', 'They run back. The Baron is in Ah-ma\'s garden. Ah-ma is looking at him.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['baron', 'What? Eaten? I... no. I have not.'],
+      ['ama', { hok: 'jiapa' }],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
       ['_', 'Ah-ma feeds the Baron rice and soup and fish. She gives him dumplings, but not Bao Bao. Then she gives him more rice.'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
-      ['ama', { zh: '再吃一碗！', en: 'Have another bowl!' }]
+      ['ama', { hok: 'ketsiah' }],
     ], go: 'speech' },
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.']
     ], task: { kind: 'say', title: '📢 Read the Baron\'s speech out loud', text: 'I am sorry. I will not make the chocs green. I will grow food for Ah-ma.' }, then: 'garden' },
     garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], lines: [
       ['_', 'And so the Baron plants his seeds in Ah-ma\'s garden. Broccoli. Lots of it.'],
-      ['ama', { zh: '很好！我喜歡綠色的菜！', en: 'Very good! I like green vegetables!' }],
+      ['ama', { hok: 'hoo' }],
+      ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
       ['_', 'Ah-ma is the only person in the world who is happy about the broccoli. But she is very happy.'],
       ['cocoa', 'I did it! I saved the day! Well, the hat did. And Ah-ma.'],
       ['bao', { zh: '還有蝴蝶！', en: 'And Butterfly!' }],
-      ['_', 'Butterfly writes the last line of her diary.']
+      ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
+      ['_', 'Butterfly writes the last line of her diary. Case closed: {caseName}!']
     ], task: { kind: 'build', title: '📔 Butterfly\'s diary', ask: 'Write the last line of the diary.', answer: 'the Baron is not bad now', decoys: ['green', 'sad'] }, then: 'fin' },
     fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
       ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. Bao Bao has a sticker. And Ah-ma has broccoli.'],

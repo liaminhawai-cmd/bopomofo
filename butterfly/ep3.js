@@ -33,7 +33,10 @@ EPISODES.push({
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
       ['bao', { zh: '哇！好香！', en: 'Wow! It smells so good!' }],
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
-      ['bao', { zh: '十個！', en: 'Ten snacks!' }]
+      ['bao', { zh: '十個！', en: 'Ten snacks!' }],
+      { pick: 'snack', e: '🍢', ask: 'Butterfly can have ONE snack. Which one?', opts: [{ t: 'Stinky tofu', also: { snackzh: '臭豆腐' } }, { t: 'A fish ball', also: { snackzh: '魚丸' } }, { t: 'Bubble tea', also: { snackzh: '珍珠奶茶' } }] },
+      ['bf', 'Yum! {snack}! Now let\'s find the Baron.'],
+      ['bao', { zh: '{fishzh}在家等我們。', en: '{fish} is waiting for us at home.' }]
     ], leads: { ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell to the stinky tofu ▸',
       list: [{ id: 'tea', t: '🧋 Auntie Lin\'s bubble tea', go: 'tea' }, { id: 'yuki', t: '📸 The two tourists', go: 'yuki' }, { id: 'claw', t: '🕹️ The claw machine', go: 'claw' }, { id: 'poster', t: '📢 Read the WANTED poster to the crowd', go: 'poster' }, { id: 'note', t: '📜 A torn-up note on the ground', go: 'note' }] } },
 

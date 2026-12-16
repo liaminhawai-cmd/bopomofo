@@ -412,3 +412,13 @@ body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px
 .scraps { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
 .scrap { font-size: 40px; width: 76px; height: 76px; padding: 0; background: #fdf6e3; border: 2px solid #e6d3a8; transform: rotate(var(--r)); box-shadow: 2px 3px 0 #e6d3a8; clip-path: polygon(4% 0, 96% 6%, 100% 92%, 8% 100%, 0 50%); }
 .scrap.used { opacity: .2; pointer-events: none; }
+/* listen and do it */
+.actboard { display: grid; gap: 16px; margin: 12px 0; }
+.actthings { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 90px; }
+.actthing { font-size: 52px; width: 88px; height: 88px; padding: 0; border-radius: 18px; touch-action: none; cursor: grab; }
+.actthing.held { box-shadow: 0 0 0 5px #ffd76a; }
+.actthing.placed { pointer-events: none; opacity: .9; width: 60px; height: 60px; font-size: 34px; border-color: var(--go); }
+.actspots { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.actspot { min-width: 130px; min-height: 120px; border: 3px dashed #c8b28a; border-radius: 20px; background: #fffaf0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; }
+.actspot .ae { font-size: 56px; }
+.saidlog { font-size: 20px; color: var(--muted); }

@@ -57,6 +57,9 @@ EPISODES.push({
     pip2: { bg: 'street', cast: ['bf', 'pip'], lines: [
       ['pip', 'Good. The robber is green. That is clue one.'],
       ['pip', 'Keep the case book. A detective must write down new words.'],
+      ['pip', 'And every case needs a name. What will we call this one?'],
+      { pick: 'caseName', e: '🕵️', ask: 'Name the case!', opts: ['The Case of the Missing Chocs', 'The Green Robber Case', 'The Big Choc Mess'] },
+      ['pip', '"{caseName}." Good name. I will write it on the front.'],
       { give: 'casebook' },
       ['pip', 'Now I need a nap. Detective work is hard.'],
       ['_', 'Pip falls asleep. His head sleeps first. His bum sleeps a bit after.']
@@ -147,7 +150,8 @@ EPISODES.push({
       options: [{ zh: '我明天來！', ok: true, why: '我明天來 — I am coming tomorrow!' }, { zh: '我是貓。', why: '我是貓 means "I am a cat." Ah-ma is confused.' }, { zh: '我不吃。', why: '我不吃 means "I won\'t eat." Ah-ma is very upset now.' }] },
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
-      ['ama', { zh: '好！快來吃飯！', en: 'Good! Come quick and eat!' }],
+      ['ama', { hok: 'kinlai' }],
+      ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
       ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
       ['cocoa', 'Take my library card. You can read books on the plane.'],

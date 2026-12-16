@@ -69,7 +69,8 @@ EPISODES.push({
       ['_', { zh: '蝴蝶飛到阿嬤家。', en: 'Butterfly flies to Ah-ma\'s house.' }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', { zh: '阿嬤！我還沒吃！', en: 'Ah-ma! I have not eaten yet!' }],
-      ['ama', { zh: '太瘦了！快來吃！', en: 'Too thin! Come and eat, quick!' }],
+      ['ama', { hok: 'kinlai' }],
+      ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
       ['_', 'Ah-ma thinks that everyone is too thin. She thinks the fridge is too thin.'],
       ['bf', { zh: '阿嬤，我看到一個綠色的人！', en: 'Ah-ma, I saw a green man!' }],
       ['ama', { zh: '先吃飯！', en: 'Eat first!' }]
@@ -95,7 +96,16 @@ EPISODES.push({
       ['bao', { zh: '在市場！', en: 'At the market!' }],
       ['ama', { zh: '好啊，去市場。幫阿嬤買東西。', en: 'Good, go to the market. Buy things for Ah-ma.' }],
       ['_', 'Ah-ma gives Butterfly a list. It is in Chinese.']
-    ], go: 'market' },
+    ], go: 'help' },
+
+    help: { bg: 'amahouse', cast: ['bf', 'bao'], props: ['🍳', '🫖', '🍚', '🥢'], lines: [
+      ['_', 'But before they go, Ah-ma calls from the kitchen. She is cooking. You cannot see her, but you can hear her!'],
+      ['ama', { hok: 'kinlai' }],
+      ['ama', { zh: '蝴蝶，來幫我！', en: 'Butterfly, come and help me!' }]
+    ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '👂 Ah-ma is calling from the kitchen', intro: 'Listen to Ah-ma. Do what she says.',
+      things: [{ id: 'bowl', e: '🥣' }, { id: 'cup', e: '🥤' }, { id: 'tea', e: '🫖' }, { id: 'rice', e: '🍚' }],
+      spots: [{ id: 'table', e: '🍽️' }, { id: 'bao', e: '🥟' }, { id: 'door', e: '🚪' }],
+      steps: [{ say: '把碗放在桌子上。', drag: 'bowl', to: 'table' }, { say: '給包包一杯水。', drag: 'cup', to: 'bao' }, { say: '把茶放在門口，阿公要回家了。', drag: 'tea', to: 'door' }] }, then: 'market' },
 
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
       ['_', 'Butterfly and Bao Bao go to the morning market. It is loud and busy. It smells of fish and flowers.'],
@@ -114,7 +124,11 @@ EPISODES.push({
     fish2: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '好！一條大魚！', en: 'Good! One big fish!' }],
       ['_', 'He wraps it up. The fish winks again. Bao Bao winks back.'],
-      ['bao', { zh: '他是我的朋友。', en: 'He is my friend.' }]
+      ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }],
+      ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.'],
+      { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ t: 'Winky', also: { fishzh: '眨眨' } }, { t: 'Mr Fishy', also: { fishzh: '魚先生' } }, { t: 'Bubbles', also: { fishzh: '泡泡' } }] },
+      ['bao', { zh: '{fishzh}，你好！', en: 'Hello, {fish}!' }],
+      ['_', '{fish} winks. Bao Bao winks back.']
     ], back: true },
 
     flower: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
@@ -130,6 +144,7 @@ EPISODES.push({
 
     agong: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
       ['_', 'Ah-gong sits under a big mango tree. He is playing chess, but there is no one with him.'],
+      ['agong', { hok: 'lihoo' }],
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
       ['_', 'Ah-gong falls asleep as he is talking. Zzzz.'],
       ['bao', 'Zzzz?'],
@@ -138,6 +153,7 @@ EPISODES.push({
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
     ], task: { kind: 'hanzi', c: '木', show: true, ask: 'Ah-gong wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
+      ['agong', { hok: 'khiau' }],
       ['agong', { zh: '很好！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
       ['bf', 'Ah-gong, did you see a green man?'],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
@@ -170,14 +186,15 @@ EPISODES.push({
       ['_', 'They walk back to Ah-ma\'s house. Then they hear a song. Da-da-da-da-da!'],
       ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],
       ['_', 'In Taiwan, the rubbish truck plays a song. When it comes, everyone runs out with a bag of rubbish.'],
-      ['ama', { zh: '快！快！', en: 'Quick! Quick!' }]
+      ['ama', { hok: 'kinlai' }]
     ], ask: 'What will you do?', choose: [
       { t: '🗑️ Grab Ah-ma\'s rubbish bag and run!', go: 'runbag' },
       { t: '🙈 Hide under the table', go: 'hide' }] },
     runbag: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], lines: [
       ['_', 'Butterfly grabs the bag and runs. Bao Bao runs too. Ah-ma runs too, in her slippers.'],
       ['_', 'They throw the bag in the truck just in time.'],
-      ['ama', { zh: '你真好！再吃一碗！', en: 'You are so good! Eat another bowl!' }]
+      ['ama', { hok: 'kuaisun' }],
+      ['ama', { zh: '再吃一碗！', en: 'Eat another bowl!' }]
     ], go: 'night' },
     hide: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['_', 'Butterfly hides under the table. Ah-ma finds her in one second.'],
@@ -189,6 +206,9 @@ EPISODES.push({
       ['bf', 'Ah-ma, the Baron is going to the night market. We must go too!'],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
+      ['ama', { zh: '魚呢？', en: 'Where is the fish?' }],
+      ['bf', '{fish} is in the bucket, Ah-ma. He is our friend now. Please do not cook him.'],
+      ['ama', { zh: '好啦，不吃{fishzh}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
       ['ama', { zh: '這個手機給你。要打電話給阿嬤喔！', en: 'This phone is for you. Ring Ah-ma!' }],
       { give: 'phone' },
     ], end: { coins: 20, text: 'Tonight: the night market.' } }

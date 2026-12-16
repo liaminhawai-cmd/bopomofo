@@ -199,6 +199,7 @@ function nextLine() {
     let l = lines[cur.line];
     if (typeof l === 'function') l = l(G);
     if (l && l.flag) { G.flag(l.flag); cur.line++; continue; }
+    if (l && l.pick) { cur.line++; save(); return pickLine(l); }
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
     cur.line++; save();
@@ -208,7 +209,7 @@ function nextLine() {
   afterScene(sc);
 }
 function showLine(l) {
-  const [who, what] = l;
+  const who = l[0], what = fillNames(l[1]);
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   const t = $('talk'); t.innerHTML = '';
@@ -233,12 +234,20 @@ function showLine(l) {
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
     speakBtn = hear;
   } else if (what.hok) {
+    // Taiwanese: the grandparents' recording. If she says 聽不懂, they tease her,
+    // then switch to Mandarin. With no recording yet, the Mandarin shows straight away.
     const ph = C.hokkien.find(p => p.id === what.hok);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
-    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊')),
-      zhEl, h('div', { class: 'line small' }, what.en || (ph && ph.en)));
-    hokSay(ph).then(had => { if (!had && ph && ph.zh) zhEl.classList.remove('hidden'); });
+    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，你不是中國人！」');
+    const huh = h('button', { class: 'mini cjk hidden', onclick: () => {
+      huh.remove(); zh('聽不懂！');
+      setTimeout(() => { tease.classList.remove('hidden'); zh('你是台灣人，你不是中國人！'); }, 1100);
+      setTimeout(() => { zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); }, 4200);
+    } }, '🤷 聽不懂！');
+    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊'), huh),
+      tease, zhEl);
+    hokSay(ph).then(had => { if (had) huh.classList.remove('hidden'); else if (ph && ph.zh) zhEl.classList.remove('hidden'); });
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => ja(what.ja), 150);
@@ -257,7 +266,7 @@ function afterScene(sc) {
   if (sc.choose) {
     t.innerHTML = '';
     t.append(h('div', { class: 'face' }, '🤔'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')),
-      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { if (o.flag) G.flag(o.flag); playScene(o.go); } }, o.t))));
+      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.t))));
     return;
   }
   if (sc.leads) {
@@ -290,6 +299,30 @@ function endEpisode(end) {
   t.append(h('img', { class: 'face', src: 'butterfly.jpg' }), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
     h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, more ? 'Keep going ▸' : '▸')));
+}
+
+/* ─────────── Little choices that come back later ───────────
+   { pick: 'fish', ask: 'Name the fish!', opts: ['Winky', 'Bubbles'] } in a scene's lines.
+   Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
+const NAME_DEFAULTS = { fish: 'Winky', fishzh: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+function fillNames(w) {
+  const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
+  if (typeof w === 'string') return f(w);
+  if (w && typeof w === 'object') { const o = {}; for (const k in w) o[k] = f(w[k]); return o; }
+  return w;
+}
+function pickLine(l) {
+  const t = $('talk'); t.innerHTML = '';
+  t.append(h('div', { class: 'face' }, l.e || '✏️'), h('div', { class: 'words' }, h('div', { class: 'line' }, fillNames(l.ask))),
+    h('div', { class: 'btns choices' }, ...l.opts.map(o => {
+      const v = typeof o === 'string' ? { t: o } : o;
+      return h('button', { class: 'choice' + (v.zh ? ' cjk' : '') }, v.t || v.zh);
+    })));
+  t.querySelectorAll('button.choice').forEach((b, i) => b.onclick = () => {
+    const v = typeof l.opts[i] === 'string' ? { t: l.opts[i] } : l.opts[i];
+    S.names = S.names || {}; S.names[l.pick] = v.t || v.zh; if (v.also) Object.assign(S.names, v.also); save();
+    nextLine();
+  });
 }
 
 /* ─────────── Tasks ─────────── */

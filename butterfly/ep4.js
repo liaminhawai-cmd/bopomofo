@@ -36,6 +36,8 @@ EPISODES.push({
 
     shop: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Butterfly! You are back! I kept the shop safe! From under the shelf!'],
+      ['cocoa', 'Did you bring me any {snack}?'],
+      ['bf', 'Sorry. I ate it.'],
       ['bf', 'Captain Cocoa, this is Bao Bao. Bao Bao, this is Captain Cocoa.'],
       ['bao', { zh: '你好！', en: 'Hello!' }],
       ['_', 'Bao Bao is a hot dumpling. Steam comes off him. Captain Cocoa starts to drip.'],
@@ -55,7 +57,7 @@ EPISODES.push({
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
     ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
-      list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 Bao Bao wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }] } },
+      list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 Bao Bao wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }, { id: 'tower', t: '📣 Kylie is shouting something', go: 'tower' }] } },
 
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
       ['gary', 'Squawk! I keep a chip diary. I write down every chip I see.'],
@@ -92,6 +94,17 @@ EPISODES.push({
     ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.',
       ask: 'Where is the safe place to swim?', options: [{ e: '🚩🏊🚩', ok: true, why: 'Yes. Between the red and yellow flags.' }, { e: '🪨🏊', why: 'Not by the rocks. The sign says between the flags.' }, { e: '🌊🏊🌊', why: 'Not far out on your own. Between the flags.' }] },
       then: 'flags2' },
+    tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], lines: [
+      ['_', 'Kylie is up in her tall chair. She shouts through a big megaphone. You cannot read a shout. You have to listen!'],
+      ['kylie', 'Oi! Beach helpers! Listen up!']
+    ], task: { kind: 'act', who: 'kylie', lang: 'en', title: '📣 Kylie\'s megaphone', intro: 'Listen to Kylie. Do what she says.',
+      things: [{ id: 'hat', e: '👒' }, { id: 'chips', e: '🍟' }, { id: 'flag', e: '🚩' }, { id: 'cream', e: '🧴' }],
+      spots: [{ id: 'cocoa', e: '🍫' }, { id: 'gary', e: '🐦' }, { id: 'sand', e: '🏖️' }, { id: 'ruby', e: '👧🏽' }],
+      steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
+    tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], lines: [
+      ['kylie', 'Good on ya! Best beach helpers ever.'],
+      ['cocoa', 'I have a hat! I will not melt! ...I will melt a bit less.']
+    ], back: true },
     flags2: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], lines: [
       ['kylie', 'Good. Between the flags. And hats on! Slip, slop, slap!'],
       ['_', 'Kylie gives Captain Cocoa a tiny hat. He stops melting a little bit.'],

@@ -779,23 +779,60 @@ const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.ope
   async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
   async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
 async function playClip(id) { try { const b = await DB.get('hok:' + id); if (b) { new Audio(URL.createObjectURL(b)).play(); return true; } } catch (e) {} return false; }
-// Ah-ma's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
+// Waipo's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
+/* One long voice message → one clip per phrase.
+   Finds the quiet gaps and cuts at the longest (n − 1) of them, so the
+   grandparents can say all their phrases in one recording with a pause between. */
+async function splitRecording(file, n) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+  const data = buf.getChannelData(0), sr = buf.sampleRate, win = Math.round(sr * 0.02);
+  const rms = [];
+  for (let i = 0; i < data.length; i += win) { let s = 0; const e = Math.min(i + win, data.length); for (let j = i; j < e; j++) s += data[j] * data[j]; rms.push(Math.sqrt(s / (e - i))); }
+  const sorted = rms.slice().sort((a, b) => a - b), floor = sorted[Math.floor(sorted.length * 0.1)], peak = sorted[Math.floor(sorted.length * 0.98)];
+  const thr = floor + (peak - floor) * 0.08;
+  const loud = rms.map(r => r > thr);
+  const first = loud.indexOf(true), last = loud.lastIndexOf(true);
+  if (first < 0) throw new Error('silent');
+  const gaps = [];
+  for (let i = first; i <= last; i++) if (!loud[i]) { let j = i; while (j <= last && !loud[j]) j++; if (j - i >= 10) gaps.push({ a: i, b: j }); i = j; }   // ≥ 0.2 s of quiet
+  if (gaps.length < n - 1) return { found: gaps.length + 1, clips: null };
+  const cuts = gaps.sort((x, y) => (y.b - y.a) - (x.b - x.a)).slice(0, n - 1).sort((x, y) => x.a - y.a);
+  const pad = 8, bounds = [];
+  let st = first;
+  cuts.forEach(g => { bounds.push([st, g.a]); st = g.b; });
+  bounds.push([st, last + 1]);
+  const clips = bounds.map(([a, b]) => wavBlob(data, sr, Math.max(0, (a - pad) * win), Math.min(data.length, (b + pad) * win)));
+  ctx.close && ctx.close();
+  return { found: n, clips };
+}
+function wavBlob(d, sr, a, b) {
+  const n = b - a, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[a + i])) * 0x7fff, true);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+// Extra lines to record that are not quiz phrases: the 聽不懂 tease (in Mandarin).
+const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，你不是中國人！', say: '你是台灣人，你不是中國人！ (Mandarin, after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
 async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph.id); if (!had && ph.zh) zh(ph.zh); return had; }
 async function hokkienTask(x) {
   const face = { e: x.e, n: x.n };
   const ph = C.hokkien[Math.floor(Math.random() * C.hokkien.length)];
   const has = await playClip(ph.id);
-  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so Ah-ma said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
+  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so Waipo said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
   if (!S.heard['hok:' + ph.id]) {
     S.heard['hok:' + ph.id] = 1; save();
-    say(face, '', { html: '<i>(Ah-ma says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
+    say(face, '', { html: '<i>(Waipo says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
     return;
   }
   const opts = shuffle(C.hokkien).slice(0, 4); if (!opts.includes(ph)) opts[0] = ph;
-  say(face, '', { html: '<i>(Ah-ma says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
+  say(face, '', { html: '<i>(Waipo says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
     ...shuffle(opts).map(o => h('button', { class: 'pick', onclick: () => {
       if (o === ph) say(face, '', { html: 'Yes! <b>' + esc(ph.en) + '</b> +' + earn(3, 'Hokkien: ' + ph.en) + ' 🪙' });
-      else say(face, '', { html: 'Ah-ma said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
+      else say(face, '', { html: 'Waipo said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
     } }, o.pick))] });
 }
 
@@ -846,10 +883,11 @@ function grownPanel() {
         h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
         h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
-    const rec = h('div', { class: 'rec' }, h('h3', {}, 'Ah-ma\'s Taiwanese (record each phrase)'));
+    const rec = h('div', { class: 'rec' }, h('h3', {}, 'Waipo & Waigong\'s Taiwanese (record each phrase)'));
     let lastWho = null;
-    C.hokkien.forEach(ph => {
-      const st = h('span', { class: 'small' }, '');
+    const RECS = [...C.hokkien.filter(p => p.who === 'ama'), ...HOK_EXTRA, ...C.hokkien.filter(p => p.who !== 'ama')];
+    RECS.forEach(ph => {
+      const st = h('span', { class: 'small recst-' + ph.who }, '');
       DB.get('hok:' + ph.id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; });
       let mr = null, chunks = [];
       const btn = h('button', { onclick: async () => {
@@ -864,7 +902,25 @@ function grownPanel() {
       } }, '🎙 Record');
       // or load a voice message someone sent (m4a / mp3 / wav / ogg)
       const file = h('input', { type: 'file', accept: 'audio/*', class: 'hidden', onchange: async () => { const f = file.files[0]; if (!f) return; await DB.put('hok:' + ph.id, f); st.textContent = '✓ loaded'; playClip(ph.id); } });
-      if (ph.who !== lastWho) { lastWho = ph.who; rec.append(h('h4', {}, ph.who === 'agong' ? 'Ah-gong (grandpa)' : 'Ah-ma (grandma)')); }
+      if (ph.who !== lastWho) {
+        lastWho = ph.who;
+        const group = RECS.filter(x => x.who === ph.who);
+        rec.append(h('h4', {}, ph.who === 'agong' ? 'Waigong (grandpa) — Baba' : 'Waipo (grandma) — Ma'));
+        if (group.length > 1) {
+          const msg = h('span', { class: 'small' }, '');
+          const long = h('input', { type: 'file', accept: 'audio/*', class: 'hidden', onchange: async () => {
+            const f = long.files[0]; if (!f) return; msg.textContent = 'Cutting…';
+            try {
+              const r = await splitRecording(f, group.length);
+              if (!r.clips) { msg.textContent = 'Found only ' + r.found + ' of ' + group.length + ' phrases. Ask for a longer pause between each one, or load them one by one.'; return; }
+              for (let i = 0; i < group.length; i++) await DB.put('hok:' + group[i].id, r.clips[i]);
+              msg.textContent = '✓ Cut into ' + group.length + '. Press ▶ on each to check.';
+              rec.querySelectorAll('.recst-' + ph.who).forEach(x => { x.textContent = '✓ loaded'; });
+            } catch (e) { msg.textContent = 'That file did not play. Try another.'; }
+          } });
+          rec.append(h('div', { class: 'recrow noruby' }, h('button', { onclick: () => long.click() }, '📁 Load ONE long recording of all ' + group.length + ' (in order, pause between)'), long, msg));
+        }
+      }
       rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => file.click() }, '📁 Load'), file, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
     p.append(rec);

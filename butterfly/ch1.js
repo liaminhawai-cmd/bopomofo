@@ -45,7 +45,7 @@ window.CHAPTERS.push({
   people: {
     grandpaTree: { place: 'park', e: '🌳', n: 'Grandpa Tree', kind: 'tree' },
     tourist:     { place: 'park', e: '👩🏻', n: 'Yuki', kind: 'japanese' },
-    ahma:        { place: 'street', e: '👵🏻', n: 'Ah-ma', kind: 'hokkien' },
+    ahma:        { place: 'street', e: '👵🏻', n: 'Waipo', kind: 'hokkien' },
     auntieLin:   { place: 'tea', e: '👩🏻‍🍳', n: 'Auntie Lin', kind: 'tea' },
     shopkeeper:  { place: 'shop', e: '🧔🏻', n: 'Mr Mack', kind: 'seeds' },
     apples:      { place: 'orchard', e: '🍎', n: 'the apples', kind: 'apples' }
@@ -208,13 +208,13 @@ window.CHAPTERS.push({
     { ja: 'さようなら', en: 'Goodbye!', pick: '🚶‍♀️' }
   ],
 
-  /* ---------- Hokkien (Taiwanese): Ah-ma on the street ----------
+  /* ---------- Hokkien (Taiwanese): Waipo on the street ----------
      Spoken only. No browser voice speaks Hokkien, so these play a grown-up's
      recording (made in the Grown-ups page). Until a phrase is recorded,
      Butterfly says what it means instead. `say` is a reminder for whoever
      records it. */
   hokkien: [
-    // Ah-ma (grandma's voice)
+    // Waipo (grandma's voice)
     { id: 'jiapa',  who: 'ama', zh: '吃飽了沒？', say: 'Tsia̍h-pá buē? (食飽未)', en: 'Have you eaten yet?', pick: '🍚' },
     { id: 'kinlai', who: 'ama', zh: '快來！', say: 'Kín lâi! (緊來)', en: 'Come here quickly!', pick: '🏃‍♀️' },
     { id: 'suiah',  who: 'ama', zh: '好漂亮！', say: 'Suí sí ah! (媠死矣)', en: 'So pretty!', pick: '🌸' },
@@ -223,9 +223,9 @@ window.CHAPTERS.push({
     { id: 'kuaisun', who: 'ama', zh: '乖孫！', say: 'Kuai-sun! (乖孫)', en: 'Good grandchild!', pick: '🥰' },
     { id: 'siosim', who: 'ama', zh: '小心！', say: 'Sió-sim! (小心)', en: 'Be careful!', pick: '⚠️' },
     { id: 'mthang', who: 'ama', zh: '不可以！', say: 'M̄-thang! (毋通)', en: 'Don\'t do that!', pick: '🙅‍♀️' },
-    { id: 'siunn',  who: 'ama', zh: '阿嬤好想你！', say: 'A-má tsiok siūnn--lí! (阿嬤足想你)', en: 'Ah-ma misses you so much!', pick: '💗' },
+    { id: 'siunn',  who: 'ama', zh: '我好想你！', say: 'Guá tsiok siūnn--lí! (我足想你)', en: 'I miss you so much!', pick: '💗' },
     { id: 'khun',   who: 'ama', zh: '快去睡覺！', say: 'Kín khì khùn! (緊去睏)', en: 'Go to sleep!', pick: '😴' },
-    // Ah-gong (grandpa's voice)
+    // Waigong (grandpa's voice)
     { id: 'tosia',  who: 'agong', zh: '謝謝！', say: 'To-siā! (多謝)', en: 'Thank you!', pick: '🙏' },
     { id: 'lihoo',  who: 'agong', zh: '你好！', say: 'Lí hó! (你好)', en: 'Hello!', pick: '👋' },
     { id: 'holah',  who: 'agong', zh: '好啦好啦。', say: 'Hó--lah, hó--lah. (好啦好啦)', en: 'OK, OK.', pick: '👌' },

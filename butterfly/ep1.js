@@ -141,13 +141,13 @@ EPISODES.push({
     ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
 
     call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
-      ['bf', 'He is going to Taipei. In Taiwan! That is where my Ah-ma lives!'],
-      ['_', 'Butterfly rings Ah-ma.'],
+      ['bf', 'He is going to Taipei. In Taiwan! That is where my Waipo lives!'],
+      ['_', 'Butterfly rings Waipo.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
-      ['bf', 'Ah-ma always says that first.'],
+      ['bf', 'Waipo always says that first.'],
       ['ama', { zh: '你什麼時候來？', en: 'When are you coming?' }]
-    ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候來？' }, title: '💬 Answer Ah-ma',
-      options: [{ zh: '我明天來！', ok: true, why: '我明天來 — I am coming tomorrow!' }, { zh: '我是貓。', why: '我是貓 means "I am a cat." Ah-ma is confused.' }, { zh: '我不吃。', why: '我不吃 means "I won\'t eat." Ah-ma is very upset now.' }] },
+    ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候來？' }, title: '💬 Answer Waipo',
+      options: [{ zh: '我明天來！', ok: true, why: '我明天來 — I am coming tomorrow!' }, { zh: '我是貓。', why: '我是貓 means "I am a cat." Waipo is confused.' }, { zh: '我不吃。', why: '我不吃 means "I won\'t eat." Waipo is very upset now.' }] },
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
       ['ama', { hok: 'kinlai' }],

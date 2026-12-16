@@ -143,14 +143,14 @@ window.BOOKS = [
     quiz: [{ ask: 'Who came?', options: [{ e: '🐈', ok: true }, { e: '🐕', why: '貓 is cat. 狗 is dog.' }, { e: '🐟', why: '貓 is cat. 魚 is fish.' }] },
            { ask: 'What did the birds do?', options: [{ e: '💨', label: 'flew away', ok: true }, { e: '💤', label: 'slept', why: '飛走了 — flew away.' }, { e: '🎵', label: 'sang', why: '飛走了 — flew away.' }] }] },
 
-  { id: 'z-ama', lang: 'zh', title: '阿嬤的家', en: 'Ah-ma\'s House', cover: '🏡', pages: [
-    { pic: '⛰️🏡', t: '阿嬤的家在山下。' },
+  { id: 'z-ama', lang: 'zh', title: '外婆的家', en: 'Waipo\'s House', cover: '🏡', pages: [
+    { pic: '⛰️🏡', t: '外婆的家在山下。' },
     { pic: '🐕', t: '家裡有一隻狗。' },
     { pic: '🐕‍🦺', t: '狗的名字是小黑。' },
     { pic: '🐕🥟', t: '小黑喜歡吃包子。' },
-    { pic: '👵🏻☝️', t: '阿嬤說：「小黑，不可以！」' }],
+    { pic: '👵🏻☝️', t: '外婆說：「小黑，不可以！」' }],
     quiz: [{ ask: 'What is the dog\'s name?', options: [{ e: '', label: '小黑', ok: true }, { e: '', label: '小白', why: 'Read page 3 again: 小黑.' }, { e: '', label: '小花', why: 'Read page 3 again: 小黑.' }] },
-           { ask: 'Where is Ah-ma\'s house?', options: [{ e: '⛰️', label: 'below a mountain', ok: true }, { e: '🌊', label: 'by the sea', why: '山下 — at the bottom of the mountain.' }, { e: '🏙️', label: 'in the city', why: '山下 — at the bottom of the mountain.' }] }] }
+           { ask: 'Where is Waipo\'s house?', options: [{ e: '⛰️', label: 'below a mountain', ok: true }, { e: '🌊', label: 'by the sea', why: '山下 — at the bottom of the mountain.' }, { e: '🏙️', label: 'in the city', why: '山下 — at the bottom of the mountain.' }] }] }
 ];
 Object.assign(ZY_EXTRA, { '牠': 'ㄊㄚ', '都': 'ㄉㄡ', '到': 'ㄉㄠˋ', '亮': 'ㄌㄧㄤˋ', '兩': 'ㄌㄧㄤˇ' });
 

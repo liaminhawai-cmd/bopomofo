@@ -31,8 +31,8 @@ const CAST = {
   mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'Runs the corner shop. Loves chocs more than his own children. Has no children.' },
   gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Taxi driver. Says "no worries" about everything, including worrying things.' },
   baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'Wants to turn every choc in the world into broccoli. Has a monocle. Hates fun.' },
-  ama:    { n: 'Ah-ma', zh: '阿嬤', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Speaks Taiwanese and Chinese. Thinks everyone is too thin.' },
-  agong:  { n: 'Ah-gong', zh: '阿公', e: '👴🏻', c: '#e5e0f2', bio: 'Grandpa. Plays chess in the park. Falls asleep in the middle of his own sentences.' },
+  ama:    { n: 'Waipo', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Speaks Taiwanese and Chinese. Thinks everyone is too thin.' },
+  agong:  { n: 'Waigong', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Grandpa. Plays chess in the park. Falls asleep in the middle of his own sentences.' },
   bao:    { n: 'Bao Bao', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling who jumped out of a steamer and never went back. Speaks Chinese. Very brave, very hot.' },
   lin:    { n: 'Auntie Lin', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'Runs a bubble tea stall. Remembers every order anyone has ever made.' },
   chen:   { n: 'Mr Chen', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'Works at the 7-Eleven. Sings while he works. Sings very badly.' },
@@ -51,7 +51,7 @@ const BG = {
   taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', props: ['🚕', '🚦', '🏢'], where: 'Melbourne' },
   airport: { sky: '#cfe6ff', ground: '#d9d9d9', props: ['✈️', '🧳', '🛄', '🧳'], where: 'Melbourne Airport' },
   sky:     { sky: '#9fd0ff', ground: '#6fb3e8', props: ['☁️', '✈️', '☁️', '🐟', '☁️'], where: 'Over the sea' },
-  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: 'Ah-ma\'s house, Taiwan' },
+  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: 'Waipo\'s house, Taiwan' },
   market:  { sky: '#fff4dc', ground: '#cfb79a', props: ['🐟', '🥬', '🌸', '🥭', '🍉'], where: 'The morning market, Taiwan' },
   temple:  { sky: '#ffe7c7', ground: '#c8a27a', props: ['🏮', '⛩️', '🏮', '🐈'], where: 'The temple, Taiwan' },
   mrt:     { sky: '#e6eef5', ground: '#9aa7b3', props: ['🚇', '🚇', '🪧'], where: 'The MRT, Taipei' },
@@ -97,8 +97,8 @@ const ITEMS = {
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
   library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', open: () => openLibrary() },
   map:      { e: '🗺️', n: 'A map of the town', d: 'Jobs for Mr Mack\'s friends around town.', open: () => { S.mode = 'town'; closePanel(); showMap(); } },
-  phone:    { e: '📱', n: 'Ah-ma\'s old phone', d: 'Ring Ah-ma. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
-  seed:     { e: '🥭', n: 'A mango seed', d: 'Ah-gong\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
+  phone:    { e: '📱', n: 'Waipo\'s old phone', d: 'Ring Waipo. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
+  seed:     { e: '🥭', n: 'A mango seed', d: 'Waigong\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
   tea:      { e: '🧋', n: 'A bubble tea card', d: 'Auntie Lin\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
 };
 function hasItem(id) { return !!(S.items && S.items[id]); }
@@ -242,7 +242,7 @@ function showLine(l) {
     const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，你不是中國人！」');
     const huh = h('button', { class: 'mini cjk hidden', onclick: () => {
       huh.remove(); zh('聽不懂！');
-      setTimeout(() => { tease.classList.remove('hidden'); zh('你是台灣人，你不是中國人！'); }, 1100);
+      setTimeout(() => { tease.classList.remove('hidden'); hokSay(HOK_EXTRA[0]); }, 1100);
       setTimeout(() => { zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); }, 4200);
     } }, '🤷 聽不懂！');
     body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊'), huh),

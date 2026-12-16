@@ -22,8 +22,8 @@ shows what the story has handed her.
 | 🍏 Riddle card | Granny Smith | Read a riddle, type the answer |
 | 📖 Library card | Captain Cocoa | 32 short phonics books (English and 中文), a question after each |
 | 🗺️ Town map | Captain Cocoa | The town and its jobs (the original Chapter 1 game) |
-| 🥭 Mango seed | Ah-gong (ch. 2) | Grandpa Tree: 2 new characters a day plus review |
-| 📱 Ah-ma's phone | Ah-ma (ch. 2) | Taiwanese (Hokkien) listening, from a grown-up's recording |
+| 🥭 Mango seed | Waigong (ch. 2) | Grandpa Tree: 2 new characters a day plus review |
+| 📱 Waipo's phone | Waipo (ch. 2) | Taiwanese (Hokkien) listening, from a grown-up's recording |
 | 🧋 Tea card | Auntie Lin (ch. 3) | Hear an order, spell it in ㄅㄆㄇ |
 
 Inside the story:
@@ -58,7 +58,7 @@ scene's lines hands over a new item (see `ITEMS` in `story.js`).
 | Auntie Lin's tea shop 🧋 | Hear an order in Mandarin, write it in ㄅㄆㄇ (on-screen pad, or the keyboard's bopomofo keys). | Bopomofo spelling |
 | Grandpa Tree 🌳 (park) and orange trees 🍊 (garden) | Two new characters a day, then review: read a character → write its ㄅㄆㄇ; or hear it → write it with a finger, then check against the stroke animation. | Characters |
 | Yuki 👩🏻 (park) | Says a few Japanese phrases. Listening only. | — |
-| Ah-ma 👵🏻 (street) | Says a few Hokkien phrases, from a grown-up's recording. Listening only. | — |
+| Waipo 👵🏻 (street) | Says a few Hokkien phrases, from a grown-up's recording. Listening only. | — |
 
 Orange trees are bought as seeds from Mr Mack at the shop. They grow only on
 days she waters them, and watering means doing a Chinese task at the tree.

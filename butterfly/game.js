@@ -249,7 +249,7 @@ function showMap() {
     const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
     placeWander(ws[Math.floor(Math.random() * ws.length)]);
   }, 2200);
-  $('mapBtn').classList.add('hidden');
+  $('mapBtn').classList.add('hidden'); $('homeBtn').classList.remove('hidden'); S.mode = 'town';
   if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
   else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
   else bf('map');
@@ -298,12 +298,12 @@ function tapItem(placeId, it) {
   if (!j) { say(BF, 'A ' + it.n + '.', { html: 'It is a <b>' + esc(it.n) + '</b>.' }); return; }
   const step = j.steps[S.jobStep];
   if (step.place === placeId && step.item === it.n) {
-    S.jobStep++; save();
+    S.jobStep++; save(); track('en:read', true, step.item);
     if (S.jobStep >= j.steps.length) return finishJob();
     say(BF, 'Yes! The ' + it.n + '. What does the note say next?', { buttons: [h('button', { onclick: showNote }, '📜 Note')] });
     return;
   }
-  S.jobMiss++; save();
+  S.jobMiss++; save(); track('en:read', false, step.item);
   let html;
   if (step.place === placeId) {
     html = 'That is the <b class="w">' + unitHTML(it.n, step.item) + '</b>. The note says <b class="w">' + unitHTML(step.item, it.n) + '</b>.<br><span class="from">“' + esc(step.say) + '”</span>';
@@ -424,10 +424,12 @@ function appleTask() {
     const tb = typeBox(p, a.a, (ok, tries, v) => {
       const w = a.a[0];
       if (ok) {
+        track('en:spell', tries === 1, w); trackUnits(w, tries === 1);
         const got = earn(tries === 1 ? 8 : 4, 'Apple: ' + w + (tries > 1 ? ' (2nd try)' : ''));
         const own = (v === w) && countWord(w);
         tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(w) + '</b> +' + got + ' 🪙' + (own ? '<br>📒 <b>' + esc(w) + '</b> is in your notebook now. Tap it next time.' : '');
       } else {
+        track('en:spell', false, w); trackUnits(w, false);
         log('Apple: ' + w + ' — wrote "' + v + '"', 0, false);
         tb.fb.innerHTML += '<br>Type <b>' + esc(w) + '</b> to finish.';
         tb.inp.value = ''; tb.inp.onkeydown = null;
@@ -540,6 +542,7 @@ function teaTask(onWin, label) {
       if (!got) { fb.textContent = 'Tap the symbols first.'; return; }
       tries++;
       if (zyKey(got) === zyKey(c.zy)) {
+        trackZy(got, c.zy, 'zy:listen');
         const pay = earn(tries === 1 ? 6 : 3, 'Bopomofo: ' + c.c + ' ' + c.zy + (tries > 1 ? ' (try ' + tries + ')' : ''));
         fb.innerHTML = '<span class="cjk bigc">' + c.c + '</span> <span class="cjk">' + c.zy + '</span> — ' + esc(c.m) + '. Right! +' + pay + ' 🪙';
         pad.checkBtn.disabled = true;
@@ -549,6 +552,7 @@ function teaTask(onWin, label) {
       }
       const lines = zyFeedback(got, c.zy);
       if (tries < 3) { fb.innerHTML = 'Not quite. ' + esc(lines[0] || '') + ' Listen again and fix it.'; zh(order); return; }
+      trackZy(got, c.zy, 'zy:listen');
       log('Bopomofo: ' + c.c + ' ' + c.zy + ' — wrote ' + got, 0, false);
       fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> (' + c.c + ', ' + esc(c.m) + ').<br>' + lines.map(esc).join('<br>');
       pad.checkBtn.disabled = true;
@@ -609,7 +613,7 @@ function treeTask(plotIndex) {
         tries++;
         const ok = zyKey(got) === zyKey(c.zy);
         if (!ok && tries < 2) { fb.innerHTML = 'Not quite. ' + esc(zyFeedback(got, c.zy)[0] || '') + ' Try again.'; return; }
-        hzResult(c.c, ok); pad.checkBtn.disabled = true; zh(c.c + '，' + c.w);
+        hzResult(c.c, ok); trackZy(got, c.zy, 'zy:read'); pad.checkBtn.disabled = true; zh(c.c + '，' + c.w);
         if (ok) { water(); fb.innerHTML = 'Yes! <span class="cjk">' + c.zy + '</span> — ' + esc(c.m) + '. +' + earn(pay(tries === 1 ? 6 : 3), 'Read ' + c.c + ' as ' + c.zy) + ' 🪙' + (plotIndex != null ? ' 💧' : ''); }
         else { log('Read ' + c.c + ' — wrote ' + got + ', is ' + c.zy, 0, false); fb.innerHTML = 'It is <span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + ' (' + c.w + ').<br>' + zyFeedback(got, c.zy).map(esc).join('<br>') + '<br>It will come back soon.'; }
         p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); if (plotIndex == null) treeTask(null); } }, plotIndex == null ? 'Next 🌳' : 'Done')));
@@ -634,8 +638,8 @@ function treeTask(plotIndex) {
       fb.innerHTML = ''; fb.append(h('div', {}, 'Here it is. Does yours match?'), model);
       const art = Strokes(model, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true }); art.play();
       fb.append(h('div', { class: 'btns' },
-        h('button', { class: 'go', onclick: () => { hzResult(c.c, true); water(); const g = earn(pay(5), 'Wrote ' + c.c + ' (self-checked)'); closePanel(); say(BF, '', { html: '<span class="cjk bigc">' + c.c + '</span> +' + g + ' 🪙' + (plotIndex != null ? ' 💧' : '') }); } }, '✓ Mine matches'),
-        h('button', { onclick: () => { hzResult(c.c, false); log('Wrote ' + c.c + ' — said it did not match', 0, false); closePanel(); say(BF, 'Good checking. ' + c.c + ' will come back soon.'); } }, '✗ Not yet')));
+        h('button', { class: 'go', onclick: () => { hzResult(c.c, true); track('hz:write', true, c.c); water(); const g = earn(pay(5), 'Wrote ' + c.c + ' (self-checked)'); closePanel(); say(BF, '', { html: '<span class="cjk bigc">' + c.c + '</span> +' + g + ' 🪙' + (plotIndex != null ? ' 💧' : '') }); } }, '✓ Mine matches'),
+        h('button', { onclick: () => { hzResult(c.c, false); track('hz:write', false, c.c); log('Wrote ' + c.c + ' — said it did not match', 0, false); closePanel(); say(BF, 'Good checking. ' + c.c + ' will come back soon.'); } }, '✗ Not yet')));
     } }, 'Check');
     const clearBtn = h('button', { onclick: () => pad && pad.clear() }, 'Clear');
     p.append(h('div', { class: 'btns' }, check, clearBtn));
@@ -796,6 +800,7 @@ function grownPanel() {
       rec.append(h('div', { class: 'recrow' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
     p.append(rec);
+    if (window.skillReport) p.append(skillReport());
     const box = h('textarea', { class: 'savebox', placeholder: 'Paste a save here to load it' });
     p.append(h('div', { class: 'btns' },
       h('button', { onclick: () => { box.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); box.select(); } }, 'Copy save (to move to another device)'),
@@ -804,12 +809,4 @@ function grownPanel() {
   });
 }
 
-/* ─────────── Start ─────────── */
-$('mapBtn').onclick = showMap;
-$('jobBtn').onclick = showNote;
-$('nbBtn').onclick = notebook;
-$('wallet').onclick = () => say(BF, '', { html: 'You have <b>' + S.coins + ' 🪙</b> = <b>' + cents(S.coins) + '</b> in real money.' });
-$('grownBtn').onclick = grownUps;
-$('panelX').onclick = closePanel;
-paintTop();
-if (S.place && C.places[S.place]) showPlace(S.place); else showMap();
+/* ─────────── Start: see main.js ─────────── */

@@ -1,0 +1,148 @@
+/* Episode 1 — The Choc Shop Robber (Melbourne)
+   Mostly English reading. One bit of Chinese at the end.
+   Captions use digraph words and a few tricky words; keep lines short. */
+EPISODES.push({
+  id: 'ep1', title: 'The Choc Shop Robber', zh: '巧克力小偷', flag: '🇦🇺', cover: '🍫', color: '#f3d9c4',
+  start: 'open',
+  scenes: {
+    open: { bg: 'shop', cast: ['mack'], lines: [
+      ['_', 'Melbourne. Monday. A little shop on a hill.'],
+      ['_', 'It is the best choc shop in the land.'],
+      ['mack', 'Help! HELP! My chocs! They are all gone!'],
+      ['_', 'This is Mr Mack. He loves chocs a lot.'],
+      ['mack', 'The shelf is bare! Not one choc! Not one chip!'],
+      ['_', 'Then a voice comes from under the shelf.']
+    ], go: 'cocoa' },
+
+    cocoa: { bg: 'shop', cast: ['mack', 'cocoa'], lines: [
+      ['cocoa', 'Fear not! I am CAPTAIN COCOA!'],
+      ['_', 'Captain Cocoa is a choc bar. He has a cape. He thinks he is a hero.'],
+      ['cocoa', 'I will catch the robber! I will... um...'],
+      ['cocoa', 'I will hide back under the shelf. Bye!'],
+      ['mack', 'Oh no. We need real help.'],
+      ['_', 'Flap flap flap. In through the window comes...'],
+      ['bf', 'Hi! I am Butterfly. I can help! 我來幫忙！'],
+      ['mack', 'A butterfly? Can you fly AND help?'],
+      ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
+      ['mack', 'Then look at this! The robber left a note.']
+    ], go: 'note1' },
+
+    note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
+      task: { kind: 'readpick', title: '📜 The robber\'s note',
+        text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.',
+        ask: 'What will the robber get NEXT?',
+        options: [{ e: '🧀', ok: true, why: 'Yes! "Next I will get the cheese."' }, { e: '🐕', why: 'The dog is after that. It says THEN the dog.' }, { e: '🍫', why: 'The robber got the chocs already.' }, { e: '🍟', why: 'The note does not say chips.' }] },
+      then: 'hub' },
+
+    hub: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
+      ['bf', 'The cheese is next. But who is the Big Green Boss?'],
+      ['cocoa', '(from inside Butterfly\'s bag) Ask the dogs! Dogs know things!'],
+      ['bf', 'Let\'s ask around town.']
+    ], leads: { ask: 'Who will you ask first?', need: 2, then: 'goCheese', thenT: 'To the cheese shop! 🧀',
+      list: [{ id: 'pip', t: '🐕 Ask Detective Pip', go: 'pip' }, { id: 'granny', t: '🍏 Ask Granny Smith', go: 'granny' }, { id: 'goldie', t: '🦮 Ask Goldie', go: 'goldie' }] } },
+
+    pip: { bg: 'street', cast: ['bf', 'pip'], lines: [
+      ['_', 'Detective Pip is a sausage dog. He is long. He is VERY long.'],
+      ['pip', 'Sniff sniff. I am on the case.'],
+      ['pip', 'I found a footprint. It is big. It is green. It smells like... soup?'],
+      ['bf', 'Green soup? Yuck.'],
+      ['pip', 'Write it in my case book. Detectives must write it all down.']
+    ], task: { kind: 'build', ask: 'Write Pip\'s clue in his case book.', answer: 'the robber is green', decoys: ['red', 'a'], say: 'The robber is green.' }, then: 'pip2' },
+    pip2: { bg: 'street', cast: ['bf', 'pip'], lines: [
+      ['pip', 'Good. The robber is green. That is clue one.'],
+      ['pip', 'Now I need a nap. Detective work is hard.'],
+      ['_', 'Pip falls asleep. His front end sleeps first. His back end sleeps a bit after.']
+    ], back: true },
+
+    granny: { bg: 'park', cast: ['bf', 'granny'], lines: [
+      ['_', 'Granny Smith is a green apple. She sits on a bench and frowns at the ducks.'],
+      ['granny', 'Hmph. A butterfly. What do you want?'],
+      ['bf', 'Do you know the Big Green Boss?'],
+      ['granny', 'I might. But first you must answer my riddle. Then I will tell you.']
+    ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I roll off your plate. Kids do not like me. What am I?', ask: 'Type the answer.', a: ['peas', 'pea'] }, then: 'granny2' },
+    granny2: { bg: 'park', cast: ['bf', 'granny'], lines: [
+      ['granny', 'Peas. Hmph. Not bad.'],
+      ['granny', 'Something green has been in town. Something like peas, but bossy. With a stalk.'],
+      ['granny', 'It went past me this morning with a big sack. It said "Mwa ha ha" a lot.'],
+      ['bf', 'Thank you, Granny Smith!'],
+      ['granny', 'Hmph. Now go. The ducks need frowning at.']
+    ], back: true },
+
+    goldie: { bg: 'park', cast: ['bf', 'goldie'], lines: [
+      ['_', 'Goldie is a golden retriever. She is the happiest dog in Melbourne.'],
+      ['goldie', 'HI! HI! Hi Butterfly! Hi! I saw a green man! He had a sack! Hi!']
+    ], task: { kind: 'reply', who: 'goldie', line: 'I saw a big green man! He went that way! Do you want to play fetch?',
+      options: [{ t: 'Where did he go, Goldie?', ok: true, why: 'Good question. That is what we need to know.' }, { t: 'I like fish and chips.', why: 'That does not help find the robber.' }, { t: 'Yes! Let\'s play fetch all day!', why: 'Fun, but the robber will get away.' }] },
+      then: 'goldie2' },
+    goldie2: { bg: 'park', cast: ['bf', 'goldie'], lines: [
+      ['goldie', 'He went to the CHEESE SHOP! I think! Or the moon! No, the cheese shop!'],
+      ['bf', 'Thank you, Goldie!'],
+      ['goldie', 'You are welcome! I love you! I love sticks! Bye!']
+    ], back: true },
+
+    goCheese: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
+      ['bf', 'The robber is green. And the robber will go to the cheese shop next.'],
+      ['cocoa', 'Then we must rush! How will we get there?']
+    ], ask: 'How will you get to the cheese shop?', choose: [
+      { t: '🦋 Fly there with Captain Cocoa', go: 'fly' },
+      { t: '🚕 Hop in Gaz\'s taxi', go: 'taxi' }] },
+    fly: { bg: 'sky', cast: ['bf', 'cocoa'], lines: [
+      ['_', 'Butterfly flaps up high. Captain Cocoa hangs on to her feet.'],
+      ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.'],
+      ['_', 'But the sun is hot. Very hot.'],
+      ['cocoa', 'Um. Butterfly? I am getting a bit... drippy.'],
+      ['_', 'Drip. Drip. Drip. Captain Cocoa lands in the cheese shop as a puddle.'],
+      ['cocoa', 'I am fine! Put me in the fridge for a bit!']
+    ], go: 'shop2' },
+    taxi: { bg: 'taxi', cast: ['bf', 'cocoa', 'gaz'], lines: [
+      ['gaz', 'G\'day! Where to?'],
+      ['bf', 'The cheese shop, please! Quick!'],
+      ['gaz', 'No worries!'],
+      ['_', 'Gaz drives very fast. Gaz drives on the footpath. Gaz drives through a car wash.'],
+      ['gaz', 'No worries!'],
+      ['cocoa', 'MANY WORRIES!'],
+      ['_', 'They get there in one minute. They are very clean.']
+    ], go: 'shop2' },
+
+    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], lines: [
+      ['_', 'The cheese shop. And there, with a big sack of cheese...'],
+      ['baron', 'Mwa ha ha! It is I! BARON VON BROCCOLI!'],
+      ['_', 'He is a broccoli. He has a monocle. He is very green.'],
+      ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!'],
+      ['cocoa', 'Not the chocs! Not ME!'],
+      ['_', 'Captain Cocoa faints.'],
+      ['bf', 'Stop right there, Baron!'],
+      ['baron', 'Never! I have a plane to catch!'],
+      ['_', 'The Baron runs. He drops a bag tag on the floor.']
+    ], go: 'tag' },
+
+    tag: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [],
+      task: { kind: 'readpick', title: '🏷️ The bag tag', text: 'Baron von Broccoli. Fly to Taipei, Taiwan. Seat 7B. Pack: a net, green paint, and ten socks.',
+        ask: 'What did the Baron pack? Tap all three.',
+        options: [{ e: '🥅', ok: true }, { e: '🎨', ok: true }, { e: '🧦', ok: true }, { e: '🧀', why: 'He stole cheese, but the tag does not say cheese.' }, { e: '🎩', why: 'The tag does not say a hat.' }, { e: '🍌', why: 'No bananas on the tag.' }] },
+      then: 'tag2' },
+    tag2: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
+      ['bf', 'A net, green paint and ten socks. Why ten socks?'],
+      ['cocoa', '(waking up) Maybe he has ten feet.'],
+      ['bf', 'And look! There is Chinese on the back of the tag.']
+    ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
+
+    call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
+      ['bf', 'He is going to Taipei. In Taiwan! That is where my Ah-ma lives!'],
+      ['_', 'Butterfly rings Ah-ma.'],
+      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
+      ['bf', 'Ah-ma always says that first.'],
+      ['ama', { zh: '你什麼時候來？', en: 'When are you coming?' }]
+    ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候來？' }, title: '💬 Answer Ah-ma',
+      options: [{ zh: '我明天來！', ok: true, why: '我明天來 — I am coming tomorrow!' }, { zh: '我是貓。', why: '我是貓 means "I am a cat." Ah-ma is confused.' }, { zh: '我不吃。', why: '我不吃 means "I won\'t eat." Ah-ma is very upset now.' }] },
+      then: 'pack' },
+    pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
+      ['ama', { zh: '好！快來吃飯！', en: 'Good! Come quick and eat!' }],
+      ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
+      ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
+      ['_', 'Butterfly packs a bag. Socks. A toothbrush. A snack for the trip.'],
+      ['bf', 'Next stop: Taiwan! 台灣，我來了！'],
+      ['_', 'To be continued...']
+    ], end: { coins: 20, text: 'The Baron is off to Taiwan. So is Butterfly.' } }
+  }
+});

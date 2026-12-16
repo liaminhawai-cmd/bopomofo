@@ -7,7 +7,7 @@ Object.assign(BG, {
   storm: { sky: '#7c8ea3', ground: '#5d6f61', props: ['🌧️', '🌀', '🌧️', '💨', '🌧️'], where: 'A hill in the typhoon', dark: true },
   rainy: { sky: '#a9b7c6', ground: '#8f9a8a', props: ['🌧️', '☂️', '🛵', '🌧️'], where: 'Ah-ma\'s street, Taiwan' }
 });
-Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ' });
+Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ', '朋': 'ㄆㄥˊ' });
 
 EPISODES.push({
   id: 'ep5', title: 'Typhoon Day', zh: '颱風天', flag: '🇹🇼', cover: '🌀', color: '#cfdcea',

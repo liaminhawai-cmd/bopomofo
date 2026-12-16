@@ -8,7 +8,7 @@ Object.assign(BG, {
   claw: { sky: '#ffe3f1', ground: '#e6c7dc', props: ['🧸', '🕹️', '🧸', '🎀', '🕹️'], where: 'A claw machine shop, Taipei' },
   stall: { sky: '#3a2f5c', ground: '#5a4a66', props: ['🏮', '🍢', '🏮', '💨', '🏮'], where: 'The stinky tofu stall', dark: true }
 });
-Object.assign(ZY_EXTRA, { '捷': 'ㄐㄧㄝˊ', '運': 'ㄩㄣˋ', '能': 'ㄋㄥˊ', '西': 'ㄒㄧ', '東': 'ㄉㄨㄥ', '要': 'ㄧㄠˋ' });
+Object.assign(ZY_EXTRA, { '捷': 'ㄐㄧㄝˊ', '運': 'ㄩㄣˋ', '能': 'ㄋㄥˊ', '西': 'ㄒㄧ', '東': 'ㄉㄨㄥ', '要': 'ㄧㄠˋ', '起': 'ㄑㄧˇ' });
 
 EPISODES.push({
   id: 'ep3', title: 'Night Market Showdown', zh: '夜市大對決', flag: '🇹🇼', cover: '🏮', color: '#d9d2f2',

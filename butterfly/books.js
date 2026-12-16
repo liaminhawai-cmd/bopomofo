@@ -153,3 +153,152 @@ window.BOOKS = [
            { ask: 'Where is Ah-ma\'s house?', options: [{ e: '⛰️', label: 'below a mountain', ok: true }, { e: '🌊', label: 'by the sea', why: '山下 — at the bottom of the mountain.' }, { e: '🏙️', label: 'in the city', why: '山下 — at the bottom of the mountain.' }] }] }
 ];
 Object.assign(ZY_EXTRA, { '牠': 'ㄊㄚ', '都': 'ㄉㄡ', '到': 'ㄉㄠˋ', '亮': 'ㄌㄧㄤˋ', '兩': 'ㄌㄧㄤˇ' });
+
+/* ---------- More books ---------- */
+BOOKS.push(
+  { id: 'b-wh', lang: 'en', focus: 'wh', title: 'Which Way, Whale?', cover: '🐋', pages: [
+    { pic: '🐋', t: 'A whale is in the sea.' },
+    { pic: '🐋❓', t: 'Which way is the ship? asks the whale.' },
+    { pic: '🐋💨', t: 'Whoosh! The whale swims fast.' },
+    { pic: '🐋🚢', t: 'When it gets to the ship, it stops.' },
+    { pic: '🐋💋🚢', t: 'The whale gives the ship a big wet kiss. Yuck!' }],
+    quiz: [{ ask: 'What did the whale kiss?', options: [{ e: '🚢', ok: true }, { e: '🐟', why: 'Not a fish. Read the last page.' }, { e: '🏝️', why: 'Not an island. Read the last page.' }] },
+           { ask: 'What did the whale say? "___ way is the ship?"', type: ['which'] }] },
+
+  { id: 'b-ay', lang: 'en', focus: 'ay', title: 'Play Day', cover: '🌾', pages: [
+    { pic: '☀️', t: 'Today is play day.' },
+    { pic: '🧒🧒🌾', t: 'Kay and Jay play in the hay.' },
+    { pic: '🐕', t: 'May I play? says a stray dog.' },
+    { pic: '👍', t: 'Yes, you may!' },
+    { pic: '🧒🐕🧒', t: 'They play all day. The dog stays.' }],
+    quiz: [{ ask: 'Where do Kay and Jay play?', options: [{ e: '🌾', label: 'hay', ok: true }, { e: '🏖️', label: 'sand', why: 'Read page 2: in the hay.' }, { e: '🏫', label: 'school', why: 'Read page 2: in the hay.' }] },
+           { ask: 'They play all...', type: ['day'] }] },
+
+  { id: 'b-ow', lang: 'en', focus: 'ow', title: 'The Cow and the Owl', cover: '🦉', pages: [
+    { pic: '🐄🏘️', t: 'A cow is in town.' },
+    { pic: '🦉🐄', t: 'Now an owl lands on the cow.' },
+    { pic: '🐄😮', t: 'Wow! says the cow.' },
+    { pic: '🦉', t: 'How now? says the owl.' },
+    { pic: '🐄🦉👑', t: 'The cow and the owl go to see the clown. The end.' }],
+    quiz: [{ ask: 'What landed on the cow?', options: [{ e: '🦉', ok: true }, { e: '🐦', why: 'Not just any bird. Read page 2.' }, { e: '🐝', why: 'Not a bee. Read page 2.' }] },
+           { ask: '"Wow!" says the...', type: ['cow'] }] },
+
+  { id: 'b-ir', lang: 'en', focus: 'er ir ur', title: 'The Bird\'s Purple Shirt', cover: '🐦', pages: [
+    { pic: '🐦👕', t: 'A bird has a purple shirt.' },
+    { pic: '🐦💜', t: 'It is her best shirt.' },
+    { pic: '🐦🌀', t: 'She does a twirl. And another twirl.' },
+    { pic: '🐦🟫', t: 'Oops! She gets dirt on her shirt.' },
+    { pic: '🐦😊', t: 'Now it is purple and brown. She still likes it.' }],
+    quiz: [{ ask: 'What colour was the shirt at first?', options: [{ e: '🟪', ok: true }, { e: '🟥', why: 'Read page 1: purple.' }, { e: '🟩', why: 'Read page 1: purple.' }] },
+           { ask: 'What got on the shirt?', options: [{ e: '🟫', label: 'dirt', ok: true }, { e: '💧', label: 'water', why: 'Read page 4.' }, { e: '🍓', label: 'jam', why: 'Read page 4.' }] }] },
+
+  { id: 'b-igh', lang: 'en', focus: 'igh', title: 'A Fright in the Night', cover: '🌃', pages: [
+    { pic: '🌃', t: 'It is night. I switch on my light.' },
+    { pic: '👻❓', t: 'Is that a ghost? I get a fright!' },
+    { pic: '🐕', t: 'No. It is my dog. His name is Bright.' },
+    { pic: '🐕🧦', t: 'Bright has my sock. He holds it tight.' },
+    { pic: '😴', t: 'Good night, Bright. You can keep the sock.' }],
+    quiz: [{ ask: 'Who was it?', options: [{ e: '🐕', ok: true }, { e: '👻', why: 'It was not a ghost. Read page 3.' }, { e: '🦇', why: 'Not a bat. Read page 3.' }] },
+           { ask: 'It is not day. It is...', type: ['night'] }] },
+
+  { id: 'b-ea', lang: 'en', focus: 'ea', title: 'Tea at the Beach', cover: '🦭', pages: [
+    { pic: '👩🍵', t: 'Jean has a cup of tea.' },
+    { pic: '🏖️', t: 'She sits on a seat at the beach.' },
+    { pic: '🦭', t: 'A seal pops up out of the sea.' },
+    { pic: '🦭🍵', t: 'The seal wants tea too!' },
+    { pic: '👩🦭', t: 'Jean and the seal have tea and eat peas. A neat meal.' }],
+    quiz: [{ ask: 'Who popped up?', options: [{ e: '🦭', ok: true }, { e: '🐟', why: 'Not a fish. Read page 3.' }, { e: '🦀', why: 'Not a crab. Read page 3.' }] },
+           { ask: 'Jean has a cup of...', type: ['tea'] }] },
+
+  { id: 'b-oy', lang: 'en', focus: 'oi oy', title: 'Roy\'s Noisy Toy', cover: '🤖', pages: [
+    { pic: '👦🤖', t: 'Roy has a toy.' },
+    { pic: '🤖🔊', t: 'It makes a lot of noise.' },
+    { pic: '🤖⬆️', t: 'Boing! Boing! The toy jumps.' },
+    { pic: '🤖🟫', t: 'It jumps into the soil.' },
+    { pic: '👦😄', t: 'Now Roy has a muddy toy. He is full of joy.' }],
+    quiz: [{ ask: 'What does the toy do?', options: [{ e: '⬆️', label: 'jumps', ok: true }, { e: '💤', label: 'sleeps', why: 'Boing! Read page 3.' }, { e: '😋', label: 'eats', why: 'Boing! Read page 3.' }] },
+           { ask: 'Roy has a...', type: ['toy'] }] },
+
+  { id: 'b-qu', lang: 'en', focus: 'qu x', title: 'The Queen\'s Box', cover: '👑', pages: [
+    { pic: '👑📦', t: 'The queen has a big box.' },
+    { pic: '📦🦊', t: 'In the box is a fox.' },
+    { pic: '🦊💨', t: 'The fox is quick. It jumps out!' },
+    { pic: '👑😱', t: 'The queen has to quit her tea and run.' },
+    { pic: '🦊🍵', t: 'Now the fox has the tea. And six cakes.' }],
+    quiz: [{ ask: 'What was in the box?', options: [{ e: '🦊', ok: true }, { e: '🦆', why: 'Not a duck. Read page 2.' }, { e: '🐈', why: 'Not a cat. Read page 2.' }] },
+           { ask: 'The fox is very...', type: ['quick', 'fast'] }] },
+
+  { id: 'b-cocoa', lang: 'en', focus: 'mix', title: 'Captain Cocoa Gets a Hat', cover: '🍫', pages: [
+    { pic: '🍫☀️', t: 'Captain Cocoa is hot. He is melting.' },
+    { pic: '🍫🎩', t: 'He needs a hat. He gets a big black hat.' },
+    { pic: '🍫🍒', t: 'It has a cherry on top.' },
+    { pic: '🍫😎', t: 'Now Cocoa is cool. He is not melting.' },
+    { pic: '🐦🍒', t: 'Then a bird eats the cherry. Cocoa is sad. But he is still cool.' }],
+    quiz: [{ ask: 'What was on top of the hat?', options: [{ e: '🍒', ok: true }, { e: '🍓', why: 'Not a strawberry. Read page 3.' }, { e: '🍌', why: 'Not a banana. Read page 3.' }] },
+           { ask: 'Who ate it?', options: [{ e: '🐦', ok: true }, { e: '🍫', why: 'Cocoa did not eat it. Read the last page.' }, { e: '🐕', why: 'No dog. Read the last page.' }] }] },
+
+  { id: 'b-bao', lang: 'en', focus: 'mix', title: 'Bao Bao at the Beach', cover: '🥟', pages: [
+    { pic: '🥟🏖️', t: 'Bao Bao is at the beach.' },
+    { pic: '🦀', t: 'He sees a crab.' },
+    { pic: '🦀🥟', t: 'The crab pinches his toe.' },
+    { pic: '🥟😫', t: 'Ouch! yells Bao Bao. Steam comes out of his top.' },
+    { pic: '🥟🦀', t: 'Then the crab says sorry. Now they are best friends.' }],
+    quiz: [{ ask: 'What pinched Bao Bao?', options: [{ e: '🦀', ok: true }, { e: '🐟', why: 'Read page 3.' }, { e: '🐦', why: 'Read page 3.' }] },
+           { ask: 'What did Bao Bao yell?', type: ['ouch'] }] },
+
+  /* ---------- More Chinese ---------- */
+  { id: 'z-home', lang: 'zh', title: '我的家', en: 'My Family', cover: '👨‍👩‍👧‍👦', pages: [
+    { pic: '🏠', t: '我家有五個人。' },
+    { pic: '👨👩', t: '有爸爸、媽媽，' },
+    { pic: '👦🧒👧', t: '還有哥哥、我和妹妹。' },
+    { pic: '👦➕👧➖', t: '哥哥很大，妹妹很小。' },
+    { pic: '🐟😋', t: '我們都喜歡吃魚。' }],
+    quiz: [{ ask: 'How many people are in the family?', options: [{ e: '5️⃣', ok: true }, { e: '3️⃣', why: '五個人 — five people.' }, { e: '4️⃣', why: '五個人 — five people.' }] },
+           { ask: 'Who is little?', options: [{ e: '👧', label: 'little sister', ok: true }, { e: '👦', label: 'big brother', why: '哥哥很大 — big brother is big.' }, { e: '👨', label: 'Dad', why: '妹妹很小 — little sister is little.' }] }] },
+
+  { id: 'z-cow', lang: 'zh', title: '小牛', en: 'The Little Cow', cover: '🐮', pages: [
+    { pic: '🐮🌾', t: '小牛在田裡。' },
+    { pic: '🐮🌿', t: '小牛想吃草。' },
+    { pic: '⛰️🌿', t: '草在山上。' },
+    { pic: '🐮⛰️', t: '小牛走上山。' },
+    { pic: '🐮😋', t: '小牛吃了很多草，好飽！' }],
+    quiz: [{ ask: 'What does the little cow want to eat?', options: [{ e: '🌿', label: 'grass', ok: true }, { e: '🐟', label: 'fish', why: '想吃草 — wants to eat grass.' }, { e: '🍚', label: 'rice', why: '想吃草 — wants to eat grass.' }] },
+           { ask: 'Where was the grass?', options: [{ e: '⛰️', label: 'on the mountain', ok: true }, { e: '🌊', label: 'in the sea', why: '草在山上 — on the mountain.' }] }] },
+
+  { id: 'z-sun', lang: 'zh', title: '早安，晚安', en: 'Good Morning, Good Night', cover: '🌅', pages: [
+    { pic: '🌅', t: '早上，日出來了。' },
+    { pic: '🧒☀️', t: '我說：「早安！」' },
+    { pic: '🌙', t: '晚上，月亮出來了。' },
+    { pic: '🧒🌙', t: '我說：「晚安！」' },
+    { pic: '🛏️💤', t: '我去睡覺了。' }],
+    quiz: [{ ask: 'When do you say 早安?', options: [{ e: '☀️', label: 'morning', ok: true }, { e: '🌙', label: 'night', why: '早上 (morning) → 早安. 晚上 (night) → 晚安.' }] },
+           { ask: 'What comes out at night?', options: [{ e: '🌙', ok: true }, { e: '☀️', why: '晚上，月亮出來了 — the moon.' }] }] },
+
+  { id: 'z-bao', lang: 'zh', title: '包包去學校', en: 'Bao Bao Goes to School', cover: '🥟', pages: [
+    { pic: '🥟🏫', t: '包包去學校。' },
+    { pic: '👩‍🏫', t: '老師說：「你好！」' },
+    { pic: '👧👦👀', t: '同學看包包。' },
+    { pic: '👧👦😋', t: '同學說：「好香！」' },
+    { pic: '🥟💨🏠', t: '包包快快跑回家！' }],
+    quiz: [{ ask: 'What did the other kids say?', options: [{ e: '😋', label: 'Smells good!', ok: true }, { e: '😠', label: 'Go away!', why: '好香 — smells good! (Too good. Run, Bao Bao!)' }, { e: '👋', label: 'Bye!', why: '好香 — smells good!' }] },
+           { ask: 'What did Bao Bao do at the end?', options: [{ e: '🏃', label: 'ran home', ok: true }, { e: '💤', label: 'slept', why: '跑回家 — ran home.' }, { e: '📖', label: 'read a book', why: '跑回家 — ran home.' }] }] },
+
+  { id: 'z-hand', lang: 'zh', title: '手和口', en: 'Hands and Mouth', cover: '✋', pages: [
+    { pic: '🙌', t: '我有兩隻手。' },
+    { pic: '👄', t: '我有一個口。' },
+    { pic: '✍️', t: '手可以寫字。' },
+    { pic: '🗣️', t: '口可以說話。' },
+    { pic: '😋', t: '口也可以吃東西！' }],
+    quiz: [{ ask: 'What can hands do?', options: [{ e: '✍️', label: 'write', ok: true }, { e: '🗣️', label: 'talk', why: '口可以說話 — the MOUTH talks. 手可以寫字 — hands write.' }, { e: '👀', label: 'see', why: '手可以寫字 — hands write.' }] },
+           { ask: 'How many hands?', options: [{ e: '2️⃣', ok: true }, { e: '1️⃣', why: '兩隻手 — two hands.' }, { e: '5️⃣', why: '兩隻手 — two hands.' }] }] },
+
+  { id: 'z-sky', lang: 'zh', title: '天上有什麼？', en: 'What Is in the Sky?', cover: '☁️', pages: [
+    { pic: '☀️', t: '天上有日。' },
+    { pic: '🌙', t: '天上有月。' },
+    { pic: '⭐⭐', t: '天上有星星。' },
+    { pic: '☁️', t: '天上有雲。' },
+    { pic: '🦋', t: '天上還有一隻……蝴蝶！' }],
+    quiz: [{ ask: 'What was in the sky at the very end?', options: [{ e: '🦋', ok: true }, { e: '🐦', why: '蝴蝶 — a butterfly! Who could that be?' }, { e: '✈️', why: '蝴蝶 — a butterfly!' }] },
+           { ask: 'Which one is 星星?', options: [{ e: '⭐', ok: true }, { e: '☁️', why: '☁️ is 雲.' }, { e: '☀️', why: '☀️ is 日.' }] }] }
+);
+Object.assign(ZY_EXTRA, { '話': 'ㄏㄨㄚˋ', '回': 'ㄏㄨㄟˊ', '香': 'ㄒㄧㄤ', '蝴': 'ㄏㄨˊ', '蝶': 'ㄉㄧㄝˊ' });

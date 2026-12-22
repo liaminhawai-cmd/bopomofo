@@ -175,7 +175,7 @@ function decorateLine(l, lineEl, next, speakBtn) {
    The buttons come back in a new order, so the next guess is not a free click. */
 function oops(box, tries, reorder = true) {
   if (window.__fast) return;
-  if (S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); bump('−1'); }
+  if (S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); coinLost(); }
   const ms = 1500 + 1500 * Math.min(tries, 4);
   const bs = [...box.querySelectorAll('button')], was = bs.map(b => b.disabled);
   bs.forEach(b => b.disabled = true);

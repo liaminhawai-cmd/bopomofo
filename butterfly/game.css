@@ -699,3 +699,26 @@ textarea.ownline { width: 100%; font: 400 30px/1.5 'Andika', sans-serif; padding
 .castrow [data-look=faint] .fig { rotate: 90deg; translate: 0 22%; } .castrow [data-look=squash] .fig { scale: 1.2 .6; transform-origin: 50% 100%; }
 .castrow [data-look=claw] .fig { translate: 0 -14cqh; } [data-look=green] svg { filter: sepia(1) hue-rotate(60deg) saturate(2.2); }
 .slot.asksign { min-width: 150px; min-height: 130px; font-size: 64px; }
+
+/* the map */
+.storymap .pin { position: absolute; transform: translate(-50%, -100%); background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 15cqw; height: 24cqh; z-index: 2; pointer-events: none; }
+.storymap .pin.live { pointer-events: auto; cursor: pointer; }
+.pinsign { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 1px 12px; font-size: 19px; line-height: 1.35; max-width: 210px; transform: translateY(62%); box-shadow: 0 4px 0 rgba(59,42,61,.22); position: relative; z-index: 2; color: var(--ink); }
+.pin.live .pinsign { background: #ffe27a; } .pin.main .pinsign { background: var(--go); color: #fff; } .pin.main .zz { color: #fff; } .pin.done { opacity: .75; } .pin.done .pinsign { background: #dff3dc; }
+.pin .spot { position: absolute; left: 50%; bottom: -10px; width: 78%; height: 34px; translate: -50% 0; border-radius: 50%; } .pin.live .spot { background: rgba(255, 226, 90, .55); animation: spot 1.6s ease-in-out infinite; } @keyframes spot { 50% { transform: scale(1.18); opacity: .4; } }
+.pin.over .pinsign, .pin.live:hover .pinsign { scale: 1.12; } .pin.hintpin .pinsign { animation: wiggle .8s infinite; }
+.pinwho { display: flex; } .pinwho .fig svg { height: 19cqh; }
+.mapfly { position: absolute; z-index: 5; transform: translate(-50%, -100%); cursor: grab; touch-action: none; filter: drop-shadow(0 8px 5px rgba(0,0,0,.28)); } .mapfly .fig svg { height: 21cqh; animation: mapbob 1.5s ease-in-out infinite; } .mapfly .fig::before { display: none; } .mapfly.flip .fig { scale: -1 1; } .mapfly.lifted { cursor: grabbing; scale: 1.15; } @keyframes mapbob { 50% { transform: translateY(-7px); } }
+.mapdot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); z-index: 4; opacity: 0; animation: mapdot .2s forwards; } @keyframes mapdot { to { opacity: 1; } }
+/* coins, slots and the pig */
+#wallet { display: flex; align-items: center; gap: 8px; padding-left: 8px; } #wallet.hidden { display: none; } #pig { width: 54px; height: 46px; display: block; } #pig svg, .bigpig svg { width: 100%; height: 100%; display: block; } .bigpig { width: 150px; } #pig.gulp { animation: gulp .35s ease; } @keyframes gulp { 40% { transform: scale(1.22, .82); } 70% { transform: scale(.93, 1.12); } }
+.flycoin { left: 0; top: 0; z-index: 95; } .flycoin i { display: block; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd23d 45%, #e8a51e); border: 3px solid var(--ink); box-shadow: inset 0 0 0 3px #f5bd2e; }
+.coinslot { display: inline-flex; align-items: center; gap: 6px; background: #ffd45e; border: 2.5px solid var(--ink); border-radius: 9px; padding: 0 8px; margin-left: 8px; font-size: .92em; line-height: 1.5; } .coinslot i { width: 20px; height: 6px; border-radius: 3px; background: var(--ink); box-shadow: inset 0 2px 0 #000; }
+button.fed { animation: gulp .35s ease; }
+.bagbtn.askbag { animation: wiggle .8s infinite; } #talk .bagask { font-size: 24px; min-height: 68px; } .clue { padding: 4px 0; font-size: 20px; }
+#talk button.mini.penread, #talk .linebtns button.mini { font-size: 18px; min-height: 42px; padding: 2px 14px; }
+
+.storymap .world, .storymap .world svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; animation: none; }
+#stage, #stage * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.story.bumpy .scenery, .story.bumpy .castrow { animation: bumpy 2.2s ease-in-out infinite; } @keyframes bumpy { 0%, 100% { transform: translateY(0); } 15% { transform: translateY(-9px) rotate(.4deg); } 30% { transform: translateY(6px); } 45% { transform: translateY(-4px) rotate(-.4deg); } 60% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .story.bumpy .scenery, .story.bumpy .castrow, .pin .spot, .mapfly .fig svg { animation: none; } }

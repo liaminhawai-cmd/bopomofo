@@ -18,7 +18,7 @@ function chime() { if (typeof tune === 'function') tune([79, 84, 88, 91], 0.09);
 
 function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && hasItem(id)); }
 function isNew(id) { return !(S.itemSeen || {})[id]; }
-function itemNote(id) { return id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''; }
+function itemNote(id) { return S.mode !== 'home' ? '' : id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''; }
 
 function itemCard(id, i, onPick) {
   const it = ITEMS[id];
@@ -41,8 +41,7 @@ function openBag() {
     h('div', { class: 'bagcard' },
       h('button', { class: 'bagx', onclick: closeBag, 'aria-label': 'Close' }, '✕'),
       h('div', { class: 'baghead' }, big, h('div', {}, h('h2', {}, 'Butterfly\'s bag'), dailyBars())),
-      ids.length ? grid : h('p', { class: 'empty' }, 'Just a choc wrapper and some fluff. The story will put things in here.'),
-      S.mode !== 'story' ? h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closeBag(); continueStory(); } }, '📖 Back to the story')) : null));
+      ids.length ? grid : h('p', { class: 'empty' }, 'Just a choc wrapper and some fluff. The story will put things in here.')));
   view.addEventListener('click', e => { if (e.target === view) closeBag(); });
   document.body.append(view);
   setTimeout(() => view.classList.remove('opening'), 700);
@@ -62,7 +61,7 @@ function inspectItem(id) {
       h('div', { class: 'small' }, itemNote(id)),
       h('div', { class: 'btns' },
         h('button', { onclick: openBag }, '◂ Bag'),
-        it.open ? h('button', { class: 'go big', onclick: () => { closeBag(); it.open(); } }, 'Use it ▸') : null)));
+        bagWant ? (bagWant.id === id ? h('button', { class: 'go big', onclick: () => bagWant.run() }, 'Use it ▸') : h('span', { class: 'small' }, 'Not this one.')) : it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
 }
 
 // A new thing from the story: it spins in over a sunburst, then flies into the bag.

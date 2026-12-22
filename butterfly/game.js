@@ -53,15 +53,52 @@ function log(what, coins, ok) {
 function earn(n, what) {
   if (day().min >= CFG.lateAfter) n = Math.ceil(n / 2);
   S.coins += n; S.earned += n; day().coins += n;
-  log(what, n, true); save(); paintTop(); bump('+' + n);
+  log(what, n, true); save(); coinsIn(n); paintTop();
   return n;
 }
 function spend(n, what) {
   if (S.coins < n) { say(null, 'You need ' + n + ' coins for that. You have ' + S.coins + '.'); return false; }
-  S.coins -= n; log(what, -n, true); save(); paintTop(); bump('−' + n);
+  S.coins -= n; log(what, -n, true); save(); paintTop(); coinsOut(n);
   return true;
 }
 const cents = c => '$' + (c / CFG.coinsPerCent / 100).toFixed(2);
+
+/* ─────────── Coins you can see ───────────
+   Earned: each coin hops out of what she just did, up to the pig, and drops in its slot. Clink.
+   Spent: the pig spits a coin out, and it drops into the slot on the button (or the pen).
+   Lost: a coin falls out of the pig and off the page. */
+const PIG_ART = '<svg viewBox="0 0 100 84" aria-hidden="true"><g stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 66 V78 H34 V68 M64 68 V78 H76 V64" fill="#ef8aa8"/><path d="M92 40 q8 -4 4 -14" fill="none"/><path d="M12 44 Q12 16 50 16 Q90 16 90 44 Q90 70 50 70 Q12 70 12 44Z" fill="#ffa9c2"/><path d="M22 24 L18 6 L38 17Z" fill="#ef8aa8"/><rect x="2" y="38" width="16" height="20" rx="7" fill="#ef8aa8"/></g><rect x="46" y="21" width="26" height="6" rx="3" fill="#3b2a3d"/><circle cx="30" cy="38" r="4" fill="#3b2a3d"/><circle cx="7" cy="48" r="1.8" fill="#3b2a3d"/><circle cx="12.500" cy="48" r="1.800" fill="#3b2a3d"/><path d="M24 54 q8 6 15 0" fill="none" stroke="#3b2a3d" stroke-width="3" stroke-linecap="round"/></svg>';
+let coinsOnTheWay = 0, lastTap = null, lastXY = [innerWidth / 2, innerHeight / 2];
+addEventListener('pointerdown', e => { lastXY = [e.clientX, e.clientY]; }, true);
+addEventListener('pointerup', e => { lastXY = [e.clientX, e.clientY]; }, true);
+addEventListener('click', e => { lastTap = e.target.closest && e.target.closest('button'); }, true);
+const coinSlot = n => h('span', { class: 'coinslot noruby' }, h('i', {}), n + '🪙');
+const midOf = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const pigSlot = () => { const r = $('pig').getBoundingClientRect(); return r.width ? [r.left + r.width * .6, r.top + r.height * .24] : [140, 30]; };
+function clink(f) { if (typeof pop === 'function') { pop(f || 1300); setTimeout(() => pop((f || 1300) * 1.33), 55); } }
+function flyCoin(a, b, ms, then) {
+  const c = h('div', { class: 'flycoin' }, h('i', {})); document.body.append(c);
+  const mid = [(a[0] + b[0]) / 2, Math.max(70, Math.min(a[1], b[1]) - 50)], at = (p, s, r) => `translate(${p[0]}px, ${p[1]}px) translate(-50%, -50%) scale(${s}) rotateY(${r}deg)`;
+  // over the slot, turn side-on, then slide in
+  c.animate([{ transform: at(a, .6, 0) }, { transform: at(mid, 1.25, 360), offset: .45 }, { transform: at([b[0], b[1] - 20], .75, 700), offset: .72 }, { transform: at([b[0], b[1] - 16], .7, 720), offset: .82, clipPath: 'inset(0 0 0 0)' }, { transform: at([b[0], b[1] + 8], .7, 720), clipPath: 'inset(0 0 100% 0)' }], { duration: ms, easing: 'ease-in-out' }).onfinish = () => { c.remove(); then(); };
+}
+function pigHop() { const p = $('pig'); p.classList.remove('gulp'); void p.offsetWidth; p.classList.add('gulp'); }
+function coinsIn(n) {
+  if (window.__fast || $('wallet').classList.contains('hidden') || n < 1) return;
+  const from = lastXY.slice(), shown = Math.min(n, 8), each = Math.floor(n / shown); coinsOnTheWay += n;
+  for (let i = 0; i < shown; i++) setTimeout(() => flyCoin([from[0] + (i % 3 - 1) * 24, from[1]], pigSlot(), 900, () => {
+    coinsOnTheWay -= i === shown - 1 ? n - each * (shown - 1) : each; paintTop(); pigHop(); clink(1000 + i * 90); if (i === shown - 1) bump('+' + n); }), i * 170);
+}
+function coinsOut(n) {
+  if (window.__fast) return;
+  const b = lastTap && lastTap.isConnected ? lastTap : null, slot = b && (b.querySelector('.coinslot i, .penslot') || b), to = slot ? midOf(slot) : lastXY; pigHop(); bump('−' + n);
+  for (let i = 0; i < Math.min(n, 5); i++) setTimeout(() => flyCoin(pigSlot(), to, 720, () => { clink(800); if (b) { b.classList.remove('fed'); void b.offsetWidth; b.classList.add('fed'); } }), i * 150);
+}
+function coinLost() {
+  if (window.__fast || $('wallet').classList.contains('hidden')) return;
+  const c = h('div', { class: 'flycoin' }, h('i', {})), [x, y] = pigSlot(); document.body.append(c); pigHop(); bump('−1');
+  c.animate([{ transform: `translate(${x}px, ${y}px) translate(-50%,-50%)` }, { transform: `translate(${x + 50}px, ${y - 26}px) translate(-50%,-50%) rotate(140deg)`, offset: .25 }, { transform: `translate(${x + 120}px, ${innerHeight + 60}px) translate(-50%,-50%) rotate(700deg)` }], { duration: 1200, easing: 'ease-in' }).onfinish = () => c.remove();
+}
 
 /* ─────────── Time on task (only counts when the tab is visible and used) ─────────── */
 let lastInput = Date.now();
@@ -78,6 +115,14 @@ setInterval(() => {
 // Names keep their own language: 外婆 in an English line is read by the Chinese
 // voice, and Butterfly in a Chinese line by the English one. So a mixed line is
 // split into runs, each spoken in its own voice, one after another.
+// Butterfly, 外婆 and Ama are all women, and some computers list a man's voice first.
+// So: a woman in this accent, then a woman in any accent of the language, then a man pitched up.
+const MAN = /pablo|[aá]lvaro|jorge|juan|diego|enrique|ra[uú]l|carlos|zhiwei|yunjhe|david|mark|james|daniel|george|william|gordon|\blee\b|rishi|\bguy\b|ryan|\bmale|ichiro|keita|otoya|hattori|reed|rocko|eddy|grandpa|ralph|fred/i;
+function pickVoice(vs, lg) {
+  const here = vs.filter(v => v.lang.replace('_', '-') === lg), near = vs.filter(v => v.lang.slice(0, 2) === lg.slice(0, 2) && (lg !== 'zh-TW' || !/CN/.test(v.lang)));
+  const her = l => l.find(v => !MAN.test(v.name));
+  return her(here) || her(near) || here[0] || near[0] || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
+}
 // onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
 function speak(text, lang, rate, onAt, onEnd) {
   if (!window.speechSynthesis) return false;
@@ -86,8 +131,7 @@ function speak(text, lang, rate, onAt, onEnd) {
   const say1 = (t, lg, r, at = 0, last = true) => {
     const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r;
-    const v = vs.find(v => v.lang.replace('_', '-') === lg) || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
-    if (v) u.voice = v;
+    const v = pickVoice(vs, lg); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = 1.7; }
     if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
     if (onEnd && last) u.onend = u.onerror = onEnd;
     speechSynthesis.speak(u);
@@ -261,14 +305,13 @@ function zyFeedback(got, want) {
 
 /* ─────────── Top bar ─────────── */
 function paintTop() {
-  $('coins').textContent = S.coins;
+  if (!$('pig').firstChild) $('pig').innerHTML = PIG_ART;
+  $('coins').textContent = S.coins - coinsOnTheWay;
   const it = S.items || {};
   $('wallet').classList.toggle('hidden', !it.wallet);
   $('bagBtn').classList.toggle('hidden', !it.bag);
   $('penBtn').classList.toggle('hidden', !it.pen);
-  $('jobBtn').classList.toggle('hidden', !S.job || S.mode !== 'town');
-  // The town map is always there, except on the map itself.
-  $('mapBtn').classList.toggle('hidden', S.mode === 'town' && !S.place);
+  $('mapBtn').classList.toggle('hidden', S.mode !== 'story' || !it.map);
 }
 function paintSun() {
   if (!$('sun')) return;
@@ -311,206 +354,20 @@ function closePanel() {
 addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
 
 /* ─────────── Map ─────────── */
-let wanderT;
-function showMap() {
-  S.place = null; save();
-  const st = $('stage'); st.innerHTML = ''; st.className = 'map';
-  st.append(world('map'));
-  Object.entries(C.places).forEach(([id, p]) => {
-    st.append(h('button', { class: 'place', style: `left:${p.x}%;top:${p.y}%`, onclick: () => go(id) },
-      h('span', { class: 'pe' }, p.e), h('span', { class: 'pn' }, p.n), h('span', { class: 'pz cjk' }, p.zh)));
-  });
-  C.wanderers.forEach(w => {
-    const b = h('button', { class: 'wander ' + (w.breed || '') + ' ' + (w.tint || ''), 'data-id': w.id, onclick: () => meet(w) },
-      figure(w.id) || h('span', { class: 'we' }, w.e), (jobFor(w) || (S.job && S.job.from === w.id)) ? h('span', { class: 'bang' }, '!') : null);
-    st.append(b); placeWander(b, true);
-  });
-  if (S.flags.car) st.append(h('div', { id: 'myTaxi', class: 'mytaxi' }, '🚕'));
-  clearInterval(wanderT);
-  wanderT = setInterval(() => {
-    const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
-    placeWander(ws[Math.floor(Math.random() * ws.length)]);
-  }, 2200);
-  $('homeBtn').classList.remove('hidden'); paintWaiting(); S.mode = 'town'; paintTop(); paintHands(st);
-  if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
-  else if (S.job) jobLine();
-  else bf('map');
-}
-function placeWander(b, first) {
-  const x = 6 + Math.random() * 86, y = 10 + Math.random() * 78;
-  if (first) b.style.transition = 'none';
-  b.style.left = x + '%'; b.style.top = y + '%';
-  b.classList.toggle('flip', Math.random() < 0.5);
-  if (first) { void b.offsetWidth; b.style.transition = ''; }
-}
 
-function go(id) {
-  const p = C.places[id];
-  const taxi = $('myTaxi');
-  if (S.flags.car && taxi) {
-    taxi.style.left = p.x + '%'; taxi.style.top = p.y + '%';
-    setTimeout(() => showPlace(id), 650);
-  } else showPlace(id);
-}
 
-// A job she already started gets its newest wording and steps.
-if (S.job) { const j = C.jobs.find(x => x.id === S.job.id); if (j) { Object.assign(S.job, { note: j.note, steps: j.steps, done: j.done, title: j.title }); S.jobStep = Math.min(S.jobStep, j.steps.length - 1); } }
 
 /* ─────────── A place ─────────── */
-function showPlace(id) {
-  clearInterval(wanderT);
-  S.place = id; save();
-  const p = C.places[id];
-  const st = $('stage'); st.innerHTML = ''; st.className = 'placeview';
-  st.append(world({ orchard: 'garden' }[id] || id), h('div', { class: 'ptitle' }, p.e + ' ', h('b', {}, p.n), ' ', h('span', { class: 'cjk' }, p.zh)));
-  const row = h('div', { class: 'things' });
-  (p.items || []).forEach(it => { if (!inHands().some(x => x.n === it.n)) row.append(h('button', { class: 'thing', 'data-n': it.n, 'aria-label': it.n, onclick: () => tapItem(id, it) }, h('span', {}, it.e))); });
-  row.style.setProperty('--n', Math.max(6, row.children.length)); st.append(row);
-  row.querySelectorAll('.thing').forEach(b => dragTo(b, b.textContent, '.me', () => b.click()));
-  const ppl = h('div', { class: 'people' });
-  Object.entries(C.people).filter(([, x]) => x.place === id).forEach(([pid, x]) =>
-    ppl.append(h('button', { class: 'person', onclick: () => talkTo(pid, x) }, figure(TOWN_FIG[pid] || pid) || h('span', { class: 'pe' }, x.e), h('span', { class: 'pn' }, x.n))));
-  st.append(ppl); paintHands(st);
-  if (p.special === 'orchard') paintOrchard(st);
-  $('mapBtn').classList.remove('hidden');
-  if (p.special === 'orchard') bf('trees');
-  else if (S.job) jobLine();
-  else say(BF, id === 'home' ? 'I am home!' : 'This is the ' + p.n + '.');
-}
 
 /* Jobs: 'get' steps put the thing in Butterfly's hands (it leaves the place and
    sits over her head, everywhere she goes); a 'put' step takes it out again. */
-const NOTE_BTN = () => h('button', { class: 'go', onclick: showNote }, '📜 Read the note');
-function thingNamed(n) { for (const p of Object.values(C.places)) { const it = (p.items || []).find(x => x.n === n); if (it) return it; } return null; }
-function inHands() {
-  let held = [];
-  if (S.job) S.job.steps.slice(0, S.jobStep).forEach(s => { if (s.do === 'get') held.push(thingNamed(s.item)); if (s.do === 'put') held = []; });
-  return held.filter(Boolean);
-}
-function paintHands(st) {
-  st.querySelectorAll('.me').forEach(e => e.remove());
-  const held = inHands();
-  st.append(h('div', { class: 'me' + (held.length ? ' holding' : '') }, h('div', { class: 'held-up' }, ...held.map(x => h('span', {}, x.e))), figure('bf'),
-    held.length ? h('div', { class: 'an' }, 'I have the ' + held.map(x => x.n).join(' and ')) : null));
-  st.querySelectorAll('.held-up span').forEach((s, i) => dragTo(s, held[i].e, '.thing', t => t.click()));
-}
-function jobLine() {
-  const held = inHands();
-  say(BF, '', { html: held.length ? 'I have the <b>' + held.map(x => esc(x.n)).join('</b> and the <b>') + '</b>. What do I do now?' : 'I have a job: <b>' + esc(S.job.title) + '</b>. What does the note say?', buttons: [NOTE_BTN()] });
-}
 // Something flies from one spot on the stage to another.
-function flyThing(emoji, from, to, then) {
-  const st = $('stage'), s = st.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-  const f = h('div', { class: 'flying', style: `left:${a.left - s.left + a.width / 2}px;top:${a.top - s.top + a.height / 2}px;--fx:${b.left + b.width / 2 - a.left - a.width / 2}px;--fy:${b.top + b.height / 2 - a.top - a.height / 2}px` }, emoji);
-  st.append(f); setTimeout(() => { f.remove(); then && then(); }, window.__fast ? 0 : 700);
-}
 
 // Drag a thing to Butterfly, or drag what she holds onto a thing. (Tapping works too.)
-function dragTo(el, emoji, sel, drop, tap) {
-  el.onpointerdown = e => {
-    e.preventDefault(); const sx = e.clientX, sy = e.clientY; let ghost = null;
-    const move = ev => {
-      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) { ghost = h('div', { class: 'ghost noruby' }, emoji); document.body.append(ghost); el.classList.add('lifted'); }
-      if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
-    };
-    const up = ev => {
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('lifted');
-      if (!ghost) { if (tap && ev.type === 'pointerup') tap(); return; }
-      ghost.remove(); if (ev.type !== 'pointerup') return;
-      const hit = [...$('stage').querySelectorAll(sel)].find(t => { const r = t.getBoundingClientRect(); return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 20 && ev.clientY < r.bottom + 20; });
-      if (hit) drop(hit);
-    };
-    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  };
-}
-function tapItem(placeId, it) {
-  const j = S.job, st = $('stage'), el = st.querySelector('.thing[data-n="' + it.n + '"]');
-  if (!j) { say(BF, 'A ' + it.n + '.', { html: 'It is a <b>' + esc(it.n) + '</b>.' }); return; }
-  const step = j.steps[S.jobStep];
-  if (step.place === placeId && step.item === it.n) {
-    const held = inHands(), me = st.querySelector('.me .held-up');
-    S.jobStep++; save(); track('en:read', true, step.item);
-    const last = S.jobStep >= j.steps.length, next = () => { if (st.contains(me)) paintHands(st); };
-    if (el && step.do === 'get') { flyThing(it.e, el, me, next); el.remove(); pop(700); }
-    else if (el) {
-      el.classList.add('did'); pop(800); next();
-      if (step.do === 'put') held.forEach(x => flyThing(x.e, me, el, () => el.append(h('span', { class: 'put-in' }, x.e))));
-      const r = el.getBoundingClientRect(), s = st.getBoundingClientRect(); burst(st, r.left - s.left + r.width / 2, r.top - s.top + r.height / 2, '⭐', 10);
-    }
-    if (last) return finishJob();
-    say(BF, '', { html: step.do === 'get' ? '<b>You got the ' + esc(it.n) + '!</b> I will hold it. What does the note say next?'
-      : step.do === 'put' ? '<b>In it goes!</b> What does the note say next?' : '<b>Yes! ' + esc(step.did || 'Done.') + '</b> What does the note say next?', buttons: [NOTE_BTN()] });
-    return;
-  }
-  S.jobMiss++; save(); track('en:read', false, step.item);
-  let html;
-  if (step.place === placeId) {
-    html = 'That is the <b class="w">' + unitHTML(it.n, step.item) + '</b>. The note says <b class="w">' + unitHTML(step.item, it.n) + '</b>.<br><span class="from">“' + esc(step.say) + '”</span>';
-  } else if (C.places[step.place] && C.places[step.place].items.some(x => x.n === it.n)) {
-    html = 'Right thing, wrong place? The note says to go to the <b>' + esc(C.places[step.place].n) + '</b>.<br><span class="from">“' + esc(step.say) + '”</span>';
-  } else {
-    html = 'The note does not say <b class="w">' + unitHTML(it.n) + '</b> yet. Read the next part again.<br><span class="from">“' + esc(step.say) + '”</span>';
-  }
-  say(BF, '', { html });
-}
 
 /* ─────────── Wanderers and jobs ─────────── */
-function jobFor(w) {
-  if (S.job) return null;
-  return C.jobs.find(j => j.from === w.id && !S.jobsDone[j.id] && (!j.needs || S.flags[j.needs]) &&
-    C.jobs.filter(x => x.from === w.id).every(x => x === j || S.jobsDone[x.id] || C.jobs.indexOf(x) > C.jobs.indexOf(j)));
-}
-function wface(w) { return { id: w.id, e: w.e, n: w.n }; }
-function meet(w) {
-  const face = wface(w);
-  if (S.job && S.job.from === w.id) { showNote(); return; }
-  const j = jobFor(w);
-  if (j) {
-    say(face, w.kind === 'dog' ? 'Woof! I have a job for you.' : 'Psst! I have a job for you.',
-      { buttons: [h('button', { class: 'go', onclick: () => takeJob(j) }, '📜 Read the note'), h('button', { onclick: () => say(face, 'Fine. Later.') }, 'Not now')] });
-    return;
-  }
-  const lines = C.chatter[w.kind] || ['Hi.'];
-  say(face, lines[Math.floor(Math.random() * lines.length)]);
-}
-function takeJob(j) {
-  S.job = { id: j.id, title: j.title, from: j.from, note: j.note, steps: j.steps, reward: j.reward, done: j.done, gives: j.gives };
-  S.jobStep = 0; S.jobMiss = 0; S.jobRead = false; save(); paintTop(); showNote();
-  document.querySelectorAll('.wander .bang').forEach(b => b.remove());
-}
-function showNote() {
-  const j = S.job; if (!j) return;
-  openPanel('📜 ' + j.title, p => {
-    const noteEl = h('div', { class: 'note' }, j.note);
-    p.append(noteEl);
-    if (S.jobStep > 0) p.append(h('div', { class: 'ticks' }, ...j.steps.slice(0, S.jobStep).map(s => h('span', {}, '✓ ' + s.item))));
-    p.append(h('div', { class: 'btns' },
-      h('button', { class: 'go', onclick: closePanel }, 'Go!'),
-      penButton(() => noteEl, j.note, false, CFG.readCost, 'Butterfly read a note', () => S.jobRead, () => { S.jobRead = true; })));
-  });
-}
-function finishJob() {
-  const j = S.job;
-  const pay = Math.max(Math.ceil(j.reward * 0.4), j.reward - S.jobMiss * 2);
-  S.jobsDone[j.id] = (S.jobsDone[j.id] || 0) + 1;
-  if (j.gives) S.flags[j.gives] = true;
-  S.job = null; save();
-  const got = earn(pay, 'Job: ' + j.title + (S.jobMiss ? ' (' + S.jobMiss + ' wrong taps)' : ''));
-  paintTop();
-  const d = C.diary.find(d => d.after === j.id);
-  say(BF, '', { html: esc(j.done) + '<br><b>+' + got + ' 🪙</b>' + (S.jobMiss ? ' <span class="small">(' + S.jobMiss + (S.jobMiss === 1 ? ' wrong tap)' : ' wrong taps)') + '</span>' : '') +
-    (d ? '<br><span class="small">I wrote it in my diary. Look on the bookshelf at home.</span>' : '') });
-}
 
 /* ─────────── People in places ─────────── */
-function talkTo(pid, x) {
-  if (x.kind === 'tree') return treeTask(null);
-  if (x.kind === 'tea') return teaTask();
-  if (x.kind === 'apples') return appleTask();
-  if (x.kind === 'seeds') return seedShop();
-  if (x.kind === 'japanese') return japaneseTask(x);
-  if (x.kind === 'hokkien') return hokkienTask(x);
-}
 
 /* ─────────── Typing a word (apples, diary) ─────────── */
 function typeBox(p, accept, onDone) {
@@ -611,30 +468,6 @@ function readAloudTask() {
 }
 
 /* ─────────── Butterfly's diary (home bookshelf) ─────────── */
-function diaryShelf() {
-  const pages = C.diary.filter(d => S.jobsDone[d.after]);
-  openPanel('📚 Butterfly\'s diary', p => {
-    if (!pages.length) { p.append(h('p', {}, 'No pages yet. Do a job for a chocolate or a dog, and Butterfly will write about it.')); return; }
-    p.append(h('div', { class: 'pages' }, ...pages.map((d, i) => h('button', { class: 'pagebtn' + (S.diaryDone[d.after] ? ' read' : ''), onclick: () => diaryPage(d) },
-      'Page ' + (i + 1), S.diaryDone[d.after] ? ' ✓' : ''))));
-  });
-}
-function diaryPage(d) {
-  let paidRead = false;
-  openPanel('📖 Diary', p => {
-    p.append(h('div', { class: 'note diary' }, d.text));
-    p.append(h('div', { class: 'q' }, d.q));
-    p.append(h('div', { class: 'btns' }, penButton(() => p.querySelector('.note'), d.text, false, CFG.readCost, 'Diary read aloud', () => paidRead, () => { paidRead = true; })));
-    const tb = typeBox(p, d.a, (ok, tries) => {
-      const first = !S.diaryDone[d.after];
-      if (ok) {
-        S.diaryDone[d.after] = true; save();
-        tb.fb.innerHTML = 'Yes! ' + (first ? '+' + earn(tries === 1 ? 15 : 8, 'Diary page: ' + d.after) + ' 🪙' : '(You read this page before, so no coins this time.)');
-      } else { log('Diary: ' + d.after + ' — missed', 0, false); tb.fb.innerHTML += '<br>Look in the story for the answer.'; }
-      p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: diaryShelf }, 'Back to the shelf')));
-    });
-  });
-}
 
 /* ─────────── Bopomofo pad ─────────── */
 const ZY_ROWS = ['ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ', 'ㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', 'ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡ', 'ㄢㄣㄤㄥㄦ'];
@@ -677,7 +510,7 @@ function teaTask(onWin, label) {
   let tries = 0, hinted = false;
   openPanel(label || '🧋 林阿姨: "Write the order!"', p => {
     p.append(h('div', { class: 'order' }, h('button', { class: 'big go', onclick: () => zh(order) }, '🔊 Hear the order'),
-      h('button', { onclick: () => { if (!hinted && spend(CFG.hintCost, 'Bopomofo hint')) { hinted = true; playSym([...c.zy.replace('˙', '')][0]); hintEl.textContent = 'It starts with ' + [...c.zy.replace('˙', '')][0]; } } }, '💡 Hint (' + CFG.hintCost + ' 🪙)')));
+      h('button', { onclick: () => { if (!hinted && spend(CFG.hintCost, 'Bopomofo hint')) { hinted = true; playSym([...c.zy.replace('˙', '')][0]); hintEl.textContent = 'It starts with ' + [...c.zy.replace('˙', '')][0]; } } }, '💡 Hint ', coinSlot(CFG.hintCost))));
     const hintEl = h('div', { class: 'small cjk' });
     const fb = h('div', { class: 'fb' });
     p.append(hintEl);
@@ -761,7 +594,7 @@ function meetHanzi(c, tree, plotIndex, water) {
 }
 function treeTask(plotIndex) {
   const n = nextHanzi(), c = CHAR[n.c];
-  const tree = plotIndex != null ? '🍊 Your tree' : S.mode === 'town' && S.place ? '🌳 Grandpa Tree' : '🥭 The mango seed';
+  const tree = '🥭 The mango seed';
   const water = () => { if (plotIndex != null) { const pl = S.plots[plotIndex]; if (pl && !pl.water.includes(today())) { pl.water.push(today()); save(); } } };
   const pay = v => n.extra ? Math.ceil(v / 2) : v;
   if (n.mode === 'meet') return meetHanzi(c, tree, plotIndex, water);
@@ -809,70 +642,9 @@ function treeTask(plotIndex) {
 }
 
 /* ─────────── The orchard ─────────── */
-function plotStage(pl) {
-  const seed = C.seeds.find(s => s.id === pl.seed);
-  const n = pl.water.length;
-  if (n >= seed.grow) return { e: seed.e, ripe: true, seed };
-  return { e: n === 0 ? '🌱' : '🌿', ripe: false, seed, left: seed.grow - n };
-}
-function paintOrchard(st) {
-  const g = h('div', { class: 'plots' });
-  S.plots.forEach((pl, i) => {
-    if (!pl) { g.append(h('button', { class: 'plot empty', onclick: () => plant(i) }, '🟫', h('span', { class: 'pn' }, 'plant'))); return; }
-    const s = plotStage(pl), wet = pl.water.includes(today());
-    g.append(h('button', { class: 'plot', onclick: () => tapPlot(i) }, h('span', { class: 'pe' }, s.e), h('span', { class: 'pn' }, wet ? '💧' : (s.ripe ? 'ripe!' : s.left + ' days'))));
-  });
-  st.append(g);
-}
-function refreshPlace() { if (S.place) showPlace(S.place); }
-function plant(i) {
-  const have = C.seeds.filter(s => (S.inv[s.id] || 0) > 0);
-  if (!have.length) { say({ e: '🧔🏻', n: 'Mr Mack' }, 'No seeds? I sell them at the shop.'); return; }
-  say(BF, 'What will you plant?', { buttons: have.map(s => h('button', { onclick: () => {
-    S.inv[s.id]--; S.plots[i] = { seed: s.id, planted: today(), water: [], picked: '' }; log('Planted ' + s.n, 0); save(); refreshPlace();
-    say(BF, 'Planted! Fruit trees need Chinese to grow. Tap it every day.'); } }, s.e + ' ' + s.n + ' (' + S.inv[s.id] + ')')) });
-}
-function tapPlot(i) {
-  const pl = S.plots[i], s = plotStage(pl), wet = pl.water.includes(today());
-  if (!wet) {
-    if (s.seed.id === 'orange') return treeTask(i);
-    return teaTask(() => { if (!pl.water.includes(today())) { pl.water.push(today()); save(); } }, '🌼 The flower whispers a word. Write it in ㄅㄆㄇ to water it.');
-  }
-  if (s.ripe && pl.picked !== today()) {
-    pl.picked = today(); save();
-    const g = earn(s.seed.pays, 'Picked ' + s.seed.n);
-    say(BF, '', { html: 'You picked ' + s.seed.e + s.seed.e + s.seed.e + ' and sold them. +' + g + ' 🪙' }); refreshPlace(); return;
-  }
-  say(BF, s.ripe ? 'All picked for today. Come back tomorrow.' : 'Watered today. ' + s.left + ' more days of water and it will be ready.');
-}
-function seedShop() {
-  openPanel('🧔🏻 Mr Mack sells seeds', p => {
-    C.seeds.forEach(s => p.append(h('div', { class: 'seedrow' }, h('span', { class: 'pe' }, s.e),
-      h('div', {}, h('b', {}, s.n), h('div', { class: 'small' }, 'Water it ' + s.grow + ' days with Chinese. Then it pays ' + s.pays + ' 🪙 every day you water it. You have ' + (S.inv[s.id] || 0) + '.')),
-      h('button', { class: 'go', onclick: () => { if (spend(s.cost, 'Bought ' + s.n + ' seed')) { S.inv[s.id] = (S.inv[s.id] || 0) + 1; save(); seedShop(); } } }, 'Buy ' + s.cost + ' 🪙'))));
-    p.append(h('p', { class: 'small' }, 'Plant seeds in the garden 🍊 on the map.'));
-  });
-}
+function refreshPlace() {}
 
 /* ─────────── Japanese (spoken only) ─────────── */
-function jaOpts(seen, j) { const o = shuffle(seen.filter(x => x !== j)).slice(0, 3); o.push(j); return shuffle(o); }
-function japaneseTask(x) {
-  const seen = C.japanese.filter(j => S.heard['ja:' + j.ja]);
-  const fresh = C.japanese.find(j => !S.heard['ja:' + j.ja]);
-  if (fresh && (seen.length < 2 || Math.random() < 0.3)) {
-    S.heard['ja:' + fresh.ja] = 1; save(); ja(fresh.ja);
-    say({ e: x.e, n: x.n }, '', { html: '<i>(Yuki says something in Japanese)</i> 🔊<br>Butterfly: “That means <b>' + esc(fresh.en) + '</b>”', buttons: [h('button', { onclick: () => ja(fresh.ja) }, '🔊 Again')] });
-    return;
-  }
-  const j = shuffle(seen)[0];
-  ja(j.ja);
-  say({ e: x.e, n: x.n }, '', { html: '<i>(Yuki says something in Japanese)</i> What did she say?',
-    buttons: [h('button', { onclick: () => ja(j.ja) }, '🔊'), ...jaOpts(seen, j).map(o =>
-      h('button', { class: 'pick', onclick: () => {
-        if (o === j) { say({ e: x.e, n: x.n }, '', { html: 'Yes! <b>' + esc(j.en) + '</b> +' + earn(3, 'Japanese: ' + j.en) + ' 🪙' }); }
-        else say({ e: x.e, n: x.n }, '', { html: 'No, she said <b>' + esc(j.en) + '</b>. Listen again next time.', buttons: [h('button', { onclick: () => ja(j.ja) }, '🔊')] });
-      } }, o.pick))] });
-}
 
 /* ─────────── Hokkien (spoken only, recorded by a grown-up) ─────────── */
 const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.open('butterfly-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = rej; }); },
@@ -928,35 +700,13 @@ function wavBlob(d, sr, a, b) {
 // Extra lines to record that are not quiz phrases: the 聽不懂 tease (in Mandarin).
 const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，不是中國人！', say: '你是台灣人，不是中國人！ (after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
 async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph.id); if (!had && ph.zh) zh(ph.zh); return had; }
-async function hokkienTask(x) {
-  const face = { e: x.e, n: x.n };
-  const ph = C.hokkien[Math.floor(Math.random() * C.hokkien.length)];
-  const has = await playClip(ph.id);
-  if (!has) { if (ph.zh) zh(ph.zh); say(face, '', { html: '<i>' + esc(ph.say.replace(/\s*\(.*\)\s*$/, '')) + '</i><br>' + (ph.zh ? '<span class="cjk">' + rubyHTML(ph.zh) + '</span><br>' : '') + 'Butterfly: “She said <b>' + esc(ph.en) + '</b>”<br><span class="small">No Taiwanese recording yet, so 外婆 said it in 國語. A grown-up can record her words in Grown-ups.</span>', buttons: [h('button', { onclick: () => hokSay(ph) }, '🔊 Again')] }); return; }
-  if (!S.heard['hok:' + ph.id]) {
-    S.heard['hok:' + ph.id] = 1; save();
-    say(face, '', { html: '<i>(外婆 says something in Taiwanese)</i><br>Butterfly: “That means <b>' + esc(ph.en) + '</b>”', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊 Again')] });
-    return;
-  }
-  const opts = shuffle(C.hokkien).slice(0, 4); if (!opts.includes(ph)) opts[0] = ph;
-  say(face, '', { html: '<i>(外婆 says something in Taiwanese)</i> What did she say?', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊'),
-    ...shuffle(opts).map(o => h('button', { class: 'pick', onclick: () => {
-      if (o === ph) say(face, '', { html: 'Yes! <b>' + esc(ph.en) + '</b> +' + earn(3, 'Hokkien: ' + ph.en) + ' 🪙' });
-      else say(face, '', { html: '外婆 said <b>' + esc(ph.en) + '</b>.', buttons: [h('button', { onclick: () => playClip(ph.id) }, '🔊')] });
-    } }, o.pick))] });
-}
 
 /* ─────────── Home: the bookshelf and the piggy bank ─────────── */
-const _tapItem = tapItem;
-tapItem = function (placeId, it) {
-  if (!S.job && placeId === 'home' && it.n === 'books') return diaryShelf();
-  if (!S.job && placeId === 'home' && it.n === 'pig') return say(BF, '', { html: '🐷 You have <b>' + S.coins + ' 🪙</b>. That is <b>' + cents(S.coins) + '</b> in real money.' });
-  return _tapItem(placeId, it);
-};
 
 /* ─────────── Notebook ─────────── */
 function notebook() {
-  openPanel('📒 My notebook', p => {
+  openPanel('📒 Pip\'s case book', p => {
+    const cl = clueList(); p.append(h('h3', {}, 'The clues'), ...cl.map(c => h('div', { class: 'clue' }, '🔍 ' + c[2])));
     const known = Object.entries(S.hz).filter(([, x]) => x.box >= 3).map(([c]) => c);
     const learning = Object.entries(S.en).filter(([w]) => !S.owned.includes(w));
     p.append(h('h3', {}, 'English words'),

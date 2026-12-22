@@ -5,22 +5,28 @@ Object.assign(CAST, {
 });
 Object.assign(BG, {
   storm: { sky: '#7c8ea3', ground: '#5d6f61', props: ['🌧️', '🌀', '🌧️', '💨', '🌧️'], where: 'A hill in the typhoon', dark: true },
+  cabin: { sky: '#e8eef4', ground: '#7f93b3', props: [], where: 'On the plane' },
+  cabinstorm: { sky: '#cfd6e0', ground: '#6b7c99', props: [], where: 'On the plane' },
   rainy: { sky: '#a9b7c6', ground: '#8f9a8a', props: ['🌧️', '☂️', '🛵', '🌧️'], where: '外婆\'s street, Taiwan' }
 });
 Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ', '朋': 'ㄆㄥˊ' });
 
 EPISODES.push({
-  id: 'ep5', title: 'Typhoon Day', zh: '颱風天', flag: '🇹🇼', cover: '🌀', color: '#cfdcea',
+  id: 'ep5', title: 'Typhoon Day', zh: '颱風天', flag: '🇹🇼', wear: { bao: 'sticker' }, cover: '🌀', color: '#cfdcea',
   start: 'plane',
   scenes: {
-    plane: { bg: 'sky', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'This time they go on a real plane. Captain Cocoa has a seat. 包包 has a seat. Butterfly sits on the wing for fun.'],
+    plane: { bg: 'cabin', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
+      ['_', 'This time they go on a real plane. Captain Cocoa has a seat. 包包 has a seat. Butterfly has wings, but she gets a seat too.'],
+      ['cocoa', 'I want the seat next to the fridge.']
+    ], go: 'bumps' },
+    bumps: { bg: 'cabinstorm', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'The plane bumps and shakes. The sky gets dark.'],
       ['cocoa', 'Is this plane meant to go up and down like this?'],
       ['bao', { zh: '颱風快來了！', en: 'The typhoon is coming soon!' }],
       ['_', 'They land in Taiwan. It is raining. The rain is so big that it goes sideways!']
     ], go: 'news' },
     news: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], look: { cocoa: 'hat' }, lines: [
+      { map: 'tw', rain: true, to: 'house', ask: 'The rain goes sideways! Run to 外婆家!' },
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
       ['_', '外婆 pulls them all inside. Then she turns on the TV news.']
     ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！', pics: { '颱風': '🌀', '雨': '🌧️', '小朋友': '🧒', '上學': '🏫' }, why: '不用上學 means "no need to go to school!"' },
@@ -33,8 +39,8 @@ EPISODES.push({
       ['_', 'In Taiwan, when a big typhoon comes, there is no school. Kids love it. Grown-ups buy lots and lots of noodles.'],
       ['ama', { zh: '去買東西！水、麵、蠟燭！', en: 'Go and buy things! Water, noodles, candles!' }],
       ['cocoa', 'And we must find the Baron. He wants to fly in the storm. But why?']
-    ], leads: { ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'kite', thenT: 'Look out the window... ▸',
-      list: [{ id: 'seven', t: '🏪 The 7-Eleven', go: 'seven' }, { id: 'temple', t: '🏮 The temple', go: 'temple' }, { id: 'agong', t: '👴🏻 Help 外公', go: 'agong' }, { id: 'cocoa', t: '🍫 Captain Cocoa wants a Chinese lesson', go: 'lesson' }, { id: 'note', t: '📜 A wet note blows in the window', go: 'note' }] } },
+    ], leads: { map: 'tw', rain: true, ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'look', thenT: 'What do we know?', thenPin: 'house',
+      list: [{ id: 'seven', pin: 'seven', t: 'The 7-Eleven', go: 'seven' }, { id: 'temple', pin: 'temple', t: 'The temple', go: 'temple' }, { id: 'agong', pin: 'agong', who: 'agong', t: 'Help 外公', go: 'agong' }, { id: 'cocoa', pin: 'lesson', who: 'cocoa', t: 'Captain Cocoa wants a lesson', go: 'lesson' }, { id: 'note', pin: 'window', t: 'Something hits the window', go: 'note' }] } },
 
     note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
@@ -96,10 +102,18 @@ EPISODES.push({
       ['bao', { zh: '你還是會融化。', en: 'You will still melt.' }]
     ], back: true },
 
+    look: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], look: { cocoa: 'hat' }, lines: [
+      ['bf', 'Where IS the Baron? We have so many clues. Let me look at them all.'],
+      { use: 'casebook', ask: 'Pip said a detective must write things down. Get the case book out!' },
+      ['bf', 'Seeds. A big storm. Something green up high. He is on the HILL!'],
+      { map: 'tw', rain: true, to: 'hill', ask: 'Up the hill! 山! Hold on to your hat!' }
+    ], go: 'kite' },
     kite: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
       ['_', 'They run up the hill. The wind is so strong. Captain Cocoa holds on to his hat.'],
-      ['_', 'It is very dark. Butterfly gets Grandad\'s old torch out of her bag. Click! Now she can see.'],
-      ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.', { in: ['baron'] }],
+      ['cocoa', 'It is so dark! I cannot see my own nose! Do I have a nose?'],
+      { use: 'torch', ask: 'It is very dark on the hill. What did Grandad give you?' },
+      ['_', 'Click! Now she can see.', { look: { bf: 'torch' } }],
+      ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.', { in: ['baron'], look: { baron: 'kite' } }],
       ['_', 'The kite has a long tail. The tail is made of socks. Nine socks.'],
       ['bf', 'Nine! He lost the last one {sockspot}!'],
       ['cocoa', 'So he does NOT have ten feet.'],
@@ -109,12 +123,12 @@ EPISODES.push({
     ], ask: 'What will you do?', choose: [
       { t: '✂️ Cut the kite string', go: 'cut' },
       { t: '🙏 Ask the typhoon to stop', go: 'ask' }] },
-    ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
+    ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['bf', 'Please stop, typhoon!'],
       ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then a duck flies past and waves.'],
       ['bf', 'OK. That did not work.']
     ], ask: 'Try something else!', choose: [{ t: '✂️ Cut the kite string', go: 'cut' }] },
-    cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat' }, lines: [
+    cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['_', 'Butterfly flies into the wind. She flaps and flaps as hard as she can.'],
       ['_', 'Captain Cocoa throws her his gnome hat. The pointy bit on top is very sharp!', { look: { cocoa: '', bf: 'hat' } }],
       ['_', 'The Baron\'s kite has three strings. He put a tag on each one, so he would not get mixed up. How kind of him!']
@@ -122,12 +136,13 @@ EPISODES.push({
       tags: [{ t: 'This string holds the kite.', ok: true },
         { t: 'This string holds up my pants.', back: 'Snip! His pants fall down. He has broccoli on his undies. But he still has the kite!' },
         { t: 'This string holds my snack.', back: 'Snip! "My SNACK!" yells the Baron. But he still has the kite!' }] }, then: 'cut2' },
-    cut2: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
+    cut2: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { baron: 'kite' }, lines: [
       ['baron', 'My kite! Come back!'],
       ['_', 'The kite flies away. With the Baron still holding on! Wheeeee!', { out: ['baron'], up: true }],
       ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into 外婆\'s back garden.']
     ], go: 'ama' },
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
+      { map: 'tw', to: 'house', ask: 'Look where he fell! That is 外婆\'s garden. Run back to 外婆家!' },
       ['_', 'They run back. The Baron is in 外婆\'s garden. 外婆 is looking at him.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?', re: 'Baron, she wants to know if you have eaten.' }],
       ['baron', 'What? Eaten? I... no. I have not.'],

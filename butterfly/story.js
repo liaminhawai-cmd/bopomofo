@@ -5,7 +5,8 @@
 
      go: 'scene'                      — carry on
      choose: [{ t, go }]              — the reader picks (she has to read the choices)
-     leads: { ask, list: [{ t, go, id }], need, then }
+     leads: { map, ask, list: [{ t, go, id, pin, who }], need, then, thenT, thenPin }  (on the map: see map.js)
+     lines can also hold { map, to, ask } (fly there) and { use: 'item', ask } (get it out of the bag)
                                       — do these in any order; after `need`, `then`
      task: {...}, then: 'scene'       — a reading / writing / Chinese task
      end: { coins, next }             — the episode is over
@@ -87,21 +88,63 @@ const G = {
 };
 
 /* ─────────── Things Butterfly carries ───────────
-   No menus up front. Each thing turns up in the story ({give:'id'} lines),
-   then sits in the bag and opens its own bit of practice. */
+   Each thing is given in the story and used in the story: a { use: 'id', ask } line
+   asks for it, she finds it in the bag, and use() does its job there. Between chapters
+   (nothing left to read) the things can be used freely.
+   d: what it is. use(): start its activity. It counts once it has earned something. */
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
-  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'Tap the pen at the top, then tap a word. Or tap the pen next to a line to hear all of it. 1 coin each time.', open: () => { closeBag(); setPen(true); } },
-  wallet:   { e: '👛', n: 'A wallet', d: 'Mr Mack pays you for clues. Your coins go in here. Your ID card is in it too.' },
-  casebook: { e: '📒', n: 'Pip\'s case book', d: 'Detectives write words down. New words go in here.', open: () => notebook() },
-  riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
-  library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', open: () => openLibrary() },
-  map:      { e: '🗺️', n: 'A map of the town', d: 'Jobs for Mr Mack\'s friends around town.', open: () => { S.mode = 'town'; closePanel(); showMap(); } },
-  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Ring 外婆. She talks in Taiwanese.', open: () => { closePanel(); hokkienTask({ kind: 'hokkien' }); } },
-  torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', open: () => { closeBag(); document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 2500); } },
-  seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed grows when you learn Chinese words.', open: () => { closePanel(); treeTask(null); } },
-  tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. Make tea with ㄅㄆㄇ.', open: () => { closePanel(); teaTask(); } }
+  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'It lives at the top. Feed it a coin and it reads a word or a line.' },
+  wallet:   { e: '🐷', n: 'A piggy bank', d: 'Mr Mack pays you for clues. The coins go in the slot.' },
+  map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'It shows where to go.', look: () => lookMap() },
+  casebook: { e: '📒', n: 'Pip\'s case book', d: 'All the clues so far, and the words she knows.', look: () => notebook(), use: () => clueRecap() },
+  riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'A new riddle each day. Hmph.', use: () => appleTask() },
+  library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', use: () => openLibrary() },
+  seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed. It grows when it hears a new word.', use: () => treeTask(null) },
+  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number.', use: () => phoneTask() },
+  tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. One free tea. Write the order in ㄅㄆㄇ.', use: () => teaTask() },
+  torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' }
 };
+/* The story needs something from the bag. She works out what, opens the bag and picks it. */
+function useStep(l, then) {
+  const at = S.story.cur, sceneId = cur.scene, t = $('talk'); t.innerHTML = '';
+  const text = fillNames(l.ask), line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(1, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, 1);
+  t.append(faceOf('bf'), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Open the bag')));
+  $('bagBtn').classList.add('askbag');
+  bagWant = { id: l.use, run: () => {
+    const it = ITEMS[l.use], end = () => { bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
+    closeBag(); track('en:bag', true, l.use);
+    if (it.use === 'now') { document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 1500); return setTimeout(end, window.__fast ? 0 : 900); }
+    const read = () => Object.values(S.books || {}).reduce((a, b) => a + b, 0), had = S.earned, books = read(); it.use();
+    const did = () => l.use === 'library' ? read() > books : S.earned > had;
+    const watch = setInterval(() => {
+      const body = $('panelBody');
+      if (!$('panel').classList.contains('hidden')) {   // done: one way on, back to the story
+        if (!did() || body.querySelector('.backstory') || ['phone', 'casebook'].includes(l.use)) return;
+        body.querySelectorAll('.btns').forEach(b => b.classList.add('hidden'));
+        return body.append(h('div', { class: 'btns' }, h('button', { class: 'go big backstory', onclick: closePanel }, 'Back to the story ▸')));
+      }
+      clearInterval(watch);
+      if (S.story.cur !== at || cur.scene !== sceneId) return;
+      if (S.earned > had) end(); else useStep(l, then);   // closed too soon: ask again
+    }, window.__fast ? 40 : 250);
+  } };
+}
+let bagWant = null;
+/* The clues, in the order she finds them: [episode, scene, clue, picture words]. */
+const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.'], ['ep1', 'pip2', 'The robber is green.'], ['ep1', 'granny2', 'He is like peas, but bossy.'], ['ep1', 'tag', 'He is Baron von Broccoli.'], ['ep1', 'tag2', 'He packed ten socks.'],
+  ['ep2', 'truck', 'He went to the night market.'], ['ep3', 'tea2', 'He got ten green teas.'], ['ep3', 'claw2', 'His sock smells of stinky tofu.'], ['ep4', 'diary2', 'The chocs are in the back of the van.'],
+  ['ep4', 'end', 'He will fly back when the big storm comes.', { storm: '🌀' }], ['ep4', 'marsh3', 'Seeds fell out of his bag.', { seeds: '🌱', bag: '🎒' }], ['ep5', 'note2', 'His note is about trees.', { trees: '🌳' }], ['ep5', 'temple2', 'The cat saw a green thing on the hill.', { cat: '🐈', hill: '⛰️' }]];
+const clueList = () => CLUES.filter(([e, sc]) => epState(e).done || (S.seen && S.seen[e + ':' + sc]));
+function clueRecap() {
+  const last = clueList().slice(-4), pics = Object.assign({}, ...last.map(c => c[3] || {}));
+  TASKS.readpick({ title: '📒 The clues', text: last.map(c => c[2]).join(' '), pics, why: 'That is all the clues!' }, (ok, n, what) => earn(n, what), closePanel);
+}
+// 外婆 rings. She says something in Taiwanese; drag what it means into the box.
+function phoneTask() {
+  const all = C.hokkien.filter(p => p.who === 'ama'), ph = all[Math.floor(Math.random() * all.length)];
+  TASKS.listen({ title: '📱 外婆 is on the phone', lang: 'hok', say: ph.id, options: [ph, ...shuffle(all.filter(x => x !== ph)).slice(0, 2)].map(x => ({ ok: x === ph, e: x.pick, label: x.en })) }, (ok, n, what) => earn(n, what), closePanel);
+}
 function hasItem(id) { return !!(S.items && S.items[id]); }
 // Saves from before items existed: hand over what earlier chapters gave.
 function catchUpItems() {
@@ -115,14 +158,14 @@ function catchUpItems() {
 }
 function openWallet() {
   const started = S.items && S.items.wallet;
-  openPanel('👛 Your wallet', body => {
+  openPanel('🐷 Your piggy bank', body => {
     body.append(
       h('div', { class: 'idcard' },
         h('img', { src: 'butterfly.jpg' }),
         h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly'),
           h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'),
           h('div', { class: 'small' }, 'Since: ' + (started || today())))),
-      h('div', { class: 'cash' }, h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')));
+      h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')));
   });
 }
 
@@ -130,7 +173,6 @@ function openWallet() {
    The episode files are chapters. They play in order, one after the next. */
 function nextChapter() { return (window.EPISODES || []).find(e => !epState(e.id).done); }
 function continueStory() {
-  clearInterval(wanderT);
   S.story = S.story || { eps: {}, cur: null };
   if (S.story.cur && window.EPISODES.some(e => e.id === S.story.cur.ep)) return startEpisode(S.story.cur.ep, false);
   const n = nextChapter();
@@ -139,12 +181,10 @@ function continueStory() {
 }
 // Only seen when every chapter is read: Butterfly waits for the next one.
 function showHome() {
-  clearInterval(wanderT);
   S.place = null; S.mode = 'home'; save(); paintTop();
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
   st.append(h('div', { class: 'restgrid' }, h('div', { class: 'baggrid' }, ...bagItems())));
-  $('homeBtn').classList.add('hidden');
   say(BF, 'That is all of my story for now. More is coming! You can still use the things in your bag.', { zh: '還有更多故事喔！' });
 }
 function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
@@ -156,14 +196,14 @@ function startEpisode(id, fresh) {
   const es = epState(id);
   if (fresh || !S.story.cur || S.story.cur.ep !== id) S.story.cur = { ep: id, scene: EP.start, line: 0, flags: {}, count: {}, leads: {} };
   cur = S.story.cur; S.mode = 'story'; save();
-  $('homeBtn').classList.add('hidden'); paintTop();
+  paintTop();
   playScene(cur.scene, cur.line);
 }
 function sceneOf(id) { const s = EP.scenes[id]; if (!s) throw new Error('No scene ' + id); return s; }
 
 function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
-  const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '');
+  const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
   const loose = PROP_SPOT[sc.bg] < 400 ? bg.props.filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
   const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
@@ -195,7 +235,7 @@ function bio(id) {
 const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 const comers = sc => lineFx(sc).flatMap(f => f.in || []);
 function stageAt(sc) {
-  const away = new Set(comers(sc)), look = Object.assign({}, sc.look); let up = false;
+  const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
   lineFx(sc).slice(0, cur.line).forEach(f => { (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
   return { away, look, up };
 }
@@ -221,7 +261,8 @@ function wear(box, look) {
 
 function playScene(id, from) {
   const sc = sceneOf(id);
-  cur.scene = id; cur.line = from || 0; save();
+  bagWant = null; $('bagBtn').classList.remove('askbag');
+  cur.scene = id; cur.line = from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
   if (sc.flag) G.flag(sc.flag);
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
@@ -240,6 +281,8 @@ function nextLine() {
     if (typeof l === 'function') l = l(G);
     if (l && l.flag) { G.flag(l.flag); cur.line++; continue; }
     if (l && l.pick) { cur.line++; save(); return pickLine(l); }
+    if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); paintBackdrop(sc); stageNow(sc, true); nextLine(); });
+    if (l && l.use) { if (!hasItem(l.use)) { cur.line++; continue; } return useStep(l, () => { cur.line++; save(); nextLine(); }); }
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
     cur.line++; save();
@@ -262,7 +305,7 @@ function showLine(l) {
     body.append(lineEl = h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
     const paid = (S.story.heard = S.story.heard || {});
     const key = EP.id + ':' + what.slice(0, 40);
-    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); penLabel(speakBtn); penSays(lineEl, what, false, from); } } }));
+    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); } } }));
     penLabel(speakBtn, paid[key] ? 0 : 1);
   } else if (what.zh) {
     // Read it first. Hearing it or seeing the English costs a coin (once per line).
@@ -270,9 +313,9 @@ function showLine(l) {
     const paid = (S.story.heard = S.story.heard || {}), key = EP.id + ':' + what.zh;
     const meaning = h('div', { class: 'line small hidden' }, what.en || '');
     const buy = (k, fn) => () => { if (paid[k] || spend(1, k.startsWith('en:') ? 'English meaning' : 'Chinese line read aloud')) { paid[k] = 1; save(); fn(); } };
-    const hear = h('button', { class: 'mini', onclick: () => { const cost = paid[key] ? 0 : 1; buy(key, () => { penLabel(hear); penSays(lineEl, what.zh, true, cost); })(); } });
+    const hear = h('button', { class: 'mini', onclick: () => { const cost = paid[key] ? 0 : 1; buy(key, () => { setTimeout(() => penLabel(hear), cost && !window.__fast ? COIN_MS : 0); penSays(lineEl, what.zh, true, cost); })(); } });
     penLabel(hear, paid[key] ? 0 : 1);
-    const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English 1🪙') : null;
+    const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English ', coinSlot(1)) : null;
     if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
     speakBtn = hear;
@@ -336,10 +379,7 @@ function afterScene(sc) {
     cur.hub = cur.scene; save();
     const L = sc.leads, doneN = L.list.filter(x => cur.leads[x.id]).length;
     const open = L.list.filter(x => !cur.leads[x.id] && (!x.needs || G.is(x.needs)));
-    t.innerHTML = '';
-    const btns = open.map(x => h('button', { class: 'choice', onclick: () => { cur.leads[x.id] = 1; save(); playScene(x.go); } }, x.t));
-    if ((doneN >= (L.need || L.list.length) && L.list.every(x => !x.must || cur.leads[x.id])) || !open.length) btns.push(h('button', { class: 'choice go', onclick: () => playScene(L.then) }, L.thenT || 'Go on ▸'));
-    t.append(h('div', { class: 'face' }, '🗺️'), h('div', { class: 'words' }, h('div', { class: 'line' }, L.ask), h('div', { class: 'small' }, doneN ? 'Done: ' + doneN + ' of ' + L.list.length : '')), h('div', { class: 'btns choices' }, ...btns));
+    mapHub(L, open, (doneN >= (L.need || L.list.length) && L.list.every(x => !x.must || cur.leads[x.id])) || !open.length);
     return;
   }
   if (sc.task) {
@@ -433,8 +473,8 @@ const TASKS = {
       const line = h('div', { class: 'buildline' }), bank = h('div', { class: 'bank' }), fb = h('div', { class: 'fb' });
       let tries = 0;
       const put = [];
-      const paint = () => { line.innerHTML = ''; put.forEach((w, i) => line.append(h('button', { class: 'tile in', onclick: () => { put.splice(i, 1); paint(); } }, w))); bank.querySelectorAll('.tile').forEach(b => b.disabled = put.filter(x => x === b.textContent).length >= tiles.filter(x => x === b.textContent).length); };
-      tiles.forEach(w => bank.append(h('button', { class: 'tile', onclick: () => { put.push(w); paint(); } }, w)));
+      const paint = () => { line.innerHTML = ''; put.forEach((w, i) => line.append(h('button', { class: 'tile in', onclick: () => { put.splice(i, 1); paint(); } }, w))); bank.querySelectorAll('.tile').forEach(b => b.disabled = put.filter(x => x === b.dataset.w).length >= tiles.filter(x => x === b.dataset.w).length); };
+      tiles.forEach(w => bank.append(h('button', { class: 'tile', 'data-w': w, onclick: () => { put.push(w); paint(); } }, w)));
       const check = h('button', { class: 'go', onclick: () => {
         if (!put.length) return;
         tries++;
@@ -763,13 +803,5 @@ function peekBook(b, i, right) {
 }
 
 /* ─────────── Wire into the page ─────────── */
-$('homeBtn').onclick = continueStory;
-// In the town, the case is still waiting: the button says who for.
-function paintWaiting() {
-  const c = S.story && S.story.cur, ep = c && (window.EPISODES || []).find(e => e.id === c.ep), sc = ep && ep.scenes[c.scene];
-  const id = ((sc && sc.cast) || []).find(x => x !== 'bf' && x !== 'baron' && CAST[x]);
-  const b = $('homeBtn'); b.innerHTML = '';
-  b.append(portrait(id || 'cocoa'), h('span', {}, (id ? CAST[id].n : 'Captain Cocoa') + ' is waiting! ▸'));
-}
 $('bagBtn').onclick = () => openBag();
 $('penBtn').onclick = () => setPen(!penOn);

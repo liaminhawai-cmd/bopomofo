@@ -49,7 +49,6 @@ const DEV = {
     const eps = window.EPISODES, at = eps.findIndex(e => e.id === epId);
     eps.forEach((e, i) => { epState(e.id).done = i < at ? 1 : 0; });
     catchUpItems();
-    clearInterval(wanderT); S.place = null; S.job = null;
     S.story.cur = { ep: epId, scene: id, line: 0, flags: {}, count: {}, leads: {}, hub: DEV.hubOf(eps[at], id) };
     closePanel(); startEpisode(epId, false);
   },

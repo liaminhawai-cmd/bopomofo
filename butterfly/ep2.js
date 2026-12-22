@@ -24,6 +24,7 @@ EPISODES.push({
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
+      { use: 'library', ask: 'It is so far! Butterfly wants to read a book as she flies. What does she need from her bag?' },
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.'],
       ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'] }]
@@ -67,6 +68,7 @@ EPISODES.push({
     land: { bg: 'twstreet', cast: ['bf'], lines: [
       ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
       ['_', { zh: 'Butterfly飛到外婆家。', en: 'Butterfly flies to 外婆\'s house.' }],
+      { map: 'tw', to: 'house', ask: 'Where is 外婆? Fly to 外婆家!' },
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }, { in: ['ama'] }],
       ['bf', { zh: '外婆！我還沒吃！', en: '外婆! I have not eaten yet!' }],
       ['ama', { hok: 'kinlai' }],
@@ -106,12 +108,13 @@ EPISODES.push({
       steps: [{ say: '把碗放在桌子上。', drag: 'bowl', to: 'table' }, { say: '給包包一杯水。', drag: 'cup', to: 'bao' }, { say: '把茶放在門口，外公要回家了。', drag: 'tea', to: 'door' }] }, then: 'market' },
 
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
+      { map: 'tw', to: 'market', ask: '外婆 needs a fish. Go to the market!' },
       ['_', 'Butterfly and 包包 go to the morning market. It is loud and busy. It smells of fish and flowers.'],
       ['bao', { zh: '好多人！', en: 'So many people!' }],
       ['_', { zh: '外婆要一條魚和一些花。', en: '外婆 wants a fish and some flowers.' }],
       ['bf', 'A fish, some flowers... and 外公 is in the park. Let\'s go!']
-    ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask 蔡太太 about the green man ▸',
-      list: [{ id: 'fish', must: true, t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find 外公 in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
+    ], leads: { map: 'stalls', ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask 蔡太太', thenPin: 'cai', thenWho: 'cai',
+      list: [{ id: 'fish', must: true, pin: 'fish', t: 'The fish stall', go: 'fish' }, { id: 'flower', pin: 'flower', t: 'The flower stall', go: 'flower' }, { id: 'agong', must: true, pin: 'park', who: 'agong', t: 'Find 外公 in the park', go: 'agong' }, { id: 'card', pin: 'post', t: 'Post a card to Captain Cocoa', go: 'card' }] } },
 
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '魚！魚！便宜的魚！', en: 'Fish! Fish! Cheap fish!' }],
@@ -123,7 +126,7 @@ EPISODES.push({
       ['wang', { zh: '好！一條大魚！', en: 'Good! One big fish!' }],
       ['_', 'He wraps it up. The fish winks again. 包包 winks back.'],
       ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }],
-      ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.'],
+      ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.', { look: { bf: 'fishbucket' } }],
       { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }, { zh: '胖胖' }] },
       ['bao', { zh: '{fish}，你好！', en: 'Hello, {fish}!' }],
       ['_', '{fish} winks. 包包 winks back.']
@@ -136,7 +139,7 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '花', pics: { '花': ['🌸'], '草': ['🌿'], '樹': ['🌳'] }, ask: 'The wind blew 花阿姨\'s signs off! Drag each sign back.' }, then: 'flower2' },
     flower2: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '你很好！', en: 'You are very good!' }],
-      ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!'],
+      ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!', { look: { bf: 'flowers' } }],
       ['bao', { zh: '我不喜歡花！', en: 'I don\'t like flowers!' }]
     ], back: true },
 
@@ -178,6 +181,7 @@ EPISODES.push({
       then: 'truck' },
 
     truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'elise', lines: [
+      { map: 'tw', to: 'house', ask: 'The bags are full. Time to go back to 外婆.' },
       ['_', 'They walk back to 外婆\'s house. Then they hear a song. Da-da-da-da-da!'],
       ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],
       ['_', 'In Taiwan, the rubbish truck plays a song. When it comes, everyone runs out with a bag of rubbish.'],
@@ -198,7 +202,10 @@ EPISODES.push({
     ], go: 'night' },
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
-      ['bf', '外婆, the Baron is going to the night market. We must go too!'],
+      ['ama', { zh: '你的包包裡有什麼？種子？', en: 'What is in your bag? A seed?' }],
+      { use: 'seed', ask: '外婆 has a pot for it. The seed only grows if you teach it a word. Get it out of the bag!' },
+      ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
+      ['bf', '外婆, the Baron is going to the night market. We must go too!', { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
       ['ama', { zh: '魚呢？', en: 'Where is the fish?' }],

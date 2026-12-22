@@ -5,7 +5,7 @@
    Both look the same: the pen flies out of the top bar, slides along under the
    words as they are said, and flies home. Coins fly out of the wallet to pay it.
    The top pen switches itself off after each word, so a stray tap costs nothing. */
-const PEN_COST = 1;
+const PEN_COST = 1, COIN_MS = 800;
 let penOn = false;
 
 function setPen(on) {
@@ -13,7 +13,7 @@ function setPen(on) {
   document.body.classList.toggle('penmode', on);
   const b = $('penBtn'); if (b) b.classList.toggle('on', on);
   let tip = $('pentip');
-  if (on && !tip) document.body.append(tip = h('div', { id: 'pentip' }, 'Now tap a word. ' + PEN_COST + ' 🪙'));
+  if (on && !tip) document.body.append(tip = h('div', { id: 'pentip' }, 'Now tap a word. ' + PEN_COST + '🪙'));
   if (!on && tip) tip.remove();
 }
 function wordAt(x, y, target) {
@@ -33,22 +33,6 @@ function wordAt(x, y, target) {
   const w = s.slice(a, b).replace(/^'+|'+$/g, '');
   return w ? { text: w, zh: false, range: rangeOf(node, a, b) } : null;
 }
-function coinsFly(x, y) {
-  const w = $('wallet').getBoundingClientRect(), sx = w.left + w.width / 2, sy = w.top + w.height / 2;
-  for (let i = 0; i < 4; i++) {
-    const c = h('div', { class: 'flycoin' }, '🪙');
-    c.style.left = sx + 'px'; c.style.top = sy + 'px';
-    document.body.append(c);
-    const dx = x - sx, dy = y - sy;
-    c.animate([
-      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${dx * 0.5 + (i - 1.5) * 30}px), calc(-50% + ${dy * 0.5 - 90}px)) scale(1.4) rotate(${180 * (i + 1)}deg)`, opacity: 1, offset: 0.5 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3) rotate(${360 * (i + 1)}deg)`, opacity: 0 }
-    ], { duration: 750, delay: i * 90, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => c.remove();
-  }
-  const wb = $('wallet'); wb.classList.remove('shake'); void wb.offsetWidth; wb.classList.add('shake');
-  if (typeof tune === 'function') tune([88, 84, 79], 0.07);
-}
 function penRead(x, y, target) {
   const w = wordAt(x, y, target);
   setPen(false);
@@ -58,10 +42,9 @@ function penRead(x, y, target) {
     toast('The pen is hungry. No coins left! 🪙');
     return;
   }
-  S.coins -= PEN_COST; log('Talking pen: ' + w.text, -PEN_COST, true); save(); paintTop(); bump('−' + PEN_COST);
+  lastTap = $('penBtn'); spend(PEN_COST, 'Talking pen: ' + w.text);
   track(w.zh ? 'zh:pen' : 'en:pen', false, w.text);
-  coinsFly(x, y);
-  penSwipe([{ at: 0, range: w.range }], w.text, w.zh);
+  setTimeout(() => penSwipe([{ at: 0, range: w.range }], w.text, w.zh), window.__fast ? 0 : COIN_MS);
 }
 // In pen mode, the next tap anywhere is a pen tap and does nothing else.
 document.addEventListener('click', e => {
@@ -72,20 +55,20 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (penOn && e.key === 'Escape') setPen(false); });
 
 /* ─── The pen reading: one animation for a word, a line, a note or a page ─── */
-const PEN_ART = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#3b2a3d" stroke-width="3" stroke-linejoin="round"><path d="M3 61 L9 42 L22 55 Z" fill="#ffe27a"/><path d="M9 42 L43 8 Q50 3 56 8 Q61 14 56 21 L22 55 Z" fill="#6fa8ff"/><path d="M36 15 L49 28" fill="none"/></g><circle cx="27" cy="33" r="2.6" fill="#3b2a3d"/><circle cx="33" cy="39" r="2.6" fill="#3b2a3d"/><path d="M25 39 Q25 43 29 43" fill="none" stroke="#3b2a3d" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const PEN_ART = '<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#3b2a3d" stroke-width="3" stroke-linejoin="round"><path d="M3 61 L9 42 L22 55 Z" fill="#ffe27a"/><path d="M9 42 L43 8 Q50 3 56 8 Q61 14 56 21 L22 55 Z" fill="#6fa8ff"/></g><g transform="rotate(-45 44 22)"><rect x="33" y="16" width="22" height="11" rx="3" fill="#ffd45e" stroke="#3b2a3d" stroke-width="2.4"/><rect class="penslot" x="37" y="20" width="14" height="3.4" rx="1.7" fill="#3b2a3d"/></g><circle cx="27" cy="33" r="2.6" fill="#3b2a3d"/><circle cx="33" cy="39" r="2.6" fill="#3b2a3d"/><path d="M25 39 Q25 43 29 43" fill="none" stroke="#3b2a3d" stroke-width="2.4" stroke-linecap="round"/></svg>';
 // Before Captain Cocoa gives her the pen (chapter 1), lines have a plain 🔊 and no pen flies.
 const hasPen = () => !!(S.items && S.items.pen);
 const penIcon = () => h('span', { class: 'penart', html: PEN_ART });
 $('penBtn').innerHTML = PEN_ART;
 function penLabel(btn, cost) {
-  btn.classList.add('penread', 'noruby'); btn.innerHTML = ''; btn.append(hasPen() ? penIcon() : '🔊 ', h('span', {}, 'Read it' + (cost ? ' ' + cost + '🪙' : '')));
+  btn.classList.add('penread', 'noruby'); btn.innerHTML = ''; btn.append(hasPen() ? penIcon() : '🔊 ', h('span', {}, 'Read it'), cost ? coinSlot(cost) : '');
 }
 // getEl: what to slide along. isPaid/pay: hearing it again is free.
 function penButton(getEl, text, isZh, cost, why, isPaid, pay) {
   const b = h('button', { onclick: () => {
     const now = isPaid() ? 0 : cost;
     if (now && !spend(now, why)) return;
-    pay(); save(); penLabel(b); penSays(getEl(), text, isZh, now);
+    pay(); save(); setTimeout(() => penLabel(b), now && !window.__fast ? COIN_MS : 0); penSays(getEl(), text, isZh, now);
   } });
   penLabel(b, isPaid() ? 0 : cost);
   return b;
@@ -104,9 +87,8 @@ function penUnits(el, text) {
   return units;
 }
 function penSays(el, text, isZh, cost) {
-  const r = el.getBoundingClientRect();
-  if (cost) coinsFly(r.left + 20, r.top + 20);
-  penSwipe(penUnits(el, text), text, isZh);
+  // The coin drops in the slot first. Then the pen talks.
+  setTimeout(() => { if (el.isConnected) penSwipe(penUnits(el, text), text, isZh); }, cost && !window.__fast ? COIN_MS : 0);
 }
 let penStop = null;
 function penSwipe(units, text, isZh) {

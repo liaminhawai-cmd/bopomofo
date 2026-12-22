@@ -25,11 +25,13 @@ EPISODES.push({
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
       ['mack', 'Then I will pay you for every clue. Put the clues in your bag.'],
-      ['mack', 'And here is a wallet. I will put the coins in it.'],
+      ['mack', 'And here is a piggy bank. The coins go in the slot.'],
       { give: 'wallet' },
-      ['cocoa', 'And take my talking pen! Tap it, then tap a word. It reads the word out loud. It can read a whole line, too!'],
-      ['cocoa', 'But watch out. It eats coins. One coin for a word, and one coin for a line!'],
+      ['cocoa', 'And take my talking pen! Tap it, then tap a word. It reads the word out loud. It can read a line, too!'],
+      ['cocoa', 'But look, it has a coin slot. It will not talk until you feed it!'],
       { give: 'pen' },
+      ['mack', 'You will need my map, too. It is the only one I have. Do not let the dogs eat it.'],
+      { give: 'map' },
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 
@@ -42,8 +44,8 @@ EPISODES.push({
       ['bf', 'The cheese is next. But who is the Big Green Boss?'],
       ['cocoa', '(from inside Butterfly\'s bag) Ask the dogs! Dogs know things!'],
       ['bf', 'Let\'s ask around town.']
-    ], leads: { ask: 'Who will you ask first?', need: 2, then: 'goCheese', thenT: 'To the cheese shop! 🧀',
-      list: [{ id: 'pip', t: '🐕 Ask Detective Pip', go: 'pip' }, { id: 'granny', t: '🍏 Ask Granny Smith', go: 'granny' }, { id: 'goldie', t: '🦮 Ask Goldie', go: 'goldie' }] } },
+    ], leads: { map: 'mel', ask: 'Who will you ask first?', need: 2, then: 'goCheese', thenT: 'The cheese shop', thenPin: 'cheese',
+      list: [{ id: 'pip', pin: 'street', who: 'pip', t: 'Ask Detective Pip', go: 'pip' }, { id: 'granny', pin: 'park', who: 'granny', t: 'Ask Granny Smith', go: 'granny' }, { id: 'goldie', pin: 'pond', who: 'goldie', t: 'Ask Goldie', go: 'goldie' }] } },
 
     pip: { bg: 'street', cast: ['bf', 'pip'], lines: [
       ['_', 'Detective Pip is a sausage dog. He is long. He is VERY long.'],
@@ -152,14 +154,13 @@ EPISODES.push({
         { zh: '我不吃。', back: '不吃？你太瘦了！', why: '我不吃 means "I won\'t eat." Never say that to 外婆.' }] },
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
+      { map: 'mel', to: 'airport', ask: 'We must catch the Baron. Quick, to the airport!' },
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
       ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
-      ['cocoa', 'Take my library card. You can read books on the plane.'],
+      ['cocoa', 'Take my library card. It is a long way. You will need a book.'],
       { give: 'library' },
-      ['cocoa', 'And take this map of the town. When you get back, Mr Mack has jobs for you.'],
-      { give: 'map' },
       ['_', 'Butterfly packs her bag. She packs socks, a toothbrush and a snack for the trip.'],
       ['bf', 'Next stop: Taiwan! 台灣，我來了！'],
     ], end: { coins: 20, text: 'The Baron is off to Taiwan. So is Butterfly.' } }

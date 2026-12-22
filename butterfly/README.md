@@ -21,7 +21,7 @@ shows what the story has handed her.
 | 📒 Case book | Detective Pip | Word notebook |
 | 🍏 Riddle card | Granny Smith | Read a riddle, type the answer |
 | 📖 Library card | Captain Cocoa | 32 short phonics books (English and 中文), a question after each |
-| 🗺️ Town map | Captain Cocoa | The town and its jobs (the original Chapter 1 game) |
+| 🗺️ Mr Mack's map | Mr Mack | Where to go next, all through the story |
 | 🥭 Mango seed | Waigong (ch. 2) | Grandpa Tree: 2 new characters a day plus review |
 | 📱 Waipo's phone | Waipo (ch. 2) | Taiwanese (Hokkien) listening, from a grown-up's recording |
 | 🧋 Tea card | Auntie Lin (ch. 3) | Hear an order, spell it in ㄅㄆㄇ |
@@ -71,21 +71,18 @@ Copy an `ep*.js` file, give it a new id, add its `<script>` line to
 sentences, words she can sound out, things happening. `{ give: 'id' }` in a
 scene's lines hands over a new item (see `ITEMS` in `story.js`).
 
-## The town (the 🗺️ map)
+## The map, the bag and the coins
 
-| Where | What she does | Skill |
-|---|---|---|
-| Chocolates 🍫 and dogs 🐕 walking about | Read a note, then go and tap the right things in the right places. Items in each place look alike on paper (sock / lock / box / chick), so she has to read the word. Wrong taps cost 2 coins off the reward and Butterfly points at the word and the sentence. | English reading, digraphs |
-| Talking apples 🍎 (garden) | Read a riddle, type the answer. Every third apple asks her to read a sentence out loud (Chrome / Edge only; it shows what it heard). | Reading, spelling, reading aloud |
-| Bookshelf 📚 (home) | Butterfly's diary: one page per finished job, then one question. | Longer reading |
-| Auntie Lin's tea shop 🧋 | Hear an order in Mandarin, write it in ㄅㄆㄇ (on-screen pad, or the keyboard's bopomofo keys). | Bopomofo spelling |
-| Grandpa Tree 🌳 (park) and orange trees 🍊 (garden) | Two new characters a day, then review: read a character → write its ㄅㄆㄇ; or hear it → write it with a finger, then check against the stroke animation. | Characters |
-| Yuki 👩🏻 (park) | Says a few Japanese phrases. Listening only. | — |
-| Waipo 👵🏻 (street) | Says a few Hokkien phrases, from a grown-up's recording. Listening only. | — |
+There is no separate town and there are no side jobs. Everything is the story.
 
-Orange trees are bought as seeds from Mr Mack at the shop. They grow only on
-days she waters them, and watering means doing a Chinese task at the tree.
-Once grown, a watered tree pays 15 coins a day.
+- **The map (`map.js`) is how the story moves.** A line `{ map: 'mel', to: 'beach', ask: '...' }` waits until she
+  flies Butterfly there. Hubs (`leads: { map, list: [{ id, t, go, pin, who }], thenPin }`) are places and people on the map.
+  The 🗺️ button shows the same map, just to look. Maps: `mel`, `tw`, `stalls`, `night`, `beach`.
+- **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...' }` asks; she opens the bag and works out which.
+  After the last chapter they can be used freely.
+- **What someone holds or wears** is a `look` (`LOOKS` in cast-art.js). `wear` on an episode lasts the whole episode.
+- **Coins:** earned coins fly into the piggy bank's slot. Paid help has a coin slot on its button; the pig's coin drops in, then it works.
+  `earn()`, `spend()` and `coinLost()` in game.js do this, so use them and don't change `S.coins` directly.
 
 ## Money
 
@@ -110,14 +107,6 @@ turn off the waiting. It plays on a copy of the save, so the real game is not ch
 The save lives in the browser (localStorage) on each device, so the laptop and
 the tablet have separate wallets unless you copy the save across.
 
-## Adding a chapter
-
-Copy `ch1.js` to `ch2.js`, change the content, and add
-`<script src="ch2.js"></script>` after `ch1.js` in `index.html`. Places,
-people, jobs, apples, diary pages, characters and phrases from every chapter
-are merged into one town. A job with `needs: 'car'` only appears once the
-taxi job is done; `gives: 'something'` sets a flag later jobs can need.
-
 ## Family
 
 - **Waipo 外婆 and Waigong 外公** live in Taiwan and speak Taiwanese first (see HOKKIEN.md for the
@@ -128,7 +117,7 @@ taxi job is done; `gives: 'something'` sets a flag later jobs can need.
 
 ## Getting around
 
-- 🗺️ **Map** is always in the top bar (except on the map itself). It opens the town; "Back to the story" returns.
+- 🗺️ **Map** is in the top bar once Mr Mack gives it to her: a look at where she is, then Back.
 - **Flights:** a scene with `travel: 'tw'` or `travel: 'au'` first shows the world map (travel.js): the plane
   flies Melbourne ⇄ Taiwan, then zooms into Taoyuan airport or Melbourne airport.
 

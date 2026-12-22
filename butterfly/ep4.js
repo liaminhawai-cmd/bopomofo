@@ -16,7 +16,7 @@ Object.assign(BG, {
 });
 
 EPISODES.push({
-  id: 'ep4', title: 'The Ice Cream Van of Doom', zh: '可怕的冰淇淋車', flag: '🇦🇺', cover: '🍦', color: '#d4ecf7',
+  id: 'ep4', title: 'The Ice Cream Van of Doom', zh: '可怕的冰淇淋車', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍦', color: '#d4ecf7',
   start: 'customs',
   scenes: {
     customs: { travel: 'au', bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
@@ -29,15 +29,16 @@ EPISODES.push({
         { t: 'No. Just socks.', back: 'Hmm. Biscuit does not bark at socks.' },
         { t: 'Food? What is food?', back: 'Nice try, miss. Is there food in the bag?' }] },
       then: 'customs2' },
-    customs2: { bg: 'airport', cast: ['bf', 'bao', 'officer', 'biscuit'], lines: [
+    customs2: { bg: 'airport', cast: ['bf', 'bao', 'officer', 'biscuit'], look: { bao: '' }, lines: [
       ['bao', { zh: '你好！我是包包！', en: 'Hello! I am 包包!' }],
       ['officer', 'A talking dumpling. Well. That is a first.'],
       ['biscuit', 'I knew it! I am NEVER wrong!'],
       ['officer', 'He can come in. But he gets a sticker. Every food gets a sticker.'],
-      ['_', '包包 gets a big sticker that says CHECKED. He is very proud of it.']
+      ['_', '包包 gets a big sticker that says CHECKED. He is very proud of it.', { look: { bao: 'sticker' } }]
     ], go: 'shop' },
 
     shop: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
+      { map: 'mel', from: 'airport', to: 'shop', ask: 'Back in Melbourne! Captain Cocoa is at the choc shop. I bet he is under the shelf.' },
       ['cocoa', 'Butterfly! You are back! I kept the shop safe! From under the shelf!'],
       ['cocoa', 'Did you bring me any {snack}?'],
       ['bf', 'Sorry. I ate it.'],
@@ -56,12 +57,13 @@ EPISODES.push({
     ], go: 'beach' },
 
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
+      { map: 'mel', to: 'beach', ask: 'The Baron is in that van. Go to the beach!' },
       ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
       ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.', { look: { cocoa: 'hat' } }],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
-    ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
-      list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 包包 wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }, { id: 'tower', t: '📣 Kylie is shouting something', go: 'tower' }] } },
+    ], leads: { map: 'beach', ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van!', thenPin: 'van',
+      list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls' }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags' }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby' }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary' }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower' }] } },
 
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary is a seagull. He writes about chips in a little book.'],
@@ -116,12 +118,12 @@ EPISODES.push({
       ['kylie', 'Oh, and that green van? It has been there all day. It smells like soup.']
     ], back: true },
 
-    ruby: { bg: 'beach', cast: ['bf', 'ruby'], lines: [
+    ruby: { bg: 'beach', cast: ['bf', 'ruby'], look: { ruby: 'cone' }, lines: [
       ['_', 'Ruby is sitting on the sand. She has an ice cream. It is green. It has a stalk.'],
       ['ruby', 'I asked for choc. I got broccoli. With SPRINKLES. This is the worst day of my life.'],
       ['bf', 'What did the man in the van look like?']
     ], task: { kind: 'type', title: '👧🏽 Ruby tells you', text: 'He was big and green. He had a monocle. He said, "Mwa ha ha." He had a long black cape.', ask: 'What colour was his cape?', a: ['black'] }, then: 'ruby2' },
-    ruby2: { bg: 'beach', cast: ['bf', 'ruby'], lines: [
+    ruby2: { bg: 'beach', cast: ['bf', 'ruby'], look: { ruby: 'cone' }, lines: [
       ['bf', 'It is the Baron. Do not worry, Ruby. You will get a choc ice cream soon.'],
       ['ruby', 'Promise?'],
       ['bf', 'Butterfly promise.']
@@ -168,16 +170,17 @@ EPISODES.push({
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
     ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', pics: { chocs: '🍫', van: '🚐', cream: '🍦', storm: '🌀' }, why: 'He will fly back to Taiwan when the storm comes!' },
       then: 'end' },
-    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat' }, lines: [
+    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat', ruby: 'choccone' }, lines: [
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
       ['ruby', 'This is the BEST day of my life!'],
-      ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.'],
+      ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.', { look: { ruby: '', bao: 'sticker monocle' } }],
       ['bao', { zh: '他要回台灣！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear my hat!'],
     ], go: 'marsh' },
 
     marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
+      { map: 'mel', to: 'marsh', ask: 'The plane to Taiwan goes tomorrow. Ama and Grandad live in Bacchus Marsh. Go and see them!' },
       ['_', 'The plane to Taiwan goes tomorrow. So today they go to see Ama and Grandad. They live in Bacchus Marsh.'],
       ['_', 'Ama and Grandad have a big garden with lots and lots of apple trees. It is very hot.'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
@@ -195,14 +198,13 @@ EPISODES.push({
       then: 'marsh2' },
     marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], look: { cocoa: 'hat' }, lines: [
       ['grandad', 'Good on ya. That is a lot of apples.'],
-      ['bmama', 'Now, lunch. Sit down. Look at you! You are too thin.'],
-      ['bf', '外婆 says that too!'],
+      ['bmama', 'Now, lunch. Sit down, sit down. Not on the apples, dumpling.'],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
       { pick: 'amafood', e: '🍽️', ask: 'Ama has made lots of food. What will Butterfly have?', opts: [
         { t: 'tortilla (a Spanish egg cake)', also: { amafoodshort: 'tortilla', amafoodzh: '蛋餅' } },
         { t: 'apple pie', also: { amafoodshort: 'apple pie', amafoodzh: '蘋果派' } },
         { t: 'a sausage in bread', also: { amafoodshort: 'a sausage', amafoodzh: '香腸' } }] },
-      ['_', 'Butterfly eats {amafood}. Then she eats some more. Ama keeps putting more on her plate.'],
+      ['_', 'Butterfly eats {amafood}. It is so good that she licks the plate. 包包 licks his plate too.'],
       ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
       ['grandad', 'Now. About this Baron. He is in the paper.']
     ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', pics: { plane: '✈️', bag: '🎒', hole: '🕳️', seeds: '🌱' }, pull: true, why: 'Seeds fell out of his bag!' },
@@ -213,7 +215,11 @@ EPISODES.push({
       { give: 'torch' },
       ['bmama', { es: '¡Cuidado, cariño!', en: 'Be careful, darling!' }],
       ['bmama', 'And say hello to 外婆 and 外公 for us.'],
-      ['_', 'The next day, Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.']
+      { map: 'mel', to: 'airport', ask: 'It is the next day. Grandad will drive us in his old ute. To the airport!' },
+      ['_', 'The next day, Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
+      ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
+      { use: 'riddles', ask: 'Captain Cocoa will not stop! Granny Smith gave you something that will keep him quiet. Get it out!' },
+      ['cocoa', 'That was fun! ... Are we there yet?']
     ], end: { coins: 25, text: 'Next time: a typhoon in Taiwan.' } }
   }
 });

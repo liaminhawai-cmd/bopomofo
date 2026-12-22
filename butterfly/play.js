@@ -58,7 +58,7 @@ function allStickers() {
   (window.EPISODES || []).forEach(ep => Object.keys(ep.scenes).forEach(id => { const s = stickerFor(ep.id, id); if (s) out.push(s); }));
   return out;
 }
-ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals hide in the story. Tap them to stick them in here!', open: () => { closeBag(); showStickers(); } };
+ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals hide in the story. Tap them to stick them in here!', look: () => showStickers() };
 function showStickers() {
   const all = allStickers(), got = Object.fromEntries(all.filter(s => (S.stickers || {})[s.key]).map(s => [s.key, 1]));
   openPanel('📒 Sticker book', p => {
@@ -133,7 +133,7 @@ paintBackdrop = function (sc) {
   wireDone();
   function wireDone() {
   clearInterval(visitT);
-  if (!window.__fast) {
+  if (!window.__fast && !/^cabin/.test(sc.bg)) {
     const kind = SCENE_KIND[sc.bg] || 'city';
     setTimeout(() => sendVisitor(st, kind), 2500 + Math.random() * 3000);
     visitT = setInterval(() => sendVisitor(st, kind), 14000 + Math.random() * 6000);

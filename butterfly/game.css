@@ -502,3 +502,13 @@ body.torchlit::after { content: ''; position: fixed; inset: 0; z-index: 70; poin
 @keyframes nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 5px 0; } 90% { translate: 0 0; } 95% { translate: 3px 0; } }
 #top button, #top .pill { transition: scale .15s; } #top button:active, #top .pill:active { scale: .92; }
 @media (prefers-reduced-motion: reduce) { .visitor, .sticker, .props span.toy { animation: none !important; } }
+
+/* Developer controls (dev.js) */
+#devbar { position: fixed; right: 20px; top: 88px; z-index: 90; display: flex; gap: 6px; }
+#devbar button { background: #2c3e66; color: #fff; border: 2px solid #fff; border-radius: 12px; font-size: 14px; padding: 4px 12px; min-height: 40px; }
+.devep { margin: 8px 0; border: 2px solid #eadfe6; border-radius: 12px; padding: 0 12px; }
+.devep summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.devscenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; padding-bottom: 12px; }
+.devscenes button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; min-height: 48px; padding: 6px 10px; font-size: 15px; }
+.devscenes button.here { outline: 3px solid #2c3e66; }
+.coinnum { width: 130px; min-width: 0; flex: none; }

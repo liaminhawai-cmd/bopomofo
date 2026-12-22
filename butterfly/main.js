@@ -9,3 +9,4 @@ paintTop();
 if (S.mode === 'town' && S.place && C.places[S.place]) showPlace(S.place);
 else if (S.mode === 'town') showMap();
 else continueStory();
+if (sessionStorage.getItem('butterfly-dev') === 'open') { sessionStorage.setItem('butterfly-dev', 'on'); DEV.open(); }

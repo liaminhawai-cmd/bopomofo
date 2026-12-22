@@ -16,7 +16,7 @@ const CFG = {
   hintCost: 2,          // coins for a bopomofo hint
   newHanziPerDay: 2,
   ownAfter: 3,          // correct typings before a word goes in the notebook
-  pwHash: 'e423d48c'    // grown-up password (hashed; see README)
+  pwHash: 'e3cd7b20'    // grown-up password (hashed; see README)
 };
 
 /* ─────────── Merge all chapters into one town ─────────── */
@@ -31,7 +31,7 @@ const C = { places: {}, people: {}, wanderers: [], jobs: [], apples: [], readAlo
 const CHAR = {}; CHARACTERS.forEach(c => { CHAR[c.c] = c; });
 
 /* ─────────── Saved state ─────────── */
-const KEY = 'butterfly-town-v1';
+const KEY = 'butterfly-town-v1' + (sessionStorage.getItem('butterfly-dev') ? '-test' : '');   // test mode (dev.js) plays on a copy
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -890,10 +890,46 @@ function notebook() {
 
 /* ─────────── Grown-ups ─────────── */
 function hash(s) { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); }
+/* Pay out or add any number of coins. */
+function coinBox() {
+  const inp = h('input', { type: 'number', class: 'type coinnum', min: 1, inputmode: 'numeric', value: S.coins || '', 'aria-label': 'How many coins' });
+  const worth = h('span', { class: 'small' }), n = () => Math.floor(Number(inp.value)) || 0;
+  const show = () => { worth.textContent = '= ' + cents(Math.max(0, n())); };
+  inp.addEventListener('input', show); show();
+  const done = (what, d) => { log(what, d); save(); paintTop(); grownPanel(); };
+  return h('div', {}, h('div', { class: 'typerow' }, inp, worth), h('div', { class: 'btns' },
+    h('button', { class: 'go', onclick: () => {
+      const k = n(); if (k < 1) return;
+      if (k > S.coins) { worth.textContent = 'There are only ' + S.coins + ' coins.'; return; }
+      if (!confirm('Pay out ' + k + ' coins = ' + cents(k) + '? ' + (S.coins - k) + ' coins stay in the wallet.')) return;
+      S.coins -= k; S.paidOut += k; done('Paid out ' + cents(k) + ' in real money', -k);
+    } }, 'Cash out'),
+    h('button', { onclick: () => { const k = n(); if (k < 1 || !confirm('Add ' + k + ' coins (' + cents(k) + ') to the wallet?')) return; S.coins += k; S.earned += k; done('Bonus from a grown-up', k); } }, 'Add coins')));
+}
+/* Start things again. The save from just before is kept, so one reset can be undone. */
+function resetBox() {
+  const BK = KEY + '-backup';
+  const go = (ask, change) => () => {
+    if (!confirm(ask)) return;
+    localStorage.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
+  };
+  const put = fields => { const f = freshState(); fields.forEach(k => { if (k in f) S[k] = f[k]; else delete S[k]; }); };
+  const story = () => put(['story', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
+  const eps = window.EPISODES;
+  return h('div', { class: 'resets' }, h('h3', {}, 'Start again'),
+    h('div', { class: 'btns' },
+      ...eps.slice(1).map((e, i) => epState(eps[i].id).done ? h('button', { onclick: go('Go back to the start of chapter ' + (i + 2) + '? Coins stay.', () => {
+        eps.forEach((x, k) => { if (k > i) delete S.story.eps[x.id]; }); S.story.cur = null; S.mode = 'story'; S.place = null; }) }, 'Chapter ' + (i + 2)) : null),
+      h('button', { onclick: go('Start the story again from chapter 1? The bag is emptied. Coins and practice records stay.', story) }, 'Whole story'),
+      h('button', { onclick: go('Clear the practice records (skills, words, characters, log)? Coins and the story stay.', () => put(['skills', 'trouble', 'en', 'owned', 'hz', 'newOn', 'log', 'days'])) }, 'Practice records'),
+      h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = freshState(); }) }, 'Everything, coins too'),
+      localStorage.getItem(BK) ? h('button', { onclick: () => { if (!confirm('Put the game back to just before the last reset? Anything since then is lost.')) return; S = Object.assign(freshState(), JSON.parse(localStorage.getItem(BK))); save(); localStorage.removeItem(BK); location.reload(); } }, '↩ Undo the last reset') : null));
+}
 function grownUps() {
+  if (DEV.parent) return grownPanel();
   openPanel('Grown-ups', p => {
     const inp = h('input', { type: 'password', class: 'type', placeholder: 'password' });
-    const go = () => { if (hash('butterfly-salt:' + inp.value.trim().toLowerCase()) === CFG.pwHash) grownPanel(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
+    const go = () => { if (hash('butterfly-salt:' + inp.value.trim().toLowerCase()) === CFG.pwHash) DEV.parentOn(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     p.append(h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: go }, 'Open')));
     setTimeout(() => inp.focus(), 50);
@@ -902,17 +938,17 @@ function grownUps() {
 function grownPanel() {
   openPanel('Grown-ups', p => {
     const days = Object.entries(S.days).slice(-7).reverse();
+    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => DEV.open() }, '🛠 Developer'), h('button', { onclick: DEV.parentOff }, 'Turn parent mode off')));
     p.append(h('div', { class: 'gu' },
       h('div', {}, h('h3', {}, 'Wallet'),
         h('p', {}, h('b', {}, S.coins + ' coins = ' + cents(S.coins)), ' (' + CFG.coinsPerCent + ' coins = 1c)'),
         h('p', { class: 'small' }, 'Earned all time: ' + S.earned + ' coins. Paid out: ' + cents(S.paidOut * 1) ),
-        h('button', { class: 'go', onclick: () => {
-          if (!S.coins) return; if (!confirm('Pay out ' + cents(S.coins) + ' and set the wallet to 0?')) return;
-          log('Paid out ' + cents(S.coins) + ' in real money', -S.coins); S.paidOut += S.coins; S.coins = 0; save(); paintTop(); grownPanel(); } }, 'Pay out and reset to 0'),
+        coinBox(),
         h('h3', {}, 'Last 7 days'),
         h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
         h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
+    p.append(resetBox());
     const rec = h('div', { class: 'rec' }, h('h3', {}, '外婆 & 外公\'s Taiwanese (record each phrase)'));
     let lastWho = null;
     const RECS = [...C.hokkien.filter(p => p.who === 'ama'), ...HOK_EXTRA, ...C.hokkien.filter(p => p.who !== 'ama')];
@@ -958,8 +994,7 @@ function grownPanel() {
     const box = h('textarea', { class: 'savebox', placeholder: 'Paste a save here to load it' });
     p.append(h('div', { class: 'btns' },
       h('button', { onclick: () => { box.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); box.select(); } }, 'Copy save (to move to another device)'),
-      h('button', { onclick: () => { try { S = Object.assign(freshState(), JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))))); save(); location.reload(); } catch (e) { box.value = 'That did not load.'; } } }, 'Load save'),
-      h('button', { onclick: () => { if (confirm('Start the whole game again? Coins go to 0.')) { localStorage.removeItem(KEY); location.reload(); } } }, 'Start again')), box);
+      h('button', { onclick: () => { try { S = Object.assign(freshState(), JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))))); save(); location.reload(); } catch (e) { box.value = 'That did not load.'; } } }, 'Load save')), box);
   });
 }
 

@@ -76,6 +76,14 @@ device. The password is not in this repo; only its hash is (`pwHash` in
 `game.js`). To change it, run in a browser console on the game page:
 `hash('butterfly-salt:' + 'new password')` and paste the result into `pwHash`.
 
+**Parent mode:** on a PC, type the password anywhere on the page, with its capital
+letter. On a tablet, press **Grown-ups** and type it in the box. Cash out some or all
+coins, add coins, or go back to an earlier chapter (the last reset can be undone).
+It stays on until you press ✕ or close the tab.
+
+**🛠 Developer** (inside parent mode): jump to any scene, skip a scene, fill the bag,
+turn off the waiting. It plays on a copy of the save, so the real game is not changed.
+
 The save lives in the browser (localStorage) on each device, so the laptop and
 the tablet have separate wallets unless you copy the save across.
 

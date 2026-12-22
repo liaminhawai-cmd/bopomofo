@@ -846,7 +846,7 @@ function wavBlob(d, sr, a, b) {
 }
 
 // Extra lines to record that are not quiz phrases: the 聽不懂 tease (in Mandarin).
-const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，你不是中國人！', say: '你是台灣人，你不是中國人！ (after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
+const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，不是中國人！', say: '你是台灣人，不是中國人！ (after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
 async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph.id); if (!had && ph.zh) zh(ph.zh); return had; }
 async function hokkienTask(x) {
   const face = { e: x.e, n: x.n };

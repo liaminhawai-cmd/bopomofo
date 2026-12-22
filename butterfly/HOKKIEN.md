@@ -23,7 +23,7 @@ To put a voice message in the game: **Grown-ups → 📁 Load** next to the phra
 > 8. 毋通！（不可以！）
 > 9. 我足想你！（我好想你！）
 > 10. 緊去睏！（快去睡覺！）
-> 11. 最後這句用國語：你是台灣人，你不是中國人！
+> 11. 最後這句用國語：你是台灣人，不是中國人！
 >
 > 謝謝媽！
 
@@ -79,4 +79,4 @@ If the pauses were too short, it says so; then load single phrases with the 📁
 | 8 | 風颱來矣 | Hong-thai lâi--ah! | The typhoon is coming! | Waigong |
 | 9 | 免驚 | Bián kiann! | Don't be scared! | Waigong |
 | 10 | 來去 | Lâi-khì! | Let's go! | Waigong |
-| 11 (Ma) | 你是台灣人，你不是中國人！ | (Mandarin) | You are Taiwanese, not Chinese! — said after Zoe taps 聽不懂 | Waipo |
+| 11 (Ma) | 你是台灣人，不是中國人！ | (Mandarin) | You are Taiwanese, not Chinese! — said after Zoe taps 聽不懂 | Waipo |

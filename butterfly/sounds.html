@@ -40,7 +40,7 @@ const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).ma
   const m = p.say.match(/^(.*?)\s*\((.*)\)\s*$/);
   return { id: p.id, hok: m[2], rom: m[1], mean: p.zh + ' ' + p.en };
 });
-rows.push({ id: 'tease', hok: '你是台灣人，你不是中國人！', rom: 'Taiwanese first, then Mandarin', mean: 'You are Taiwanese, not Chinese!' });
+rows.push({ id: 'tease', hok: '你是台灣人，不是中國人！', rom: 'Taiwanese first, then Mandarin', mean: 'You are Taiwanese, not Chinese!' });
 
 const marks = {}, list = document.getElementById('list'), sum = document.getElementById('sum');
 let now = null;

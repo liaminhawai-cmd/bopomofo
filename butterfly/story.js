@@ -242,7 +242,7 @@ function showLine(l) {
     const ph = C.hokkien.find(p => p.id === what.hok);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
-    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，你不是中國人！」');
+    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，不是中國人！」');
     const huh = h('button', { class: 'mini cjk hidden', onclick: () => {
       huh.remove(); zh('聽不懂！');
       // Then the Mandarin, once she has finished teasing (not over the top of it).

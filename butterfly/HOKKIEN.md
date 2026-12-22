@@ -48,6 +48,9 @@ To put a voice message in the game: **Grown-ups → 📁 Load** next to the phra
 
 ### Putting them in the game
 
+Waipo's are already built in (`audio/waipo/`, listed in `voices.js`). Play them all on `sounds.html`.
+To use a different take on one device, or to add Waigong's:
+
 Save each voice message to the phone (m4a is fine). Then go to **Grown-ups → Taiwanese**, and under Waipo or Waigong press
 **📁 Load ONE long recording**. The game cuts it at the pauses, one clip per phrase. Press ▶ on each to check.
 If the pauses were too short, it says so; then load single phrases with the 📁 Load button next to each line.
@@ -62,7 +65,7 @@ If the pauses were too short, it says so; then load single phrases with the 📁
 | 4 | 好食 | Hó-tsia̍h! | Yummy! | Waipo |
 | 5 | 加食一寡 | Ke tsia̍h--tsi̍t-kuá! | Eat a bit more! | Waipo |
 | 6 | 乖孫 | Kuai-sun! | Good grandchild! | Waipo |
-| 7 | 小心 | Sió-sim! | Be careful! | Waipo |
+| 7 | 細膩 (小心) | Sè-jī! | Be careful! | Waipo |
 | 8 | 毋通 | M̄-thang! | Don't do that! | Waipo |
 | 9 | 我足想你 | Guá tsiok siūnn--lí! | I miss you so much! | Waipo |
 | 10 | 緊去睏 | Kín khì khùn! | Go to sleep! | Waipo |

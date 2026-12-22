@@ -801,9 +801,9 @@ const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.ope
 let clipNow = null;   // the recording playing now: only one at a time
 async function playClip(id, onEnd) {
   try {
-    const b = await DB.get('hok:' + id); if (!b) return false;
+    const b = await DB.get('hok:' + id).catch(() => null), url = b ? URL.createObjectURL(b) : VOICES[id]; if (!url) return false;
     if (clipNow) clipNow.pause();
-    const a = clipNow = new Audio(URL.createObjectURL(b));
+    const a = clipNow = new Audio(url);
     if (onEnd) a.onended = onEnd;
     a.play().catch(() => { if (onEnd) onEnd(); });
     return true;
@@ -918,7 +918,7 @@ function grownPanel() {
     const RECS = [...C.hokkien.filter(p => p.who === 'ama'), ...HOK_EXTRA, ...C.hokkien.filter(p => p.who !== 'ama')];
     RECS.forEach(ph => {
       const st = h('span', { class: 'small recst-' + ph.who }, '');
-      DB.get('hok:' + ph.id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; });
+      DB.get('hok:' + ph.id).then(b => { st.textContent = b ? '✓ recorded' : VOICES[ph.id] ? '✓ built in' : 'not yet'; });
       let mr = null, chunks = [];
       const btn = h('button', { onclick: async () => {
         if (mr) { mr.stop(); return; }

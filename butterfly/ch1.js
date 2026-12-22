@@ -221,7 +221,7 @@ window.CHAPTERS.push({
     { id: 'hoo',    who: 'ama', zh: '好吃！', say: 'Hó-tsia̍h! (好食)', en: 'Yummy!', pick: '😋' },
     { id: 'ketsiah', who: 'ama', zh: '多吃一點！', say: 'Ke tsia̍h--tsi̍t-kuá! (加食一寡)', en: 'Eat a bit more!', pick: '🥢' },
     { id: 'kuaisun', who: 'ama', zh: '乖孫！', say: 'Kuai-sun! (乖孫)', en: 'Good grandchild!', pick: '🥰' },
-    { id: 'siosim', who: 'ama', zh: '小心！', say: 'Sió-sim! (小心)', en: 'Be careful!', pick: '⚠️' },
+    { id: 'siosim', who: 'ama', zh: '小心！', say: 'Sè-jī! (細膩)', en: 'Be careful!', pick: '⚠️' },
     { id: 'mthang', who: 'ama', zh: '不可以！', say: 'M̄-thang! (毋通)', en: 'Don\'t do that!', pick: '🙅‍♀️' },
     { id: 'siunn',  who: 'ama', zh: '我好想你！', say: 'Guá tsiok siūnn--lí! (我足想你)', en: 'I miss you so much!', pick: '💗' },
     { id: 'khun',   who: 'ama', zh: '快去睡覺！', say: 'Kín khì khùn! (緊去睏)', en: 'Go to sleep!', pick: '😴' },

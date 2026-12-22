@@ -20,8 +20,10 @@ EPISODES.push({
       ['bao', { zh: '我餓了。', en: 'I am hungry.' }],
       ['_', '包包 gets out a snack. A lady looks at him. She looks at him a LOT.'],
       ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
-    ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, title: '💬 What does 包包 say?',
-      options: [{ zh: '對不起！', ok: true, why: '對不起 — sorry! That is the right thing to say.' }, { zh: '我要吃！', why: '我要吃 means "I want to eat!" The lady gets even more cross.' }, { zh: '你好！', why: '你好 is hello. She did not say hello. She is cross.' }] },
+    ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, me: 'bao', title: '💬 What does 包包 say?',
+      options: [{ zh: '對不起！', ok: true, back: '好。下次不可以喔！', why: '對不起 means "Sorry!" She says, "OK. Not next time!"' },
+        { zh: '我要吃！', back: '不可以！', why: '我要吃 means "I want to eat!" She says, "You may not!"' },
+        { zh: '你好！', back: '你好。不可以吃！', why: '你好 means "Hello!" She says hello back. She is still cross.' }] },
       then: 'mrt2' },
     mrt2: { bg: 'mrt', cast: ['bf', 'bao', 'lady'], lines: [
       ['bao', { zh: '對不起……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
@@ -99,10 +101,14 @@ EPISODES.push({
     ], back: true },
 
     poster: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
-      ['_', 'Butterfly makes a WANTED poster. She stands on a chair. She must read it out loud to the crowd.']
-    ], task: { kind: 'say', title: '📢 Read the poster out loud', text: 'Have you seen this broccoli? He is green and mean. He has a monocle.' }, then: 'poster2' },
+      ['_', 'Butterfly makes a WANTED poster. 包包 wants to read it to the crowd. He is still learning to read English.']
+    ], task: { kind: 'fixread', who: 'bao', face: 'baron', title: '📢 包包 reads the poster',
+      text: 'He is green and mean. He has lots of chocs. If you see him, shout!',
+      said: 'He is clean and neat. He has lots of socks. If you see him, shout!',
+      fix: [['clean', 'green'], ['neat', 'mean'], ['socks', 'chocs']],
+      ask: '"He sounds lovely!" says the crowd. Oh no! Drag the right words onto the wrong words.' }, then: 'poster2' },
     poster2: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
-      ['_', 'The crowd claps. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
+      ['_', '"Oh! THAT man!" says the crowd. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
       ['bao', { zh: '謝謝！', en: 'Thank you!' }]
     ], back: true },
 
@@ -111,7 +117,9 @@ EPISODES.push({
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
     ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer 周老闆',
-      options: [{ zh: '好，我要一個！', ok: true, why: '好，我要一個 — OK, I want one! Good plan. You will need it.' }, { zh: '我是魚。', why: '我是魚 means "I am a fish." 周老闆 gives you a funny look.' }, { zh: '我去學校。', why: '我去學校 means "I go to school." At night? At a tofu stall?' }] },
+      options: [{ zh: '好，我要一個！', ok: true, back: '好！馬上來！', why: '好，我要一個 means "OK, I want one!" He says, "Coming right up!"' },
+        { zh: '這是你的腳嗎？', back: '不是！是豆腐！', why: '這是你的腳嗎 means "Is this your foot?" He says, "No! It is tofu!"' },
+        { zh: '我要一個包子。', back: '沒有包子，只有豆腐。', why: '我要一個包子 means "I want a bun." He has no buns. And 包包 is looking at you.' }] },
       then: 'baron' },
 
     baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], lines: [
@@ -129,7 +137,7 @@ EPISODES.push({
     teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], lines: [
       ['_', 'Butterfly gives the Baron a bubble tea.'],
       ['baron', 'Oh. Thank you. That is very kind.'],
-      ['_', 'He drinks it. He likes it. Then he paints Butterfly green.'],
+      ['_', 'He drinks it. He likes it so much that he paints Butterfly green for free.'],
       ['bf', 'Hmm. That plan did not work.']
     ], go: 'plan' },
     tickle: { bg: 'night', cast: ['bf', 'bao', 'baron'], lines: [

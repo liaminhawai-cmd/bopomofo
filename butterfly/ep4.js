@@ -25,9 +25,9 @@ EPISODES.push({
       ['biscuit', 'Woof! Food! There is FOOD in that bag! I am never wrong!'],
       ['officer', 'Good dog, Biscuit. Hello, miss. Do you have any food in your bag?']
     ], task: { kind: 'reply', who: 'officer', line: 'Do you have any food in your bag?', title: '💬 Tell the truth!',
-      options: [{ t: 'Yes. A dumpling. But he is my friend.', ok: true, why: 'Always tell the truth at the airport. Good.' },
-        { t: 'No. Just socks.', why: 'Biscuit is never wrong. He can smell the dumpling. Try again.' },
-        { t: 'I am a bag.', why: 'You are a butterfly. Officer Jones is not fooled.' }] },
+      options: [{ t: 'Yes. A dumpling. But he is my friend.', ok: true, back: 'Your friend is a dumpling? Can I see him?' },
+        { t: 'No. Just socks.', back: 'Hmm. Biscuit does not bark at socks.' },
+        { t: 'Food? What is food?', back: 'Nice try, miss. Is there food in the bag?' }] },
       then: 'customs2' },
     customs2: { bg: 'airport', cast: ['bf', 'bao', 'officer', 'biscuit'], lines: [
       ['bao', { zh: '你好！我是包包！', en: 'Hello! I am 包包!' }],
@@ -85,7 +85,7 @@ EPISODES.push({
       ['bf', 'We need to send them away. I will write a sign.']
     ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', decoys: ['no', 'here'] }, then: 'gulls2' },
     gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], lines: [
-      ['_', 'Gary reads the sign. Gary can read! Who knew?'],
+      ['_', 'Gary reads the sign. Then he reads the best word again. "Chips."'],
       ['gary', 'MINE!!!'],
       ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
     ], back: true },
@@ -131,7 +131,7 @@ EPISODES.push({
       ['bao', { zh: '海水好冷！', en: 'The sea is so cold!' }]
     ], task: { kind: 'zy', c: '海', ask: '包包 wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
     sea2: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
-      ['_', 'Then a wave washes the word away. A crab reads it first. The crab is very impressed.']
+      ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.']
     ], back: true },
 
     van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [

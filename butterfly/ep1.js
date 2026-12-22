@@ -83,14 +83,16 @@ EPISODES.push({
 
     goldie: { bg: 'park', cast: ['bf', 'goldie'], lines: [
       ['_', 'Goldie is a golden retriever. She is the happiest dog in Melbourne.'],
-      ['goldie', 'HI! HI! Hi Butterfly! Hi! I saw a green man! He had a sack! Hi!']
-    ], task: { kind: 'reply', who: 'goldie', line: 'I saw a big green man! He went that way! Do you want to play fetch?',
-      options: [{ t: 'Where did he go, Goldie?', ok: true, why: 'Good question. That is what we need to know.' }, { t: 'I like fish and chips.', why: 'That does not help find the robber.' }, { t: 'Yes! Let\'s play fetch all day!', why: 'Fun, but the robber will get away.' }] },
+      ['goldie', 'HI! HI! Hi Butterfly! Hi!']
+    ], task: { kind: 'reply', who: 'goldie', line: 'I saw a big green man! He had a sack! Do you want to play fetch?',
+      options: [{ t: 'Yes! But first, where did the green man go?', ok: true, back: 'Oh! I know that! I can tell you!' },
+        { t: 'Was it Mr Mack?', back: 'No! Mr Mack is not green. This man was VERY green.' },
+        { t: 'Yes! Let\'s play fetch all day!', back: 'Yay! But the green man will get away. Do you want to ask me where he went?' }] },
       then: 'goldie2' },
     goldie2: { bg: 'park', cast: ['bf', 'goldie'], lines: [
-      ['goldie', 'He went to the CHEESE SHOP! I think! Or the moon! No, the cheese shop!'],
-      ['bf', 'Thank you, Goldie!'],
-      ['goldie', 'You are welcome! I love you! I love sticks! Bye!']
+      ['goldie', 'He went to the cheese shop. He had a big sack, so I held the door for him!'],
+      ['bf', 'You held the door for the ROBBER?'],
+      ['goldie', 'Yes! He said thank you. He was so nice!']
     ], back: true },
 
     goCheese: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
@@ -147,7 +149,9 @@ EPISODES.push({
       ['bf', '外婆 always says that first.'],
       ['ama', { zh: '你什麼時候來？', en: 'When are you coming?' }]
     ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候來？' }, title: '💬 Answer 外婆',
-      options: [{ zh: '我明天來！', ok: true, why: '我明天來 — I am coming tomorrow!' }, { zh: '我是貓。', why: '我是貓 means "I am a cat." 外婆 is confused.' }, { zh: '我不吃。', why: '我不吃 means "I won\'t eat." 外婆 is very upset now.' }] },
+      options: [{ zh: '我明天來！', ok: true, back: '太好了！', why: '我明天來 means "I am coming tomorrow!" 外婆 says, "Great!"' },
+        { zh: '我很好！', back: '很好，可是你什麼時候來？', why: '我很好 means "I am very well!" But 外婆 asked WHEN you are coming.' },
+        { zh: '我不吃。', back: '不吃？你太瘦了！', why: '我不吃 means "I won\'t eat." Never say that to 外婆.' }] },
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
       ['ama', { hok: 'kinlai' }],

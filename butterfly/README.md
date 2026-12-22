@@ -28,11 +28,16 @@ shows what the story has handed her.
 
 Inside the story:
 
-- **Reading checks** (`checks.js`). About one line in three has a gap: drag
-  the right picture in, pick the word from real look-alikes (shop / chop /
-  top), or pick the missing character. They are made from the story text, so
-  new chapters get them with no extra work. ▸ also needs a moment on each
-  line, so she cannot tap straight through.
+- **Reading checks** (`checks.js`). About one line in five has pictures
+  wiggling under it (one to three): drag a picture onto its word, or the word
+  onto its picture, or tap one then the other. Always the same game, in English
+  and Chinese. Never on a punchline: add those to `PUNCH`. The poster (`fixread`)
+  and the kite strings (`tags`) use the same `matchUp()`.
+- **Pictures.** `cast-art.js` draws every character, `scene-art.js` every place
+  (SVG, 1200x700, floor at y 430). Fonts are in `fonts/` (Andika, Fredoka; OFL).
+- **Jokes** come from who the character is or what just happened. Random is not funny.
+- **Replies:** the character answers in their own words (`back`); what a Chinese
+  line means goes in `why`, which shows as a separate note, never as their speech.
 - **Tasks** between scenes: read a note and tap what it says, build a
   sentence, type a word, ㄅㄆㄇ, write a character, reply to someone, listen.
 - **Bopomofo** sits beside every Chinese character on screen, except where the

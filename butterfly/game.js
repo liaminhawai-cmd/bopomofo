@@ -277,14 +277,13 @@ function bump(t) { const b = $('bump'); b.textContent = t; b.classList.remove('g
 function say(who, text, opts) {
   opts = opts || {};
   const t = $('talk'); t.innerHTML = '';
-  const face = who && who.img ? h('img', { src: who.img, class: 'face' }) : h('div', { class: 'face emoji', style: who && who.style || '' }, who ? who.e : '');
-  if (!who) face.replaceWith();
+  const pic = portrait(whoId(who) || '', 'face');
   const body = h('div', { class: 'words' });
   if (who) body.append(h('div', { class: 'who' }, who.n));
   body.append(h('div', { class: 'line', html: opts.html || esc(text) }));
   if (opts.zh) body.append(h('div', { class: 'line zhline cjk' }, opts.zh, ' ', h('button', { class: 'mini', onclick: () => zh(opts.zh) }, '🔊')));
   const btns = h('div', { class: 'btns' }, ...(opts.buttons || []));
-  t.append(who ? (who.img ? h('img', { src: who.img, class: 'face' }) : h('div', { class: 'face emoji', style: who.style || '' }, who.e)) : h('div', { class: 'face' }), body, btns);
+  t.append(pic || h('div', { class: 'face emoji', style: who && who.style || '' }, who ? who.e || '' : ''), body, btns);
 }
 const BF = { n: 'Butterfly', img: 'butterfly.jpg' };
 function bf(key, extra) { const l = C.butterfly[key]; if (l) say(BF, l[0], Object.assign({ zh: l[1] }, extra || {})); }
@@ -310,14 +309,14 @@ let wanderT;
 function showMap() {
   S.place = null; save();
   const st = $('stage'); st.innerHTML = ''; st.className = 'map';
-  st.append(h('div', { class: 'road r1' }), h('div', { class: 'road r2' }), h('div', { class: 'pond' }));
+  st.append(world('map'));
   Object.entries(C.places).forEach(([id, p]) => {
     st.append(h('button', { class: 'place', style: `left:${p.x}%;top:${p.y}%`, onclick: () => go(id) },
       h('span', { class: 'pe' }, p.e), h('span', { class: 'pn' }, p.n), h('span', { class: 'pz cjk' }, p.zh)));
   });
   C.wanderers.forEach(w => {
     const b = h('button', { class: 'wander ' + (w.breed || '') + ' ' + (w.tint || ''), 'data-id': w.id, onclick: () => meet(w) },
-      h('span', { class: 'we' }, w.e), (jobFor(w) || (S.job && S.job.from === w.id)) ? h('span', { class: 'bang' }, '!') : null);
+      figure(w.id) || h('span', { class: 'we' }, w.e), (jobFor(w) || (S.job && S.job.from === w.id)) ? h('span', { class: 'bang' }, '!') : null);
     st.append(b); placeWander(b, true);
   });
   if (S.flags.car) st.append(h('div', { id: 'myTaxi', class: 'mytaxi' }, '🚕'));
@@ -326,9 +325,9 @@ function showMap() {
     const ws = st.querySelectorAll('.wander'); if (!ws.length) return;
     placeWander(ws[Math.floor(Math.random() * ws.length)]);
   }, 2200);
-  $('homeBtn').classList.remove('hidden'); S.mode = 'town'; paintTop();
+  $('homeBtn').classList.remove('hidden'); paintWaiting(); S.mode = 'town'; paintTop(); paintHands(st);
   if (!S.metButterfly) { S.metButterfly = true; save(); bf('hello', { buttons: [h('button', { onclick: () => bf('map') }, 'Next ▸')] }); }
-  else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
+  else if (S.job) jobLine();
   else bf('map');
 }
 function placeWander(b, first) {
@@ -348,36 +347,93 @@ function go(id) {
   } else showPlace(id);
 }
 
+// A job she already started gets its newest wording and steps.
+if (S.job) { const j = C.jobs.find(x => x.id === S.job.id); if (j) { Object.assign(S.job, { note: j.note, steps: j.steps, done: j.done, title: j.title }); S.jobStep = Math.min(S.jobStep, j.steps.length - 1); } }
+
 /* ─────────── A place ─────────── */
 function showPlace(id) {
   clearInterval(wanderT);
   S.place = id; save();
   const p = C.places[id];
   const st = $('stage'); st.innerHTML = ''; st.className = 'placeview';
-  st.style.setProperty('--bg', p.bg || '#f4efe6');
-  st.append(h('div', { class: 'ptitle' }, p.e + ' ', h('b', {}, p.n), ' ', h('span', { class: 'cjk' }, p.zh)));
+  st.append(world({ orchard: 'garden' }[id] || id), h('div', { class: 'ptitle' }, p.e + ' ', h('b', {}, p.n), ' ', h('span', { class: 'cjk' }, p.zh)));
   const row = h('div', { class: 'things' });
-  (p.items || []).forEach(it => row.append(h('button', { class: 'thing', onclick: () => tapItem(id, it) }, it.e)));
-  st.append(row);
+  (p.items || []).forEach(it => { if (!inHands().some(x => x.n === it.n)) row.append(h('button', { class: 'thing', 'data-n': it.n, 'aria-label': it.n, onclick: () => tapItem(id, it) }, h('span', {}, it.e))); });
+  row.style.setProperty('--n', Math.max(6, row.children.length)); st.append(row);
+  row.querySelectorAll('.thing').forEach(b => dragTo(b, b.textContent, '.me', () => b.click()));
   const ppl = h('div', { class: 'people' });
   Object.entries(C.people).filter(([, x]) => x.place === id).forEach(([pid, x]) =>
-    ppl.append(h('button', { class: 'person', onclick: () => talkTo(pid, x) }, h('span', { class: 'pe' }, x.e), h('span', { class: 'pn' }, x.n))));
-  st.append(ppl);
+    ppl.append(h('button', { class: 'person', onclick: () => talkTo(pid, x) }, figure(TOWN_FIG[pid] || pid) || h('span', { class: 'pe' }, x.e), h('span', { class: 'pn' }, x.n))));
+  st.append(ppl); paintHands(st);
   if (p.special === 'orchard') paintOrchard(st);
   $('mapBtn').classList.remove('hidden');
   if (p.special === 'orchard') bf('trees');
-  else if (S.job) say(BF, 'Your job: ' + S.job.title + '. Tap 📜 to read the note again.');
-  else say(BF, 'This is the ' + p.n + '.');
+  else if (S.job) jobLine();
+  else say(BF, id === 'home' ? 'I am home!' : 'This is the ' + p.n + '.');
 }
 
+/* Jobs: 'get' steps put the thing in Butterfly's hands (it leaves the place and
+   sits over her head, everywhere she goes); a 'put' step takes it out again. */
+const NOTE_BTN = () => h('button', { class: 'go', onclick: showNote }, '📜 Read the note');
+function thingNamed(n) { for (const p of Object.values(C.places)) { const it = (p.items || []).find(x => x.n === n); if (it) return it; } return null; }
+function inHands() {
+  let held = [];
+  if (S.job) S.job.steps.slice(0, S.jobStep).forEach(s => { if (s.do === 'get') held.push(thingNamed(s.item)); if (s.do === 'put') held = []; });
+  return held.filter(Boolean);
+}
+function paintHands(st) {
+  st.querySelectorAll('.me').forEach(e => e.remove());
+  const held = inHands();
+  st.append(h('div', { class: 'me' + (held.length ? ' holding' : '') }, h('div', { class: 'held-up' }, ...held.map(x => h('span', {}, x.e))), figure('bf'),
+    held.length ? h('div', { class: 'an' }, 'I have the ' + held.map(x => x.n).join(' and ')) : null));
+  st.querySelectorAll('.held-up span').forEach((s, i) => dragTo(s, held[i].e, '.thing', t => t.click()));
+}
+function jobLine() {
+  const held = inHands();
+  say(BF, '', { html: held.length ? 'I have the <b>' + held.map(x => esc(x.n)).join('</b> and the <b>') + '</b>. What do I do now?' : 'I have a job: <b>' + esc(S.job.title) + '</b>. What does the note say?', buttons: [NOTE_BTN()] });
+}
+// Something flies from one spot on the stage to another.
+function flyThing(emoji, from, to, then) {
+  const st = $('stage'), s = st.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const f = h('div', { class: 'flying', style: `left:${a.left - s.left + a.width / 2}px;top:${a.top - s.top + a.height / 2}px;--fx:${b.left + b.width / 2 - a.left - a.width / 2}px;--fy:${b.top + b.height / 2 - a.top - a.height / 2}px` }, emoji);
+  st.append(f); setTimeout(() => { f.remove(); then && then(); }, window.__fast ? 0 : 700);
+}
+
+// Drag a thing to Butterfly, or drag what she holds onto a thing. (Tapping works too.)
+function dragTo(el, emoji, sel, drop, tap) {
+  el.onpointerdown = e => {
+    e.preventDefault(); const sx = e.clientX, sy = e.clientY; let ghost = null;
+    const move = ev => {
+      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) { ghost = h('div', { class: 'ghost noruby' }, emoji); document.body.append(ghost); el.classList.add('lifted'); }
+      if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
+    };
+    const up = ev => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.classList.remove('lifted');
+      if (!ghost) { if (tap && ev.type === 'pointerup') tap(); return; }
+      ghost.remove(); if (ev.type !== 'pointerup') return;
+      const hit = [...$('stage').querySelectorAll(sel)].find(t => { const r = t.getBoundingClientRect(); return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 20 && ev.clientY < r.bottom + 20; });
+      if (hit) drop(hit);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  };
+}
 function tapItem(placeId, it) {
-  const j = S.job;
+  const j = S.job, st = $('stage'), el = st.querySelector('.thing[data-n="' + it.n + '"]');
   if (!j) { say(BF, 'A ' + it.n + '.', { html: 'It is a <b>' + esc(it.n) + '</b>.' }); return; }
   const step = j.steps[S.jobStep];
   if (step.place === placeId && step.item === it.n) {
+    const held = inHands(), me = st.querySelector('.me .held-up');
     S.jobStep++; save(); track('en:read', true, step.item);
-    if (S.jobStep >= j.steps.length) return finishJob();
-    say(BF, 'Yes! The ' + it.n + '. What does the note say next?', { buttons: [h('button', { onclick: showNote }, '📜 Note')] });
+    const last = S.jobStep >= j.steps.length, next = () => { if (st.contains(me)) paintHands(st); };
+    if (el && step.do === 'get') { flyThing(it.e, el, me, next); el.remove(); pop(700); }
+    else if (el) {
+      el.classList.add('did'); pop(800); next();
+      if (step.do === 'put') held.forEach(x => flyThing(x.e, me, el, () => el.append(h('span', { class: 'put-in' }, x.e))));
+      const r = el.getBoundingClientRect(), s = st.getBoundingClientRect(); burst(st, r.left - s.left + r.width / 2, r.top - s.top + r.height / 2, '⭐', 10);
+    }
+    if (last) return finishJob();
+    say(BF, '', { html: step.do === 'get' ? '<b>You got the ' + esc(it.n) + '!</b> I will hold it. What does the note say next?'
+      : step.do === 'put' ? '<b>In it goes!</b> What does the note say next?' : '<b>Yes! ' + esc(step.did || 'Done.') + '</b> What does the note say next?', buttons: [NOTE_BTN()] });
     return;
   }
   S.jobMiss++; save(); track('en:read', false, step.item);
@@ -398,7 +454,7 @@ function jobFor(w) {
   return C.jobs.find(j => j.from === w.id && !S.jobsDone[j.id] && (!j.needs || S.flags[j.needs]) &&
     C.jobs.filter(x => x.from === w.id).every(x => x === j || S.jobsDone[x.id] || C.jobs.indexOf(x) > C.jobs.indexOf(j)));
 }
-function wface(w) { const b = document.querySelector('.wander[data-id="' + w.id + '"]'); return { e: w.e, n: w.n, style: b ? getComputedStyle(b.querySelector('.we')).filter !== 'none' ? 'filter:' + getComputedStyle(b.querySelector('.we')).filter : '' : '' }; }
+function wface(w) { return { id: w.id, e: w.e, n: w.n }; }
 function meet(w) {
   const face = wface(w);
   if (S.job && S.job.from === w.id) { showNote(); return; }
@@ -421,7 +477,7 @@ function showNote() {
   openPanel('📜 ' + j.title, p => {
     const noteEl = h('div', { class: 'note' }, j.note);
     p.append(noteEl);
-    if (S.jobStep > 0) p.append(h('p', { class: 'small' }, 'Done so far: ' + j.steps.slice(0, S.jobStep).map(s => s.item).join(', ')));
+    if (S.jobStep > 0) p.append(h('div', { class: 'ticks' }, ...j.steps.slice(0, S.jobStep).map(s => h('span', {}, '✓ ' + s.item))));
     p.append(h('div', { class: 'btns' },
       h('button', { class: 'go', onclick: closePanel }, 'Go!'),
       h('button', { onclick: () => { if (S.jobRead || spend(CFG.readCost, 'Butterfly read a note')) { S.jobRead = true; save(); en(j.note); } } },
@@ -437,8 +493,8 @@ function finishJob() {
   const got = earn(pay, 'Job: ' + j.title + (S.jobMiss ? ' (' + S.jobMiss + ' wrong taps)' : ''));
   paintTop();
   const d = C.diary.find(d => d.after === j.id);
-  say(BF, '', { html: esc(j.done) + '<br><b>+' + got + ' 🪙</b>' + (S.jobMiss ? ' <span class="small">(' + S.jobMiss + ' wrong taps cost ' + (j.reward - got) + ')</span>' : '') +
-    (d ? '<br><span class="small">I wrote about it in my diary. It is on the bookshelf at home.</span>' : '') });
+  say(BF, '', { html: esc(j.done) + '<br><b>+' + got + ' 🪙</b>' + (S.jobMiss ? ' <span class="small">(' + S.jobMiss + (S.jobMiss === 1 ? ' wrong tap)' : ' wrong taps)') + '</span>' : '') +
+    (d ? '<br><span class="small">I wrote it in my diary. Look on the bookshelf at home.</span>' : '') });
 }
 
 /* ─────────── People in places ─────────── */

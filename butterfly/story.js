@@ -26,7 +26,7 @@ const CAST = {
   pip:    { n: 'Detective Pip', e: '🐕', c: '#ead9c4', cls: 'sausage', bio: 'A sausage dog detective. His nose is very good. His ideas are not.' },
   goldie: { n: 'Goldie', e: '🦮', c: '#f6e3b0', cls: 'golden', bio: 'A golden retriever. The happiest dog in Melbourne. Always right by accident.' },
   fifi:   { n: 'Fifi', e: '🐩', c: '#efe0f0', bio: 'A poodle with very big hair. Very fancy. Very dramatic.' },
-  tiny:   { n: 'Tiny', e: '🐕', c: '#f3e6d5', cls: 'chihuahua', bio: 'A chihuahua. Thinks he is the boss of everyone.' },
+  tiny:   { n: 'Tiny', e: '🐕', c: '#f3e6d5', cls: 'small', bio: 'A very little dog. Thinks he is the boss of everyone.' },
   granny: { n: 'Granny Smith', e: '🍏', c: '#dff0c8', bio: 'A grumpy green apple. Answers nothing unless you answer her riddle first.' },
   mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'Runs the corner shop. Loves chocs more than his own children. Has no children.' },
   gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Taxi driver. Says "no worries" about everything, including worrying things.' },
@@ -165,7 +165,8 @@ function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
   const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  const props = h('div', { class: 'props' }, ...(sc.props || bg.props).map((p, i) => h('span', { style: 'animation-delay:' + (i * 0.7) + 's' }, p)));
+  const loose = (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, (sc.cast || []).length > 3 && !(PROP_SPOT[sc.bg] < 400) ? 2 : 5), spots = propSpots(sc.bg, loose.length);
+  const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
   const cast = h('div', { class: 'castrow' });
   (sc.cast || []).forEach(id => cast.append(avatar(id)));
   st.append(scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
@@ -173,14 +174,15 @@ function paintBackdrop(sc) {
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
   return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: () => bio(id) },
-    c.img ? h('img', { src: c.img }) : h('span', { class: 'ae ' + (c.cls || '') }, c.e),
+    figure(id) || h('span', { class: 'ae ' + (c.cls || '') }, c.e),
     h('span', { class: 'an' }, c.n));
 }
+function faceOf(id) { const c = CAST[id] || {}; return portrait(id, 'face') || h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + (c.c || '#eee') }, c.e); }
 function bio(id) {
   const c = CAST[id]; if (!c || !c.bio) return;
   const t = $('talk'); const old = t.innerHTML; const kids = [...t.childNodes];
   t.innerHTML = '';
-  t.append(h('div', { class: 'face emoji', style: 'background:' + c.c }, c.e), h('div', { class: 'words' }, h('div', { class: 'who' }, c.n + (c.zh ? ' ' + c.zh : '')), h('div', { class: 'line' }, c.bio)),
+  t.append(faceOf(id), h('div', { class: 'words' }, h('div', { class: 'who' }, c.n + (c.zh ? ' ' + c.zh : '')), h('div', { class: 'line' }, c.bio)),
     h('div', { class: 'btns' }, h('button', { onclick: () => { t.innerHTML = ''; kids.forEach(k => t.append(k)); } }, 'Back ▸')));
 }
 
@@ -264,7 +266,7 @@ function showLine(l) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => ja(what.ja), 150);
   }
-  const face = who === '_' ? h('div', { class: 'face' }, '') : c.img ? h('img', { class: 'face', src: c.img }) : h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + c.c }, c.e);
+  const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
   t.append(face, body, h('div', { class: 'btns' }, next));
   if (lineEl) decorateLine(l, lineEl, next, speakBtn); else placeTail(who);
   next.focus({ preventScroll: true });
@@ -293,7 +295,7 @@ function afterScene(sc) {
   }
   if (sc.task) {
     t.innerHTML = '';
-    t.append(h('img', { class: 'face', src: 'butterfly.jpg' }), h('div', { class: 'words' }, h('div', { class: 'line' }, 'Your turn! (If you closed it, open it again.)')),
+    t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, 'Your turn! (If you closed it, open it again.)')),
       h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => afterScene(sc) }, 'Open it again')));
     const key = cur.scene;
     runTask(sc.task, ok => { if (ok && sc.win) return playScene(sc.win); if (!ok && sc.lose) return playScene(sc.lose); playScene(sc.then); }, key);
@@ -308,7 +310,7 @@ function endEpisode(end) {
   const got = first ? earn(end.coins || 20, 'Finished episode: ' + EP.title) : 0;
   const t = $('talk'); t.innerHTML = '';
   const more = nextChapter();
-  t.append(h('img', { class: 'face', src: 'butterfly.jpg' }), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
+  t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
     h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, more ? 'Keep going ▸' : '▸')));
 }
@@ -316,7 +318,7 @@ function endEpisode(end) {
 /* ─────────── Little choices that come back later ───────────
    { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);
@@ -567,10 +569,11 @@ const TASKS = {
   },
   /* Someone says something; pick a good reply. In English, or Chinese with ㄅㄆㄇ. */
   reply(t, reward, done) {
-    const who = CAST[t.who] || CAST.bf, me = CAST.bf, zhTalk = !!t.line.zh;
+    const who = CAST[t.who] || CAST.bf, me = CAST[t.me] || CAST.bf, zhTalk = !!t.line.zh;
     let tries = 0;
-    const face = c => h('span', { class: 'bface' }, c.img ? h('img', { src: c.img }) : c.e);
+    const face = c => h('span', { class: 'bface' }, portrait(c === me ? t.me || 'bf' : t.who) || c.e);
     const bubble = (c, content, mine) => h('div', { class: 'bubble' + (mine ? ' mine' : '') }, face(c), h('div', {}, h('div', { class: 'small' }, c.n), content));
+    const says = x => zhTalk ? h('span', { class: 'cjk', html: rubyHTML(x, t.zy) }) : x, noteLine = x => h('div', { class: 'chatnote' }, x);
     const HUH = zhTalk ? ['蛤？', '什麼？', '嗯……？', '你說什麼？'] : ['Huh?', 'Um... what?', 'What?!', 'That is a bit weird.'];
     openPanel(t.title || '💬 What do you say?', p => {
       const said = zhTalk ? h('span', { class: 'cjk', html: rubyHTML(t.line.zh, t.zy) }) : t.line;
@@ -591,11 +594,11 @@ const TASKS = {
             if (o.ok) {
               track(o.zh ? 'zh:reply' : 'en:reply', tries === 1, t.line.zh || t.line);
               const g = reward(true, tries === 1 ? (t.coins || 6) : 1, 'Conversation');
-              chat.append(bubble(who, h('div', {}, o.back || (zhTalk ? '好！' : 'Yes!') + ' 😄', h('div', { class: 'small' }, (o.why ? o.why + ' ' : '') + '+' + g + ' 🪙'))));
+              chat.append(bubble(who, says(o.back || (zhTalk ? '好！' : 'Yes!'))), noteLine((o.why ? o.why + ' ' : '') + '+' + g + ' 🪙'));
               scroll(); contBtn(p, done, true);
             } else {
               b.classList.add('wrong'); b.disabled = true;
-              chat.append(bubble(who, h('div', {}, o.back || HUH[(tries - 1) % HUH.length], h('div', { class: 'small' }, o.why || 'That does not fit. Read it again.'))));
+              chat.append(bubble(who, says(o.back || HUH[(tries - 1) % HUH.length]))); if (o.why) chat.append(noteLine(o.why));
               list.classList.remove('hidden'); oops(list, tries); scroll();
             }
           }, 2300);
@@ -790,5 +793,12 @@ function peekBook(b, i, right) {
 
 /* ─────────── Wire into the page ─────────── */
 $('homeBtn').onclick = continueStory;
+// In the town, the case is still waiting: the button says who for.
+function paintWaiting() {
+  const c = S.story && S.story.cur, ep = c && (window.EPISODES || []).find(e => e.id === c.ep), sc = ep && ep.scenes[c.scene];
+  const id = ((sc && sc.cast) || []).find(x => x !== 'bf' && x !== 'baron' && CAST[x]);
+  const b = $('homeBtn'); b.innerHTML = '';
+  b.append(portrait(id || 'cocoa'), h('span', {}, (id ? CAST[id].n : 'Captain Cocoa') + ' is waiting! ▸'));
+}
 $('bagBtn').onclick = () => openBag();
 $('penBtn').onclick = () => setPen(!penOn);

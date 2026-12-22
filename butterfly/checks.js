@@ -1,11 +1,8 @@
-/* Little reading checks inside the story.
-   Made from the story lines themselves, so new chapters get them for free.
-   The whole line is always there to read: nothing is hidden or guessed.
-   About one line in three (never two in a row) asks her to match a word and a picture:
-   - a picture pops up: tap the word in the line that says it
-   - a word in the line lights up: pick its picture (the wrong pictures look alike: ship/shop)
-   - the same with Chinese characters that have a picture (魚 🐟, 花 🌸, 雨 🌧️)
-   Every line also needs a moment before ▸ works, so tapping through does not work. */
+/* Reading checks inside the story, made from the lines themselves.
+   Some lines have pictures wiggling under them: match each picture to its word
+   in the sentence. Always the same game, in English and Chinese. One to three
+   pictures, or none; never two lines in a row, and never on a punchline.
+   Every line also needs a moment before the arrow works. */
 const PICS = {
   choc: '🍫', chocs: '🍫', shop: '🏪', cheese: '🧀', dog: '🐕', dogs: '🐕', sock: '🧦', socks: '🧦', fish: '🐟', ship: '🚢', bag: '🎒',
   sun: '☀️', hat: '🎩', van: '🚐', car: '🚗', taxi: '🚕', plane: '✈️', tree: '🌳', moon: '🌙', cat: '🐈', duck: '🦆', ducks: '🦆',
@@ -13,14 +10,14 @@ const PICS = {
   soup: '🍲', mango: '🥭', bun: '🥟', dumpling: '🥟', dumplings: '🥟', broccoli: '🥦', apple: '🍏', peas: '🫛', crab: '🦀', bell: '🔔',
   clock: '🕰️', phone: '📱', book: '📖', door: '🚪', window: '🪟', bed: '🛏️', net: '🥅', paint: '🎨', toothbrush: '🪥', train: '🚆',
   bucket: '🪣', chair: '🪑', flowers: '💐', flower: '🌸', fridge: '🧊', hill: '⛰️', wing: '🪽', cake: '🍰', milk: '🥛', bus: '🚌',
-  cape: '🦸', note: '📝', sack: '💰', ice: '🧊', seeds: '🌱', seed: '🌱', tofu: '🧈', tea: '🧋', tongue: '👅', eyes: '👀', feet: '🦶',
+  note: '📝', ice: '🧊', seeds: '🌱', seed: '🌱', tea: '🧋', tongue: '👅', eyes: '👀', feet: '🦶',
   nose: '👃', spoon: '🥄', bowl: '🥣', box: '📦', key: '🔑', cup: '☕', pig: '🐷', frog: '🐸', chick: '🐥', bird: '🐦', seagulls: '🐦',
-  scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💳', ball: '⚽', sticker: '🏷️', freezer: '🧊', gun: '🔫', puddle: '💧'
+  scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💳', ball: '⚽', sticker: '🏷️', puddle: '💧'
 };
 const ZH_PICS = { 魚: '🐟', 貓: '🐈', 狗: '🐕', 鳥: '🐦', 花: '🌸', 雨: '🌧️', 水: '💧', 山: '⛰️', 日: '☀️', 月: '🌙', 樹: '🌳', 木: '🪵',
   車: '🚗', 書: '📖', 牛: '🐄', 羊: '🐑', 馬: '🐴', 手: '✋', 口: '👄', 目: '👁️', 火: '🔥', 雲: '☁️', 門: '🚪', 雞: '🐔', 蛋: '🥚',
-  茶: '🍵', 飯: '🍚', 麵: '🍜', 球: '⚽', 帽: '🎩', 糖: '🍬', 海: '🌊', 家: '🏠', 風: '🌬️', 杯: '🥤', 碗: '🥣', 人: '🧍', 錢: '💰',
-  菜: '🥬', 機: '✈️', 卡: '💳', 星: '⭐', 雪: '❄️', 蟲: '🐛', 豬: '🐷', 兔: '🐰', 蛇: '🐍', 龍: '🐉', 米: '🍚', 瓜: '🍉', 刀: '🔪', 椅: '🪑', 燈: '💡' };
+  茶: '🍵', 飯: '🍚', 麵: '🍜', 球: '⚽', 帽: '🎩', 糖: '🍬', 海: '🌊', 風: '🌬️', 杯: '🥤', 碗: '🥣', 人: '🧍', 錢: '💰',
+  菜: '🥬', 卡: '💳', 星: '⭐', 雪: '❄️', 蟲: '🐛', 豬: '🐷', 兔: '🐰', 蛇: '🐍', 龍: '🐉', 米: '🍚', 瓜: '🍉', 刀: '🔪', 椅: '🪑', 燈: '💡' };
 const SWAPS = [['sh', 'ch', 'th', 'wh'], ['ee', 'ea', 'e'], ['ai', 'ay', 'a'], ['oo', 'ow', 'ou', 'o'], ['oa', 'ow', 'o'], ['ar', 'or', 'er', 'ir', 'ur'], ['ck', 'k', 'g'], ['ng', 'nk'], ['igh', 'i'], ['oi', 'oy']];
 const TRICKY = new Set('the was said are you your they there were what where who come some one two does have give live put want watch could would should here very said into onto'.split(' '));
 let WORDS = null;
@@ -47,37 +44,92 @@ function lookalikes(w) {
 function hashStr(s) { let x = 7; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0; return x; }
 function wordsOf(s) { return s.match(/[A-Za-z']+/g) || []; }
 
-// Pictures that look like a trap for this word: ship → shop, sheep, chick …
-function picDecoys(w, right, avoid) {
-  const keys = Object.keys(PICS).filter(k => PICS[k] !== right && !avoid.includes(PICS[k]));
-  const alike = new Set(lookalikes(w));
-  const score = k => (alike.has(k) ? 4 : 0) + (k[0] === w[0] ? 2 : 0) + (k.slice(0, 2) === w.slice(0, 2) ? 2 : 0) + (k.slice(-2) === w.slice(-2) ? 1 : 0) + Math.random();
-  const out = [];
-  keys.sort((a, b) => score(b) - score(a)).forEach(k => { if (out.length < 2 && !out.includes(PICS[k])) out.push(PICS[k]); });
-  return out;
+/* Lines that are a joke's punchline: never stop on these, the joke has to land. */
+const PUNCH = [/bum sleeps/, /He has no kids/, /ten feet/, /held the door/, /for the ROBBER/, /not Butterfly/, /too thin/i, /twelfth/, /I AM a choc/, /fine with it/, /already green/, /1987/, /Heroes fly/, /very clean/, /under the shelf/, /Not a|not a dinner/, /both\./, /SPRINKLES/, /worse than/, /front of the air con/, /lunch\.$/,
+  /soup\?/, /Not one chip/, /Hmph\. Not bad/, /as a puddle/, /\(puddle\)/, /car wash/, /silliest/, /Squish/, /That is a first/, /big noodle/, /sat on the chair/, /he faints/, /is stuck on/, /Every food/, /"Chips\."/, /Righto/, /word endings/, /squashed/, /never went back/, /loved the typhoon/, /太瘦/, /Achoo/, /on the wing for fun/];
+/* The word is there, but it does not mean the picture: ice cream, fish ball, 手機. */
+const NOT_PIC = { ice: /ice cream/, ball: /fish ball/, fish: /fish ball/, 手: /手機/, 車: /垃圾車/, 杯: /[一十]杯/, 碗: /一碗/ };
+function isPunch(what) {
+  const s = typeof what === 'string' ? what : what.zh, sc = cur && EP && EP.scenes[cur.scene], n = sc && (sc.lines || []).length;
+  if (n > 1 && cur.line >= n) return true;                       // the last line of a scene
+  if (PUNCH.some(r => r.test(s))) return true;
+  return typeof what === 'string' && (/[A-Z]{3,}/.test(s) || /^\S+( \S+){0,3}[!?]$/.test(s));   // SHOUTING, or a quick reply
 }
-
-// Decide if (and how) this line gets a check.
+// Which words in this line get a picture (none, one, or up to three)?
 function pickCheck(who, what) {
   const key = typeof what === 'string' ? what : what && what.zh;
-  if (!key) return null;
-  const hsh = hashStr(key);
-  if (hsh % 3 !== 0) return null;
+  if (!key || isPunch(what)) return null;
   if (cur && cur.lastCheck === cur.scene + ':' + (cur.line - 2)) return null;
-  if (typeof what === 'string') {
-    const ws = wordsOf(what);
-    const pics = [...new Set(ws.map(w => w.toLowerCase()).filter(w => PICS[w]))];
-    if (!pics.length) return null;
-    const w = pics[hsh % pics.length], right = PICS[w];
-    if ((hsh >> 3) % 2) return { kind: 'tapword', word: w, pic: right };
-    return { kind: 'tappic', word: w, right, opts: shuffle([right, ...picDecoys(w, right, ws.map(x => PICS[x.toLowerCase()]).filter(Boolean))]) };
-  }
-  const chars = [...new Set([...what.zh].filter(c => ZH_PICS[c]))];
-  if (!chars.length) return null;
-  const c = chars[hsh % chars.length], right = ZH_PICS[c];
-  if ((hsh >> 3) % 2) return { kind: 'zhtap', word: c, pic: right };
-  const others = shuffle([...new Set(Object.values(ZH_PICS))].filter(e => e !== right && ![...what.zh].some(x => ZH_PICS[x] === e))).slice(0, 2);
-  return { kind: 'zhpic', word: c, right, opts: shuffle([right, ...others]) };
+  const isZh = typeof what !== 'string', bank = isZh ? ZH_PICS : PICS, seen = new Set(), items = [];
+  (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && !(NOT_PIC[w] && NOT_PIC[w].test(key)) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
+  if (!items.length || (items.length === 1 && hashStr(key) % 5 < 2)) return null;
+  return { zh: isZh, items: items.slice(0, 3) };
+}
+
+/* The one way words and pictures go together: the sentence, with pictures wiggling
+   under it. Drag a picture onto its word, or the word onto its picture (or tap one,
+   then the other). spots: [{el, w}] in the sentence. items: [{w, e}]. */
+function matchUp(spots, items, row, o) {
+  let left = items.length, tries = 0, held = null;
+  const clean = [];
+  const pics = shuffle(items.slice()).map((it, i) => { const el = h('button', { class: 'wig' + (o.words ? ' word' : ''), style: '--w:' + i }, it.e); row.append(el); return { el, w: it.w, it }; });
+  const drop = x => { x.el.classList.remove('held'); };
+  const near = (list, x, y) => {
+    let best = null, d = 46;
+    list.forEach(t => { if (t.gone) return; const r = t.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), k = Math.hypot(dx, dy); if (k < d) { d = k; best = t; } });
+    return best;
+  };
+  const tryPair = (pic, spot) => {
+    if (held) drop(held); held = null;
+    if (pic.w === spot.w) {
+      pic.gone = true; pic.el.remove(); pop(720 + 90 * (items.length - left)); left--;
+      spots.filter(s => s.w === spot.w).forEach(s => { s.el.classList.remove('hint'); if (s === spot) { s.gone = true; s.el.classList.add('ok'); } });
+      o.right(pic.it, spot);
+      if (!left) { clean.forEach(f => f()); row.remove(); o.done(tries); }
+      return;
+    }
+    tries++;
+    [pic.el, spot.el].forEach(e => { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); });
+    oops(row, tries, false);
+    if (o.wrong) o.wrong(pic.it, spot, tries);
+    if (tries >= 3) spots.filter(s => s.w === pic.w && !s.gone).slice(0, 1).forEach(s => s.el.classList.add('hint'));
+  };
+  const arm = (x, others, isPic) => {
+    x.el.classList.add('grab');
+    x.el.onpointerdown = e => {
+      if (x.gone || x.el.disabled || row.classList.contains('locked')) return;
+      e.preventDefault();
+      const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
+      const move = ev => {
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { ghost = h('div', { class: 'ghost noruby' + (isPic && !o.words ? '' : ' word') }, x.label || x.el.textContent); document.body.append(ghost); x.el.classList.add('lifted'); }
+        if (!ghost) return;
+        ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+        const t = near(others, ev.clientX, ev.clientY);
+        if (t !== over) { if (over) over.el.classList.remove('over'); if (t) t.el.classList.add('over'); over = t; }
+      };
+      const up = ev => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        x.el.classList.remove('lifted'); if (over) over.el.classList.remove('over');
+        if (ghost) { ghost.remove(); if (ev.type === 'pointerup') { const t = near(others, ev.clientX, ev.clientY); if (t) isPic ? tryPair(x, t) : tryPair(t, x); } return; }
+        if (ev.type !== 'pointerup') return;
+        if (held && others.includes(held)) return isPic ? tryPair(x, held) : tryPair(held, x);
+        if (held) drop(held);
+        held = held === x ? null : x; if (held) x.el.classList.add('held');
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    };
+    clean.push(() => { x.el.classList.remove('grab', 'held', 'hint'); x.el.onpointerdown = null; });
+  };
+  pics.forEach(p => arm(p, spots, true)); spots.forEach(s => arm(s, pics, false));
+  window.__match = { solve: () => pics.filter(p => !p.gone).forEach(p => tryPair(p, spots.find(s => s.w === p.w && !s.gone))) };
+}
+// Lay a sentence out as separate words.
+function wordSpots(el, text) {
+  const spots = []; el.textContent = '';
+  text.split(/([A-Za-z']+)/).forEach((part, i) => {
+    if (i % 2) { const sp = h('span', { class: 'tw' }, part); el.append(sp); spots.push({ el: sp, w: part.toLowerCase() }); } else el.append(part);
+  });
+  return spots;
 }
 
 // Called by showLine after it has drawn the line.
@@ -86,68 +138,24 @@ function decorateLine(l, lineEl, next, speakBtn) {
   placeTail(who);
   const chk = cur && pickCheck(who, what);
   if (!chk) return readWait(next, what);
-  cur.lastCheck = cur.scene + ':' + (cur.line - 1); window.__chk = chk;
-  const zhLine = chk.kind.startsWith('zh'), text = zhLine ? what.zh : what;
-  // Lay the line out as tappable words (or characters).
-  const bits = [];
-  lineEl.textContent = '';
-  if (zhLine) {
-    lineEl.innerHTML = rubyHTML(text);
-    [...lineEl.children].forEach((sp, i) => { const ch = [...text][i]; if (/[㐀-鿿]/.test(ch)) bits.push({ el: sp, w: ch }); });
-  } else {
-    text.split(/([A-Za-z']+)/).forEach((part, i) => {
-      if (i % 2) { const sp = h('span', { class: 'tw' }, part); lineEl.append(sp); bits.push({ el: sp, w: part.toLowerCase() }); }
-      else lineEl.append(part);
-    });
-  }
-  const target = bits.find(b => b.w === chk.word);
+  cur.lastCheck = cur.scene + ':' + (cur.line - 1);
+  let spots = [];
+  if (chk.zh) {
+    lineEl.innerHTML = rubyHTML(what.zh);
+    [...lineEl.children].forEach((sp, i) => { const ch = [...what.zh][i]; if (/[㐀-鿿]/.test(ch)) spots.push({ el: sp, w: ch, label: ch }); });
+  } else spots = wordSpots(lineEl, what);
   next.classList.add('hidden');
-  let tries = 0, hint, row = null;
-  const win = () => {
-    bits.forEach(b => { b.el.classList.remove('tap'); b.el.onclick = null; });
-    target.el.classList.add('hl', 'ok');
-    if (row) row.remove(); hint.remove();
-    target.el.after(h('span', { class: 'gotpic' }, chk.right || chk.pic));
-    next.classList.remove('hidden');
-    track(zhLine ? 'zh:read' : 'en:read', tries === 0, chk.word);
-    if (tries === 0) earn(1, 'Story check: ' + chk.word);
-    next.focus({ preventScroll: true });
-  };
-  const miss = el => { tries++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake', 'wrong'); oops(row || lineEl, tries, !!row); };
-  if (chk.kind === 'tapword' || chk.kind === 'zhtap') {
-    hint = h('div', { class: 'chkask' }, h('span', { class: 'bigpic' }, chk.pic), zhLine ? '點一點這個字。 Tap the character for this.' : 'Tap the word for this.');
-    bits.forEach(b => { b.el.classList.add('tap'); b.el.onclick = () => b.w === chk.word ? win() : miss(b.el); });
-    lineEl.closest('.words').append(hint);
-  } else {
-    target.el.classList.add('hl');
-    hint = h('div', { class: 'small chkhint' }, zhLine ? '黃色的字是哪一個？ Which picture is the yellow character?' : 'Which picture is the yellow word?');
-    row = h('div', { class: 'chkrow noruby' });
-    chk.opts.forEach(o => {
-      const b = h('button', { class: 'chk pic' }, o);
-      dragPick(b, target.el, () => o === chk.right ? win() : (miss(b), b.disabled = true));
-      row.append(b);
-    });
-    lineEl.closest('.words').append(hint, row);
-  }
-}
-// Tap a picture, or drag it onto the word.
-function dragPick(b, target, pick) {
-  b.onpointerdown = e => {
-    e.preventDefault();
-    const sx = e.clientX, sy = e.clientY; let ghost = null;
-    const move = ev => {
-      if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { ghost = h('div', { class: 'ghost' }, b.textContent); document.body.append(ghost); }
-      if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
-    };
-    const up = ev => {
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
-      if (!ghost) return pick();
-      ghost.remove();
-      const r = target.getBoundingClientRect();
-      if (ev.clientX > r.left - 30 && ev.clientX < r.right + 30 && ev.clientY > r.top - 30 && ev.clientY < r.bottom + 30) pick();
-    };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
-  };
+  const row = h('div', { class: 'wigrow noruby' });
+  lineEl.closest('.words').append(row);
+  matchUp(spots, chk.items, row, {
+    right: (it, spot) => spot.el.after(h('span', { class: 'gotpic noruby' }, it.e)),
+    done: tries => {
+      next.classList.remove('hidden');
+      chk.items.forEach(it => track(chk.zh ? 'zh:read' : 'en:read', tries === 0, it.w));
+      if (tries === 0) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
+      next.focus({ preventScroll: true });
+    }
+  });
 }
 /* A wrong answer costs a coin and a wait that gets longer each time (3s, 4.5s, 6s…).
    The buttons come back in a new order, so the next guess is not a free click. */
@@ -181,3 +189,51 @@ function placeTail(who) {
   const sr = st.getBoundingClientRect(), ar = av.getBoundingClientRect();
   tail.style.left = (ar.left + ar.width / 2 - sr.left) + 'px';
 }
+
+Object.assign(TASKS, {
+  /* Someone reads a sign out loud and gets words wrong. The sign is right there:
+     drag the right words onto the wrong ones. fix: [[his word, right word]]. */
+  fixread(t, reward, done) {
+    openPanel(t.title, p => {
+      const r = CAST[t.who], fb = h('div', { class: 'fb' }), row = h('div', { class: 'wigrow noruby' }), line = h('div', { class: 'bigline' });
+      p.append(h('div', { class: 'fixgrid' },
+        h('div', { class: 'wanted' }, h('b', {}, 'WANTED'), portrait(t.face, 'wface'), h('div', {}, t.text)),
+        h('div', { class: 'said' }, portrait(t.who, 'bface2'), h('div', {}, h('div', { class: 'small' }, r.n + ' says'), line))),
+        h('div', { class: 'q' }, t.ask), row, fb);
+      const spots = wordSpots(line, t.said).map(x => { const f = t.fix.find(q => q[0] === x.w); return f ? { el: x.el, w: f[1] } : { el: x.el, w: '-' + x.w }; });
+      matchUp(spots, t.fix.map(f => ({ w: f[1], e: f[1] })), row, { words: true,
+        right: (it, spot) => { spot.el.textContent = it.w; fb.textContent = ''; },
+        wrong: () => { fb.textContent = 'Look at the poster. What does it say there?'; },
+        done: tries => { track('en:read', tries === 0, t.text); fb.innerHTML = 'Now it is right! +' + reward(true, tries ? 4 : (t.coins || 9), 'Fixed the poster') + ' 🪙'; contBtn(p, done, true); } });
+    });
+  },
+  /* It is dark. The torch lights up the tags on the strings; drag the scissors to one. */
+  tags(t, reward, done) {
+    openPanel(t.title, p => {
+      const fb = h('div', { class: 'fb' }), row = h('div', { class: 'wigrow noruby' });
+      const strings = h('div', { class: 'strings' }), dark = h('div', { class: 'darkness' }), board = h('div', { class: 'tagboard' }, strings, dark);
+      const spots = shuffle(t.tags.slice()).map((g, i) => { const el = h('div', { class: 'tag', style: '--i:' + i }, h('span', {}, g.t)); strings.append(el); return { el, w: g.ok ? 'cut' : 'no' + i, g }; });
+      const light = e => { const b = board.getBoundingClientRect(); board.style.setProperty('--mx', e.clientX - b.left + 'px'); board.style.setProperty('--my', e.clientY - b.top + 'px'); };
+      addEventListener('pointermove', light); board.addEventListener('pointerdown', light);
+      p.append(h('div', { class: 'q' }, t.ask), board, row, fb);
+      matchUp(spots, [{ w: 'cut', e: '✂️' }], row, {
+        right: () => {}, wrong: (it, spot) => { spot.el.classList.add('snipped'); fb.textContent = spot.g.back; },
+        done: tries => { removeEventListener('pointermove', light); board.classList.add('lit'); track('en:read', tries === 0, 'string tags'); fb.innerHTML = 'SNIP! +' + reward(true, tries ? 4 : (t.coins || 10), 'Cut the right string') + ' 🪙'; contBtn(p, done, true); } });
+    });
+  },
+  /* Her own last line. Nothing is marked; it is printed on the last page. */
+  ownline(t, reward, done) {
+    openPanel(t.title, p => {
+      const box = h('textarea', { class: 'ownline', rows: 3, maxlength: 160, 'aria-label': t.ask }), fb = h('div', { class: 'fb' });
+      p.append(h('div', { class: 'q' }, t.ask), box, h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => {
+        const v = box.value.trim().replace(/\s+/g, ' ');
+        if (!v) { fb.textContent = 'Write something first. It can be silly!'; return; }
+        S.names = S.names || {}; S.names[t.name] = v; save();
+        fb.innerHTML = 'Now it is in the diary! +' + reward(true, t.coins || 12, 'Wrote the last line of the diary') + ' 🪙';
+        box.disabled = true; p.querySelector('.btns').remove(); contBtn(p, done, true);
+      } }, '📔 Put it in the diary')), fb);
+      if (S.names && S.names[t.name]) box.value = S.names[t.name];
+      box.focus();
+    });
+  }
+});

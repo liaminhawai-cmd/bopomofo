@@ -28,11 +28,18 @@ shows what the story has handed her.
 
 Inside the story:
 
-- **Reading checks** (`checks.js`). About one line in five has pictures
-  wiggling under it (one to three): drag a picture onto its word, or the word
-  onto its picture, or tap one then the other. Always the same game, in English
-  and Chinese. Never on a punchline: add those to `PUNCH`. The poster (`fixread`)
-  and the kite strings (`tags`) use the same `matchUp()`.
+- **Reading checks** (`checks.js`). Some lines have up to four pictures under
+  them. Drag the pictures onto the words, or (when the pictures sit in frames)
+  drag the words down onto the pictures. Tap-tap works too. Never on a punchline:
+  add those to `PUNCH`. Notes and signs use the same game: `pics: { word: '🍫' }`
+  in a `readpick`/`zhstory` task, `pull: true` for words onto pictures.
+- **Only drag things that go somewhere.** No loose icons in scenes.
+- **Nothing scrolls.** `fitTo()` in `play.js` shrinks what is too tall.
+- **Reading a sign out** (`fixread`): she reads the sign, it goes away, a
+  character reads it wrong, she fixes his words from memory. Never both at once.
+- **Taiwanese lines** (`hok`): no skip button. She says 聽不懂 or she answers
+  (`re:` on the line, else `HOK_REPLY` in `story.js`).
+- **Bios** show, they do not explain.
 - **Pictures.** `cast-art.js` draws every character, `scene-art.js` every place
   (SVG, 1200x700, floor at y 430). Fonts are in `fonts/` (Andika, Fredoka; OFL).
 - **Jokes.** One trait pushed too far, or one sharp turn on something Zoe already
@@ -41,13 +48,17 @@ Inside the story:
   Gross bits have a cause. The model: 外婆's "too thin" beats the Baron.
 - **Replies:** the character answers in their own words (`back`); what a Chinese
   line means goes in `why`, which shows as a separate note, never as their speech.
-- **Tasks** between scenes: read a note and tap what it says, build a
+- **Tasks** between scenes: read a note and match it, build a
   sentence, type a word, ㄅㄆㄇ, write a character, reply to someone, listen.
 - **Bopomofo** sits beside every Chinese character on screen, except where the
   character is the question. Readings come from `../data/characters.js`, then
   `readings.js`. After adding new Chinese lines, rebuild that file with
   `tools/readings.js` (see the top of that file) and check new words by eye.
 - On the ㄅㄆㄇ pad, a tone key says the last vowel in that tone.
+
+### Before each push
+
+`sh tools/stamp.sh`, so nobody's browser keeps an old copy.
 
 ### Adding a chapter
 

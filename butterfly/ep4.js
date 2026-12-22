@@ -1,13 +1,13 @@
 /* Episode 4 — The Ice Cream Van of Doom (Melbourne, summer)
    Mostly English, with 包包 teaching Captain Cocoa a little Chinese. */
 Object.assign(CAST, {
-  biscuit: { n: 'Biscuit', e: '🐶', c: '#f2e2c9', bio: 'A beagle at the airport. Sniffs every bag for food. Has never once been wrong. Very proud.' },
-  officer: { n: 'Officer Jones', e: '👮🏽‍♀️', c: '#dfe6f5', bio: 'Works at the airport with Biscuit. Has heard every excuse. Has a big sticker book.' },
-  gary:    { n: 'Gary', e: '🐦', c: '#eef1f4', bio: 'A seagull. Leader of the Chip Gang. Only says "Mine!" Says it a lot.' },
-  kylie:   { n: 'Kylie', e: '🏊🏼‍♀️', c: '#d6f0fa', bio: 'A lifeguard at the beach. Has a whistle and uses it.' },
-  bmama:   { n: 'Ama', e: '👵🏼', c: '#f6e0e6', bio: 'Butterfly\'s grandma in Bacchus Marsh. Says a little bit in Spanish. Thinks everyone is too thin. (So does 外婆.)' },
-  grandad: { n: 'Grandad', e: '👴🏼', c: '#e3ecdc', bio: 'Butterfly\'s grandad in Bacchus Marsh. Has an old ute, an old torch and a lot of apple trees.' },
-  ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'Six and a half. Wanted a choc ice cream. Got broccoli. Very, very cross.' }
+  biscuit: { n: 'Biscuit', e: '🐶', c: '#f2e2c9', bio: 'A beagle. He is never wrong. Ask him.' },
+  officer: { n: 'Officer Jones', e: '👮🏽‍♀️', c: '#dfe6f5', bio: 'She works with Biscuit. Every food gets a sticker.' },
+  gary:    { n: 'Gary', e: '🐦', c: '#eef1f4', bio: 'MINE!' },
+  kylie:   { n: 'Kylie', e: '🏊🏼‍♀️', c: '#d6f0fa', bio: 'A lifeguard. Hats on!' },
+  bmama:   { n: 'Ama', e: '👵🏼', c: '#f6e0e6', bio: 'Butterfly\'s grandma in Bacchus Marsh. Have some more.' },
+  grandad: { n: 'Grandad', e: '👴🏼', c: '#e3ecdc', bio: 'He has an old ute, an old torch and a LOT of apples.' },
+  ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'She is six and a half. She wanted CHOC.' }
 });
 Object.assign(BG, {
   beach: { sky: '#bde6ff', ground: '#f3dfa2', props: ['☀️', '🌊', '⛱️', '🐦', '🌊'], where: 'The beach, Melbourne' },
@@ -46,7 +46,7 @@ EPISODES.push({
       ['_', '包包 is a hot dumpling. Steam comes off him. Captain Cocoa starts to drip.'],
       ['cocoa', 'Nice to meet you. Please stand over there. Far over there.'],
       ['bao', { zh: '我教你中文！', en: 'I will teach you Chinese!' }]
-    ], task: { kind: 'zhpick', c: '日', from: ['日', '月', '目'], hear: true, ask: '包包 says: the sun is why you melt! Find 日 (sun). Careful — 月 and 目 look like it.' }, then: 'shop2' },
+    ], task: { kind: 'zhpick', c: '日', pics: { '日': ['☀️'], '月': ['🌙'], '目': ['👁️'] }, ask: '包包 made some cards for Captain Cocoa. They all look the same to him! Drag each one to its picture.' }, then: 'shop2' },
     shop2: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Sun! 日! That is my enemy! I will learn ALL the Chinese!'],
       ['mack', 'Butterfly! Look at the news!'],
@@ -97,8 +97,7 @@ EPISODES.push({
       ['kylie', 'Hey! You! Dumpling! Do not swim there!'],
       ['bao', { zh: '為什麼？', en: 'Why?' }],
       ['kylie', 'Read the sign, mate.']
-    ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.',
-      ask: 'Where is the safe place to swim?', options: [{ e: '🚩🏊🚩', ok: true, why: 'Yes. Between the red and yellow flags.' }, { e: '🪨🏊', why: 'Not by the rocks. The sign says between the flags.' }, { e: '🌊🏊🌊', why: 'Not far out on your own. Between the flags.' }] },
+    ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.', pics: { swim: '🏊', red: '🔴', yellow: '🟡', hand: '✋' }, pull: true, why: 'So 包包 must swim between the flags.' },
       then: 'flags2' },
     tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], lines: [
       ['_', 'Kylie is up in her tall chair. She shouts through a big megaphone. You cannot read a shout. You have to listen!'],
@@ -167,8 +166,7 @@ EPISODES.push({
       ['bf', 'All of Mr Mack\'s chocs! And they are COLD! They did not melt!'],
       ['cocoa', 'My friends! You are safe!'],
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
-    ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.',
-      ask: 'What will the Baron do when the storm comes?', options: [{ e: '✈️', ok: true, why: 'Yes. "Fly back to Taiwan when the big storm comes."' }, { e: '🍦', why: 'That was step three.' }, { e: '🚐', why: 'He got the van at step two.' }] },
+    ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', pics: { chocs: '🍫', van: '🚐', cream: '🍦', storm: '🌀' }, why: 'He will fly back to Taiwan when the storm comes!' },
       then: 'end' },
     end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], lines: [
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
@@ -207,8 +205,7 @@ EPISODES.push({
       ['_', 'Butterfly eats {amafood}. Then she eats some more. Ama keeps putting more on her plate.'],
       ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
       ['grandad', 'Now. About this Baron. He is in the paper.']
-    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."',
-      ask: 'What fell out of his bag?', options: [{ e: '🌱', ok: true, why: 'Yes. Seeds fell out of the hole in his bag.' }, { e: '🍫', why: 'Not chocs. Read it again: what fell out of the hole?' }, { e: '🧦', why: 'Not socks. Read it again: what fell out of the hole?' }] },
+    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', pics: { plane: '✈️', bag: '🎒', hole: '🕳️', seeds: '🌱' }, pull: true, why: 'Seeds fell out of his bag!' },
       then: 'marsh3' },
     marsh3: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [
       ['bf', 'Seeds? What does the Baron want with seeds?'],

@@ -2,7 +2,7 @@
    A mix: MRT signs and orders in Chinese, a claw machine and a wanted poster
    in English, Japanese tourists (listening only), and the big finish. */
 Object.assign(CAST, {
-  lady: { n: '捷運阿姨', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'Rides the MRT every day. Knows every rule. Enjoys the rules.' }
+  lady: { n: '捷運阿姨', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'She rides the MRT every day. She knows ALL the rules.' }
 });
 Object.assign(BG, {
   claw: { sky: '#ffe3f1', ground: '#e6c7dc', props: ['🧸', '🕹️', '🧸', '🎀', '🕹️'], where: 'A claw machine shop, Taipei' },
@@ -29,7 +29,7 @@ EPISODES.push({
       ['bao', { zh: '對不起……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
       ['_', 'The lady thinks about this for a very long time. Then she gets off the train.'],
       ['bf', 'This is our stop. Which way is out?']
-    ], task: { kind: 'zhpick', c: '出', from: ['出', '入'], ask: 'Two signs: 出口 and 入口. Which one is the way OUT?' }, then: 'arrive' },
+    ], task: { kind: 'zhpick', c: '出', pics: { '出': ['🚶', 'way OUT'], '入': ['🚉', 'way IN'] }, ask: 'Two signs: 出口 and 入口. Which way is out?' }, then: 'arrive' },
 
     arrive: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
@@ -88,9 +88,7 @@ EPISODES.push({
       ['bao', { zh: '我們抓它！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
     ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
-      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.',
-      ask: 'Which button do you push?',
-      options: [{ e: '🟢', ok: true, why: 'Yes! "Then push the green button."' }, { e: '🔴', why: 'It says do NOT push the red button!' }, { e: '🔵', why: 'The sign does not say a blue button.' }] },
+      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.', pics: { coin: '🪙', left: '⬅️', green: '🟢', red: '🔴' }, why: 'Coin, left, green. And NOT red!' },
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
@@ -101,12 +99,12 @@ EPISODES.push({
     ], back: true },
 
     poster: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
-      ['_', 'Butterfly makes a WANTED poster. 包包 wants to read it to the crowd. He is still learning to read English.']
+      ['_', 'Butterfly makes a WANTED poster. 包包 wants to read it to the crowd. He is still learning to read English. You read it first!']
     ], task: { kind: 'fixread', who: 'bao', face: 'baron', title: '📢 包包 reads the poster',
       text: 'He is green and mean. He has lots of chocs. If you see him, shout!',
       said: 'He is clean and neat. He has lots of socks. If you see him, shout!',
       fix: [['clean', 'green'], ['neat', 'mean'], ['socks', 'chocs']],
-      ask: '"He sounds lovely!" says the crowd. Oh no! Drag the right words onto the wrong words.' }, then: 'poster2' },
+      ask: '"He sounds lovely!" says the crowd. Oh no! What did the poster say? Drag the right words onto the wrong ones.' }, then: 'poster2' },
     poster2: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
       ['_', '"Oh! THAT man!" says the crowd. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
       ['bao', { zh: '謝謝！', en: 'Thank you!' }]

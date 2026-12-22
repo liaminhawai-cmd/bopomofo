@@ -35,9 +35,7 @@ EPISODES.push({
 
     note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
       task: { kind: 'readpick', title: '📜 The robber\'s note',
-        text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.',
-        ask: 'What will the robber get NEXT?',
-        options: [{ e: '🧀', ok: true, why: 'Yes! "Next I will get the cheese."' }, { e: '🐕', why: 'The dog is after that. It says THEN the dog.' }, { e: '🍫', why: 'The robber got the chocs already.' }, { e: '🍟', why: 'The note does not say chips.' }] },
+        text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', pics: { chocs: '🍫', cheese: '🧀', dog: '🐕' }, why: 'He got the chocs. The cheese is NEXT!' },
       then: 'hub' },
 
     hub: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
@@ -134,9 +132,7 @@ EPISODES.push({
     ], go: 'tag' },
 
     tag: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [],
-      task: { kind: 'readpick', title: '🏷️ The bag tag', text: 'Baron von Broccoli. Fly to Taipei, Taiwan. Seat 7B. Pack: a net, green paint, and ten socks.',
-        ask: 'What did the Baron pack? Tap all three.',
-        options: [{ e: '🥅', ok: true }, { e: '🎨', ok: true }, { e: '🧦', ok: true }, { e: '🧀', why: 'He stole cheese, but the tag does not say cheese.' }, { e: '🎩', why: 'The tag does not say a hat.' }, { e: '🍌', why: 'No bananas on the tag.' }] },
+      task: { kind: 'readpick', title: '🏷️ The bag tag', text: 'Baron von Broccoli. Fly to Taipei, Taiwan. Seat 7B. Pack: a net, green paint, and ten socks.', pics: { fly: '✈️', seat: '💺', net: '🥅', paint: '🎨', socks: '🧦' }, pull: true, why: 'So that is what is in his bag!' },
       then: 'tag2' },
     tag2: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
       ['bf', 'A net, green paint and ten socks. Why ten socks?'],

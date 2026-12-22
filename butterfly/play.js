@@ -1,7 +1,7 @@
-/* Things to poke in every story scene.
-   - Props: tap one and it pops and shows its word. Drag it anywhere.
-   - Characters: drag them around the stage. Tap one and it hops (and shows who it is).
-   - Hidden stickers: a little animal hides in about half the scenes. Tap it to
+/* Little things to find in the story scenes. Nothing here can be dragged: if she
+   can drag it, it belongs on a word, a picture or a thing in a job.
+   - Characters: tap one and it hops (and shows who it is).
+   - Hidden stickers: a little animal hides in some outdoor scenes. Tap it to
      keep it in the sticker book (+2 coins, once each).
    - Visitors: now and then a bird, cat or crab wanders across. Tap it!
    - Tap the sky or the ground for sparkles. Move the mouse to look around (parallax). */
@@ -42,46 +42,14 @@ function wordTag(st, x, y, emoji) {
 }
 const localXY = (st, e) => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
-// Drag with the finger or mouse. A small move is still a tap.
-function draggable(el, st, onTap) {
-  el.style.touchAction = 'none';
-  let sx, sy, bx = 0, by = 0, moved = false, down = false;
-  el.addEventListener('pointerdown', e => {
-    down = true; moved = false; sx = e.clientX; sy = e.clientY;
-    bx = parseFloat(el.style.getPropertyValue('--dx')) || 0; by = parseFloat(el.style.getPropertyValue('--dy')) || 0;
-    try { el.setPointerCapture(e.pointerId); } catch (_) {}
-    e.stopPropagation();
-  });
-  el.addEventListener('pointermove', e => {
-    if (!down) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (!moved && Math.hypot(dx, dy) < 8) return;
-    if (!moved) { moved = true; el.classList.add('held'); pop(300); }
-    const r = el.getBoundingClientRect(), S0 = st.getBoundingClientRect();
-    // keep it on the stage
-    let nx = bx + dx, ny = by + dy;
-    const cx = r.left - (parseFloat(el.style.getPropertyValue('--dx')) || 0), cy = r.top - (parseFloat(el.style.getPropertyValue('--dy')) || 0);
-    nx = Math.max(S0.left - cx, Math.min(S0.right - cx - r.width, nx));
-    ny = Math.max(S0.top - cy, Math.min(S0.bottom - cy - r.height, ny));
-    el.style.setProperty('--dx', nx + 'px'); el.style.setProperty('--dy', ny + 'px');
-  });
-  const up = e => {
-    if (!down) return; down = false;
-    if (moved) { el.classList.remove('held'); el.classList.remove('drop'); void el.offsetWidth; el.classList.add('drop'); el._dragged = true; pop(220); }
-    else if (onTap) onTap(e);
-  };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('click', ev => { if (el._dragged) { el._dragged = false; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
-}
-
 /* ---------- Sticker book ---------- */
 const STICKERS_AU = ['🐨', '🦘', '🐞', '🦎', '🐛', '🐌', '🦜', '🐝', '🦔', '🐜'];
-const STICKERS_TW = ['🐸', '🐢', '🦗', '🐞', '🦎', '🐠', '🐌', '🐿️', '🐦', '🦋'];
+const STICKERS_TW = ['🐸', '🐢', '🦗', '🐞', '🦎', '🐛', '🐌', '🐿️', '🐦', '🦋'];
 function hashKey(s) { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x; }
 function stickerFor(epId, scId) {
   const ep = (window.EPISODES || []).find(e => e.id === epId); if (!ep) return null;
-  const k = hashKey(epId + ':' + scId);
-  if (k % 2) return null;
+  const k = hashKey(epId + ':' + scId), bg = ep.scenes[scId] && ep.scenes[scId].bg;
+  if (k % 2 || !['park', 'twpark', 'marsh', 'beach', 'van', 'street', 'twstreet', 'temple', 'market', 'rainy'].includes(bg)) return null;
   const set = ep.flag === '🇹🇼' ? STICKERS_TW : STICKERS_AU;
   return { key: epId + ':' + scId, e: set[(k >>> 3) % set.length], x: 8 + (k >>> 5) % 80, y: 16 + (k >>> 9) % 50 };
 }
@@ -92,7 +60,7 @@ function allStickers() {
 }
 ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals hide in the story. Tap them to stick them in here!', open: () => { closeBag(); showStickers(); } };
 function showStickers() {
-  const got = S.stickers || {}, all = allStickers();
+  const all = allStickers(), got = Object.fromEntries(all.filter(s => (S.stickers || {})[s.key]).map(s => [s.key, 1]));
   openPanel('📒 Sticker book', p => {
     p.append(h('p', {}, 'You found ' + Object.keys(got).length + ' of ' + all.length + '. Look carefully in every place!'),
       h('div', { class: 'stickergrid' }, ...all.map(s => h('div', { class: 'stk' + (got[s.key] ? ' got' : '') }, got[s.key] ? s.e : '?'))));
@@ -115,7 +83,7 @@ function placeSticker(st, sc) {
     el.style.setProperty('--fx', (bag.left - r.left) + 'px'); el.style.setProperty('--fy', (bag.top - r.top) + 'px');
     setTimeout(() => el.remove(), 900);
     earn(2, 'Found a hidden ' + s.e);
-    toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📒 (in your bag).' : 'Sticker! ' + Object.keys(S.stickers).length + ' of ' + allStickers().length);
+    toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📒 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
     paintTop();
   };
   st.append(el);
@@ -145,17 +113,8 @@ const _paintBackdrop = paintBackdrop;
 paintBackdrop = function (sc) {
   _paintBackdrop(sc);
   const st = $('stage');
-  st.querySelectorAll('.props span').forEach((p, i) => {
-    p.classList.add('toy');
-    draggable(p, st, e => {
-      const [x, y] = localXY(st, e);
-      p.classList.remove('boing'); void p.offsetWidth; p.classList.add('boing');
-      pop(380 + i * 60); burst(st, x, y, Math.random() < .5 ? '✨' : p.textContent, 7); wordTag(st, x, y - 60, p.textContent);
-    });
-  });
   st.querySelectorAll('.castrow .av').forEach(a => {
-    draggable(a, st);
-    a.addEventListener('pointerup', () => { if (a._dragged) return; a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
+    a.addEventListener('pointerup', () => { a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
   });
   placeSticker(st, sc);
   if (st._wired) { wireDone(); return; }
@@ -181,3 +140,24 @@ paintBackdrop = function (sc) {
   }
   }
 };
+
+/* ---------- Nothing scrolls: what is too tall gets smaller ---------- */
+function fitTo(box, inner, min) {
+  inner.forEach(e => { e.style.zoom = ''; }); box.classList.remove('toolong');
+  for (let z = 1; z >= min; z -= .06) {
+    inner.forEach(e => { e.style.zoom = z === 1 ? '' : z.toFixed(2); });
+    if (box.scrollHeight <= box.clientHeight + 1) return;
+  }
+  inner.forEach(e => { e.style.zoom = ''; }); box.classList.add('toolong');   // a real list, like the library
+}
+let fitT = 0;
+function fitAll() {
+  fitT = 0;
+  const t = $('talk'), card = document.querySelector('#panel .card');
+  fitTo(t, [...t.children], .4);
+  if (!$('panel').classList.contains('hidden')) fitTo(card, [$('panelBody')], .55);
+}
+const fitSoon = () => { if (!fitT) fitT = requestAnimationFrame(fitAll); };
+new MutationObserver(ms => { if (ms.some(m => m.attributeName !== 'style')) fitSoon(); }).observe($('talk'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+new MutationObserver(ms => { if (ms.some(m => m.type === 'childList' || m.target.classList.contains('hidden') || m.oldValue && m.oldValue.includes('hidden'))) fitSoon(); }).observe($('panel'), { childList: true, subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class'] });
+addEventListener('resize', fitSoon); document.fonts && document.fonts.ready.then(fitSoon);

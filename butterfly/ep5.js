@@ -1,7 +1,7 @@
 /* Episode 5 — Typhoon Day (Taiwan). Season finale.
    Mostly Chinese; one English read-aloud and one English sentence. */
 Object.assign(CAST, {
-  keeper: { n: '廟婆婆', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'Looks after the temple. Has seen a hundred typhoons. Not scared of any of them.' }
+  keeper: { n: '廟婆婆', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'She looks after the temple. This is her hundredth typhoon.' }
 });
 Object.assign(BG, {
   storm: { sky: '#7c8ea3', ground: '#5d6f61', props: ['🌧️', '🌀', '🌧️', '💨', '🌧️'], where: 'A hill in the typhoon', dark: true },
@@ -23,8 +23,7 @@ EPISODES.push({
     news: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
       ['_', '外婆 pulls them all inside. Then she turns on the TV news.']
-    ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！',
-      ask: 'Do kids go to school tomorrow?', options: [{ e: '👎', ok: true, why: '不用上學 — no need to go to school! A typhoon day!' }, { e: '👍', why: '不用上學 means NO need to go to school.' }] },
+    ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！', pics: { '颱風': '🌀', '雨': '🌧️', '小朋友': '🧒', '上學': '🏫' }, why: '不用上學 means "no need to go to school!"' },
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
@@ -54,7 +53,7 @@ EPISODES.push({
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~ (he sings it. Badly.)' }],
       ['_', '陳先生 sings all the time. "Here is your change! Have a nice day! The typhoon is coming!"'],
       ['bf', '外婆 says get water. There are three signs on the shelf.']
-    ], task: { kind: 'zhpick', c: '水', from: ['水', '火', '木'], hear: false, ask: 'Which sign says WATER? (Not fire! Not wood!)' }, then: 'seven2' },
+    ], task: { kind: 'zhpick', c: '水', pics: { '水': ['💧'], '火': ['🔥'], '木': ['🪵'] }, ask: 'Everyone was in a rush, and the signs fell off the shelf. Drag them back, then get the water!' }, then: 'seven2' },
     seven2: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['chen', { zh: '謝謝～～下次再來～～♪', en: 'Thank you~~ come again~~' }],
       ['_', '包包 buys a tea egg. Captain Cocoa hides in the fridge. It is the best part of his day.']
@@ -130,13 +129,13 @@ EPISODES.push({
     ], go: 'ama' },
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'They run back. The Baron is in 外婆\'s garden. 外婆 is looking at him.'],
-      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
+      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?', re: 'Baron, she wants to know if you have eaten.' }],
       ['baron', 'What? Eaten? I... no. I have not.'],
-      ['ama', { hok: 'jiapa' }],
+      ['ama', { hok: 'jiapa', re: '他還沒吃！' }],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
       ['_', '外婆 feeds the Baron rice and soup and fish. She gives him dumplings, but not 包包. Then she gives him more rice.'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
-      ['ama', { hok: 'ketsiah' }],
+      ['ama', { hok: 'ketsiah', re: '他吃飽了！' }],
     ], go: 'speech' },
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.']

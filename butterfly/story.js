@@ -22,24 +22,24 @@ window.EPISODES = window.EPISODES || [];
 const CAST = {
   _:      { n: '', e: '' },
   bf:     { n: 'Butterfly', img: 'butterfly.jpg', c: '#f4d6e2' },
-  cocoa:  { n: 'Captain Cocoa', e: '🍫', c: '#e9d2bf', bio: 'A choc bar with a cape. Thinks he is a superhero. Melts when scared, which is often.' },
-  pip:    { n: 'Detective Pip', e: '🐕', c: '#ead9c4', cls: 'sausage', bio: 'A sausage dog detective. His nose is very good. His ideas are not.' },
-  goldie: { n: 'Goldie', e: '🦮', c: '#f6e3b0', cls: 'golden', bio: 'A golden retriever. The happiest dog in Melbourne. Always right by accident.' },
-  fifi:   { n: 'Fifi', e: '🐩', c: '#efe0f0', bio: 'A poodle with very big hair. Very fancy. Very dramatic.' },
-  tiny:   { n: 'Tiny', e: '🐕', c: '#f3e6d5', cls: 'small', bio: 'A very little dog. Thinks he is the boss of everyone.' },
-  granny: { n: 'Granny Smith', e: '🍏', c: '#dff0c8', bio: 'A grumpy green apple. Answers nothing unless you answer her riddle first.' },
-  mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'Runs the corner shop. Loves chocs more than his own children. Has no children.' },
-  gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Taxi driver. Says "no worries" about everything, including worrying things.' },
-  baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'Wants to turn every choc in the world into broccoli. Has a monocle. Hates fun.' },
-  ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Speaks Taiwanese and Chinese. Thinks everyone is too thin.' },
-  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Grandpa. Plays chess in the park. Falls asleep in the middle of his own sentences.' },
-  bao:    { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling who jumped out of a steamer and never went back. Speaks Chinese. Very brave, very hot.' },
-  lin:    { n: '林阿姨', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'Runs a bubble tea stall. Remembers every order anyone has ever made.' },
-  chen:   { n: '陳先生', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'Works at the 7-Eleven. Sings while he works. Sings very badly.' },
-  chou:   { n: '周老闆', zh: '周老闆', e: '👨🏻‍🍳', c: '#f2e4d0', bio: 'Sells stinky tofu. Cannot smell anything any more. Very happy.' },
-  yuki:   { n: 'Yuki', e: '👩🏻', c: '#f9e1ea', bio: 'On holiday in Taiwan from Japan. Takes photos of everything, especially food.' },
-  kenji:  { n: 'Kenji', e: '👦🏻', c: '#e1eaf9', bio: 'Yuki\'s little brother. Has eaten eleven bubble teas today.' },
-  mochi:  { n: '麻糬', zh: '麻糬', e: '🐈', c: '#f1ece4', bio: 'The temple cat. Sees everything. Says nothing. Probably in charge.' }
+  cocoa:  { n: 'Captain Cocoa', e: '🍫', c: '#e9d2bf', bio: 'A choc bar with a cape. Very brave, from under the shelf.' },
+  pip:    { n: 'Detective Pip', e: '🐕', c: '#ead9c4', cls: 'sausage', bio: 'A sausage dog. His nose is very good. His ideas are not.' },
+  goldie: { n: 'Goldie', e: '🦮', c: '#f6e3b0', cls: 'golden', bio: 'The happiest dog in Melbourne. HI!' },
+  fifi:   { n: 'Fifi', e: '🐩', c: '#efe0f0', bio: 'A poodle with very big hair. Do NOT get it wet.' },
+  tiny:   { n: 'Tiny', e: '🐕', c: '#f3e6d5', cls: 'small', bio: 'A very little dog. He is the boss.' },
+  granny: { n: 'Granny Smith', e: '🍏', c: '#dff0c8', bio: 'A green apple. Hmph.' },
+  mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'He has a choc shop. Please do not touch the chocs.' },
+  gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Drives a taxi. No worries.' },
+  baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'He wants to turn every choc into broccoli.' },
+  ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. You are too thin.' },
+  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Butterfly\'s grandpa in Taiwan. He plays chess and then he' },
+  bao:    { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling. He is NOT a bun.' },
+  lin:    { n: '林阿姨', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'She makes bubble tea. She knows what you had last time.' },
+  chen:   { n: '陳先生', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'He works at the 7-Eleven. He sings. Sorry.' },
+  chou:   { n: '周老闆', zh: '周老闆', e: '👨🏻‍🍳', c: '#f2e4d0', bio: 'He sells stinky tofu. What smell?' },
+  yuki:   { n: 'Yuki', e: '👩🏻', c: '#f9e1ea', bio: 'She is on holiday from Japan. Wait! She needs a photo of that.' },
+  kenji:  { n: 'Kenji', e: '👦🏻', c: '#e1eaf9', bio: 'Yuki\'s little brother. He has had eleven bubble teas today.' },
+  mochi:  { n: '麻糬', zh: '麻糬', e: '🐈', c: '#f1ece4', bio: 'The temple cat. 麻糬 knows.' }
 };
 
 /* ─────────── Backdrops ─────────── */
@@ -165,7 +165,7 @@ function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
   const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  const loose = (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, (sc.cast || []).length > 3 && !(PROP_SPOT[sc.bg] < 400) ? 2 : 5), spots = propSpots(sc.bg, loose.length);
+  const loose = PROP_SPOT[sc.bg] < 400 ? bg.props.filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
   const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
   const cast = h('div', { class: 'castrow' });
   (sc.cast || []).forEach(id => cast.append(avatar(id)));
@@ -240,25 +240,35 @@ function showLine(l) {
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
     speakBtn = hear;
   } else if (what.hok) {
-    // Taiwanese: the grandparents' recording. If she says 聽不懂, they tease her,
-    // then switch to Mandarin. With no recording yet, the Mandarin shows straight away.
-    const ph = C.hokkien.find(p => p.id === what.hok);
+    // Taiwanese: the grandparents' recording. No skipping: she says 聽不懂 or she
+    // answers. After 聽不懂 there is a long look, the tease, then the Mandarin, and
+    // then she can answer. With no recording yet, only the Mandarin and the answer.
+    const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
-    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，不是中國人！」');
-    const huh = h('button', { class: 'mini cjk hidden', onclick: () => {
-      huh.remove(); zh('聽不懂！');
-      // Then the Mandarin, once she has finished teasing (not over the top of it).
-      const mandarin = () => { if (!zhEl.isConnected) return; zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); };
-      setTimeout(async () => {
-        if (!tease.isConnected) return;
-        tease.classList.remove('hidden');
-        if (!await playClip(HOK_EXTRA[0].id, () => setTimeout(mandarin, 400))) { zh(HOK_EXTRA[0].zh); setTimeout(mandarin, 3100); }
-      }, 1100);
+    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，不是中國人！」'), look = h('div', { class: 'typing hidden' }, '•••');
+    // Her answer: written for this line, or Butterfly's next line, or one that fits the phrase.
+    const after = (sceneOf(cur.scene).lines || [])[cur.line], nextIsMine = !what.re && after && after[0] === 'bf' && after[1].zh;
+    const re = what.re || (nextIsMine ? fillNames(after[1]).zh : HOK_REPLY[what.hok] || '好！'), reZh = CJK.test(re) && !/[a-z]{3}/.test(re);
+    const answer = h('button', { class: 'choice hokbtn go hidden' + (reZh ? ' cjk' : ''), onclick: () => {
+      row.querySelectorAll('button').forEach(b => b.disabled = true);
+      if (nextIsMine) return nextLine();
+      (reZh ? zh : en)(re); wait(reZh ? 2000 : 3000, nextLine);
+    } }, re);
+    const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
+      huh.remove(); answer.classList.add('hidden'); zh('聽不懂！');
+      const mandarin = () => { tease.classList.add('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
+      wait(1300, () => look.classList.remove('hidden'));
+      wait(3800, async () => {
+        look.classList.add('hidden'); tease.classList.remove('hidden');
+        if (window.__fast) return mandarin();
+        if (!await playClip(HOK_EXTRA[0].id, () => wait(1500, mandarin))) { zh(HOK_EXTRA[0].zh); wait(4500, mandarin); }
+      });
     } }, '🤷 聽不懂！');
-    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊'), huh),
-      tease, zhEl);
-    hokSay(ph).then(had => { if (had) huh.classList.remove('hidden'); else if (ph && ph.zh) zhEl.classList.remove('hidden'); });
+    const row = h('div', { class: 'hokrow' }, huh, answer);
+    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊')), look, tease, zhEl, row);
+    next.classList.add('hidden');
+    hokSay(ph).then(had => { if (had) huh.classList.remove('hidden'); else if (ph && ph.zh) zhEl.classList.remove('hidden'); answer.classList.remove('hidden'); });
   } else if (what.es) {
     // Ama's bits of Spanish: heard, with the meaning underneath. Not reading practice.
     body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => es(what.es) }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));
@@ -269,7 +279,7 @@ function showLine(l) {
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
   t.append(face, body, h('div', { class: 'btns' }, next));
-  if (lineEl) decorateLine(l, lineEl, next, speakBtn); else placeTail(who);
+  if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
   next.focus({ preventScroll: true });
 }
 
@@ -290,7 +300,7 @@ function afterScene(sc) {
     const open = L.list.filter(x => !cur.leads[x.id] && (!x.needs || G.is(x.needs)));
     t.innerHTML = '';
     const btns = open.map(x => h('button', { class: 'choice', onclick: () => { cur.leads[x.id] = 1; save(); playScene(x.go); } }, x.t));
-    if (doneN >= (L.need || L.list.length) || !open.length) btns.push(h('button', { class: 'choice go', onclick: () => playScene(L.then) }, L.thenT || 'Go on ▸'));
+    if ((doneN >= (L.need || L.list.length) && L.list.every(x => !x.must || cur.leads[x.id])) || !open.length) btns.push(h('button', { class: 'choice go', onclick: () => playScene(L.then) }, L.thenT || 'Go on ▸'));
     t.append(h('div', { class: 'face' }, '🗺️'), h('div', { class: 'words' }, h('div', { class: 'line' }, L.ask), h('div', { class: 'small' }, doneN ? 'Done: ' + doneN + ' of ' + L.list.length : '')), h('div', { class: 'btns choices' }, ...btns));
     return;
   }
@@ -326,6 +336,9 @@ function fillNames(w) {
   if (w && typeof w === 'object') { const o = {}; for (const k in w) o[k] = f(w[k]); return o; }
   return w;
 }
+// What Butterfly can answer when the grandparents speak Taiwanese.
+const HOK_REPLY = { jiapa: '還沒！', kinlai: '來了！', suiah: '謝謝！', hoo: '很好吃！', ketsiah: '我吃飽了！', kuaisun: '謝謝外婆！', siosim: '好！',
+  mthang: '對不起！', siunn: '我也想你！', khun: '晚安！', lihoo: '外公好！', khiau: '謝謝外公！', lohhoo: '好大的雨！', tosia: '不客氣！' };
 function pickLine(l) {
   const t = $('talk'); t.innerHTML = '';
   t.append(h('div', { class: 'face' }, l.e || '✏️'), h('div', { class: 'words' }, h('div', { class: 'line' }, fillNames(l.ask))),
@@ -360,30 +373,6 @@ function runTask(task, done, key) {
 function contBtn(p, done, ok) { p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); done(ok); } }, 'Keep reading ▸'))); }
 
 const TASKS = {
-  /* Read something, then tap the picture(s) it says. pick: how many to tap. */
-  readpick(t, reward, done) {
-    let tries = 0;
-    openPanel(t.title || '📜 Read it', p => {
-      if (t.text) p.append(h('div', { class: 'note' + (t.small ? '' : '') }, t.text));
-      p.append(h('div', { class: 'q' }, t.ask));
-      const fb = h('div', { class: 'fb' });
-      const need = t.options.filter(o => o.ok).length, chosen = new Set();
-      const row = h('div', { class: 'picks' });
-      t.options.forEach((o, i) => {
-        const b = h('button', { class: 'pickbig', onclick: () => {
-          if (b.disabled) return;
-          if (o.ok) { chosen.add(i); b.classList.add('right'); b.disabled = true;
-            if (chosen.size === need) { track(t.skill || 'en:read', tries === 0, t.ask); const g = reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + t.ask); fb.innerHTML = (o.why ? esc(o.why) + ' ' : 'Yes! ') + '+' + g + ' 🪙'; row.querySelectorAll('button').forEach(x => x.disabled = true); contBtn(p, done, true); }
-            else fb.textContent = 'Yes! ' + (need - chosen.size) + ' more.';
-          } else { tries++; b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track(t.skill || 'en:read', false, t.ask); row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.ok) x.classList.add('right'); }); contBtn(p, done, false); } else oops(row, tries); }
-        } }, o.e, o.label ? h('span', { class: 'pl' }, o.label) : null);
-        if (o.ok) b.dataset.ok = 1;
-        row.append(b);
-      });
-      p.append(row, fb);
-      if (t.text) p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (spend(CFG.readCost, 'Note read aloud')) en(t.text); } }, '🔊 Butterfly reads it (' + CFG.readCost + ' 🪙)')));
-    });
-  },
   /* Type a word. */
   type(t, reward, done) {
     openPanel(t.title || '✏️ Write it', p => {
@@ -466,26 +455,6 @@ const TASKS = {
       p.append(fb);
     });
   },
-  /* Hear (or read the meaning of) a word, tap the right character. */
-  zhpick(t, reward, done) {
-    const c = CHAR[t.c];
-    let tries = 0;
-    openPanel(t.title || '🀄 Find the character', p => {
-      p.append(h('div', { class: 'q' }, t.ask || 'Which one is it?'));
-      if (t.hear !== false) p.append(h('div', { class: 'order' }, h('button', { class: 'go', onclick: () => zh(t.say || c.c + '，' + c.w) }, '🔊 Listen')));
-      const fb = h('div', { class: 'fb' }), row = h('div', { class: 'picks' });
-      shuffle([t.c].concat(t.from.filter(x => x !== t.c))).forEach(x => {
-        const b = h('button', { class: 'pickbig cjk', onclick: () => {
-          tries++;
-          if (x === t.c) { track('hz:pick', tries === 1, t.c); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! <span class="cjk">' + c.c + ' ' + c.zy + '</span> — ' + esc(c.m) + ' +' + reward(true, tries === 1 ? 4 : 2, 'Found ' + c.c) + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; const o = CHAR[x]; fb.innerHTML = 'That is <span class="cjk">' + x + (o ? ' ' + o.zy + '</span> — ' + esc(o.m) : '</span>') + '. Try again.'; if (tries >= 2) track('hz:pick', false, t.c); oops(row, tries); }
-        } }, x);
-        row.append(b);
-      });
-      p.append(row, fb);
-
-    });
-  },
   /* Write a character with a finger; check against the real one. */
   hanzi(t, reward, done) {
     const c = CHAR[t.c];
@@ -548,26 +517,6 @@ const TASKS = {
       p.append(h('div', { class: 'btns' }, btn, skip), fb, h('p', { class: 'small' }, 'The computer listens, but it can get it wrong.'));
     });
   },
-  /* A little Chinese story with ㄅㄆㄇ over every character, then tap the picture it says.
-     zy: zhuyin for any character not in ../data/characters.js. */
-  zhstory(t, reward, done) {
-    let tries = 0;
-    openPanel(t.title || '📖 讀一讀 Read it', p => {
-      p.append(h('div', { class: 'note zhnote cjk', html: rubyHTML(t.text, t.zy) }));
-      p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (spend(CFG.readCost, 'Chinese story read aloud')) zh(t.text); } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
-      p.append(h('div', { class: 'q' }, t.ask.zh ? h('span', { class: 'cjk', html: rubyHTML(t.ask.zh, t.zy) }) : t.ask));
-      const fb = h('div', { class: 'fb' }), row = h('div', { class: 'picks' });
-      t.options.forEach(o => {
-        const b = h('button', { class: 'pickbig', onclick: () => {
-          tries++;
-          if (o.ok) { track('zh:read', tries === 1, t.text.slice(0, 12)); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! ' + (o.why ? esc(o.why) + ' ' : '') + '+' + reward(true, tries === 1 ? (t.coins || 8) : 3, 'Chinese story') + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = esc(o.why || 'Not that one. Read it again.'); if (tries >= 3) { track('zh:read', false, t.text.slice(0, 12)); row.querySelectorAll('button').forEach(q => q.disabled = true); contBtn(p, done, false); } else oops(row, tries); }
-        } }, o.e);
-        row.append(b);
-      });
-      p.append(row, fb);
-    });
-  },
   /* Someone says something; pick a good reply. In English, or Chinese with ㄅㄆㄇ. */
   reply(t, reward, done) {
     const who = CAST[t.who] || CAST.bf, me = CAST[t.me] || CAST.bf, zhTalk = !!t.line.zh;
@@ -585,6 +534,7 @@ const TASKS = {
       shuffle(t.options).forEach(o => {
         const b = h('button', { class: 'reply' + (o.zh ? ' cjk' : ''), html: o.zh ? rubyHTML(o.zh, t.zy) : esc(o.t), onclick: () => {
           tries++;
+          while (chat.children.length > 1) chat.lastChild.remove();   // only the newest try stays, so nothing scrolls
           list.classList.add('hidden');
           chat.append(bubble(me, o.zh ? h('span', { class: 'cjk', html: rubyHTML(o.zh, t.zy) }) : o.t, true)); scroll();
 
@@ -607,24 +557,6 @@ const TASKS = {
         list.append(b);
       });
       p.append(chat, list);
-    });
-  },
-  /* Listen to Japanese or Hokkien and pick what it means. Spoken only. */
-  listen(t, reward, done) {
-    const play = () => t.lang === 'ja' ? ja(t.say) : hokSay(C.hokkien.find(p => p.id === t.say));
-    openPanel(t.title || '👂 What did they say?', p => {
-      p.append(h('div', { class: 'order' }, h('button', { class: 'go', onclick: play }, '🔊 Listen')));
-      const fb = h('div', { class: 'fb' }), row = h('div', { class: 'picks' });
-      let tries = 0;
-      shuffle(t.options).forEach(o => {
-        const b = h('button', { class: 'pickbig', onclick: () => {
-          tries++;
-          if (o.ok) { track('listen:' + t.lang, tries === 1, t.say); b.classList.add('right'); row.querySelectorAll('button').forEach(q => q.disabled = true); fb.innerHTML = 'Yes! “' + esc(o.label) + '” +' + reward(true, 3, 'Listening (' + t.lang + ')') + ' 🪙'; contBtn(p, done, true); }
-          else { b.classList.add('wrong'); b.disabled = true; fb.textContent = 'Not that. Listen again.'; oops(row, tries); }
-        } }, o.e, h('span', { class: 'pl' }, o.label));
-        row.append(b);
-      });
-      p.append(row, fb); setTimeout(play, 300);
     });
   }
 };

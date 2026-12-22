@@ -2,11 +2,11 @@
    Mostly Chinese: bopomofo, characters, a little story in characters, and
    a conversation. One English bit (a postcard home). */
 Object.assign(CAST, {
-  wang: { n: '王伯伯', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'Sells fish at the morning market. Shouts the price of everything, even when nobody asks.' },
-  hua:  { n: '花阿姨', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'Sells flowers. Talks to every flower by name. The flowers do not answer. Yet.' },
-  pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6', bio: 'Says everything twice: once in Chinese, once in English. Never says it a third time.' },
+  wang: { n: '王伯伯', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'He sells fish. FISH!' },
+  hua:  { n: '花阿姨', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'She sells flowers. She knows all their names.' },
+  pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6', bio: 'Says everything twice. 每句話都說兩次。' },
   celery: { n: '老奶奶', zh: '老奶奶', e: '👵🏻', c: '#f1e6d6', bio: 'Brought her own celery from home. Do not touch the celery.' },
-  cai:  { n: '蔡太太', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'Sells vegetables. Knows everything that happens in the market. Tells everyone.' }
+  cai:  { n: '蔡太太', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'She sells vegetables. She will tell you a secret. She tells everyone.' }
 });
 Object.assign(BG, {
   plane:    { sky: '#bfe0ff', ground: '#e9eef3', props: ['☁️', '🪟', '✈️', '☁️'], where: 'Next to a plane, over the sea' },
@@ -80,9 +80,7 @@ EPISODES.push({
       ['_', { zh: '外婆做了很多菜。', en: '外婆 made lots of food.' }],
       ['bf', 'Wow. That is a LOT of food.']
     ], task: { kind: 'zhstory', title: '📖 外婆\'s table',
-      text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。',
-      ask: { zh: '什麼是大的？' },
-      options: [{ e: '🐟', ok: true, why: '大魚 — a big fish.' }, { e: '🥟', why: '小包子 — the buns are 小, little.' }, { e: '💧', why: '一杯水 is a cup of water. Not big.' }] },
+      text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。', pics: { '魚': '🐟', '包子': '🥟', '水': '💧' }, why: '大魚 is a big fish. 小包子 are little buns.' },
       then: 'bao' },
 
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
@@ -113,7 +111,7 @@ EPISODES.push({
       ['_', { zh: '外婆要一條魚和一些花。', en: '外婆 wants a fish and some flowers.' }],
       ['bf', 'A fish, some flowers... and 外公 is in the park. Let\'s go!']
     ], leads: { ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask 蔡太太 about the green man ▸',
-      list: [{ id: 'fish', t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find 外公 in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
+      list: [{ id: 'fish', must: true, t: '🐟 The fish stall', go: 'fish' }, { id: 'flower', t: '🌸 The flower stall', go: 'flower' }, { id: 'agong', t: '👴🏻 Find 外公 in the park', go: 'agong' }, { id: 'card', t: '✉️ Send a postcard to Captain Cocoa', go: 'card' }] } },
 
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '魚！魚！便宜的魚！', en: 'Fish! Fish! Cheap fish!' }],
@@ -135,7 +133,7 @@ EPISODES.push({
       ['hua', { zh: '早安！你好！', en: 'Good morning! Hello!' }],
       ['_', '花阿姨 talks to all her flowers. "Good morning, Rose. Good morning, Lily."'],
       ['bf', '外婆 needs flowers for the temple.']
-    ], task: { kind: 'zhpick', c: '花', from: ['花', '草', '樹'], ask: '花阿姨 has three signs. Which one says flower?' }, then: 'flower2' },
+    ], task: { kind: 'zhpick', c: '花', pics: { '花': ['🌸'], '草': ['🌿'], '樹': ['🌳'] }, ask: 'The wind blew 花阿姨\'s signs off! Drag each sign back.' }, then: 'flower2' },
     flower2: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '你很好！', en: 'You are very good!' }],
       ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!'],
@@ -176,9 +174,7 @@ EPISODES.push({
       ['cai', { zh: '你們找綠色的人嗎？', en: 'Are you looking for the green man?' }],
       ['_', 'She shows them her notebook. 蔡太太 writes everything down.']
     ], task: { kind: 'zhstory', title: '📖 蔡太太\'s notebook',
-      text: '今天早上，一個綠色的大人來了。他買了很多菜。他說：「我要去夜市！」',
-      ask: 'Where is the green man going? (Read the ㄅㄆㄇ: ㄧㄝˋ ㄕˋ)',
-      options: [{ e: '🏮', ok: true, why: '夜市 — the night market!' }, { e: '🏫', why: 'School is 學校. It does not say that.' }, { e: '🌊', why: 'The sea is 海. It does not say that.' }] },
+      text: '今天早上，一個綠色的大人來了。他買了很多菜。他說：「我要去夜市！」', pics: { '早上': '🌅', '人': '🧍', '菜': '🥬', '夜市': '🏮' }, why: '我要去夜市 means "I am going to the night market!"' },
       then: 'truck' },
 
     truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'elise', lines: [

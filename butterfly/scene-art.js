@@ -83,14 +83,9 @@ const PLACE_ART = (() => {
       + [[250, 220], [560, 420], [820, 560], [1060, 330], [130, 400], [880, 220], [420, 400]].map((q, i) => flower(q[0], q[1], ['#fff', '#f59ab8', '#ffd45e'][i % 3]) + flower(q[0] + 22, q[1] + 8, ['#f59ab8', '#fff', '#c08ad8'][i % 3])).join('')
   };
 })();
-// Loose things: how high they sit (y in the picture) and where along it (% of the stage).
-const PROP_SPOT = { shop: 300, cheese: 300, amahouse: 300, seven: 312, market: 362, stall: 372, night: 480, airport: 500, twair: 500, mrt: 500, claw: 500, sky: 'air', plane: 'air' };
+// Goods on a shelf or a stall: how high they sit (y in the picture).
+const PROP_SPOT = { shop: 300, cheese: 300, amahouse: 300, seven: 312, market: 362 };
 // Already part of the picture, so not needed as a loose thing as well.
-const DRAWN = new Set(['🌳', '☁️', '☀️', '🌊', '🌧️', '🏘️', '🚋', '🏢', '🪟', '🌿', '🏮', '💨', '🌀', '⛩️', '🚇', '⛱️', '🏖️', '🏪', '🚐', '🕹️', '🟩', '👥', '🪧', '🌈', '🛵']);
-function propSpots(bg, n) {
-  const y = PROP_SPOT[bg] || 510;
-  if (y === 'air') return Array.from({ length: n }, (_, i) => [[14, 34, 62, 84, 50][i % 5], [200, 120, 150, 230, 90][i % 5]]);
-  if (y < 400) return Array.from({ length: n }, (_, i) => [n === 1 ? 50 : 10 + i * 80 / (n - 1), y]);
-  return Array.from({ length: n }, (_, i) => [[7, 93, 18, 82, 28][i % 5], y + (i > 1 ? -36 : 0)]);
-}
+const DRAWN = new Set(['🌳', '☁️', '☀️', '🌊', '🌧️', '🏘️', '🚋', '🏢', '🪟', '🌿', '🏮', '💨', '🌀', '⛩️', '🚇', '⛱️', '🏖️', '🏪', '🚐', '🕹️', '🟩', '👥', '🪧', '🌈', '🛵', '🪴']);
+const propSpots = (bg, n) => Array.from({ length: n }, (_, i) => [n === 1 ? 50 : 10 + i * 80 / (n - 1), PROP_SPOT[bg]]);
 function world(bg) { return h('div', { class: 'world noruby', 'aria-hidden': 'true', html: `<svg viewBox="0 0 1200 700" preserveAspectRatio="none">${(PLACE_ART[bg] || PLACE_ART.street)()}</svg>` }); }

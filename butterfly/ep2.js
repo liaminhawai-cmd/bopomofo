@@ -213,6 +213,9 @@ EPISODES.push({
       ['ama', { zh: '好啦，不吃{fish}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
       ['ama', { zh: '這個手機給你。要打電話給外婆喔！', en: 'This phone is for you. Ring 外婆!' }],
       { give: 'phone' },
+      ['bf', 'It has no ring! How will I know that 外婆 is on the phone?'],
+      { record: 'ringer', who: 'bao', ask: 'Butterfly can make the ring! Read this to the phone, nice and loud.' },
+      ['bao', { zh: '好大聲！', en: 'So loud!' }, { ifMine: 'ringer' }]
     ], end: { coins: 20, text: 'Tonight: the night market.' } }
   }
 });

@@ -39,7 +39,11 @@ EPISODES.push({
 
     shop: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       { map: 'mel', from: 'airport', to: 'shop', ask: 'Back in Melbourne! Captain Cocoa is at the choc shop. I bet he is under the shelf.' },
+      ['_', 'Butterfly opens the shop door.'],
+      ['alarm', 'Stop! Put the chocs back!', { play: 'alarm' }],
       ['cocoa', 'Butterfly! You are back! I kept the shop safe! From under the shelf!'],
+      ['cocoa', 'And the alarm is so good! It has stopped Mr Mack six times!'],
+      ['mack', 'Seven.'],
       ['cocoa', 'Did you bring me any {snack}?'],
       ['bf', 'Sorry. I ate it.'],
       ['bf', 'Captain Cocoa, this is 包包. 包包, this is Captain Cocoa.'],
@@ -50,6 +54,11 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '日', pics: { '日': ['☀️'], '月': ['🌙'], '目': ['👁️'] }, ask: '包包 made some cards for Captain Cocoa. They all look the same to him! Drag each one to its picture.' }, then: 'shop2' },
     shop2: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Sun! 日! That is my enemy! I will learn ALL the Chinese!'],
+      ['cocoa', 'What is the Chinese for "Do not eat me"? I need that one a lot.'],
+      ['bao', { zh: '不要吃我！', en: 'Do not eat me!' }],
+      ['cocoa', 'Too hard! But my cape has a button. You say it, and the button can say it for me.'],
+      { record: 'button', who: 'cocoa', ask: 'Read this to my button. Say it like you mean it!' },
+      ['cocoa', 'Now nobody will eat me. Ever!', { ifMine: 'button' }],
       ['mack', 'Butterfly! Look at the news!'],
       ['_', 'On the TV, there is a big green van at the beach. Kids wait in a long line. They look sad.'],
       ['ruby', '(on the TV) I wanted CHOC! I got BROCCOLI!'],
@@ -145,6 +154,9 @@ EPISODES.push({
       ['bf', 'Baron! Stop! Kids want choc!'],
       ['baron', 'Kids will LEARN to love broccoli! It is good for them! Mwa ha ha!'],
       ['_', 'Then the Chip Gang lands on the van. All of them. And Gary.', { in: ['gary'] }],
+      ['_', 'Gary looks at Captain Cocoa. Gary licks his beak.'],
+      ['button', { zh: '不要吃我！', en: 'Do not eat me!' }, { play: 'button' }],
+      ['_', 'Gary does not speak Chinese.'],
       ['gary', 'MINE!'],
       ['baron', 'Get off! Shoo! These are not chips!'],
       ['bf', 'Now is our chance. Quick, a plan!']
@@ -220,6 +232,12 @@ EPISODES.push({
       ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
       { use: 'riddles', ask: 'Captain Cocoa will not stop! Granny Smith gave you something that will keep him quiet. Get it out!' },
       ['cocoa', 'That was fun! ... Are we there yet?']
+    ], go: 'depart' },
+    depart: { bg: 'airport', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
+      ['_', 'They are there. But the airport is very quiet. The airport speaker has lost her voice! She says everything twice, so it ran out twice as fast.'],
+      ['bf', 'Then how will people know which plane to get on?'],
+      { record: 'plane', who: 'bf', ask: 'I can help! I will read it in my best airport voice.' },
+      ['pa', 'Thank you. Thank you.', { ifMine: 'plane' }]
     ], end: { coins: 25, text: 'Next time: a typhoon in Taiwan.' } }
   }
 });

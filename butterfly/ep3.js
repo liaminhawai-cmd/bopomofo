@@ -112,7 +112,9 @@ EPISODES.push({
     ], back: true },
 
     chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
-      ['_', 'Ring ring! It is the phone. It is in the bag.'],
+      ['bf', 'Shhh. The Baron must not hear us. Not one sound.'],
+      ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
+      ['_', 'It is the phone in the bag! All over the night market, people sit up straight and hide their snacks.'],
       { use: 'phone', ask: 'Quick! Get the phone out!' },
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],

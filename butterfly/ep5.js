@@ -17,11 +17,14 @@ EPISODES.push({
   scenes: {
     plane: { bg: 'cabin', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'This time they go on a real plane. Captain Cocoa has a seat. 包包 has a seat. Butterfly has wings, but she gets a seat too.'],
-      ['cocoa', 'I want the seat next to the fridge.']
+      ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
+      ['cocoa', 'How do they know about my hat?']
     ], go: 'bumps' },
     bumps: { bg: 'cabinstorm', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'The plane bumps and shakes. The sky gets dark.'],
       ['cocoa', 'Is this plane meant to go up and down like this?'],
+      ['pa', 'This is your plane. Hold on to your hat! This is your plane. Hold on to your hat!', { play: 'plane', twice: true }],
+      ['cocoa', 'I AM holding on to it!'],
       ['bao', { zh: '颱風快來了！', en: 'The typhoon is coming soon!' }],
       ['_', 'They land in Taiwan. It is raining. The rain is so big that it goes sideways!']
     ], go: 'news' },
@@ -149,6 +152,10 @@ EPISODES.push({
       ['ama', { hok: 'jiapa', re: '他還沒吃！' }],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
       ['_', '外婆 feeds the Baron rice and soup and fish. She gives him dumplings, but not 包包. Then she gives him more rice.'],
+      ['_', 'Then 外婆 looks at Captain Cocoa. She picks up her chopsticks.'],
+      ['button', { zh: '不要吃我！', en: 'Do not eat me!' }, { play: 'button' }],
+      ['ama', { zh: '好，好，不吃你。', en: 'OK, OK, I won\'t eat you.' }],
+      ['cocoa', 'It works! It WORKS! She speaks button!'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
       ['ama', { hok: 'ketsiah', re: '他吃飽了！' }],
     ], go: 'speech' },

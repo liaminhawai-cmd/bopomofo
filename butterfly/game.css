@@ -723,3 +723,11 @@ button.fed { animation: gulp .35s ease; }
 .jigrow .wig { width: auto; height: auto; padding: 0; background: none; border: 0; box-shadow: none; }
 .jpiece { display: block; width: calc(var(--jig) * var(--w)); height: calc(var(--jig) * var(--h)); background: #fff6da; clip-path: polygon(0 3%, 12% 0, 30% 3%, 52% 0, 74% 3%, 100% 1%, 97% 24%, 100% 48%, 97% 76%, 100% 98%, 78% 100%, 55% 97%, 30% 100%, 2% 98%, 3% 70%, 0 46%, 3% 22%); } .jpiece path { fill: var(--ink); }
 .jigrow .wig, .ghost:has(.jpiece) { filter: drop-shadow(0 0 1px #8a6a2c) drop-shadow(2px 4px 1px rgba(90,60,20,.4)); }
+
+/* her voice */
+.myask { font-size: 22px; } .mycard { background: #fff; border: 3px dashed #d9c08a; border-radius: 14px; padding: 6px 16px; margin: 6px 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .mycard .linebtns { display: flex; align-items: center; gap: 10px; }
+.myrecbox { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; } .myrecrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .myrecmsg { font-size: 19px; }
+.micbtn, .micbtn:active { width: 76px; height: 76px; min-height: 0; padding: 14px; border-radius: 50%; background: #e5484d; border: 4px solid var(--ink); display: grid; place-items: center; box-sizing: border-box; } .micbtn svg { width: 100%; height: 100%; display: block; } .micbtn.wait { opacity: .5; }
+.micbtn.on { background: #b8232b; box-shadow: 0 0 0 calc(4px + var(--loud, 0) * 22px) rgba(229, 72, 77, .35); }
+.hearme.on { background: #ffe27a; } .face.loud { animation: gulp .4s ease infinite; } #talk .mineagain { background: #ffe27a; font-size: 18px; min-height: 42px; }
+.words:has(.micbtn.on) .mycard .linebtns { visibility: hidden; }

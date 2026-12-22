@@ -819,7 +819,7 @@ function grownPanel() {
       }
       rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => file.click() }, '📁 Load'), file, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
-    p.append(rec);
+    p.append(myVoiceBox(), rec);
     if (window.skillReport) p.append(skillReport());
     const box = h('textarea', { class: 'savebox', placeholder: 'Paste a save here to load it' });
     p.append(h('div', { class: 'btns' },

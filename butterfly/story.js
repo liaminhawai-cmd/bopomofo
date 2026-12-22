@@ -7,6 +7,7 @@
      choose: [{ t, go }]              — the reader picks (she has to read the choices)
      leads: { map, ask, list: [{ t, go, id, pin, who }], need, then, thenT, thenPin }  (on the map: see map.js)
      lines can also hold { map, to, ask } (fly there) and { use: 'item', ask } (get it out of the bag)
+     and { record: 'alarm', who, ask } (she records a line; see myvoice.js)
                                       — do these in any order; after `need`, `then`
      task: {...}, then: 'scene'       — a reading / writing / Chinese task
      end: { coins, next }             — the episode is over
@@ -261,7 +262,7 @@ function wear(box, look) {
 
 function playScene(id, from) {
   const sc = sceneOf(id);
-  bagWant = null; $('bagBtn').classList.remove('askbag');
+  bagWant = null; $('bagBtn').classList.remove('askbag'); myStop();
   cur.scene = id; cur.line = from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
   if (sc.flag) G.flag(sc.flag);
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
@@ -283,6 +284,8 @@ function nextLine() {
     if (l && l.pick) { cur.line++; save(); return pickLine(l); }
     if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); paintBackdrop(sc); stageNow(sc, true); nextLine(); });
     if (l && l.use) { if (!hasItem(l.use)) { cur.line++; continue; } return useStep(l, () => { cur.line++; save(); nextLine(); }); }
+    if (l && l[2] && l[2].ifMine && !(S.myVoice || {})[l[2].ifMine]) { cur.line++; continue; }   // only makes sense if she recorded it
+    if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
     cur.line++; save();
@@ -292,7 +295,7 @@ function nextLine() {
   afterScene(sc);
 }
 function showLine(l) {
-  const who = l[0], what = fillNames(l[1]);
+  const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop();
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   stageNow(sceneOf(cur.scene));
@@ -360,7 +363,8 @@ function showLine(l) {
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
   wear(face, stageAt(sceneOf(cur.scene)).look[who]);
   t.append(face, body, h('div', { class: 'btns' }, next));
-  if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
+  if (mine) { placeTail(who); readWait(next, what); playMine(mine, l[2].twice, who, next, body, speakBtn); }
+  else if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
   next.focus({ preventScroll: true });
 }
 

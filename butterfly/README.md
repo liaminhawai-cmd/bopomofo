@@ -84,6 +84,21 @@ There is no separate town and there are no side jobs. Everything is the story.
 - **Coins:** earned coins fly into the piggy bank's slot. Paid help has a coin slot on its button; the pig's coin drops in, then it works.
   `earn()`, `spend()` and `coinLost()` in game.js do this, so use them and don't change `S.coins` directly.
 
+## Her voice (`myvoice.js`)
+
+She records four short lines and the story plays them back later. `{ record: 'alarm', who, ask }` is where she records;
+`['alarm', '...', { play: 'alarm' }]` is where it comes back; `{ ifMine: 'alarm' }` on a line shows it only if she recorded.
+
+| Line | Recorded | Comes back |
+|---|---|---|
+| Stop! Put the chocs back! | ep1 `pack` | ep4 `shop` |
+| 外婆來了！ | ep2 `night` | ep3 `chou` |
+| 不要吃我！ | ep4 `shop2` | ep4 `van`, ep5 `ama` |
+| This is your plane. Hold on to your hat! | ep4 `depart` | ep5 `plane`, `bumps` |
+
+Nothing marks how she read it. Recordings stay in the browser (IndexedDB): never sent, never in the repo, not in "Copy save".
+Grown-ups can listen, record again and delete.
+
 ## Money
 
 10 coins = 1 real cent (change `coinsPerCent` in `game.js`). A half hour

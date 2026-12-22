@@ -46,8 +46,8 @@ EPISODES.push({
     note: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
       ['_', '包包 finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
       ['bao', { zh: '是綠色的人的！', en: 'It is the green man\'s!' }]
-    ], task: { kind: 'radicals', title: '🧩 The Baron\'s torn note', intro: 'Put the bits back together. Each yellow box is one character.',
-      chars: [{ c: '好', parts: ['女', '子'], lay: 'lr' }, { c: '吃', parts: ['口', '乞'], lay: 'lr' }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
+    ], task: { kind: 'radicals', title: '🧩 The Baron\'s torn note', intro: 'Drag each piece to its place.',
+      chars: [{ c: '好', parts: [['女', 0, 2], ['子', 3, 5]] }, { c: '吃', parts: [['口', 0, 2], ['乞', 3, 5]] }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
     note2: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
       ['bao', { zh: '好吃？什麼好吃？', en: 'Yummy? What is yummy?' }],
       ['bf', 'The Baron only likes green things... and smelly things. Hmm.']

@@ -85,7 +85,7 @@ function matchUp(spots, items, row, o) {
   const drop = x => { x.el.classList.remove('held'); };
   const near = (list, x, y) => {
     let best = null, d = 46;
-    list.forEach(t => { if (t.gone) return; const r = t.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), k = Math.hypot(dx, dy); if (k < d) { d = k; best = t; } });
+    list.forEach(t => { if (t.gone) return; const r = t.el.getBoundingClientRect(), dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), k = Math.hypot(dx, dy) + Math.hypot((r.left + r.right) / 2 - x, (r.top + r.bottom) / 2 - y) / 1000; if (k < d) { d = k; best = t; } });
     return best;
   };
   const tryPair = (pic, spot) => {

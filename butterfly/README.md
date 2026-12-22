@@ -126,6 +126,6 @@ the tablet have separate wallets unless you copy the save across.
 - **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen reads a tapped word (1 coin); the small
   pen by a line, note or page reads all of it. Same animation: it flies out and slides under the words as they are said.
 - **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
-- **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (put torn characters back together).
+- **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (a torn note as a jigsaw: drag each piece of the character into its place; jigsaw.js).
 - **Choices that come back:** `{ pick: 'key', ... }` lines save a name (the case, the fish, the snack, Ama's lunch);
   later lines use `{key}`.

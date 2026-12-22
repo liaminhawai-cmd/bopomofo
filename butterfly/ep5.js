@@ -46,8 +46,8 @@ EPISODES.push({
       ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
       ['cocoa', 'Get it off! Get it off!'],
       ['_', 'The rain has broken it into little bits.', { look: { cocoa: 'hat' } }]
-    ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Put the bits back together. Each yellow box is one character.',
-      chars: [{ c: '我', parts: ['我'], lay: 'one' }, { c: '在', parts: ['在'], lay: 'one' }, { c: '森', parts: ['木', '木', '木'], lay: 'tri' }, { c: '林', parts: ['木', '木'], lay: 'lr' }],
+    ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Drag each piece to its place.',
+      chars: [{ c: '我', parts: [['我-left', 0, 3], ['戈', 4, 6]] }, { c: '在', parts: [['在-top', 0, 2], ['土', 3, 5]] }, { c: '森', parts: [['木', 0, 3], ['木', 4, 7], ['木', 8, 11]] }, { c: '林', parts: [['木', 0, 3], ['木', 4, 7]] }],
       extra: ['口', '人'], meaning: 'I am in the forest.' }, then: 'note2' },
     note2: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], lines: [
       ['bao', { zh: '森林？這裡沒有森林！', en: 'A forest? There is no forest here!' }],

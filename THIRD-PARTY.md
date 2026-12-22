@@ -28,6 +28,9 @@ The Arphic Public License text is at
 in this repository because that host was not reachable from the machine that
 built this; if you want a local copy, drop the file in beside this one.
 
+The outlines of 林 and 森 in `butterfly/jigsaw.js` come from the same source and
+licence (through the `hanzi-writer-data` 2.0.1 package), unchanged.
+
 ### `data/characters.js` and `data/radicals.js` — partly derived from `dictionary.txt`
 
 The radical, stroke count and pinyin of each character come from

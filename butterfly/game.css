@@ -398,19 +398,6 @@ body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px
 .mgap.ok { background: #e2f4e6; border-bottom-color: var(--go); } .mgap.ok .mend { color: var(--go); }
 .mgap.bad { background: #ffecec; animation: shake .4s; }
 .mtile { font-size: 28px; min-width: 110px; }
-.rslots { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
-.rslot { width: 120px; height: 120px; border: 3px dashed #d9c08a; border-radius: 14px; background: #fffaf0; display: grid; gap: 2px; padding: 6px; cursor: pointer; }
-.rslot.active { border-color: #e0b13c; background: #fff3c4; box-shadow: 0 0 0 4px #ffe9a8; }
-.rslot.lr { grid-template-columns: 1fr 1fr; } .rslot.tb { grid-template-rows: 1fr 1fr; } .rslot.one { grid-template-columns: 1fr; }
-.rslot.tri { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; } .rslot.tri .rpart:first-child { grid-column: 1 / 3; }
-.rpart { display: grid; place-items: center; font-size: 34px; border-radius: 8px; background: rgba(0,0,0,.03); }
-.rpart.in { background: #fff; box-shadow: 0 2px 0 #e6d3a8; }
-.rslot.ok { border-style: solid; border-color: var(--go); background: #e2f4e6; display: grid; place-items: center; grid-template: 1fr / 1fr; }
-.rslot.bad { animation: shake .4s; border-color: #d65; }
-.rdone { font-size: 64px; }
-.scraps { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
-.scrap { font-size: 40px; width: 76px; height: 76px; padding: 0; background: #fdf6e3; border: 2px solid #e6d3a8; transform: rotate(var(--r)); box-shadow: 2px 3px 0 #e6d3a8; clip-path: polygon(4% 0, 96% 6%, 100% 92%, 8% 100%, 0 50%); }
-.scrap.used { opacity: .2; pointer-events: none; }
 /* listen and do it */
 .actboard { display: grid; gap: 16px; margin: 12px 0; }
 .actthings { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; min-height: 90px; }
@@ -722,3 +709,17 @@ button.fed { animation: gulp .35s ease; }
 #stage, #stage * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 .story.bumpy .scenery, .story.bumpy .castrow { animation: bumpy 2.2s ease-in-out infinite; } @keyframes bumpy { 0%, 100% { transform: translateY(0); } 15% { transform: translateY(-9px) rotate(.4deg); } 30% { transform: translateY(6px); } 45% { transform: translateY(-4px) rotate(-.4deg); } 60% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .story.bumpy .scenery, .story.bumpy .castrow, .pin .spot, .mapfly .fig svg { animation: none; } }
+
+/* the torn-note jigsaw */
+:root { --jig: min(186px, 20vw, 23dvh); }
+.jignote { display: flex; gap: 12px; justify-content: center; margin: 8px 0; }
+.jigchar { display: flex; flex-direction: column; align-items: center; } .jigcap { min-height: 46px; font-size: 26px; }
+.jigbox { position: relative; width: var(--jig); height: var(--jig); background: #fffaf0; border: 3px solid #e6d3a8; border-radius: 12px; } .jigbox.ok { border-color: var(--go); background: #e2f4e6; }
+.jzone, .jzone:active { position: absolute; padding: 0; margin: 0; min-height: 0; min-width: 0; border: 0; background: none; box-shadow: none; touch-action: none; }
+.jzone svg, .jpiece svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.jzone path { fill: #efe3c6; stroke: #cdb78a; stroke-width: 9; stroke-dasharray: 26 18; } .jzone.over path { fill: #ffe27a; stroke: #e0a92e; } .jzone.hint path { fill: #ffd45e; } .jzone.hint { animation: wiggle .8s infinite; }
+.jzone.ok path { fill: var(--ink); stroke: none; } .jzone.ok { pointer-events: none; }
+.jigrow { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; align-items: center; margin: 6px 0; }
+.jigrow .wig { width: auto; height: auto; padding: 0; background: none; border: 0; box-shadow: none; }
+.jpiece { display: block; width: calc(var(--jig) * var(--w)); height: calc(var(--jig) * var(--h)); background: #fff6da; clip-path: polygon(0 3%, 12% 0, 30% 3%, 52% 0, 74% 3%, 100% 1%, 97% 24%, 100% 48%, 97% 76%, 100% 98%, 78% 100%, 55% 97%, 30% 100%, 2% 98%, 3% 70%, 0 46%, 3% 22%); } .jpiece path { fill: var(--ink); }
+.jigrow .wig, .ghost:has(.jpiece) { filter: drop-shadow(0 0 1px #8a6a2c) drop-shadow(2px 4px 1px rgba(90,60,20,.4)); }

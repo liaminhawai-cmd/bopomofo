@@ -69,8 +69,24 @@ function pickCheck(who, what) {
   (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && !(NOT_PIC[w] && NOT_PIC[w].test(key)) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
   items.sort((a, b) => COLOURS.has(a.w) - COLOURS.has(b.w));
   if (!items.length || (items.length === 1 && hashStr(key) % 4)) return null;   // mostly two or more
-  return { zh: isZh, items: items.slice(0, 4), pull: items.length > 1 && hashStr(key) % 2 === 1 };
+  const some = items.slice(0, 4), spare = some.length > 1 && decoyFor(some.map(x => x.w), key, isZh);
+  return { zh: isZh, items: some, spare, pull: items.length > 1 && hashStr(key) % 2 === 1 };
 }
+
+/* One picture that does not belong, so the last one is not free. First a word that looks nearly the same
+   (sock, rock), then one that starts the same, then any. Never something the sentence is about. */
+const PLAIN = 'fish ship sock hat van dog cat duck bell book key egg cake milk bus box cup pig frog moon apple crab bed door map car tree spoon truck ball soup kite boat phone clock mango'.split(' ');
+const ZH_NEAR = { 日: '目', 目: '日', 木: '米', 米: '木', 人: '火', 火: '人', 鳥: '馬', 馬: '鳥', 牛: '羊', 羊: '牛', 飯: '麵', 麵: '飯', 雨: '雪', 雪: '雨', 茶: '花', 花: '茶', 魚: '鳥', 狗: '貓', 貓: '狗', 豬: '貓', 菜: '茶', 綠: '貓', 吃: '睡' };
+function decoyFor(words, text, isZh) {
+  const bank = isZh ? ZH_PICS : PICS, said = isZh ? [...text] : wordsOf(text).map(w => w.toLowerCase());
+  const used = new Set(said.map(w => bank[w]).concat(words.map(w => bank[w]))), free = w => bank[w] && !used.has(bank[w]) && !said.includes(w);
+  const pool = isZh ? words.flatMap(w => [...w]).map(w => ZH_NEAR[w]).concat(Object.keys(ZH_PICS).filter(w => !'夜人水月風海睡冷熱'.includes(w)))
+    : words.flatMap(w => lookalikes(w)).filter(w => PLAIN.includes(w)).concat(PLAIN.filter(p => words.some(w => w[0] === p[0])));
+  const near = pool.filter(free); if (near.length && (!isZh || ZH_NEAR[words[0]])) return { w: near[0], e: bank[near[0]], spare: true };
+  const any = (isZh ? pool : PLAIN).filter(free), w = any[hashStr(text) % (any.length || 1)];
+  return w ? { w, e: bank[w], spare: true } : null;
+}
+const SPARE_SAY = 'One picture does not belong.';
 
 /* The one way words and pictures go together: the sentence, with pictures wiggling
    under it. Drag a picture onto its word, or the word onto its picture (or tap one,
@@ -100,7 +116,7 @@ function matchUp(spots, items, row, o) {
     }
     tries++;
     [pic.el, spot.el].forEach(e => { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); });
-    oops(row, tries, false);
+    oops(row, tries, false, o.gentle);
     if (o.wrong) o.wrong(pic.it, spot, tries);
     if (tries >= 3) {
       const at = spots.filter(s => fits(pic.w, s.w) && !s.gone);
@@ -161,10 +177,11 @@ function decorateLine(l, lineEl, next, speakBtn) {
   next.classList.add('hidden');
   const row = h('div', { class: 'wigrow noruby' + (chk.pull ? ' slots' : '') }), bank = chk.zh ? ZH_PICS : PICS;
   lineEl.closest('.words').append(row);
-  matchUp(spots, chk.items, row, { pull: chk.pull, same: (a, b) => !!bank[a] && bank[a] === bank[b],
+  const tell = chk.spare ? h('div', { class: 'small sparesay' }, SPARE_SAY) : null; if (tell) row.after(tell);
+  matchUp(spots, chk.spare ? chk.items.concat(chk.spare) : chk.items, row, { pull: chk.pull, same: (a, b) => !!bank[a] && bank[a] === bank[b],
     right: (it, spot) => spot.el.after(h('span', { class: 'gotpic noruby' }, it.e)),
     done: tries => {
-      next.classList.remove('hidden');
+      next.classList.remove('hidden'); if (tell) tell.remove();
       chk.items.forEach(it => track(chk.zh ? 'zh:read' : 'en:read', tries === 0, it.w));
       if (tries === 0) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
       next.focus({ preventScroll: true });
@@ -173,10 +190,11 @@ function decorateLine(l, lineEl, next, speakBtn) {
 }
 /* A wrong answer costs a coin and a wait that gets longer each time (3s, 4.5s, 6s…).
    The buttons come back in a new order, so the next guess is not a free click. */
-function oops(box, tries, reorder = true) {
+// gentle: the wrong answer is a joke, so there is time to read it but it costs nothing.
+function oops(box, tries, reorder = true, gentle) {
   if (window.__fast) return;
-  if (S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); coinLost(); }
-  const ms = 1500 + 1500 * Math.min(tries, 4);
+  if (!gentle && S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); coinLost(); }
+  const ms = gentle ? 2200 : 1500 + 1500 * Math.min(tries, 4);
   const bs = [...box.querySelectorAll('button')], was = bs.map(b => b.disabled);
   bs.forEach(b => b.disabled = true);
   box.classList.remove('locked'); void box.offsetWidth;
@@ -245,7 +263,7 @@ Object.assign(TASKS, {
       const light = e => { const b = board.getBoundingClientRect(); board.style.setProperty('--mx', e.clientX - b.left + 'px'); board.style.setProperty('--my', e.clientY - b.top + 'px'); };
       addEventListener('pointermove', light); board.addEventListener('pointerdown', light);
       p.append(h('div', { class: 'q' }, t.ask), board, row, fb);
-      matchUp(spots, [{ w: 'cut', e: gnomeHat() }], row, {
+      matchUp(spots, [{ w: 'cut', e: gnomeHat() }], row, { gentle: true,
         right: () => {}, wrong: (it, spot) => { spot.el.classList.add('snipped'); fb.textContent = spot.g.back; },
         done: tries => { removeEventListener('pointermove', light); board.classList.add('lit'); track('en:read', tries === 0, 'string tags'); fb.innerHTML = 'SNIP! +' + reward(true, tries ? 4 : (t.coins || 10), 'Cut the right string') + ' 🪙'; contBtn(p, done, true); } });
     });
@@ -278,16 +296,17 @@ Object.assign(TASKS, {
       let heard = false;
       const listen = t.text ? h('div', { class: 'btns' }, penButton(() => note, t.text, isZh, CFG.readCost, isZh ? 'Chinese story read aloud' : 'Note read aloud', () => heard, () => { heard = true; })) : null;
       if (t.pics) {
-        const items = Object.entries(t.pics).map(([w, e]) => ({ w, e }));
+        const items = Object.entries(t.pics).map(([w, e]) => ({ w, e })), spare = items.length > 1 && decoyFor(Object.keys(t.pics), t.text, isZh);
+        if (spare) items.push(spare);
         const spots = isZh ? zhSpots(note, t.text, Object.keys(t.pics)) : wordSpots(note, t.text);
-        p.append(h('div', { class: 'dragsay' }, t.pull ? 'Drag the words onto the pictures.' : 'Drag the pictures onto the words.'), row, fb, listen || '');
+        p.append(h('div', { class: 'dragsay' }, (t.pull ? 'Drag the words onto the pictures. ' : 'Drag the pictures onto the words. ') + (spare ? SPARE_SAY : '')), row, fb, listen || '');
         matchUp(spots, items, row, { pull: t.pull, keep: t.pull, group: isZh, right: (it, sp) => { if (!t.pull) sp.el.after(h('span', { class: 'gotpic noruby' }, it.e)); }, done: win });
         return;
       }
       const slot = h('span', { class: 'slot' }, '?'), items = t.options.map((o, i) => ({ w: o.ok ? 'yes' : 'no' + i, e: h('span', {}, o.e, o.label ? h('span', { class: 'cap' }, ' ' + o.label) : null), o }));
       p.append(h('div', { class: 'askline' }, t.ask && t.ask.zh ? h('span', { class: 'cjk', html: rubyHTML(t.ask.zh) }) : t.ask, slot), h('div', { class: 'dragsay' }, 'Drag the right picture into the box.'), row, fb);
       if (listen) p.append(listen);
-      matchUp([{ el: slot, w: 'yes' }], items, row, { right: it => { slot.textContent = ''; slot.append(it.e.cloneNode(true)); t = Object.assign({}, t, { why: it.o.why || 'Yes!' }); },
+      matchUp([{ el: slot, w: 'yes' }], items, row, { gentle: true, right: it => { slot.textContent = ''; slot.append(it.e.cloneNode(true)); t = Object.assign({}, t, { why: it.o.why || 'Yes!' }); },
         wrong: it => { fb.textContent = it.o.why || 'Not that one. Read it again.'; }, done: win });
     });
   },

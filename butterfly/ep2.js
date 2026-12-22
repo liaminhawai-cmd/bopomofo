@@ -82,7 +82,9 @@ EPISODES.push({
       ['_', { zh: '外婆做了很多菜。', en: '外婆 made lots of food.' }],
       ['bf', 'Wow. That is a LOT of food.']
     ], task: { kind: 'zhstory', title: '📖 外婆\'s table',
-      text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。', pics: { '魚': '🐟', '包子': '🥟', '水': '💧' }, why: '大魚 is a big fish. 小包子 are little buns.' },
+      text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。', 
+      ask: { zh: '什麼是大的？' }, options: [{ e: '🐟', ok: true, why: '大魚 is a big fish. It is so big that it needs its own chair.' },
+        { e: '🥟', why: '小包子 are LITTLE buns. Do not say that to a bun.' }, { e: '🥤', why: '一杯水 is a cup of water. Just a cup. Not a big one.' }] },
       then: 'bao' },
 
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
@@ -134,6 +136,7 @@ EPISODES.push({
 
     flower: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '早安！你好！', en: 'Good morning! Hello!' }],
+      ['bf', { zh: '你好！', en: 'Hello!' }],
       ['_', '花阿姨 talks to all her flowers. "Good morning, Rose. Good morning, Lily."'],
       ['bf', '外婆 needs flowers for the temple.']
     ], task: { kind: 'zhpick', c: '花', pics: { '花': ['🌸'], '草': ['🌿'], '樹': ['🌳'] }, ask: 'The wind blew 花阿姨\'s signs off! Drag each sign back.' }, then: 'flower2' },
@@ -212,6 +215,7 @@ EPISODES.push({
       ['bf', '{fish} is in the bucket, 外婆. He is our friend now. Please do not cook him.'],
       ['ama', { zh: '好啦，不吃{fish}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
       ['ama', { zh: '這個手機給你。要打電話給外婆喔！', en: 'This phone is for you. Ring 外婆!' }],
+      ['bf', { zh: '謝謝外婆！', en: 'Thank you, 外婆!' }],
       { give: 'phone' },
       ['bf', 'It has no ring! How will I know that 外婆 is on the phone?'],
       { record: 'ringer', who: 'bao', ask: 'Butterfly can make the ring! Read this to the phone, nice and loud.' },

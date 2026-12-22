@@ -1,4 +1,4 @@
-/* Her own voice in the story.
+/* Her own voice in the story. Two kinds: things in the story (MY_LINES), and what Butterfly says a lot (SAYINGS, further down).
    She records four lines (two English, two Chinese) and things in the story play them back later.
      { record: 'alarm', who: 'cocoa', ask: '...' }                       a step in a scene's lines: she records it
      ['alarm', 'Stop! Put the chocs back!', { play: 'alarm' }]           a line: her recording plays (twice: true = two times)
@@ -11,6 +11,74 @@ const MY_LINES = {
   button: { e: '🔘', at: 'The button on Captain Cocoa\'s cape', zh: '不要吃我！', en: 'Do not eat me!' },
   plane:  { e: '📢', at: 'The airport speaker', t: 'This is your plane. Hold on to your hat!' }
 };
+/* Things Butterfly says a lot. TO ADD ONE, ADD A LINE HERE. Nothing else is needed:
+   the first time Butterfly is about to say it, the game asks her to say it. After that, every line of
+   Butterfly's that has it at the start of a sentence uses her voice. No more than three new ones a chapter.
+   She can add her own too (in the bag: Butterfly's voice). Butterfly says those when she is tapped. */
+const SAYINGS = {
+  thanks:  { t: 'Thank you!' },
+  go:      { t: 'Let\'s go!' },
+  stop:    { t: 'Stop!' },
+  ohno:    { t: 'Oh no!' },
+  hmm:     { t: 'Hmm...' },
+  waipo:   { zh: '外婆！', en: 'Waipo! (Grandma!)' },
+  xiexie:  { zh: '謝謝！', en: 'Thank you!' },
+  nihao:   { zh: '你好！', en: 'Hello!' }
+};
+const SAY_ASK = ['My voice is worn out. I talk a lot! Can I use yours for this bit?', 'I say this one all the time. Will you say it for me?', 'My voice is having a nap. You do this one!', 'How do I say this? Show me!'];
+const HAN = /[\u3400-\u9fff]/, bareSay = s => s.toLowerCase().replace(/[^a-z0-9'\u3400-\u9fff]+/g, ' ').trim();
+const mySayings = () => Object.assign({}, SAYINGS, ...Object.entries(S.sayings || {}).map(([k, t]) => ({ [k]: HAN.test(t) ? { zh: t, en: '', own: 1 } : { t, own: 1 } })));
+const myLine = id => MY_LINES[id] || mySayings()[id];
+// Which saying is in this line? At the start, or straight after . ! ? or a comma. whole = the line is only that.
+function sayingIn(what) {
+  const text = typeof what === 'string' ? what : what && what.zh; if (!text) return null;
+  const bits = text.split(/[.!?,;:。！？，…]+/).map(bareSay).filter(Boolean); let best = null;
+  Object.entries(mySayings()).forEach(([id, m]) => {
+    const say = bareSay(m.zh || m.t); if (!say) return;
+    const at = bits.findIndex(b => b === say || (HAN.test(say) ? b.startsWith(say) : b.startsWith(say + ' ')));
+    if (at >= 0 && (!best || at < best.at || (at === best.at && say.length > best.len))) best = { id, at, len: say.length, whole: bits.length === 1 && bits[0] === say };
+  });
+  return best;
+}
+// Butterfly is about to say something she has no voice for yet: ask, at most once a scene and three times a chapter.
+function askSaying(l) {
+  if (!Array.isArray(l) || l[0] !== 'bf' || (l[2] && l[2].play)) return null;
+  const s = sayingIn(fillNames(l[1])); if (!s || (S.myVoice || {})[s.id]) return null;
+  const a = cur.asked = cur.asked || { ids: [], scenes: [] };
+  if (a.ids.includes(s.id) || a.ids.length >= 3 || a.scenes.includes(cur.scene)) return null;
+  return { record: s.id, who: 'bf', ask: SAY_ASK[Object.keys(S.myVoice || {}).filter(k => SAYINGS[k]).length % SAY_ASK.length], done: () => { a.ids.push(s.id); a.scenes.push(cur.scene); } };
+}
+// Tap Butterfly and she says something in her voice.
+async function sayAny(el) {
+  const ids = Object.keys(mySayings()).filter(id => (S.myVoice || {})[id]); if (!ids.length) return false;
+  let id; do id = ids[Math.floor(Math.random() * ids.length)]; while (ids.length > 1 && id === sayAny.last); sayAny.last = id;
+  const b = await myDB.get(id); if (!b) return false;
+  const m = myLine(id), was = document.querySelector('.saybub'); if (was) was.remove();
+  const bub = h('div', { class: 'saybub' + (m.zh ? ' cjk' : '') }, m.zh || m.t); if (el) el.append(bub);
+  myPlay(b, 1, () => setTimeout(() => bub.remove(), 500)); return true;
+}
+/* In the bag: everything Butterfly can say so far. Hear it, do it again, or write a new one. */
+ITEMS.voice = { e: '🎤', n: 'Butterfly\'s voice', d: 'It is YOUR voice! Tap Butterfly and she talks.', look: () => voicePanel() };
+function voicePanel(open) {
+  openPanel('🎤 Butterfly\'s voice', p => {
+    const spot = h('div', { class: 'recspot' }), all = Object.entries(mySayings()).filter(([id]) => (S.myVoice || {})[id]);
+    const record = id => { const m = myLine(id); spot.innerHTML = ''; spot.append(h('div', { class: 'mycard' }, h('div', { class: 'line myline' + (m.zh ? ' cjk' : '') }, m.zh || m.t)),
+      recorder(id, async b => { await myDB.put(id, b); (S.myVoice = S.myVoice || {})[id] = today(); save(); voicePanel(); }, () => { if (S.sayings && S.sayings[id] && !(S.myVoice || {})[id]) { delete S.sayings[id]; save(); } voicePanel(); })); };
+    const chips = h('div', { class: 'saychips' }, ...all.map(([id, m]) => h('span', { class: 'saychip' }, h('button', { class: m.zh ? 'cjk' : '', onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '🔊 ' + (m.zh || m.t)),
+      h('button', { class: 'mini', 'aria-label': 'Do it again', onclick: () => record(id) }, '🎤'),
+      m.own ? h('button', { class: 'mini', 'aria-label': 'Take it out', onclick: async () => { if (!confirm('Take this one out?')) return; myStop(); await myDB.del(id); delete S.sayings[id]; delete S.myVoice[id]; save(); voicePanel(); } }, '✕') : null)));
+    const inp = h('input', { class: 'type', maxlength: 40, placeholder: 'It can be silly', 'aria-label': 'Something new for Butterfly to say' }), msg = h('span', { class: 'small' });
+    const add = () => {
+      const t = inp.value.trim().replace(/\s+/g, ' '); if (!bareSay(t)) { msg.textContent = 'Write something first.'; return; }
+      const same = Object.entries(mySayings()).find(([, m]) => bareSay(m.zh || m.t) === bareSay(t)); if (same) return record(same[0]);
+      S.sayings = S.sayings || {}; if (Object.keys(S.sayings).length >= 20) { msg.textContent = 'That is a lot of words! Take one out first.'; return; }
+      const id = 'own' + Date.now().toString(36); S.sayings[id] = t; save(); record(id);
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+    spot.append(h('div', { class: 'q' }, 'What else should Butterfly say?'), h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: add }, 'Next ▸')), msg);
+    p.append(chips, spot);
+  });
+}
 Object.assign(CAST, {
   alarm:  { n: 'The shop alarm', e: '🚨', c: '#ffd9d4' },
   ringer: { n: 'The phone', e: '📱', c: '#e3def5' },
@@ -95,34 +163,37 @@ function recorder(id, keep, later) {
 
 // In the story.
 function recordStep(l, then) {
-  const m = MY_LINES[l.record], isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = '';
+  const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = '';
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === l.who));
   const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text)), paid = S.story.heard = S.story.heard || {}, key = 'me:' + l.record;
   const pen = penButton(() => line.firstChild, text, isZh, 1, 'Line read aloud', () => paid[key], () => { paid[key] = 1; }); pen.classList.add('mini');
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
   t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
-    recorder(l.record, async blob => { await myDB.put(l.record, blob); S.myVoice = S.myVoice || {}; if (!S.myVoice[l.record]) earn(5, 'Recorded her voice: ' + text); S.myVoice[l.record] = today(); save(); then(); }, then)));
+    recorder(l.record, async blob => { await myDB.put(l.record, blob); S.myVoice = S.myVoice || {}; if (!S.myVoice[l.record]) earn(5, 'Recorded her voice: ' + text); S.myVoice[l.record] = today();
+      if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('Butterfly has your voice now! Tap her and she talks. 🎤'), 300); }
+      save(); paintTop(); then(); }, then)));
   placeTail(l.who);
 }
 // A line that plays her recording. Hearing herself again is always free.
-async function playMine(id, twice, who, next, body, speakBtn) {
+// speakBtn: the paid pen, which goes away when the recording says the whole line.
+async function playMine(id, twice, who, next, body, speakBtn, part) {
   const b = await myDB.get(id); if (!b || !body.isConnected) return;
   const go = () => { const av = document.querySelector('.av[data-id="' + who + '"]'); document.querySelectorAll('#talk .face').forEach(f => f.classList.add('loud')); myPlay(b, twice ? 2 : 1, () => document.querySelectorAll('#talk .face').forEach(f => f.classList.remove('loud'))); };
-  const again = h('button', { class: 'mini mineagain', onclick: go }, '🔊 That is YOU! Hear it again');
-  if (speakBtn && speakBtn.isConnected) speakBtn.replaceWith(again); else body.append(again);
+  const again = h('button', { class: 'mini mineagain', onclick: go }, part ? '🔊 You!' : '🔊 That is YOU! Hear it again');
+  if (speakBtn && speakBtn.isConnected) part ? speakBtn.after(again) : speakBtn.replaceWith(again); else body.append(again);
   go();
 }
 
 // In Grown-ups: listen, record again or delete.
 function myVoiceBox() {
   const box = h('div', { class: 'rec' }, h('h3', {}, 'Her voice'), h('p', { class: 'small' }, 'She records these in the story and hears them again later. They stay in this browser on this device.'));
-  Object.entries(MY_LINES).forEach(([id, m]) => {
-    const st = h('span', { class: 'small' }, ''), spot = h('div', {}), text = m.zh ? m.zh + ' (' + m.en + ')' : m.t;
+  Object.entries(Object.assign({}, MY_LINES, mySayings())).forEach(([id, m]) => {
+    const st = h('span', { class: 'small' }, ''), spot = h('div', {}), text = m.zh ? m.zh + (m.en ? ' (' + m.en + ')' : '') : m.t;
     const paint = () => myDB.get(id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; play.disabled = del.disabled = !b; });
     const play = h('button', { onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '▶');
     const del = h('button', { onclick: async () => { if (!confirm('Delete this recording? It can\'t be brought back.')) return; myStop(); await myDB.del(id); if (S.myVoice) delete S.myVoice[id]; save(); paint(); } }, '🗑 Delete');
     const rec = h('button', { onclick: () => { spot.innerHTML = ''; spot.append(recorder(id, async b => { await myDB.put(id, b); (S.myVoice = S.myVoice || {})[id] = today(); save(); spot.innerHTML = ''; paint(); }, () => { spot.innerHTML = ''; })); } }, '🎤 Record');
-    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, m.e + ' ' + m.at + ': ' + text), rec, play, del, st), spot); paint();
+    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), rec, play, del, st), spot); paint();
   });
   return box;
 }

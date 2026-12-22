@@ -32,7 +32,9 @@ EPISODES.push({
       { map: 'tw', rain: true, to: 'house', ask: 'The rain goes sideways! Run to 外婆家!' },
       ['ama', { hok: 'kinlai', en: 'Come here quickly!' }],
       ['_', '外婆 pulls them all inside. Then she turns on the TV news.']
-    ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！', pics: { '颱風': '🌀', '雨': '🌧️', '小朋友': '🧒', '上學': '🏫' }, why: '不用上學 means "no need to go to school!"' },
+    ], task: { kind: 'zhstory', title: '📺 The news', text: '明天有颱風。風很大，雨也很大。小朋友不用上學！', 
+      ask: 'Where will the kids be tomorrow?', options: [{ e: '🏠', label: 'at home', ok: true, why: '不用上學 means "no need to go to school!" They can stay home.' },
+        { e: '🏫', label: 'at school', why: '不用上學 means NO school. The teachers are happy, too.' }, { e: '🏖️', label: 'at the beach', why: '風很大 means the wind is big. The beach is not AT the beach any more.' }] },
       then: 'news2' },
     news2: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], look: { cocoa: 'hat' }, lines: [
       ['bao', { zh: '颱風假！耶！', en: 'Typhoon holiday! Yay!' }],
@@ -65,12 +67,15 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '水', pics: { '水': ['💧'], '火': ['🔥'], '木': ['🪵'] }, ask: 'Everyone was in a rush, and the signs fell off the shelf. Drag them back, then get the water!' }, then: 'seven2' },
     seven2: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['chen', { zh: '謝謝～～下次再來～～♪', en: 'Thank you~~ come again~~' }],
+      ['bf', { zh: '謝謝！再見！', en: 'Thank you! Bye!' }],
       ['_', '包包 buys a tea egg. Captain Cocoa hides in the fridge. It is the best part of his day.']
     ], back: true },
 
     temple: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
       ['_', 'The temple is red and gold. Smoke goes up from the incense. A cat sits on the step.'],
       ['_', 'This is 麻糬. 麻糬 sees everything. 麻糬 says nothing.'],
+      ['bf', { zh: '你好！', en: 'Hello!' }],
+      ['_', 'The cat looks at Butterfly. It is not that kind of cat.'],
       ['keeper', { zh: '颱風來了，要小心！', en: 'The typhoon is coming. Be careful!' }]
     ], task: { kind: 'reply', who: 'keeper', line: { zh: '颱風來了，要小心！' }, title: '💬 Answer the 廟婆婆',
       options: [{ zh: '好，謝謝！', ok: true, back: '不客氣！快回家！', why: '好，謝謝 means "OK, thank you!" She says, "You are welcome! Go home quickly!"' },
@@ -108,7 +113,7 @@ EPISODES.push({
     look: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Where IS the Baron? We have so many clues. Let me look at them all.'],
       { use: 'casebook', ask: 'Pip said a detective must write things down. Get the case book out!' },
-      ['bf', 'Seeds. A big storm. Something green up high. He is on the HILL!'],
+      ['bf', 'Seeds. A big storm. Something green up high. He is on the HILL! Let\'s go!'],
       { map: 'tw', rain: true, to: 'hill', ask: 'Up the hill! 山! Hold on to your hat!' }
     ], go: 'kite' },
     kite: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
@@ -129,7 +134,7 @@ EPISODES.push({
     ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['bf', 'Please stop, typhoon!'],
       ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then a duck flies past and waves.'],
-      ['bf', 'OK. That did not work.']
+      ['bf', 'Hmm. That did not work.']
     ], ask: 'Try something else!', choose: [{ t: '✂️ Cut the kite string', go: 'cut' }] },
     cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['_', 'Butterfly flies into the wind. She flaps and flaps as hard as she can.'],
@@ -160,8 +165,12 @@ EPISODES.push({
       ['ama', { hok: 'ketsiah', re: '他吃飽了！' }],
     ], go: 'speech' },
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
-      ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.']
-    ], task: { kind: 'say', title: '📢 Read the Baron\'s speech out loud', text: 'I am sorry. I will not make the chocs green. I will grow food for 外婆.' }, then: 'garden' },
+      ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.'],
+      ['baron', 'Ahem. I am sorry. I will not make the chocs green.'],
+      ['baron', 'And the dogs can stay dogs.'],
+      ['ama', { zh: '還有呢？', en: 'And what else?' }],
+      ['baron', 'And I will grow food for 外婆. A LOT of food. Please do not feed me again today.']
+    ], go: 'garden' },
     garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], look: { agong: 'sleep' }, lines: [
       ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],

@@ -214,7 +214,7 @@ function paintBackdrop(sc) {
 }
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
-  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: () => bio(id) },
+  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: async e => { const el = e.currentTarget; if (id !== 'bf' || !await sayAny(el)) bio(id); } },
     figure(id) || h('span', { class: 'ae ' + (c.cls || '') }, c.e),
     h('span', { class: 'an' }, c.n));
 }
@@ -288,6 +288,8 @@ function nextLine() {
     if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
+    const ask = askSaying(l);
+    if (ask) return recordStep(ask, () => { ask.done(); save(); nextLine(); });
     cur.line++; save();
     showLine(l);
     return;
@@ -364,7 +366,11 @@ function showLine(l) {
   wear(face, stageAt(sceneOf(cur.scene)).look[who]);
   t.append(face, body, h('div', { class: 'btns' }, next));
   if (mine) { placeTail(who); readWait(next, what); playMine(mine, l[2].twice, who, next, body, speakBtn); }
-  else if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
+  else {
+    if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
+    const s = who === 'bf' && sayingIn(what);   // Butterfly says this one in her voice
+    if (s && (S.myVoice || {})[s.id]) playMine(s.id, false, 'bf', next, body, speakBtn, !s.whole);
+  }
   next.focus({ preventScroll: true });
 }
 
@@ -566,39 +572,6 @@ const TASKS = {
     });
   },
   /* Read a sentence out loud (where the browser can listen). */
-  say(t, reward, done) {
-    openPanel(t.title || '🎤 Say it out loud', p => {
-      if (t.ask) p.append(h('div', { class: 'q' }, t.ask));
-      const words = t.text.replace(/[.,!?"]/g, '').toLowerCase().split(/\s+/);
-      const line = h('div', { class: 'note big' }, ...t.text.split(/\s+/).map(w => h('span', { class: 'rw' }, w + ' ')));
-      const fb = h('div', { class: 'fb' });
-      p.append(line);
-      if (!Rec) {
-        p.append(h('p', {}, 'Read it out loud to a grown-up.'), h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { track('en:aloud', true, t.text); reward(true, 3, 'Read aloud (to a grown-up): ' + t.text); closePanel(); done(true); } }, 'I read it ✓')));
-        return;
-      }
-      let tries = 0;
-      const btn = h('button', { class: 'go' }, '🎤 Tap, then read it');
-      btn.onclick = () => {
-        btn.disabled = true; btn.textContent = '👂 Listening…';
-        listen('en-AU', alts => {
-          btn.disabled = false; btn.textContent = '🎤 Try again';
-          if (alts === null) { fb.textContent = 'The microphone is not working here.'; skip.classList.remove('hidden'); return; }
-          if (!alts.length) { fb.textContent = 'I did not hear anything.'; return; }
-          tries++;
-          const heard = alts.join(' ').toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
-          let hit = 0;
-          line.querySelectorAll('.rw').forEach((sp, i) => { const ok = heard.includes(words[i]); sp.classList.toggle('ok', ok); sp.classList.toggle('miss', !ok); if (ok) hit++; });
-          const ok = hit / words.length >= 0.75;
-          fb.innerHTML = 'I heard: <i>“' + esc(alts[0]) + '”</i>';
-          if (ok) { track('en:aloud', tries === 1, t.text); fb.innerHTML += '<br>Yes! +' + reward(true, tries === 1 ? 6 : 3, 'Read aloud: ' + t.text) + ' 🪙'; btn.remove(); skip.remove(); contBtn(p, done, true); }
-          else { fb.innerHTML += '<br>The pink words I did not hear. Try again, nice and clear.'; if (tries >= 2) skip.classList.remove('hidden'); }
-        });
-      };
-      const skip = h('button', { class: 'hidden', onclick: () => { track('en:aloud', false, t.text); closePanel(); done(false); } }, 'Skip ▸');
-      p.append(h('div', { class: 'btns' }, btn, skip), fb, h('p', { class: 'small' }, 'The computer listens, but it can get it wrong.'));
-    });
-  },
   /* Someone says something; pick a good reply. In English, or Chinese with ㄅㄆㄇ. */
   reply(t, reward, done) {
     const who = CAST[t.who] || CAST.bf, me = CAST[t.me] || CAST.bf, zhTalk = !!t.line.zh;

@@ -731,3 +731,7 @@ button.fed { animation: gulp .35s ease; }
 .micbtn.on { background: #b8232b; box-shadow: 0 0 0 calc(4px + var(--loud, 0) * 22px) rgba(229, 72, 77, .35); }
 .hearme.on { background: #ffe27a; } .face.loud { animation: gulp .4s ease infinite; } #talk .mineagain { background: #ffe27a; font-size: 18px; min-height: 42px; }
 .words:has(.micbtn.on) .mycard .linebtns { visibility: hidden; }
+
+.sparesay { margin-top: 2px; }
+.av .saybub { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 2px 14px; font-size: 22px; white-space: nowrap; z-index: 6; } .av { position: relative; }
+.saychips { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px; } .saychip { display: inline-flex; gap: 4px; align-items: center; background: #fff3c4; border-radius: 999px; padding: 4px 8px 4px 4px; } .saychip .mini { min-height: 40px; }

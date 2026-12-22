@@ -126,7 +126,7 @@ function pickVoice(vs, lg) {
 // onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
 function speak(text, lang, rate, onAt, onEnd) {
   if (!window.speechSynthesis) return false;
-  speechSynthesis.cancel();
+  speechSynthesis.cancel(); if (typeof myStop === 'function') myStop();
   const vs = speechSynthesis.getVoices();
   const say1 = (t, lg, r, at = 0, last = true) => {
     const u = new SpeechSynthesisUtterance(t);

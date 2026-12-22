@@ -96,6 +96,14 @@ She records four short lines and the story plays them back later. `{ record: 'al
 | 不要吃我！ | ep4 `shop2` | ep4 `van`, ep5 `ama` |
 | This is your plane. Hold on to your hat! | ep4 `depart` | ep5 `plane`, `bumps` |
 
+**Butterfly's sayings** (`SAYINGS` in the same file) are things Butterfly says a lot: Thank you! Let's go! Oh no! 謝謝！
+The first time one comes up in the story, Butterfly asks her to say it (once a scene, three a chapter at most). After that
+every Butterfly line with it at the start of a sentence plays her voice. To add one, add a line to `SAYINGS`; the game finds
+where Butterfly says it. She can add her own in the bag (🎤 Butterfly's voice), and tapping Butterfly plays any of them.
+
+Notes and signs: use `ask` + `options` when the meaning matters (next, NOT, big), `pics` when it is a list of things.
+Wrong options get a joke, a short wait and no lost coin. Matching adds one picture that does not belong (`decoyFor`).
+
 Nothing marks how she read it. Recordings stay in the browser (IndexedDB): never sent, never in the repo, not in "Copy save".
 Grown-ups can listen, record again and delete.
 

@@ -37,7 +37,9 @@ EPISODES.push({
 
     note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
       task: { kind: 'readpick', title: '📜 The robber\'s note',
-        text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', pics: { chocs: '🍫', cheese: '🧀', dog: '🐕' }, why: 'He got the chocs. The cheese is NEXT!' },
+        text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', 
+        ask: 'What will he get NEXT?', options: [{ e: '🧀', ok: true, why: 'Yes! The chocs are gone. The cheese is NEXT!' },
+          { e: '🐕', why: 'It says THEN the dog. The dog can relax for a bit.' }, { e: '🍫', why: 'He got the chocs already. The shelf is very empty.' }] },
       then: 'hub' },
 
     hub: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
@@ -98,7 +100,7 @@ EPISODES.push({
     ], back: true },
 
     goCheese: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
-      ['bf', 'The robber is green. And he wants the cheese. He must be at the cheese shop!'],
+      ['bf', 'The robber is green. And he wants the cheese. He must be at the cheese shop! Let\'s go!'],
       ['cocoa', 'Then we must rush! How will we get there?']
     ], ask: 'How will you get to the cheese shop?', choose: [
       { t: '🦋 Fly there with Captain Cocoa', go: 'fly' },

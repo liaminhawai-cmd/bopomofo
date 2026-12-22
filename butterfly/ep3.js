@@ -65,6 +65,7 @@ EPISODES.push({
       ['bf', 'Ten green teas! What a weird snack.'],
       ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }],
       ['lin', { zh: '這張卡給你。下次再來！', en: 'Take this card. Come again!' }],
+      ['bf', { zh: '謝謝阿姨！', en: 'Thank you, Auntie!' }],
       { give: 'tea' }
     ], back: true },
 
@@ -89,7 +90,9 @@ EPISODES.push({
       ['bao', { zh: '我們抓它！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
     ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
-      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.', pics: { coin: '🪙', left: '⬅️', green: '🟢', red: '🔴' }, why: 'Coin, left, green. And NOT red!' },
+      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.', 
+      ask: 'Which button do you push?', options: [{ e: '🟢', ok: true, why: 'Yes! Coin, left, green. And NOT red!' },
+        { e: '🔴', why: 'It says do NOT push the red button! The last man who pushed it is still in there with the toys.' }, { e: '🔵', why: 'There is no blue button. You just pushed a man\'s nose.' }] },
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
@@ -130,7 +133,7 @@ EPISODES.push({
       ['baron', 'Mwa ha ha! I will paint the WHOLE night market green! Then it will all be broccoli!'],
       ['_', 'Splat! A stall goes green. Splat! A dog goes green. The dog is fine with it.'],
       ['bao', { zh: '怎麼辦？', en: 'What do we do?' }],
-      ['bf', 'I have a plan. I think.']
+      ['bf', 'Oh no! But I have a plan. I think.']
     ], go: 'plan' },
     plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [],
       ask: 'What is the plan?', choose: [

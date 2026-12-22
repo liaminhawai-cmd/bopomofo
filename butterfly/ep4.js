@@ -62,7 +62,7 @@ EPISODES.push({
       ['mack', 'Butterfly! Look at the news!'],
       ['_', 'On the TV, there is a big green van at the beach. Kids wait in a long line. They look sad.'],
       ['ruby', '(on the TV) I wanted CHOC! I got BROCCOLI!'],
-      ['bf', 'The Baron! He has an ice cream van! To the beach!']
+      ['bf', 'The Baron! He has an ice cream van! Let\'s go!']
     ], go: 'beach' },
 
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
@@ -77,7 +77,7 @@ EPISODES.push({
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary is a seagull. He writes about chips in a little book.'],
       ['gary', 'Mine!'],
-      ['bf', 'His chip diary has the ends of the words missing.'],
+      ['bf', 'Oh no! His chip diary has the ends of the words missing.'],
       ['cocoa', 'He pecked them off. They looked like chips.']
     ], task: { kind: 'morph', title: '📓 Fix Gary\'s chip diary', intro: 'Put the ends back. Gary may have seen the Baron!',
       items: [{ s: 'Yesterday, the gulls ___ at the chips.', base: 'peck', end: 'ed' },
@@ -180,7 +180,9 @@ EPISODES.push({
       ['bf', 'All of Mr Mack\'s chocs! And they are COLD! They did not melt!'],
       ['cocoa', 'My friends! You are safe!'],
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
-    ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', pics: { chocs: '🍫', van: '🚐', cream: '🍦', storm: '🌀' }, why: 'He will fly back to Taiwan when the storm comes!' },
+    ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', 
+      ask: 'What will he do when the big storm comes?', options: [{ e: '✈️', ok: true, why: 'Yes! He will fly back to Taiwan.' },
+        { e: '🍦', why: 'That was step three. He did that one. You could smell it.' }, { e: '🚐', why: 'That was step two. The van is stuck in the sand now.' }] },
       then: 'end' },
     end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat', ruby: 'choccone' }, lines: [
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
@@ -219,11 +221,14 @@ EPISODES.push({
       ['_', 'Butterfly eats {amafood}. It is so good that she licks the plate. 包包 licks his plate too.'],
       ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
       ['grandad', 'Now. About this Baron. He is in the paper.']
-    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', pics: { plane: '✈️', bag: '🎒', hole: '🕳️', seeds: '🌱' }, pull: true, why: 'Seeds fell out of his bag!' },
+    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', 
+      ask: 'What fell out of his bag?', options: [{ e: '🌱', ok: true, why: 'Yes! Seeds fell out of the hole in his bag.' },
+        { e: '🍫', why: 'Not chocs. We got the chocs back. Captain Cocoa counted them twice.' }, { e: '🧦', why: 'Not socks. He is very careful with his socks now.' }] },
       then: 'marsh3' },
     marsh3: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Seeds? What does the Baron want with seeds?'],
       ['grandad', 'Dunno. But here. Take my old torch. Typhoons are dark.'],
+      ['bf', 'Thank you, Grandad!'],
       { give: 'torch' },
       ['bmama', { es: '¡Cuidado, cariño!', en: 'Be careful, darling!' }],
       ['bmama', 'And say hello to 外婆 and 外公 for us.'],

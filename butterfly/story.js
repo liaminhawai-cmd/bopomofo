@@ -245,8 +245,13 @@ function showLine(l) {
     const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，你不是中國人！」');
     const huh = h('button', { class: 'mini cjk hidden', onclick: () => {
       huh.remove(); zh('聽不懂！');
-      setTimeout(() => { tease.classList.remove('hidden'); hokSay(HOK_EXTRA[0]); }, 1100);
-      setTimeout(() => { zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); }, 4200);
+      // Then the Mandarin, once she has finished teasing (not over the top of it).
+      const mandarin = () => { if (!zhEl.isConnected) return; zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); };
+      setTimeout(async () => {
+        if (!tease.isConnected) return;
+        tease.classList.remove('hidden');
+        if (!await playClip(HOK_EXTRA[0].id, () => setTimeout(mandarin, 400))) { zh(HOK_EXTRA[0].zh); setTimeout(mandarin, 3100); }
+      }, 1100);
     } }, '🤷 聽不懂！');
     body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('span', { class: 'small' }, '(Taiwanese) '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊'), huh),
       tease, zhEl);

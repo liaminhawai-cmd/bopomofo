@@ -798,7 +798,17 @@ function japaneseTask(x) {
 const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.open('butterfly-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = rej; }); },
   async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
   async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
-async function playClip(id) { try { const b = await DB.get('hok:' + id); if (b) { new Audio(URL.createObjectURL(b)).play(); return true; } } catch (e) {} return false; }
+let clipNow = null;   // the recording playing now: only one at a time
+async function playClip(id, onEnd) {
+  try {
+    const b = await DB.get('hok:' + id); if (!b) return false;
+    if (clipNow) clipNow.pause();
+    const a = clipNow = new Audio(URL.createObjectURL(b));
+    if (onEnd) a.onended = onEnd;
+    a.play().catch(() => { if (onEnd) onEnd(); });
+    return true;
+  } catch (e) {} return false;
+}
 // 外婆's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.
 /* One long voice message → one clip per phrase.
    Finds the quiet gaps and cuts at the longest (n − 1) of them, so the
@@ -836,7 +846,7 @@ function wavBlob(d, sr, a, b) {
 }
 
 // Extra lines to record that are not quiz phrases: the 聽不懂 tease (in Mandarin).
-const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，你不是中國人！', say: '你是台灣人，你不是中國人！ (Mandarin, after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
+const HOK_EXTRA = [{ id: 'tease', who: 'ama', zh: '你是台灣人，你不是中國人！', say: '你是台灣人，你不是中國人！ (after Zoe says 聽不懂)', en: 'You are Taiwanese, not Chinese!' }];
 async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph.id); if (!had && ph.zh) zh(ph.zh); return had; }
 async function hokkienTask(x) {
   const face = { e: x.e, n: x.n };

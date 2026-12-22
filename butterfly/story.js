@@ -190,6 +190,7 @@ function playScene(id, from) {
   const sc = sceneOf(id);
   cur.scene = id; cur.line = from || 0; save();
   if (sc.flag) G.flag(sc.flag);
+  if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
   if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
@@ -318,7 +319,7 @@ function endEpisode(end) {
 /* ─────────── Little choices that come back later ───────────
    { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { sockspot: 'at the night market', lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);
@@ -599,7 +600,7 @@ const TASKS = {
             } else {
               b.classList.add('wrong'); b.disabled = true;
               chat.append(bubble(who, says(o.back || HUH[(tries - 1) % HUH.length]))); if (o.why) chat.append(noteLine(o.why));
-              list.classList.remove('hidden'); oops(list, tries); scroll();
+              list.classList.remove('hidden'); oops(list, tries); chat.scrollTop = chat.scrollHeight; setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 150);
             }
           }, 2300);
         } });

@@ -44,8 +44,8 @@ EPISODES.push({
       ['baron', 'Who is there?'],
       ['bf', 'Butterfly!'],
       ['baron', 'Butterfly who?'],
-      ['bf', 'Butterfly... is going to STOP you!'],
-      ['_', 'The Baron is so cross, he sits on his broccoli. Squish.'],
+      ['bf', 'Butter-FINGERS! Look down!'],
+      ['_', 'The Baron looks at his fingers. His bowl tips over. Broccoli in his lap. Squish.'],
       ['bf', 'Give back Mr Mack\'s chocs!'],
       ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!']
     ], go: 'airport' },
@@ -148,8 +148,7 @@ EPISODES.push({
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
       ['_', '外公 falls asleep as he is talking. Zzzz.'],
       ['bao', 'Zzzz?'],
-      ['bf', 'A fruit tree! That means it is time for Chinese.'],
-      ['_', '外公 wakes up.'],
+      ['_', '包包 pokes 外公 with a chopstick. 外公 wakes up in the middle of a word.'],
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
     ], task: { kind: 'hanzi', c: '木', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [

@@ -45,10 +45,10 @@ function hashStr(s) { let x = 7; for (const ch of s) x = (x * 31 + ch.codePointA
 function wordsOf(s) { return s.match(/[A-Za-z']+/g) || []; }
 
 /* Lines that are a joke's punchline: never stop on these, the joke has to land. */
-const PUNCH = [/bum sleeps/, /He has no kids/, /ten feet/, /held the door/, /for the ROBBER/, /not Butterfly/, /too thin/i, /twelfth/, /I AM a choc/, /fine with it/, /already green/, /1987/, /Heroes fly/, /very clean/, /under the shelf/, /Not a|not a dinner/, /both\./, /SPRINKLES/, /worse than/, /front of the air con/, /lunch\.$/,
-  /soup\?/, /Not one chip/, /Hmph\. Not bad/, /as a puddle/, /\(puddle\)/, /car wash/, /silliest/, /Squish/, /That is a first/, /big noodle/, /sat on the chair/, /he faints/, /is stuck on/, /Every food/, /"Chips\."/, /Righto/, /word endings/, /squashed/, /never went back/, /loved the typhoon/, /太瘦/, /Achoo/, /on the wing for fun/];
+const PUNCH = [/我看到一個綠色的人/, /bum sleeps/, /He has no kids/, /ten feet/, /ate the clue/, /and waves/, /was six/, /pecked them off/, /a bath in it/, /middle of a word/, /not Butterfly/, /too thin/i, /twelfth/, /I AM a choc/, /fine with it/, /already green/, /Heroes fly/, /very clean/, /under the shelf/, /Not a|not a dinner/, /both\./, /SPRINKLES/, /worse than/, /front of the air con/, /lunch\.$/,
+  /soup\?/, /Not one chip/, /Hmph\. Not bad/, /as a puddle/, /\(puddle\)/, /car wash/, /silliest/, /Squish/, /That is a first/, /he faints/, /is stuck on/, /Every food/, /"chips" again/, /Righto/, /word endings/, /squashed/, /never went back/, /loved the typhoon/, /太瘦/, /Achoo/, /on the wing for fun/];
 /* The word is there, but it does not mean the picture: ice cream, fish ball, 手機. */
-const NOT_PIC = { ice: /ice cream/, ball: /fish ball/, fish: /fish ball/, 手: /手機/, 車: /垃圾車/, 杯: /[一十]杯/, 碗: /一碗/ };
+const NOT_PIC = { hat: /gnome|tiny hat|to his hat/, ice: /ice cream/, ball: /fish ball/, fish: /fish ball/, 手: /手機/, 車: /垃圾車/, 杯: /[一十]杯/, 碗: /一碗/ };
 function isPunch(what) {
   const s = typeof what === 'string' ? what : what.zh, sc = cur && EP && EP.scenes[cur.scene], n = sc && (sc.lines || []).length;
   if (n > 1 && cur.line >= n) return true;                       // the last line of a scene
@@ -72,7 +72,7 @@ function pickCheck(who, what) {
 function matchUp(spots, items, row, o) {
   let left = items.length, tries = 0, held = null;
   const clean = [];
-  const pics = shuffle(items.slice()).map((it, i) => { const el = h('button', { class: 'wig' + (o.words ? ' word' : ''), style: '--w:' + i }, it.e); row.append(el); return { el, w: it.w, it }; });
+  const pics = shuffle(items.slice()).map((it, i) => { const el = h('button', { class: 'wig' + (o.words ? ' word' : ''), style: '--w:' + i }, it.e.cloneNode ? it.e.cloneNode(true) : it.e); row.append(el); return { el, w: it.w, it }; });
   const drop = x => { x.el.classList.remove('held'); };
   const near = (list, x, y) => {
     let best = null, d = 46;
@@ -101,7 +101,7 @@ function matchUp(spots, items, row, o) {
       e.preventDefault();
       const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
       const move = ev => {
-        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { ghost = h('div', { class: 'ghost noruby' + (isPic && !o.words ? '' : ' word') }, x.label || x.el.textContent); document.body.append(ghost); x.el.classList.add('lifted'); }
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { ghost = h('div', { class: 'ghost noruby' + (isPic && !o.words ? '' : ' word') }, x.label || (x.it && x.it.e.cloneNode ? x.it.e.cloneNode(true) : x.el.textContent)); document.body.append(ghost); x.el.classList.add('lifted'); }
         if (!ghost) return;
         ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
         const t = near(others, ev.clientX, ev.clientY);
@@ -190,6 +190,7 @@ function placeTail(who) {
   tail.style.left = (ar.left + ar.width / 2 - sr.left) + 'px';
 }
 
+const gnomeHat = () => h('span', { class: 'hatpic', html: '<svg viewBox="0 0 80 84" width="72" height="76"><path d="M10 68 Q30 40 44 4 Q56 40 70 68 Z" fill="#e5484d" stroke="#3b2a3d" stroke-width="5" stroke-linejoin="round"/><rect x="4" y="62" width="72" height="16" rx="8" fill="#fff8ea" stroke="#3b2a3d" stroke-width="5"/></svg>' });
 Object.assign(TASKS, {
   /* Someone reads a sign out loud and gets words wrong. The sign is right there:
      drag the right words onto the wrong ones. fix: [[his word, right word]]. */
@@ -207,7 +208,7 @@ Object.assign(TASKS, {
         done: tries => { track('en:read', tries === 0, t.text); fb.innerHTML = 'Now it is right! +' + reward(true, tries ? 4 : (t.coins || 9), 'Fixed the poster') + ' 🪙'; contBtn(p, done, true); } });
     });
   },
-  /* It is dark. The torch lights up the tags on the strings; drag the scissors to one. */
+  /* It is dark. The torch lights up the tags on the strings; drag the pointy hat to one. */
   tags(t, reward, done) {
     openPanel(t.title, p => {
       const fb = h('div', { class: 'fb' }), row = h('div', { class: 'wigrow noruby' });
@@ -216,7 +217,7 @@ Object.assign(TASKS, {
       const light = e => { const b = board.getBoundingClientRect(); board.style.setProperty('--mx', e.clientX - b.left + 'px'); board.style.setProperty('--my', e.clientY - b.top + 'px'); };
       addEventListener('pointermove', light); board.addEventListener('pointerdown', light);
       p.append(h('div', { class: 'q' }, t.ask), board, row, fb);
-      matchUp(spots, [{ w: 'cut', e: '✂️' }], row, {
+      matchUp(spots, [{ w: 'cut', e: gnomeHat() }], row, {
         right: () => {}, wrong: (it, spot) => { spot.el.classList.add('snipped'); fb.textContent = spot.g.back; },
         done: tries => { removeEventListener('pointermove', light); board.classList.add('lit'); track('en:read', tries === 0, 'string tags'); fb.innerHTML = 'SNIP! +' + reward(true, tries ? 4 : (t.coins || 10), 'Cut the right string') + ' 🪙'; contBtn(p, done, true); } });
     });

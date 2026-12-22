@@ -54,7 +54,7 @@ EPISODES.push({
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],
-      ['_', '林阿姨 can keep every order in her head. She still has an order from 1987 in there.'],
+      ['_', '林阿姨 can keep every order in her head. She remembers what 外婆 ordered when 外婆 was six.'],
       ['bao', { zh: '我要一杯大的！', en: 'I want a big one!' }],
       ['lin', { zh: '寫下來。', en: 'Write it down.' }]
     ], task: { kind: 'zy', c: '大', ask: '包包 wants a BIG one. Write 大 in ㄅㄆㄇ on 林阿姨\'s order slip.' }, then: 'tea2' },
@@ -92,7 +92,7 @@ EPISODES.push({
       ask: 'Which button do you push?',
       options: [{ e: '🟢', ok: true, why: 'Yes! "Then push the green button."' }, { e: '🔴', why: 'It says do NOT push the red button!' }, { e: '🔵', why: 'The sign does not say a blue button.' }] },
       then: 'claw2' },
-    claw2: { bg: 'claw', cast: ['bf', 'bao'], lines: [
+    claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
       ['_', 'Then it grabs 包包!'],
       ['bao', { zh: '救命啊！', en: 'Help!' }],

@@ -35,7 +35,10 @@ Inside the story:
   and the kite strings (`tags`) use the same `matchUp()`.
 - **Pictures.** `cast-art.js` draws every character, `scene-art.js` every place
   (SVG, 1200x700, floor at y 430). Fonts are in `fonts/` (Andika, Fredoka; OFL).
-- **Jokes** come from who the character is or what just happened. Random is not funny.
+- **Jokes.** One trait pushed too far, or one sharp turn on something Zoe already
+  knows (then stop). A turn from nowhere is not a joke. Every setup pays off, even
+  chapters later, and a payoff's setup must be in a scene she cannot skip.
+  Gross bits have a cause. The model: 外婆's "too thin" beats the Baron.
 - **Replies:** the character answers in their own words (`back`); what a Chinese
   line means goes in `why`, which shows as a separate note, never as their speech.
 - **Tasks** between scenes: read a note and tap what it says, build a

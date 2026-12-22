@@ -58,22 +58,25 @@ EPISODES.push({
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
       ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
+      ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.'],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
     ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
       list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 包包 wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }, { id: 'tower', t: '📣 Kylie is shouting something', go: 'tower' }] } },
 
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
-      ['gary', 'Squawk! I keep a chip diary. I write down every chip I see.'],
-      ['gary', 'But my words are all broken. Seagulls are bad at word endings. Can you fix it?'],
-      ['bf', 'Then you can tell us what the Baron did!']
-    ], task: { kind: 'morph', title: '📓 Fix Gary\'s chip diary', intro: 'Pick the ending that makes each sentence sound right.',
+      ['_', 'Gary is a seagull. He writes about chips in a little book.'],
+      ['gary', 'Mine!'],
+      ['bf', 'His chip diary has the ends of the words missing.'],
+      ['cocoa', 'He pecked them off. They looked like chips.']
+    ], task: { kind: 'morph', title: '📓 Fix Gary\'s chip diary', intro: 'Put the ends back. Gary may have seen the Baron!',
       items: [{ s: 'Yesterday, the gulls ___ at the chips.', base: 'peck', end: 'ed' },
         { s: 'Now Gary is ___ for more chips.', base: 'look', end: 'ing' },
         { s: 'Every day, the Baron ___ green ice cream.', base: 'sell', end: 's' },
         { s: 'Last week, Ruby ___ a green ice cream. Yuck!', base: 'lick', end: 'ed' },
         { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '' }] }, then: 'diary2' },
     diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
-      ['gary', 'Thanks! Now I can read it. The Baron sells green ice cream every day. And he keeps the chocs cold in the back.'],
+      ['bf', 'Now I can read it! "Every day, the Baron sells green ice cream. The chocs are in the back of the van."'],
+      ['gary', 'MINE!'],
       ['cocoa', 'In the BACK of the van? My friends are in there!']
     ], back: true },
 
@@ -85,7 +88,7 @@ EPISODES.push({
       ['bf', 'We need to send them away. I will write a sign.']
     ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', decoys: ['no', 'here'] }, then: 'gulls2' },
     gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], lines: [
-      ['_', 'Gary reads the sign. Then he reads the best word again. "Chips."'],
+      ['_', 'Gary reads the sign. Then he reads the word "chips" again.'],
       ['gary', 'MINE!!!'],
       ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
     ], back: true },
@@ -106,11 +109,11 @@ EPISODES.push({
       steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
     tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], lines: [
       ['kylie', 'Good on ya! Best beach helpers ever.'],
-      ['cocoa', 'I have a hat! I will not melt! ...I will melt a bit less.']
+      ['cocoa', 'TWO hats! I will not melt! ...I will melt a bit less.']
     ], back: true },
     flags2: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], lines: [
       ['kylie', 'Good. Between the flags. And hats on! Slip, slop, slap!'],
-      ['_', 'Kylie gives Captain Cocoa a tiny hat. He stops melting a little bit.'],
+      ['_', 'Captain Cocoa pulls his gnome hat down. He stops melting a little bit.'],
       ['kylie', 'Oh, and that green van? It has been there all day. It smells like soup.']
     ], back: true },
 
@@ -136,6 +139,8 @@ EPISODES.push({
 
     van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
       ['baron', 'Mwa ha ha! Who wants ice cream? Broccoli flavour! Broccoli with gravy! Broccoli SURPRISE!'],
+      ['bf', 'What is the surprise?'],
+      ['baron', 'I had a bath in it first. Mwa ha ha!'],
       ['bf', 'Baron! Stop! Kids want choc!'],
       ['baron', 'Kids will LEARN to love broccoli! It is good for them! Mwa ha ha!'],
       ['_', 'Then the Chip Gang lands on the van. All of them. And Gary.'],
@@ -171,7 +176,7 @@ EPISODES.push({
       ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.'],
       ['bao', { zh: '他要回台灣！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
-      ['cocoa', 'I am coming this time! I will wear a hat!'],
+      ['cocoa', 'I am coming this time! I will wear my hat!'],
     ], go: 'marsh' },
 
     marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [

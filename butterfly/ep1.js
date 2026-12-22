@@ -90,13 +90,15 @@ EPISODES.push({
         { t: 'Yes! Let\'s play fetch all day!', back: 'Yay! But the green man will get away. Do you want to ask me where he went?' }] },
       then: 'goldie2' },
     goldie2: { bg: 'park', cast: ['bf', 'goldie'], lines: [
-      ['goldie', 'He went to the cheese shop. He had a big sack, so I held the door for him!'],
-      ['bf', 'You held the door for the ROBBER?'],
-      ['goldie', 'Yes! He said thank you. He was so nice!']
+      ['goldie', 'He went to the CHEESE SHOP!'],
+      ['bf', 'How do you know?'],
+      ['goldie', 'I followed him! He dropped some cheese! I ate the clue!'],
+      ['bf', 'Thank you, Goldie!'],
+      ['goldie', 'You are welcome! I love you! I love sticks! Bye!']
     ], back: true },
 
     goCheese: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
-      ['bf', 'The robber is green. And the robber will go to the cheese shop next.'],
+      ['bf', 'The robber is green. And he wants the cheese. He must be at the cheese shop!'],
       ['cocoa', 'Then we must rush! How will we get there?']
     ], ask: 'How will you get to the cheese shop?', choose: [
       { t: '🦋 Fly there with Captain Cocoa', go: 'fly' },

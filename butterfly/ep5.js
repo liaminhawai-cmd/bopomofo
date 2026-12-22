@@ -101,6 +101,9 @@ EPISODES.push({
       ['_', 'They run up the hill. The wind is so strong. Captain Cocoa holds on to his hat.'],
       ['_', 'It is very dark. Butterfly gets Grandad\'s old torch out of her bag. Click! Now she can see.'],
       ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.'],
+      ['_', 'The kite has a long tail. The tail is made of socks. Nine socks.'],
+      ['bf', 'Nine! He lost the last one {sockspot}!'],
+      ['cocoa', 'So he does NOT have ten feet.'],
       ['baron', 'Mwa ha ha! When the typhoon blows, my kite will fly over ALL of Taiwan!'],
       ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!'],
       ['bao', { zh: '不要！', en: 'No!' }]
@@ -109,14 +112,14 @@ EPISODES.push({
       { t: '🙏 Ask the typhoon to stop', go: 'ask' }] },
     ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
       ['bf', 'Please stop, typhoon!'],
-      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then the man who sat on the chair runs past.'],
+      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then a duck flies past and waves.'],
       ['bf', 'OK. That did not work.']
     ], ask: 'Try something else!', choose: [{ t: '✂️ Cut the kite string', go: 'cut' }] },
     cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', lines: [
       ['_', 'Butterfly flies into the wind. She flaps and flaps as hard as she can.'],
-      ['_', '外婆 put her kitchen scissors in Butterfly\'s bag. "Just in case there is a big noodle," she said.'],
+      ['_', 'Captain Cocoa throws her his gnome hat. The pointy bit on top is very sharp!'],
       ['_', 'The Baron\'s kite has three strings. He put a tag on each one, so he would not get mixed up. How kind of him!']
-    ], task: { kind: 'tags', title: '✂️ Cut the right string', ask: 'It is dark! Move the torch to read the tags. Then drag the scissors to the string that will stop the kite.',
+    ], task: { kind: 'tags', title: '✂️ Cut the right string', ask: 'It is dark! Move the torch to read the tags. Then drag the pointy hat to the string that will stop the kite.',
       tags: [{ t: 'This string holds the kite.', ok: true },
         { t: 'This string holds up my pants.', back: 'Snip! His pants fall down. He has broccoli on his undies. But he still has the kite!' },
         { t: 'This string holds my snack.', back: 'Snip! "My SNACK!" yells the Baron. But he still has the kite!' }] }, then: 'cut2' },
@@ -138,17 +141,20 @@ EPISODES.push({
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.']
     ], task: { kind: 'say', title: '📢 Read the Baron\'s speech out loud', text: 'I am sorry. I will not make the chocs green. I will grow food for 外婆.' }, then: 'garden' },
-    garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], lines: [
+    garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], lines: [
       ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
       ['_', '外婆 is the only person in the world who is happy about the broccoli. But she is very happy.'],
-      ['cocoa', 'I did it! I saved the day! Well, the scissors did. And 外婆.'],
+      ['cocoa', 'I did it! I saved the day! Well, the hat did. And 外婆.'],
       ['bao', { zh: '還有Butterfly！', en: 'And Butterfly!' }],
+      ['_', 'Then 外公 wakes up. He looks at the Baron.'],
+      ['agong', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
+      ['bf', 'WE KNOW, 外公.'],
       ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
       ['_', 'Butterfly gets out her diary. Case closed: {caseName}! It just needs a last line.']
     ], task: { kind: 'ownline', name: 'lastline', title: '📔 Butterfly\'s diary', ask: 'What will the last line say? You are the writer. Write what you like!' }, then: 'fin' },
-    fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
+    fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
       ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. 包包 has a sticker. And 外婆 has broccoli.'],
       ['_', 'And the last line of the diary says: “{lastline}”'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],

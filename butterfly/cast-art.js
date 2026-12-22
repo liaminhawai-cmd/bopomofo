@@ -170,3 +170,25 @@ function whoId(who) {
   if (who.kind === 'tree') return 'tree'; if (who.kind === 'apples') return 'granny';
   return Object.keys(typeof CAST !== 'undefined' ? CAST : {}).find(k => CAST[k].n === who.n && ART[k]) || null;
 }
+
+/* How someone looks for a while, drawn over their figure (200 wide, feet at y 250).
+   faint, squash and green are done in game.css. */
+const LOOKS = (() => {
+  const st = 'stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"', P = (d, f) => `<path d="${d}" fill="${f}" ${st}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${st}/>`;
+  const L = (d, w, col) => `<path d="${d}" fill="none" stroke="${col || '#3b2a3d'}" stroke-width="${w}" stroke-linecap="round"/>`;
+  return {
+    fishball: C(124, 120, 21, '#fff3dc') + '<ellipse cx="117" cy="112" rx="6" ry="4" fill="#fff"/>' + L('M124 141 Q126 150 121 156', 3, '#e0b13c'),
+    bucket: P('M14 158 L186 158 L170 250 L30 250 Z', '#7fa6c9') + P('M8 150 H192 V168 H8 Z', '#a9c6e0') + C(40, 146, 14, '#fff3dc') + C(68, 142, 14, '#fff3dc') + C(134, 143, 14, '#fff3dc') + C(162, 147, 14, '#fff3dc'),
+    scooter: C(34, 236, 21, '#4a4a58') + C(168, 236, 21, '#4a4a58') + C(34, 236, 8, '#d9e3ee') + C(168, 236, 8, '#d9e3ee') + P('M10 196 Q14 178 44 180 L92 182 Q100 214 126 214 L150 214 L160 150 L176 150 L184 214 Q186 226 172 226 L30 226 Q8 222 10 196Z', '#e5484d') + L('M150 150 L188 142', 9) + C(182, 172, 8, '#ffe27a'),
+    tofu: '<g transform="rotate(-10 100 136)">' + P('M76 118 H124 V156 H76 Z', '#c98d4b') + '<circle cx="90" cy="130" r="4" fill="#9c6630"/><circle cx="110" cy="142" r="5" fill="#9c6630"/></g>' + L('M66 104 q-8 -10 0 -20 t0 -20 M134 104 q8 -10 0 -20 t0 -20', 5, '#9aa84f'),
+    floret: P('M90 22 L94 4 L108 4 L112 22 Z', '#a9d46f') + C(86, -2, 14, '#6cbf62') + C(116, -2, 14, '#6cbf62') + C(101, -14, 16, '#6cbf62'),
+    sack: P('M30 92 Q8 180 22 250 L178 250 Q192 180 170 92 Q140 78 100 80 Q60 78 30 92Z', '#d9b47c') + P('M36 96 Q100 116 164 96 L158 80 Q100 96 42 80 Z', '#c39a5c') + P('M64 206 L134 206 L134 176 L82 152 Q64 166 64 206Z', '#ffd45e') + '<circle cx="88" cy="188" r="7" fill="#e0a92e"/><circle cx="116" cy="192" r="6" fill="#e0a92e"/>',
+    puddle: '<g class="puddlepic">' + P('M8 236 Q2 214 36 214 Q44 196 78 202 Q100 188 128 202 Q168 196 170 214 Q200 218 192 238 Q180 252 100 252 Q20 252 8 236Z', '#7b4a30') + P('M58 208 Q100 200 142 208 Q142 232 122 232 Q108 232 100 222 Q92 232 78 232 Q58 232 58 208Z', '#e5484d') + C(80, 218, 8, '#fff') + C(120, 218, 8, '#fff') + '<circle cx="81" cy="219" r="4" fill="#3b2a3d"/><circle cx="119" cy="219" r="4" fill="#3b2a3d"/>' + L('M88 240 Q100 247 112 240', 4) + '</g>',
+    sleep: '<g class="zzz" font-family="Fredoka,sans-serif" font-weight="700" fill="#fff" stroke="#3b2a3d" stroke-width="6" paint-order="stroke"><text x="146" y="42" font-size="34">Z</text><text x="168" y="16" font-size="26">z</text><text x="186" y="-4" font-size="20">z</text></g>',
+    mango: '<g transform="translate(100 2) rotate(-14)">' + P('M-26 0 Q-26 -24 0 -26 Q30 -26 30 0 Q28 20 0 20 Q-24 20 -26 0Z', '#ffb13d') + L('M2 -26 Q4 -36 12 -38', 5, '#6b8f3c') + '</g>',
+    hat: '<g transform="translate(56 -60) scale(1.1)">' + P('M10 68 Q30 40 44 4 Q56 40 70 68 Z', '#e5484d') + P('M8 62 H72 V78 H8 Z', '#fff8ea') + '</g>',
+    note: '<g transform="rotate(7 100 92)">' + P('M56 54 L146 58 L142 128 L52 122 Z', '#fff8ea') + L('M68 74 H128 M68 90 H116', 4, '#8a9ab0') + '<ellipse cx="124" cy="108" rx="11" ry="13" fill="#4f9d49"/></g>',
+    cup: P('M12 132 L188 132 L168 252 L32 252 Z', 'rgba(226,170,120,.72)') + P('M4 124 H196 V140 H4 Z', '#fff') + [[56, 236], [80, 240], [104, 236], [128, 240], [148, 234], [68, 220], [96, 220], [124, 220]].map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="8" fill="#3b2a3d"/>`).join('') + L('M150 126 L176 40', 14, '#e5484d'),
+    claw: L('M100 -90 V34', 7, '#8a94a6') + P('M80 30 H120 V52 H80 Z', '#c3ccd8') + L('M82 50 Q34 70 38 120 M118 50 Q166 70 162 120', 10, '#8a94a6')
+  };
+})();

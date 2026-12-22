@@ -390,7 +390,6 @@ body.penmode, body.penmode * { cursor: crosshair !important; }
 body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px dashed #9cb7e6; outline-offset: 4px; border-radius: 6px; }
 #pentip { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 70; background: #2c3e66; color: #fff; padding: 8px 16px; border-radius: 14px; font-size: 18px; pointer-events: none; }
 .flycoin { position: fixed; z-index: 80; font-size: 34px; pointer-events: none; }
-.penword { position: fixed; z-index: 75; transform: translate(-50%, -140%); background: #ffe27a; color: var(--ink); font-size: 30px; font-weight: bold; padding: 4px 14px; border-radius: 14px; box-shadow: 0 4px 10px rgba(0,0,0,.2); pointer-events: none; animation: arrive .4s cubic-bezier(.3,1.6,.5,1); }
 
 /* ─── Puzzles ─── */
 .morph .note.big { font-size: 28px; }
@@ -685,3 +684,18 @@ textarea.ownline { width: 100%; font: 400 30px/1.5 'Andika', sans-serif; padding
 .signpage { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 10px 0; } .signpage.hidden { display: none; } .signpage .nextb { min-width: 92px; min-height: 72px; font-size: 32px; border-radius: 22px; }
 .wanted.big { width: min(440px, 70%); font-size: 30px; padding: 16px 26px; } .wanted.big b { font-size: 46px; } .wanted.big .wface { width: 150px; height: 150px; }
 .said .who { font: 600 20px 'Fredoka', 'Noto Sans TC', sans-serif; color: #b5476c; }
+
+/* the talking pen: same pen in the top bar, on the buttons and in the air */
+.penart { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: 6px; } .penart svg, .penbtn svg { display: block; width: 100%; height: 100%; }
+.penbtn { padding: 8px; } .penbtn.out svg { opacity: .15; }
+#talk button.mini.penread { font-size: 18px; min-height: 40px; padding: 2px 14px; }
+.flypen { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; } .flypen .penart { position: absolute; left: 0; bottom: 0; width: 66px; height: 66px; margin: 0; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
+.penmark { position: fixed; z-index: 74; pointer-events: none; background: #ffd84d; opacity: .5; border-radius: 6px; mix-blend-mode: multiply; transition: opacity .35s; } .penmark.fade { opacity: 0; }
+
+/* what changes on a line: see stageNow() in story.js and LOOKS in cast-art.js */
+.av.away { display: none; } #stage { overflow: hidden; }
+[data-look~=sleep] .ey, [data-look~=faint] .ey { animation: none; transform: scaleY(.1); } .zzz { animation: zzz 2.2s ease-in-out infinite; } @keyframes zzz { 50% { transform: translateY(-8px); } }
+[data-look=puddle] svg > *:not(.look) { display: none; }
+.castrow [data-look=faint] .fig { rotate: 90deg; translate: 0 22%; } .castrow [data-look=squash] .fig { scale: 1.2 .6; transform-origin: 50% 100%; }
+.castrow [data-look=claw] .fig { translate: 0 -14cqh; } [data-look=green] svg { filter: sepia(1) hue-rotate(60deg) saturate(2.2); }
+.slot.asksign { min-width: 150px; min-height: 130px; font-size: 64px; }

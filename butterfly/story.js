@@ -91,7 +91,7 @@ const G = {
    then sits in the bag and opens its own bit of practice. */
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
-  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'Tap the pen at the top, then tap a word you don\'t know. It reads it out. Each word costs 1 coin.', open: () => { closeBag(); setPen(true); } },
+  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'Tap the pen at the top, then tap a word. Or tap the pen next to a line to hear all of it. 1 coin each time.', open: () => { closeBag(); setPen(true); } },
   wallet:   { e: '👛', n: 'A wallet', d: 'Mr Mack pays you for clues. Your coins go in here. Your ID card is in it too.' },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'Detectives write words down. New words go in here.', open: () => notebook() },
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'Read a riddle. Type the answer.', open: () => appleTask() },
@@ -168,7 +168,7 @@ function paintBackdrop(sc) {
   const loose = PROP_SPOT[sc.bg] < 400 ? bg.props.filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
   const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
   const cast = h('div', { class: 'castrow' });
-  (sc.cast || []).forEach(id => cast.append(avatar(id)));
+  [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
   st.append(scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
 }
 function avatar(id, small) {
@@ -186,6 +186,39 @@ function bio(id) {
     h('div', { class: 'btns' }, h('button', { onclick: () => { t.innerHTML = ''; kids.forEach(k => t.append(k)); } }, 'Back ▸')));
 }
 
+/* ---------- The picture keeps up with the words ----------
+   A line can end with what changes in the scene:
+     ['_', 'Zoom! He is gone.', { out: ['baron'] }]        he leaves (up: true: he flies off)
+     ['bf', 'Hi!', { in: ['bf'] }]                          someone comes in (not there before)
+     ['_', '...', { look: { baron: 'scooter fishball' } }]  how someone looks now ('' = as normal)
+   A scene can start with look: { ... } too. Looks are in LOOKS (cast-art.js). */
+const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
+const comers = sc => lineFx(sc).flatMap(f => f.in || []);
+function stageAt(sc) {
+  const away = new Set(comers(sc)), look = Object.assign({}, sc.look); let up = false;
+  lineFx(sc).slice(0, cur.line).forEach(f => { (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
+  return { away, look, up };
+}
+function stageNow(sc, quiet) {
+  const now = stageAt(sc);
+  document.querySelectorAll('#stage .castrow .av').forEach(a => {
+    const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
+    if (was !== is && !quiet && !window.__fast) {
+      if (is) { const g = a.cloneNode(true); a.classList.add('away'); const b = a.parentNode; a.after(g); g.animate(now.up ? [{}, { transform: 'translate(40cqw, -90cqh) rotate(200deg)' }] : [{}, { transform: 'translateX(-3cqw)', offset: .25 }, { transform: 'translateX(110cqw)' }], { duration: now.up ? 1700 : 900, easing: 'ease-in' }).onfinish = () => g.remove(); }
+      else { a.classList.remove('away'); a.animate([{ transform: 'translateX(60cqw)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,1.2,.5,1)' }); }
+    } else a.classList.toggle('away', is);
+    wear(a, now.look[id]);
+    a.querySelector('.an').textContent = now.look[id] === 'sack' ? '???' : CAST[id].n;
+  });
+}
+function wear(box, look) {
+  look = look || ''; if ((box.dataset.look || '') === look) return;
+  box.dataset.look = look;
+  const svg = box.querySelector('svg'); if (!svg) return;
+  svg.querySelectorAll('.look').forEach(g => g.remove());
+  look.split(' ').forEach(k => LOOKS[k] && svg.insertAdjacentHTML('beforeend', '<g class="look">' + LOOKS[k] + '</g>'));
+}
+
 function playScene(id, from) {
   const sc = sceneOf(id);
   cur.scene = id; cur.line = from || 0; save();
@@ -194,6 +227,7 @@ function playScene(id, from) {
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
   if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
+  stageNow(sc, true);
   // A flight: the world map first (only when the scene starts, not on a reload mid-scene).
   if (sc.travel && !from) { $('talk').innerHTML = ''; return flyTo(sc.travel).then(nextLine); }
   nextLine();
@@ -218,6 +252,7 @@ function showLine(l) {
   const who = l[0], what = fillNames(l[1]);
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
+  stageNow(sceneOf(cur.scene));
   const t = $('talk'); t.innerHTML = '';
   const next = h('button', { class: 'go nextb', onclick: nextLine }, '▸');
   const body = h('div', { class: 'words' });
@@ -227,14 +262,16 @@ function showLine(l) {
     body.append(lineEl = h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
     const paid = (S.story.heard = S.story.heard || {});
     const key = EP.id + ':' + what.slice(0, 40);
-    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { paid[key] = 1; save(); en(what); } } }, paid[key] ? '🔊' : '🔊 1🪙'));
+    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); penLabel(speakBtn); penSays(lineEl, what, false, from); } } }));
+    penLabel(speakBtn, paid[key] ? 0 : 1);
   } else if (what.zh) {
     // Read it first. Hearing it or seeing the English costs a coin (once per line).
     lineEl = h('span', {}, what.zh);
     const paid = (S.story.heard = S.story.heard || {}), key = EP.id + ':' + what.zh;
     const meaning = h('div', { class: 'line small hidden' }, what.en || '');
     const buy = (k, fn) => () => { if (paid[k] || spend(1, k.startsWith('en:') ? 'English meaning' : 'Chinese line read aloud')) { paid[k] = 1; save(); fn(); } };
-    const hear = h('button', { class: 'mini', onclick: buy(key, () => { zh(what.zh); hear.textContent = '🔊'; }) }, paid[key] ? '🔊' : '🔊 1🪙');
+    const hear = h('button', { class: 'mini', onclick: () => { const cost = paid[key] ? 0 : 1; buy(key, () => { penLabel(hear); penSays(lineEl, what.zh, true, cost); })(); } });
+    penLabel(hear, paid[key] ? 0 : 1);
     const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English 1🪙') : null;
     if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
@@ -278,6 +315,7 @@ function showLine(l) {
     setTimeout(() => ja(what.ja), 150);
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
+  wear(face, stageAt(sceneOf(cur.scene)).look[who]);
   t.append(face, body, h('div', { class: 'btns' }, next));
   if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
   next.focus({ preventScroll: true });
@@ -692,7 +730,7 @@ function readBook(id, page) {
     p.append(h('div', { class: 'bookpage' }, h('div', { class: 'bookpic' }, pg.pic), text));
     p.append(h('div', { class: 'btns bookbtns' },
       h('button', { disabled: page === 0, onclick: () => readBook(id, page - 1) }, '◀'),
-      h('button', { onclick: () => { if (S.bookHeard[hk] || spend(1, 'Book page read aloud')) { S.bookHeard[hk] = 1; save(); b.lang === 'zh' ? zh(pg.t) : en(pg.t); } } }, S.bookHeard[hk] ? '🔊' : '🔊 1🪙'),
+      penButton(() => text, pg.t, b.lang === 'zh', 1, 'Book page read aloud', () => S.bookHeard[hk], () => { S.bookHeard[hk] = 1; }),
       h('button', { class: 'go', onclick: () => page + 1 < n ? readBook(id, page + 1) : bookQuiz(b, 0, 0) }, page + 1 < n ? '▶' : 'Questions ▶')));
   });
 }

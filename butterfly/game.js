@@ -78,25 +78,31 @@ setInterval(() => {
 // Names keep their own language: 外婆 in an English line is read by the Chinese
 // voice, and Butterfly in a Chinese line by the English one. So a mixed line is
 // split into runs, each spoken in its own voice, one after another.
-function speak(text, lang, rate) {
+// onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
+function speak(text, lang, rate, onAt, onEnd) {
   if (!window.speechSynthesis) return false;
   speechSynthesis.cancel();
   const vs = speechSynthesis.getVoices();
-  const say1 = (t, lg, r) => {
+  const say1 = (t, lg, r, at = 0, last = true) => {
     const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r;
     const v = vs.find(v => v.lang.replace('_', '-') === lg) || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
     if (v) u.voice = v;
+    if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
+    if (onEnd && last) u.onend = u.onerror = onEnd;
     speechSynthesis.speak(u);
   };
   const r = rate || 0.9, isZh = lang.startsWith('zh');
   if (lang.startsWith('en') || isZh) {
     const parts = String(text).split(isZh ? /([A-Za-z][A-Za-z' ]*[A-Za-z]|[A-Za-z])/ : /([\u3400-\u9fff]+)/);
     if (parts.length > 1) {
+      const can = t => /[A-Za-z\u3400-\u9fff]/.test(t), end = parts.reduce((n, t, i) => can(t) ? i : n, 0);
+      let from = 0;
       parts.forEach((t, i) => {
-        if (!/[A-Za-z\u3400-\u9fff]/.test(t)) return;
+        const at = from; from += t.length;
+        if (!can(t)) return;
         const other = i % 2 === 1;
-        say1(t, other ? (isZh ? 'en-AU' : 'zh-TW') : lang, other ? (isZh ? 0.85 : 0.8) : r);
+        say1(t, other ? (isZh ? 'en-AU' : 'zh-TW') : lang, other ? (isZh ? 0.85 : 0.8) : r, at, i === end);
       });
       return true;
     }
@@ -480,8 +486,7 @@ function showNote() {
     if (S.jobStep > 0) p.append(h('div', { class: 'ticks' }, ...j.steps.slice(0, S.jobStep).map(s => h('span', {}, '✓ ' + s.item))));
     p.append(h('div', { class: 'btns' },
       h('button', { class: 'go', onclick: closePanel }, 'Go!'),
-      h('button', { onclick: () => { if (S.jobRead || spend(CFG.readCost, 'Butterfly read a note')) { S.jobRead = true; save(); en(j.note); } } },
-        '🔊 Butterfly reads it' + (S.jobRead ? '' : ' (' + CFG.readCost + ' 🪙)'))));
+      penButton(() => noteEl, j.note, false, CFG.readCost, 'Butterfly read a note', () => S.jobRead, () => { S.jobRead = true; })));
   });
 }
 function finishJob() {
@@ -558,7 +563,7 @@ function appleTask() {
   let paidRead = false;
   openPanel('🍏 Granny Smith\'s riddle', p => {
     p.append(h('div', { class: 'note' }, a.q));
-    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (paidRead || spend(CFG.readCost, 'Apple read aloud')) { paidRead = true; en(a.q); } } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
+    p.append(h('div', { class: 'btns' }, penButton(() => p.querySelector('.note'), a.q, false, CFG.readCost, 'Apple read aloud', () => paidRead, () => { paidRead = true; })));
     const tb = typeBox(p, a.a, (ok, tries, v) => {
       const w = a.a[0];
       if (ok) {
@@ -619,7 +624,7 @@ function diaryPage(d) {
   openPanel('📖 Diary', p => {
     p.append(h('div', { class: 'note diary' }, d.text));
     p.append(h('div', { class: 'q' }, d.q));
-    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { if (paidRead || spend(CFG.readCost, 'Diary read aloud')) { paidRead = true; en(d.text); } } }, '🔊 Read it to me (' + CFG.readCost + ' 🪙)')));
+    p.append(h('div', { class: 'btns' }, penButton(() => p.querySelector('.note'), d.text, false, CFG.readCost, 'Diary read aloud', () => paidRead, () => { paidRead = true; })));
     const tb = typeBox(p, d.a, (ok, tries) => {
       const first = !S.diaryDone[d.after];
       if (ok) {
@@ -721,26 +726,45 @@ function hzResult(c, ok) {
   x.due = addDays(today(), ok ? BOX_DAYS[x.box] : 0);
   S.hz[c] = x; save();
 }
+/* A new character. First: does she know it already? One picture, four signs: drag the
+   right one on. If not (or she says so), she is taught it, then asked again. It only
+   counts once she has picked it herself. The next day it comes back in ㄅㄆㄇ. */
+function meetHanzi(c, tree, plotIndex, water) {
+  let taught = false, misses = 0;
+  const ask = () => openPanel(tree, p => {
+    const pic = typeof ZH_PICS !== 'undefined' && ZH_PICS[c.c], slot = h('div', { class: 'slot asksign' }, pic || '', h('span', { class: 'cap' }, c.m));
+    const row = h('div', { class: 'wigrow noruby' }), fb = h('div', { class: 'fb' });
+    const same = x => CHAR[x].m === c.m || (pic && ZH_PICS[x] === pic);
+    const signs = [c.c, ...shuffle(C.hanzi.filter(x => x !== c.c && CHAR[x] && !same(x))).slice(0, 3)];
+    const no = h('button', { onclick: teach }, '🤷 I don\'t know it yet');
+    p.append(h('div', { class: 'dragsay' }, 'Which sign says this? Drag it on.'), h('div', { class: 'wigrow slots noruby' }, slot), row, fb, h('div', { class: 'btns' }, taught ? null : no));
+    let over = false;
+    matchUp([{ el: slot, w: c.c }], signs.map(x => ({ w: x, e: x })), row, { words: true,
+      right: () => { slot.innerHTML = ''; slot.append(h('span', { class: 'cjk' }, c.c), h('span', { class: 'cap' }, c.m)); },
+      wrong: it => { if (over) return; over = true; misses++; no.remove(); fb.textContent = 'That one says "' + CHAR[it.w].m + '".'; setTimeout(() => { if (p.contains(fb)) teach(); }, window.__fast ? 0 : 2200); },
+      done: () => {
+        no.remove(); zh(c.c + '，' + c.w);
+        S.hz[c.c] = { box: taught ? 1 : 2, due: addDays(today(), taught ? 1 : BOX_DAYS[2]) }; S.newOn[today()] = (S.newOn[today()] || 0) + 1;
+        track('hz:meet', !taught, c.c); water();
+        fb.textContent = (taught ? 'You got it! +' : 'You knew it already! +') + earn(taught ? (misses > 1 ? 2 : 4) : 6, 'New character: ' + c.c) + ' 🪙' + (plotIndex != null ? ' 💧' : '');
+        p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); if (plotIndex == null) treeTask(null); } }, plotIndex == null ? 'Next' : 'Done'), plotIndex == null ? h('button', { onclick: closePanel }, 'Stop') : null));
+      } });
+  }, refreshPlace);
+  const teach = () => { taught = true; openPanel(tree, p => {
+    const anim = h('div', { class: 'square small' });
+    p.append(h('div', { class: 'meet' }, h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c), h('div', { class: 'zy cjk' }, c.zy), h('div', {}, c.m), h('div', { class: 'small cjk' }, c.w + ' — ' + c.wm)), anim));
+    const art = Strokes(anim, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true });
+    setTimeout(() => art.play(), 300); zh(c.c + '，' + c.w);
+    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { art.play(); zh(c.c + '，' + c.w); } }, '🔁 Again'), h('button', { class: 'go', onclick: ask }, 'Now test me ▸')));
+  }, refreshPlace); };
+  ask();
+}
 function treeTask(plotIndex) {
   const n = nextHanzi(), c = CHAR[n.c];
-  const tree = plotIndex == null ? '🌳 Grandpa Tree' : '🍊 Your tree';
+  const tree = plotIndex != null ? '🍊 Your tree' : S.mode === 'town' && S.place ? '🌳 Grandpa Tree' : '🥭 The mango seed';
   const water = () => { if (plotIndex != null) { const pl = S.plots[plotIndex]; if (pl && !pl.water.includes(today())) { pl.water.push(today()); save(); } } };
   const pay = v => n.extra ? Math.ceil(v / 2) : v;
-  if (n.mode === 'meet') {
-    openPanel(tree + ' teaches you a new word', p => {
-      const anim = h('div', { class: 'square small' });
-      p.append(h('div', { class: 'meet' }, h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c), h('div', { class: 'zy cjk' }, c.zy), h('div', {}, c.m), h('div', { class: 'small cjk' }, c.w + ' — ' + c.wm)), anim));
-      const art = Strokes(anim, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true });
-      setTimeout(() => art.play(), 300);
-      zh(c.c + '，' + c.w);
-      p.append(h('div', { class: 'btns' }, h('button', { onclick: () => { art.play(); zh(c.c + '，' + c.w); } }, '🔁 Again'),
-        h('button', { class: 'go', onclick: () => {
-          S.hz[c.c] = { box: 1, due: addDays(today(), 1) }; S.newOn[today()] = (S.newOn[today()] || 0) + 1;
-          water(); track('hz:meet', true, c.c); const g = earn(4, 'New character: ' + c.c); closePanel(); say(BF, '', { html: 'New word: <span class="cjk bigc">' + c.c + '</span> ' + esc(c.m) + '. +' + g + ' 🪙' + (plotIndex != null ? ' Your tree is watered 💧' : '') }); refreshPlace();
-        } }, 'I know it now ✓')));
-    });
-    return;
-  }
+  if (n.mode === 'meet') return meetHanzi(c, tree, plotIndex, water);
   if (n.mode === 'read') {
     let tries = 0;
     openPanel(tree + ': "How do you say this? Write it in ㄅㄆㄇ."', p => {

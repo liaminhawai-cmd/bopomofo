@@ -58,12 +58,12 @@ EPISODES.push({
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
       ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.'],
-      ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.'],
+      ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.', { look: { cocoa: 'hat' } }],
       ['bf', 'The van is at the far end. But first we need to get past all this.']
     ], leads: { ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van! 🚐',
       list: [{ id: 'gulls', t: '🐦 Deal with the seagulls', go: 'gulls' }, { id: 'flags', t: '🚩 Talk to Kylie the lifeguard', go: 'flags' }, { id: 'ruby', t: '👧🏽 Talk to Ruby', go: 'ruby' }, { id: 'sea', t: '🌊 包包 wants to see the sea', go: 'sea' }, { id: 'diary', t: '📓 Gary\'s chip diary', go: 'diary' }, { id: 'tower', t: '📣 Kylie is shouting something', go: 'tower' }] } },
 
-    diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
+    diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary is a seagull. He writes about chips in a little book.'],
       ['gary', 'Mine!'],
       ['bf', 'His chip diary has the ends of the words missing.'],
@@ -74,20 +74,20 @@ EPISODES.push({
         { s: 'Every day, the Baron ___ green ice cream.', base: 'sell', end: 's' },
         { s: 'Last week, Ruby ___ a green ice cream. Yuck!', base: 'lick', end: 'ed' },
         { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '' }] }, then: 'diary2' },
-    diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], lines: [
+    diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Now I can read it! "Every day, the Baron sells green ice cream. The chocs are in the back of the van."'],
       ['gary', 'MINE!'],
       ['cocoa', 'In the BACK of the van? My friends are in there!']
     ], back: true },
 
-    gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['🐦', '🍟', '🐦', '🐦'], lines: [
+    gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['🐦', '🍟', '🐦', '🐦'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary the seagull lands. Then ten more seagulls land. This is the Chip Gang.'],
       ['gary', 'Mine!'],
       ['cocoa', 'I do not have chips. I AM a choc.'],
       ['gary', 'MINE!'],
       ['bf', 'We need to send them away. I will write a sign.']
     ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', decoys: ['no', 'here'] }, then: 'gulls2' },
-    gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], lines: [
+    gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary reads the sign. Then he reads the word "chips" again.'],
       ['gary', 'MINE!!!'],
       ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
@@ -99,18 +99,18 @@ EPISODES.push({
       ['kylie', 'Read the sign, mate.']
     ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.', pics: { swim: '🏊', red: '🔴', yellow: '🟡', hand: '✋' }, pull: true, why: 'So 包包 must swim between the flags.' },
       then: 'flags2' },
-    tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], lines: [
+    tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Kylie is up in her tall chair. She shouts through a big megaphone. You cannot read a shout. You have to listen!'],
       ['kylie', 'Oi! Beach helpers! Listen up!']
     ], task: { kind: 'act', who: 'kylie', lang: 'en', title: '📣 Kylie\'s megaphone', intro: 'Listen to Kylie. Do what she says.',
       things: [{ id: 'hat', e: '👒' }, { id: 'chips', e: '🍟' }, { id: 'flag', e: '🚩' }, { id: 'cream', e: '🧴' }],
       spots: [{ id: 'cocoa', e: '🍫' }, { id: 'gary', e: '🐦' }, { id: 'sand', e: '🏖️' }, { id: 'ruby', e: '👧🏽' }],
       steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
-    tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], lines: [
+    tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], look: { cocoa: 'hat' }, lines: [
       ['kylie', 'Good on ya! Best beach helpers ever.'],
       ['cocoa', 'TWO hats! I will not melt! ...I will melt a bit less.']
     ], back: true },
-    flags2: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], lines: [
+    flags2: { bg: 'beach', look: { cocoa: 'hat' }, cast: ['bf', 'bao', 'cocoa', 'kylie'], lines: [
       ['kylie', 'Good. Between the flags. And hats on! Slip, slop, slap!'],
       ['_', 'Captain Cocoa pulls his gnome hat down. He stops melting a little bit.'],
       ['kylie', 'Oh, and that green van? It has been there all day. It smells like soup.']
@@ -136,28 +136,28 @@ EPISODES.push({
       ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.']
     ], back: true },
 
-    van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
+    van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
       ['baron', 'Mwa ha ha! Who wants ice cream? Broccoli flavour! Broccoli with gravy! Broccoli SURPRISE!'],
       ['bf', 'What is the surprise?'],
       ['baron', 'I had a bath in it first. Mwa ha ha!'],
       ['bf', 'Baron! Stop! Kids want choc!'],
       ['baron', 'Kids will LEARN to love broccoli! It is good for them! Mwa ha ha!'],
-      ['_', 'Then the Chip Gang lands on the van. All of them. And Gary.'],
+      ['_', 'Then the Chip Gang lands on the van. All of them. And Gary.', { in: ['gary'] }],
       ['gary', 'MINE!'],
       ['baron', 'Get off! Shoo! These are not chips!'],
       ['bf', 'Now is our chance. Quick, a plan!']
     ], ask: 'What is the plan?', choose: [
       { t: '♨️ 包包 steams up the van windows', go: 'steam' },
       { t: '🦸 Captain Cocoa jumps on the Baron', go: 'jump' }] },
-    jump: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], lines: [
+    jump: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
       ['cocoa', 'Captain Cocoa to the rescue! HI-YAH!'],
-      ['_', 'Captain Cocoa jumps. But it is VERY hot. He melts in the air. He lands as a puddle.'],
+      ['_', 'Captain Cocoa jumps. But it is VERY hot. He melts in the air. He lands as a puddle.', { look: { cocoa: 'puddle' } }],
       ['cocoa', '(puddle) I meant to do that.'],
       ['bf', 'Hmm. Let\'s try something else.']
     ], go: 'van2' },
     van2: { bg: 'van', cast: ['bf', 'bao', 'baron'], lines: [], ask: 'Try again. What is the plan?', choose: [
       { t: '♨️ 包包 steams up the van windows', go: 'steam' }] },
-    steam: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', lines: [
+    steam: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat' }, lines: [
       ['bao', { zh: '看我的！', en: 'Watch me!' }],
       ['_', '包包 climbs on the van. He gets very, very hot. Steam! Steam everywhere!'],
       ['baron', 'I cannot see! My monocle is all foggy!'],
@@ -168,7 +168,7 @@ EPISODES.push({
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
     ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', pics: { chocs: '🍫', van: '🚐', cream: '🍦', storm: '🌀' }, why: 'He will fly back to Taiwan when the storm comes!' },
       then: 'end' },
-    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], lines: [
+    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
       ['ruby', 'This is the BEST day of my life!'],
       ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.'],
@@ -177,7 +177,7 @@ EPISODES.push({
       ['cocoa', 'I am coming this time! I will wear my hat!'],
     ], go: 'marsh' },
 
-    marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [
+    marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
       ['_', 'The plane to Taiwan goes tomorrow. So today they go to see Ama and Grandad. They live in Bacchus Marsh.'],
       ['_', 'Ama and Grandad have a big garden with lots and lots of apple trees. It is very hot.'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
@@ -187,13 +187,13 @@ EPISODES.push({
       ['grandad', 'A choc and a dumpling. Righto. Keep the choc in the shade, then.'],
       ['bmama', { es: '¡Qué calor!', en: 'It is so hot!' }],
       ['cocoa', 'I agree with this lady. I do not know what she said. But I agree.'],
-      ['_', 'Grandad goes up a ladder into an apple tree. He shouts down to them.']
+      ['_', 'Grandad goes up a ladder into an apple tree. He shouts down to them.', { out: ['grandad'] }]
     ], task: { kind: 'act', who: 'grandad', lang: 'en', title: '🍎 Grandad is up the tree', intro: 'You cannot see Grandad. He is in the leaves! Listen and do what he says.',
       things: [{ id: 'red', e: '🍎' }, { id: 'green', e: '🍏' }, { id: 'pear', e: '🍐' }, { id: 'water', e: '💧' }],
       spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao', e: '🥟' }, { id: 'box', e: '📦' }, { id: 'cocoa', e: '🍫' }],
       steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to 包包!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is melting!', drag: 'water', to: 'cocoa' }] },
       then: 'marsh2' },
-    marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], lines: [
+    marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], look: { cocoa: 'hat' }, lines: [
       ['grandad', 'Good on ya. That is a lot of apples.'],
       ['bmama', 'Now, lunch. Sit down. Look at you! You are too thin.'],
       ['bf', '外婆 says that too!'],
@@ -207,7 +207,7 @@ EPISODES.push({
       ['grandad', 'Now. About this Baron. He is in the paper.']
     ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', pics: { plane: '✈️', bag: '🎒', hole: '🕳️', seeds: '🌱' }, pull: true, why: 'Seeds fell out of his bag!' },
       then: 'marsh3' },
-    marsh3: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], lines: [
+    marsh3: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Seeds? What does the Baron want with seeds?'],
       ['grandad', 'Dunno. But here. Take my old torch. Typhoons are dark.'],
       { give: 'torch' },

@@ -275,7 +275,8 @@ Object.assign(TASKS, {
       const win = tries => { track(skill, tries === 0, t.ask || t.title); fb.innerHTML = esc(t.why || 'Yes!') + ' +' + reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + (t.title || t.ask)) + ' 🪙'; contBtn(p, done, true); };
       let note = null;
       if (t.text) p.append(note = h('div', { class: 'note' + (isZh ? ' zhnote cjk noruby' : '') }, t.text));
-      const listen = t.text ? h('div', { class: 'btns' }, h('button', { onclick: () => { if (spend(CFG.readCost, isZh ? 'Chinese story read aloud' : 'Note read aloud')) (isZh ? zh : en)(t.text); } }, '🔊 Butterfly reads it (' + CFG.readCost + ' 🪙)')) : null;
+      let heard = false;
+      const listen = t.text ? h('div', { class: 'btns' }, penButton(() => note, t.text, isZh, CFG.readCost, isZh ? 'Chinese story read aloud' : 'Note read aloud', () => heard, () => { heard = true; })) : null;
       if (t.pics) {
         const items = Object.entries(t.pics).map(([w, e]) => ({ w, e }));
         const spots = isZh ? zhSpots(note, t.text, Object.keys(t.pics)) : wordSpots(note, t.text);

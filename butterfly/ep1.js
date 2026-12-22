@@ -20,15 +20,15 @@ EPISODES.push({
       ['cocoa', 'I will catch the robber! I will... um...'],
       ['cocoa', 'I will hide back under the shelf. Bye!'],
       ['mack', 'Oh no. We need real help.'],
-      ['_', 'Then something flaps in the window. Flap, flap, flap!'],
+      ['_', 'Then something flaps in the window. Flap, flap, flap!', { in: ['bf'] }],
       ['bf', 'Hi! I am Butterfly. I can fly, and I can help!'],
       ['mack', 'A butterfly? Can you fly AND help?'],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
       ['mack', 'Then I will pay you for every clue. Put the clues in your bag.'],
       ['mack', 'And here is a wallet. I will put the coins in it.'],
       { give: 'wallet' },
-      ['cocoa', 'And take my talking pen! Tap it, then tap a word. It reads the word out loud.'],
-      ['cocoa', 'But watch out. It eats coins. One coin for every word!'],
+      ['cocoa', 'And take my talking pen! Tap it, then tap a word. It reads the word out loud. It can read a whole line, too!'],
+      ['cocoa', 'But watch out. It eats coins. One coin for a word, and one coin for a line!'],
       { give: 'pen' },
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
@@ -60,7 +60,7 @@ EPISODES.push({
       ['pip', '"{caseName}." Good name. I will write it on the front.'],
       { give: 'casebook' },
       ['pip', 'Now I need a nap. Detective work is hard.'],
-      ['_', 'Pip falls asleep. His head sleeps first. His bum sleeps a bit after.']
+      ['_', 'Pip falls asleep. His head sleeps first. His bum sleeps a bit after.', { look: { pip: 'sleep' } }]
     ], back: true },
 
     granny: { bg: 'park', cast: ['bf', 'granny'], lines: [
@@ -106,7 +106,7 @@ EPISODES.push({
       ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.'],
       ['_', 'But the sun is hot. It is very, very hot.'],
       ['cocoa', 'Um. Butterfly? I am getting a bit... drippy.'],
-      ['_', 'Drip, drip, drip! Captain Cocoa lands in the cheese shop as a puddle.'],
+      ['_', 'Drip, drip, drip! Captain Cocoa lands in the cheese shop as a puddle.', { look: { cocoa: 'puddle' } }],
       ['cocoa', 'I am fine! Put me in the fridge for a bit!']
     ], go: 'shop2' },
     taxi: { bg: 'taxi', cast: ['bf', 'cocoa', 'gaz'], lines: [
@@ -119,16 +119,16 @@ EPISODES.push({
       ['_', 'They get there in one minute. They are very clean.']
     ], go: 'shop2' },
 
-    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], lines: [
+    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
       ['_', 'They get to the cheese shop. A man is in the shop with a big sack of cheese.'],
-      ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!'],
+      ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
       ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!'],
       ['cocoa', 'Not the chocs! Not ME!'],
-      ['_', 'Captain Cocoa faints.'],
+      ['_', 'Captain Cocoa faints.', { look: { cocoa: 'faint' } }],
       ['bf', 'Stop right there, Baron!'],
       ['baron', 'Never! I have a plane to catch!'],
-      ['_', 'The Baron runs. He drops a bag tag on the floor.']
+      ['_', 'The Baron runs. He drops a bag tag on the floor.', { out: ['baron'], look: { cocoa: '' } }]
     ], go: 'tag' },
 
     tag: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [],

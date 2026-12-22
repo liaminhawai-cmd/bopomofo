@@ -39,7 +39,11 @@ Inside the story:
   character reads it wrong, she fixes his words from memory. Never both at once.
 - **Taiwanese lines** (`hok`): no skip button. She says 聽不懂 or she answers
   (`re:` on the line, else `HOK_REPLY` in `story.js`).
-- **Bios** show, they do not explain.
+- **The picture keeps up with the words.** A line can end with `{ in, out, look }`
+  (see `stageNow()` in `story.js`, looks in `cast-art.js`). If the words say he is
+  gone or has a fish ball on his monocle, the picture must show it.
+- **New characters** (`meetHanzi`): she must pick it herself before it counts.
+- **Bios** show, they do not explain. No good one? Leave it out.
 - **Pictures.** `cast-art.js` draws every character, `scene-art.js` every place
   (SVG, 1200x700, floor at y 430). Fonts are in `fonts/` (Andika, Fredoka; OFL).
 - **Jokes.** One trait pushed too far, or one sharp turn on something Zoe already
@@ -130,7 +134,8 @@ taxi job is done; `gives: 'something'` sets a flag later jobs can need.
 
 ## Other parts
 
-- **Talking pen 點讀筆** (pen.js): tap a word, hear it, pay 1 coin.
+- **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen reads a tapped word (1 coin); the small
+  pen by a line, note or page reads all of it. Same animation: it flies out and slides under the words as they are said.
 - **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
 - **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (put torn characters back together).
 - **Choices that come back:** `{ pick: 'key', ... }` lines save a name (the case, the fish, the snack, Ama's lunch);

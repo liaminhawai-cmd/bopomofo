@@ -4,7 +4,7 @@
 Object.assign(CAST, {
   wang: { n: '王伯伯', zh: '王伯伯', e: '🧔🏻‍♂️', c: '#dbe8f3', bio: 'He sells fish. FISH!' },
   hua:  { n: '花阿姨', zh: '花阿姨', e: '👩🏻‍🌾', c: '#f9e0ec', bio: 'She sells flowers. She knows all their names.' },
-  pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6', bio: 'Says everything twice. 每句話都說兩次。' },
+  pa:   { n: 'Airport speaker', zh: '廣播', e: '📢', c: '#e8eef6' },
   celery: { n: '老奶奶', zh: '老奶奶', e: '👵🏻', c: '#f1e6d6', bio: 'Brought her own celery from home. Do not touch the celery.' },
   cai:  { n: '蔡太太', zh: '蔡太太', e: '👵🏼', c: '#e3f2d6', bio: 'She sells vegetables. She will tell you a secret. She tells everyone.' }
 });
@@ -26,14 +26,14 @@ EPISODES.push({
       ['bf', 'I need a rest. Look! A plane!'],
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.'],
-      ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.']
+      ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'] }]
     ], ask: 'What will Butterfly do?', choose: [
       { t: '😝 Pull a silly face at the window', go: 'face' },
       { t: '✊ Knock on the window', go: 'knock' }] },
     face: { bg: 'plane', cast: ['bf', 'baron'], lines: [
       ['_', 'Butterfly sticks out her tongue and crosses her eyes. It is the silliest face in the world.'],
       ['baron', 'AAAH! A face! On the WING!'],
-      ['_', 'The Baron jumps. The broccoli goes up. It lands on his head.'],
+      ['_', 'The Baron jumps. The broccoli goes up. It lands on his head.', { look: { baron: 'floret' } }],
       ['baron', 'My monocle! My snack! My DIGNITY!'],
       ['bf', 'Stop, Baron! Give back the chocs!'],
       ['baron', 'Never! You cannot catch me. I am on a plane and you are a bug!'],
@@ -58,16 +58,16 @@ EPISODES.push({
       ['_', 'Then Butterfly looks at the bags going round and round. One bag has a green stalk sticking out of the top.'],
       ['bf', 'Got you, Baron!'],
       ['_', 'She grabs the stalk and pulls. It is not the Baron. It is celery!'],
-      ['celery', { zh: '那是我的菜！', en: 'That is my vegetable!' }],
+      ['celery', { zh: '那是我的菜！', en: 'That is my vegetable!' }, { in: ['celery'] }],
       ['bf', { zh: '對不起，奶奶！', en: 'Sorry, Granny!' }],
-      ['_', 'Then a scooter zooms past the window. Beep, beep! A green man is on it, with his bag of chocs.'],
+      ['_', 'Then a scooter zooms past the window. Beep, beep! A green man is on it, with his bag of chocs.', { in: ['baron'], look: { baron: 'scooter' } }],
       ['baron', 'Bye bye, little bug! Mwa ha ha!'],
-      ['bf', 'Oh no. He got away. I will find him. But first... 外婆!']
+      ['bf', 'Oh no. He got away. I will find him. But first... 外婆!', { out: ['baron'] }]
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
       ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
       ['_', { zh: 'Butterfly飛到外婆家。', en: 'Butterfly flies to 外婆\'s house.' }],
-      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
+      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }, { in: ['ama'] }],
       ['bf', { zh: '外婆！我還沒吃！', en: '外婆! I have not eaten yet!' }],
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
@@ -84,7 +84,7 @@ EPISODES.push({
       then: 'bao' },
 
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
-      ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!'],
+      ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!', { in: ['bao'] }],
       ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }],
       ['bf', { zh: '啊！包子會說話！', en: 'Ah! The bun can talk!' }],
       ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am 包包!' }],
@@ -144,9 +144,9 @@ EPISODES.push({
       ['_', '外公 sits under a big mango tree. He is playing chess, but there is no one with him.'],
       ['agong', { hok: 'lihoo' }],
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
-      ['_', '外公 falls asleep as he is talking. Zzzz.'],
+      ['_', '外公 falls asleep as he is talking. Zzzz.', { look: { agong: 'sleep' } }],
       ['bao', 'Zzzz?'],
-      ['_', '包包 pokes 外公 with a chopstick. 外公 wakes up in the middle of a word.'],
+      ['_', '包包 pokes 外公 with a chopstick. 外公 wakes up in the middle of a word.', { look: { agong: '' } }],
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
     ], task: { kind: 'hanzi', c: '木', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
@@ -154,8 +154,8 @@ EPISODES.push({
       ['agong', { zh: '很好！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
       ['bf', '外公, did you see a green man?'],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
-      ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.'],
-      ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.'],
+      ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.', { look: { agong: 'sleep mango' } }],
+      ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.', { look: { agong: 'sleep' } }],
       { give: 'seed' },
       ['bao', { zh: '種下去，它會長大！', en: 'Plant it and it will grow!' }]
     ], back: true },

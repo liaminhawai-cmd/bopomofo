@@ -242,8 +242,6 @@ window.CHAPTERS.push({
     hello:   ['Hi! I am Butterfly. This is my town. It is a bit strange.', '嗨！我是Butterfly。這是我的小鎮，有一點奇怪喔。'],
     map:     ['Tap a place to go there. The chocolates and dogs walk about. Tap them!', '點一個地方就可以去。巧克力和狗狗會走來走去，點點看！'],
     trees:   ['When you see a fruit tree, it is time for Chinese!', '看到果樹，就是學中文的時間！'],
-    sunset:  ['The sun is going down. That was a big day.', '太陽下山了。今天好忙喔！'],
-    late:    ['It is late. The shops pay less at night.', '很晚了，晚上商店給的錢比較少。'],
     noJob:   ['Find a chocolate or a dog. They have jobs for you.', '去找巧克力或狗狗，他們有工作給你。']
   },
 

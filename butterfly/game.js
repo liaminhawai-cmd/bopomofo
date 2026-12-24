@@ -11,7 +11,6 @@
 const CFG = {
   coinsPerCent: 10,     // 10 coins = 1 real cent, so ~150 coins ≈ 15c for a half hour
   dayGoal: 30,          // minutes; the sun sets after this
-  lateAfter: 45,        // minutes; after this, rewards are halved
   soundCost: 1,         // coins for the pen to sound a word out
   wordCost: 3,          // coins for the pen to say the whole word
   readCost: 3,          // coins to have a line, note or page read aloud
@@ -57,7 +56,6 @@ function log(what, coins, ok) { if (ok === false) misses++;
 
 /* ─────────── Money ─────────── */
 function earn(n, what) {
-  if (day().min >= CFG.lateAfter) n = Math.ceil(n / 2);
   S.coins += n; S.earned += n; day().coins += n;
   log(what, n, true); save(); coinsIn(n); paintTop();
   return n;
@@ -126,7 +124,6 @@ setInterval(() => {
   const d = day(), before = d.min;
   d.min += 0.25; save(); paintSun();
   if (before < CFG.dayGoal && d.min >= CFG.dayGoal) toast('The sun is going down. That was a big day!');   // never in the talk box: that would wipe out the line and its button
-  if (before < CFG.lateAfter && d.min >= CFG.lateAfter) toast('It is late. You get half as many coins at night.');
 }, 15000);
 
 /* ─────────── Voices ─────────── */

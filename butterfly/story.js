@@ -332,7 +332,14 @@ function showLine(l) {
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   stageNow(sceneOf(cur.scene));
   const t = $('talk'); t.innerHTML = '';
-  const next = h('button', { class: 'go nextb', onclick: nextLine }, '▸');
+  // A line with a real voice: she reads it, and when she taps ▸ they say it. Then the story goes on. Tapping again goes on at once.
+  const real = typeof what === 'string' && realLine(who, what); let heardIt = !real || !!window.__fast;
+  const next = h('button', { class: 'go nextb', onclick: () => {
+    if (heardIt) { if (real) stopVox(); return nextLine(); }
+    heardIt = true; let gone = false; const go = () => { if (!gone && next.isConnected) { gone = true; nextLine(); } }, av = document.querySelector('#stage .av[data-id="' + who + '"]');
+    if (penStop) penStop(); if (av) av.classList.add('aloud'); lineEl.classList.add('aloud');
+    playClip(real.id, () => setTimeout(go, 250)).then(ok => { if (!ok) go(); }); setTimeout(go, 6000);
+  } }, '▸');
   const body = h('div', { class: 'words' });
   if (who !== '_') body.append(h('div', { class: 'who' }, c.n));
   let lineEl = null, speakBtn = null;
@@ -340,7 +347,7 @@ function showLine(l) {
     body.append(lineEl = h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
     const paid = (S.story.heard = S.story.heard || {});
     const key = EP.id + ':' + what.slice(0, 40);
-    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); } } }));
+    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); heardIt = true; } } }));
     penLabel(speakBtn, paid[key] ? 0 : CFG.readCost);
   } else if (what.zh) {
     // Read it first. Hearing it (3 coins) or seeing the English (5 coins) is paid once per line.

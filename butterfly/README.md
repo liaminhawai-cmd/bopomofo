@@ -116,8 +116,7 @@ Grown-ups can listen, record again and delete.
 ## Money
 
 10 coins = 1 real cent (change `coinsPerCent` in `game.js`). A half hour
-earns roughly 100–200 coins, so 10–20c. After 45 minutes in a day, rewards
-are halved. Prices are in `CFG` (game.js): sounding a word out 1 coin, the whole word 3, a whole line or note 3, the English of a Chinese line 5.
+earns roughly 100–200 coins, so 10–20c. Prices are in `CFG` (game.js): sounding a word out 1 coin, the whole word 3, a whole line or note 3, the English of a Chinese line 5.
 
 **Tablet tickets:** 100 coins buy a 15-minute ticket in the piggy bank (`ticketBox` in game.js). The game cannot change the
 tablet's time: a grown-up opens the ticket with the password, adds Bonus time in Family Link, and taps Time added (or gives the coins back).

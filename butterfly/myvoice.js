@@ -91,14 +91,12 @@ const myDB = {
   put: (id, b) => DB.put(myKey(id), b),
   async del(id) { const d = await DB.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').delete(myKey(id)); t.oncomplete = res; }); }
 };
-let myAudio = null;
-function myStop() { if (myAudio) { myAudio.onended = null; myAudio.pause(); URL.revokeObjectURL(myAudio.src); myAudio = null; } }
+const myStop = () => stopVox();
 function myPlay(blob, times, onEnd) {
-  myStop(); if (clipNow) clipNow.pause(); if (window.speechSynthesis) speechSynthesis.cancel();
-  const a = myAudio = new Audio(URL.createObjectURL(blob)); let n = times || 1;
-  const over = () => { if (myAudio === a) myStop(); if (onEnd) onEnd(); };
-  a.onended = () => { if (--n > 0) { a.currentTime = 0; a.play().catch(over); } else over(); };
-  a.play().catch(over);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const url = URL.createObjectURL(blob); let n = times || 1;
+  const over = () => { URL.revokeObjectURL(url); if (onEnd) onEnd(); };
+  const go = () => playVox(url, () => --n > 0 ? go() : over()).then(ok => { if (!ok) over(); }); go();
 }
 /* Cut the quiet off both ends and make a small voice louder. null = there was nothing to hear. */
 async function tidyVoice(blob) {
@@ -127,7 +125,7 @@ function recorder(id, keep, later) {
   const have = say => show(say || 'That is you! Do you like it?', h('button', { class: 'hearme', onclick: hear }, '🔊 Hear it'), h('button', { onclick: () => { myStop(); start(); } }, '🎤 Do it again'),
     h('button', { class: 'go', onclick: () => { myStop(); keep(clip); } }, 'Keep it ▸'));
   async function start() {
-    myStop(); if (clipNow) clipNow.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); 
+    myStop(); if (window.speechSynthesis) speechSynthesis.cancel(); 
     const noMic = say => show(say, h('button', { onclick: start }, '🎤 Try again'), not('Keep going ▸'));
     if (!navigator.mediaDevices || !window.MediaRecorder) return noMic('The microphone does not work here.');
     show('Say yes to the microphone.', h('span', { class: 'micbtn wait', html: MIC_ART }));

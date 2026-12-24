@@ -18,23 +18,24 @@ EPISODES.push({
       { map: 'tw', from: 'house', to: 'mrt', ask: 'The night market is far away. Take the train. Go to the 捷運!' },
       ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train that runs under the city.'],
       ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
-      ['bao', { zh: '我餓了。', en: 'I am hungry.' }],
+      ['_', 'You must not shout on the train. So 包包 whispers.'],
+      { catch: '我餓了。', who: 'bao', ask: 'What did he say?', yes: 'Yes! He is hungry. He is always hungry.', not: [['我累了。', 'Butterfly finds him a seat. 包包 shakes his head.'], ['我熱了。', 'Butterfly fans him with her wings. 包包 shakes his head.']] },
       ['_', '包包 gets out a snack. A lady looks at him. She looks at him a LOT.', { in: ['lady'] }],
       ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
     ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, me: 'bao', title: '💬 What does 包包 say?',
-      options: [{ zh: '對不起！', ok: true, back: '好。下次不可以喔！', why: '對不起 means "Sorry!" She says, "OK. Not next time!"' },
+      options: [{ zh: '不好意思！', ok: true, back: '好。下次不可以喔！', why: '不好意思 means "Sorry!" She says, "OK. Not next time!"' },
         { zh: '我要吃！', back: '不可以！', why: '我要吃 means "I want to eat!" She says, "You may not!"' },
         { zh: '你好！', back: '你好。不可以吃！', why: '你好 means "Hello!" She says hello back. She is still cross.' }] },
       then: 'mrt2' },
     mrt2: { bg: 'mrt', cast: ['bf', 'bao', 'lady'], lines: [
-      ['bao', { zh: '對不起……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
+      ['bao', { zh: '不好意思……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
       ['_', 'The lady thinks about this for a very long time. Then she gets off the train.', { out: ['lady'] }],
       ['bf', 'This is our stop. Which way is out?']
     ], task: { kind: 'zhpick', c: '出', pics: { '出': ['🚶', 'way OUT'], '入': ['🚉', 'way IN'] }, ask: 'Two signs: 出口 and 入口. Which way is out?' }, then: 'arrive' },
 
     arrive: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
-      ['bao', { zh: '哇！好香！', en: 'Wow! It smells so good!' }],
+      ['bao', { zh: '哇！好香喔！', en: 'Wow! It smells so good!' }],
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
       ['bao', { zh: '十個！', en: 'Ten snacks!' }],
       { pick: 'snack', e: '🍢', ask: 'Butterfly can have ONE snack. Which one?', opts: [{ t: 'Stinky tofu', also: { snackzh: '臭豆腐' } }, { t: 'A fish ball', also: { snackzh: '魚丸' } }, { t: 'Bubble tea', also: { snackzh: '珍珠奶茶' } }] },
@@ -54,17 +55,17 @@ EPISODES.push({
     ], back: true },
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
-      ['lin', { zh: '歡迎！要喝什麼？', en: 'Welcome! What would you like to drink?' }],
+      ['lin', { zh: '歡迎！要喝什麼呢？', en: 'Welcome! What would you like to drink?' }],
       ['_', '林阿姨 can keep every order in her head. She remembers what 外婆 ordered when 外婆 was six.'],
-      ['bao', { zh: '我要一杯大的！', en: 'I want a big one!' }],
-      ['lin', { zh: '寫下來。', en: 'Write it down.' }]
+      ['bao', { zh: '我要大杯的！', en: 'I want a big one!' }],
+      ['lin', { zh: '麻煩寫一下喔。', en: 'Please write it down.' }]
     ], task: { kind: 'zy', c: '大', ask: '包包 wants a BIG one. Write 大 in ㄅㄆㄇ on 林阿姨\'s order slip.' }, then: 'tea2' },
     tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['_', '林阿姨 makes a bubble tea as big as 包包. 包包 climbs in.', { look: { bao: 'cup' } }],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
       ['bf', 'Ten green teas! What a weird snack.'],
-      ['lin', { zh: '他往臭豆腐那邊去了。', en: 'He went over towards the stinky tofu.' }],
-      ['lin', { zh: '這張卡給你。下次再來！', en: 'Take this card. Come again!' }],
+      ['lin', { zh: '他跑去臭豆腐那邊了。', en: 'He went over towards the stinky tofu.' }],
+      ['lin', { zh: '這張卡給你，下次再來喔！', en: 'Take this card. Come again!' }],
       ['bf', { zh: '謝謝阿姨！', en: 'Thank you, Auntie!' }],
       { give: 'tea' }
     ], back: true },
@@ -87,7 +88,7 @@ EPISODES.push({
     claw: { bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'Next is a shop with claw machines. In one of them is a green sock. Butterfly looks at it again.'],
       ['bf', 'That is one of the Baron\'s ten socks! It is a clue!'],
-      ['bao', { zh: '我們抓它！', en: 'Let\'s grab it!' }],
+      ['bao', { zh: '我們來夾！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
     ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
       text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.', 
@@ -123,9 +124,9 @@ EPISODES.push({
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
     ], task: { kind: 'reply', who: 'chou', line: { zh: '要不要吃臭豆腐？' }, title: '💬 Answer 周老闆',
-      options: [{ zh: '好，我要一個！', ok: true, back: '好！馬上來！', why: '好，我要一個 means "OK, I want one!" He says, "Coming right up!"' },
+      options: [{ zh: '好，我要一份！', ok: true, back: '好！馬上來！', why: '好，我要一份 means "OK, I want one!" He says, "Coming right up!"' },
         { zh: '這是你的腳嗎？', back: '不是！是豆腐！', why: '這是你的腳嗎 means "Is this your foot?" He says, "No! It is tofu!"' },
-        { zh: '我要一個包子。', back: '沒有包子，只有豆腐。', why: '我要一個包子 means "I want a bun." He has no buns. And 包包 is looking at you.' }] },
+        { zh: '我要一個包子。', back: '沒有包子喔，只有豆腐。', why: '我要一個包子 means "I want a bun." He has no buns. And 包包 is looking at you.' }] },
       then: 'baron' },
 
     baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [
@@ -171,7 +172,7 @@ EPISODES.push({
       ['_', 'Zoom! He is gone.', { out: ['baron'] }],
       ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
       ['bf', 'Then so are we. 包包, do you want to come to Melbourne?'],
-      ['bao', { zh: '好！可是我要先吃一個雞排。', en: 'Yes! But first I want a fried chicken.' }],
+      ['bao', { zh: '好！可是我要先吃一塊雞排。', en: 'Yes! But first I want a fried chicken.' }],
     ], end: { coins: 25, text: 'The Baron is heading back to Melbourne. What is his next plan?' } }
   }
 });

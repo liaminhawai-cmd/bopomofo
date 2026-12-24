@@ -118,20 +118,29 @@ setInterval(() => {
 // Butterfly, 外婆 and Ama are all women, and some computers list a man's voice first.
 // So: a woman in this accent, then a woman in any accent of the language, then a man pitched up.
 const MAN = /pablo|[aá]lvaro|jorge|juan|diego|enrique|ra[uú]l|carlos|zhiwei|yunjhe|david|mark|james|daniel|george|william|gordon|\blee\b|rishi|\bguy\b|ryan|\bmale|ichiro|keita|otoya|hattori|reed|rocko|eddy|grandpa|ralph|fred/i;
-function pickVoice(vs, lg) {
+/* Each character's voice: p = pitch (1 is normal), r = how fast (times the usual), man = a man's voice if there is one.
+   talker: who is speaking now. The pen on its own (one word) is plain. */
+const TALK = {
+  baron: { p: .45, r: .85, man: 1 }, cocoa: { p: 1.75, r: 1.12 }, pip: { p: .65, r: .85, man: 1 }, goldie: { p: 1.35, r: 1.25 }, granny: { p: .75, r: .82 }, mack: { p: .9, r: 1, man: 1 }, gaz: { p: .8, r: 1.15, man: 1 },
+  bf: { p: 1.3, r: 1 }, bao: { p: 1.9, r: 1.05 }, ama: { p: .85, r: .95 }, agong: { p: .6, r: .8, man: 1 }, bmama: { p: .9, r: 1 }, grandad: { p: .6, r: .9, man: 1 }, pa: { p: 1.05, r: .85 }, biscuit: { p: .8, r: 1.2, man: 1 },
+  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.6, r: 1 }, kenji: { p: 1.3, r: 1 }
+};
+let talker = null;
+function pickVoice(vs, lg, man) {
   const here = vs.filter(v => v.lang.replace('_', '-') === lg), near = vs.filter(v => v.lang.slice(0, 2) === lg.slice(0, 2) && (lg !== 'zh-TW' || !/CN/.test(v.lang)));
+  if (man) { const him = here.find(v => MAN.test(v.name)); if (him) return him; }
   const her = l => l.find(v => !MAN.test(v.name));
   return her(here) || her(near) || here[0] || near[0] || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
 }
 // onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
 function speak(text, lang, rate, onAt, onEnd) {
   if (!window.speechSynthesis) return false;
-  speechSynthesis.cancel(); if (typeof myStop === 'function') myStop();
-  const vs = speechSynthesis.getVoices();
+  speechSynthesis.cancel(); stopVox();
+  const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     const u = new SpeechSynthesisUtterance(t);
-    u.lang = lg; u.rate = r;
-    const v = pickVoice(vs, lg); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = 1.7; }
+    u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
+    const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
     if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
     if (onEnd && last) u.onend = u.onerror = onEnd;
     speechSynthesis.speak(u);
@@ -342,7 +351,7 @@ let panelClose = null, keyHandler = null;
 // mustDo: the story is waiting for this one ('task', or 'use' for a thing from the bag). No ✕, one way on.
 let mustDo = '', misses = 0;
 function openPanel(title, build, onClose) {
-  $('panel').classList.toggle('mustdo', !!mustDo);
+  $('panel').classList.toggle('mustdo', !!mustDo); talker = null;
   const p = $('panelBody'); p.innerHTML = '';
   p.append(h('h2', {}, title));
   build(p);
@@ -603,18 +612,18 @@ function treeTask(plotIndex) {
       h('div', { class: 'prompt' }, h('div', { class: 'zy cjk' }, c.zy), h('div', {}, c.m), h('div', { class: 'small cjk' }, c.w.replace(c.c, '＿')), h('button', { onclick: () => zh(c.c + '，' + c.w) }, '🔊')),
       square, fb));
     let pad; setTimeout(() => { pad = TracePad(square); }, 0);
+    let tries = 0; const btns = h('div', { class: 'btns' });
     const check = h('button', { class: 'go', onclick: () => {
       if (!pad || !pad.used) { fb.textContent = 'Write it in the box first.'; return; }
-      check.remove(); clearBtn.remove();
-      const model = h('div', { class: 'square small' });
-      fb.innerHTML = ''; fb.append(h('div', {}, 'Here it is. Does yours match?'), model);
-      const art = Strokes(model, { han: HAN_STROKES[c.c] }, { ghost: true, animate: true }); art.play();
-      fb.append(h('div', { class: 'btns' },
-        h('button', { class: 'go', onclick: () => { hzResult(c.c, true); track('hz:write', true, c.c); water(); const g = earn(pay(5), 'Wrote ' + c.c + ' (self-checked)'); closePanel(); say(BF, '', { html: '<span class="cjk bigc">' + c.c + '</span> +' + g + ' 🪙' + (plotIndex != null ? ' 💧' : '') }); } }, '✓ Mine matches'),
-        h('button', { onclick: () => { hzResult(c.c, false); track('hz:write', false, c.c); log('Wrote ' + c.c + ' — said it did not match', 0, false); closePanel(); say(BF, 'Good checking. ' + c.c + ' will come back soon.'); } }, '✗ Not yet')));
+      tries++; btns.classList.add('hidden');
+      strokeResult(fb, c, pad.strokes, ok => {
+        hzResult(c.c, ok); track('hz:write', ok && tries === 1, c.c); if (ok) track('hz:order', tries === 1, c.c);
+        if (ok) { water(); fb.append(h('div', {}, '+' + earn(pay(tries === 1 ? 6 : 3), 'Wrote ' + c.c) + ' 🪙')); }
+        else { log('Wrote ' + c.c + ': not yet', 0, false); fb.append(h('div', {}, c.c + ' will come back soon.')); }
+        p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: closePanel }, 'Next ▸')));
+      }, () => { fb.innerHTML = ''; pad.clear(); btns.classList.remove('hidden'); }, tries);
     } }, 'Check');
-    const clearBtn = h('button', { onclick: () => pad && pad.clear() }, 'Clear');
-    p.append(h('div', { class: 'btns' }, check, clearBtn));
+    btns.append(check, h('button', { onclick: () => pad && pad.clear() }, 'Clear')); p.append(btns);
   }, refreshPlace);
 }
 
@@ -627,15 +636,27 @@ function refreshPlace() {}
 const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.open('butterfly-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = rej; }); },
   async get(k) { const d = await this.open(); return new Promise(res => { const q = d.transaction('clips').objectStore('clips').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); },
   async put(k, v) { const d = await this.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').put(v, k); t.oncomplete = res; }); } };
-let clipNow = null;   // the recording playing now: only one at a time
+/* Every recording (外婆, 外公, Zoe) plays through this one player, so only one plays at a time.
+   iPads only let a player start by itself, a few seconds after a tap, if that same player has been used in a tap before.
+   So the first tap anywhere plays a scrap of silence through it. */
+const VOX = new Audio(); let voxJob = 0;
+function stopVox() { voxJob++; VOX.pause(); }
+// true: it is playing (or something newer took over). false: the browser would not play it.
+async function playVox(url, onEnd) {
+  stopVox(); const me = voxJob; VOX.src = url; VOX.onended = () => { if (me === voxJob && onEnd) onEnd(); };
+  try { await VOX.play(); return true; } catch (e) { return me !== voxJob; }
+}
+addEventListener('click', function wake() {
+  removeEventListener('click', wake, true);
+  if (!VOX.src) playVox(URL.createObjectURL(wavBlob(new Float32Array(400), 8000, 0, 400)));
+  if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+}, true);
+const hasClip = async id => !!(VOICES[id] || await DB.get('hok:' + id).catch(() => null));
 async function playClip(id, onEnd) {
   try {
     const b = await DB.get('hok:' + id).catch(() => null), url = b ? URL.createObjectURL(b) : VOICES[id]; if (!url) return false;
-    if (clipNow) clipNow.pause();
-    const a = clipNow = new Audio(url);
-    if (onEnd) a.onended = onEnd;
-    a.play().catch(() => { if (onEnd) onEnd(); });
-    return true;
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    return await playVox(url, onEnd);
   } catch (e) {} return false;
 }
 // 外婆's Taiwanese: the grown-up's recording if there is one, else she says it in Mandarin.

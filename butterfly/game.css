@@ -739,3 +739,17 @@ button.fed { animation: gulp .35s ease; }
 #panel.mustdo #panelX { display: none; }
 .onward { justify-content: center; } .onward .go { min-width: 180px; min-height: 64px; font-size: 28px; }
 .biocard { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: min(620px, 84%); background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 8px 18px 8px 10px; text-align: left; font-weight: 400; z-index: 7; } .biocard .face { width: 64px; height: 64px; flex: none; } .biocard b { display: block; font-size: 18px; } .biot { font-size: 22px; }
+
+/* Sounding out a word: the bits big, over the word */
+.soundcard { position: fixed; z-index: 73; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(40,30,50,.28); display: grid; gap: 10px; justify-items: center; max-width: calc(100vw - 16px); }
+.bits { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.bits .bit { font: 400 38px/1 'Andika', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; padding: 10px 11px; min-width: 44px; min-height: 58px; background: #fff7d6; border: 2px solid var(--ink); border-radius: 12px; box-shadow: none; }
+.bits .bit.on { background: #ffd84d; transform: translateY(-4px) scale(1.08); } .bits .bit.quiet { opacity: .38; border-style: dashed; background: none; } .bits .tonebit { min-width: 38px; }
+.bitchar { font-size: 58px; line-height: 1; margin-right: 8px; }
+.cardbtns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+/* Her strokes next to the real ones */
+.strokepair { display: flex; gap: 18px; justify-content: center; text-align: center; } .mywriting svg { width: 100%; height: 100%; display: block; } .strokesay { font-size: 22px; margin: 8px 0; text-align: center; }
+/* The map, pushing */
+.glowpin .spot { background: rgba(255, 170, 40, .85) !important; box-shadow: 0 0 34px 16px rgba(255, 200, 60, .85); } .mapdot.guide { background: #ffd84d; pointer-events: none; }
+.heardline { margin-bottom: 6px; } .choice.caught { background: #dff3dc; }
+.writewrap.checked { display: block; } .writewrap.checked > .prompt, .writewrap.checked > .square { display: none; } .writewrap.checked .strokepair .square { width: min(240px, 34vh); height: min(240px, 34vh); }

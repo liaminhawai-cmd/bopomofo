@@ -103,7 +103,7 @@ window.BOOKS = [
     { pic: '🐋', t: '大魚在水裡。' },
     { pic: '🐟', t: '小魚也在水裡。' },
     { pic: '🐋😮', t: '大魚說：「我要吃你！」' },
-    { pic: '🐟💨', t: '小魚快快走了。' },
+    { pic: '🐟💨', t: '小魚趕快游走了。' },
     { pic: '🐋😢', t: '大魚沒有吃到。' }],
     quiz: [{ ask: 'What did the big fish want to do?', options: [{ e: '😋', label: 'eat', ok: true }, { e: '😴', label: 'sleep', why: '我要吃你 — I want to EAT you.' }, { e: '🎵', label: 'sing', why: '我要吃你 — I want to EAT you.' }] },
            { ask: 'Did the big fish eat the little fish?', options: [{ e: '👍', label: 'yes', why: '沒有吃到 — it did NOT get to eat it.' }, { e: '👎', label: 'no', ok: true }] }] },
@@ -250,7 +250,7 @@ BOOKS.push(
   { id: 'z-home', lang: 'zh', title: '我的家', en: 'My Family', cover: '👨‍👩‍👧‍👦', pages: [
     { pic: '🏠', t: '我家有五個人。' },
     { pic: '👨👩', t: '有爸爸、媽媽，' },
-    { pic: '👦🧒👧', t: '還有哥哥、我和妹妹。' },
+    { pic: '👦🧒👧', t: '還有哥哥、我跟妹妹。' },
     { pic: '👦➕👧➖', t: '哥哥很大，妹妹很小。' },
     { pic: '🐟😋', t: '我們都喜歡吃魚。' }],
     quiz: [{ ask: 'How many people are in the family?', options: [{ e: '5️⃣', ok: true }, { e: '3️⃣', why: '五個人 — five people.' }, { e: '4️⃣', why: '五個人 — five people.' }] },
@@ -279,7 +279,7 @@ BOOKS.push(
     { pic: '👩‍🏫', t: '老師說：「你好！」' },
     { pic: '👧👦👀', t: '同學看包包。' },
     { pic: '👧👦😋', t: '同學說：「好香！」' },
-    { pic: '🥟💨🏠', t: '包包快快跑回家！' }],
+    { pic: '🥟💨🏠', t: '包包趕快跑回家！' }],
     quiz: [{ ask: 'What did the other kids say?', options: [{ e: '😋', label: 'Smells good!', ok: true }, { e: '😠', label: 'Go away!', why: '好香 — smells good! (Too good. Run, 包包!)' }, { e: '👋', label: 'Bye!', why: '好香 — smells good!' }] },
            { ask: 'What did 包包 do at the end?', options: [{ e: '🏃', label: 'ran home', ok: true }, { e: '💤', label: 'slept', why: '跑回家 — ran home.' }, { e: '📖', label: 'read a book', why: '跑回家 — ran home.' }] }] },
 

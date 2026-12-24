@@ -14,6 +14,7 @@ Object.assign(TASKS, {
     let i = 0, tries = 0, held = null, firstTry = 0;
     const speakIt = () => { if (t.steps[i]) (t.lang === 'en' ? en : zh)(t.steps[i].say); };
     openPanel(t.title || '👂 Listen and do it', p => {
+      talker = t.who;
       const who = CAST[t.who] || CAST.bf;
       if (t.intro) p.append(h('div', { class: 'q' }, t.intro));
       const fb = h('div', { class: 'fb' });

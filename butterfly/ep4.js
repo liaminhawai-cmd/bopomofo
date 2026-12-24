@@ -50,7 +50,7 @@ EPISODES.push({
       ['bao', { zh: '你好！', en: 'Hello!' }],
       ['_', '包包 is a hot dumpling. Steam comes off him. Captain Cocoa starts to drip.'],
       ['cocoa', 'Nice to meet you. Please stand over there. Far over there.'],
-      ['bao', { zh: '我教你中文！', en: 'I will teach you Chinese!' }]
+      ['bao', { zh: '我教你講中文！', en: 'I will teach you Chinese!' }]
     ], task: { kind: 'zhpick', c: '日', pics: { '日': ['☀️'], '月': ['🌙'], '目': ['👁️'] }, ask: '包包 made some cards for Captain Cocoa. They all look the same to him! Drag each one to its picture.' }, then: 'shop2' },
     shop2: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Sun! 日! That is my enemy! I will learn ALL the Chinese!'],
@@ -139,9 +139,9 @@ EPISODES.push({
     ], back: true },
 
     sea: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
-      ['bao', { zh: '哇！大海！', en: 'Wow! The sea!' }],
+      ['bao', { zh: '哇！是海耶！', en: 'Wow! The sea!' }],
       ['_', '包包 has never seen the sea. He puts one foot in. Hiss! Steam goes up.'],
-      ['bao', { zh: '海水好冷！', en: 'The sea is so cold!' }]
+      ['bao', { zh: '海水好冰！', en: 'The sea is so cold!' }]
     ], task: { kind: 'zy', c: '海', ask: '包包 wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
     sea2: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
       ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.']
@@ -191,7 +191,7 @@ EPISODES.push({
       ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
       ['ruby', 'This is the BEST day of my life!'],
       ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.', { look: { ruby: '', bao: 'sticker monocle' } }],
-      ['bao', { zh: '他要回台灣！', en: 'He wants to go back to Taiwan!' }],
+      ['bao', { zh: '他要回台灣了！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear my hat!'],
     ], go: 'marsh' },

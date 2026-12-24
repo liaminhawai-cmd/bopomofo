@@ -78,6 +78,8 @@ There is no separate town and there are no side jobs. Everything is the story.
 - **The map (`map.js`) is how the story moves.** A line `{ map: 'mel', to: 'beach', ask: '...' }` waits until she
   flies Butterfly there. Hubs (`leads: { map, list: [{ id, t, go, pin, who }], thenPin }`) are places and people on the map.
   The 🗺️ button shows the same map, just to look. Maps: `mel`, `tw`, `stalls`, `night`, `beach`.
+- **Looking around (`visits.js`):** on the two town maps every place with something new lights up. A visit is a few lines, then back to
+  the map. Each stop makes the push stronger (a nag, a glow, a trail of dots), and after four the rest of the town is shut. No clues in there.
 - **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...' }` asks; she opens the bag and works out which.
   After the last chapter they can be used freely.
 - **What someone holds or wears** is a `look` (`LOOKS` in cast-art.js). `wear` on an episode lasts the whole episode.
@@ -95,6 +97,9 @@ She records four short lines and the story plays them back later. `{ record: 'al
 | 外婆來了！ | ep2 `night` | ep3 `chou` |
 | 不要吃我！ | ep4 `shop2` | ep4 `van`, ep5 `ama` |
 | This is your plane. Hold on to your hat! | ep4 `depart` | ep5 `plane`, `bumps` |
+| Hello! Is anyone there? | visit: the hill | the echo, straight away |
+| I ate the last choc! | visit: the beach | next visit: the seagull has the shell |
+| 歡迎光臨！ | visit: 7-Eleven | next visit, ep5 `seven` |
 
 **Butterfly's sayings** (`SAYINGS` in the same file) are things Butterfly says a lot: Thank you! Let's go! Oh no! 謝謝！
 The first time one comes up in the story, Butterfly asks her to say it (once a scene, three a chapter at most). After that
@@ -150,9 +155,21 @@ the tablet have separate wallets unless you copy the save across.
 
 ## Other parts
 
-- **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen reads a tapped word (1 coin); the small
-  pen by a line, note or page reads all of it. Same animation: it flies out and slides under the words as they are said.
+- **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen on a word: 1 coin sounds it out bit by bit
+  (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 1 more coin says the whole word. Tapping a bit again is free. The small
+  pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
+  English words); the sounds are in `phonics-audio.js` (`tools/phonics-audio.py`). Check them by ear on sounds.html.
+- **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
+- **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see
+  and she finds it; `hear: 'bf'` on a `build` task has someone say the sentence and she writes it down.
+- **Stroke order** (strokes.js): after Check it numbers her strokes, finds any out of order or started at the wrong end, and shows the real one.
+  When her writing is too far from the model to tell, she judges it herself.
 - **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
 - **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (a torn note as a jigsaw: drag each piece of the character into its place; jigsaw.js).
 - **Choices that come back:** `{ pick: 'key', ... }` lines save a name (the case, the fish, the snack, Ama's lunch);
   later lines use `{key}`.
+
+## Chinese as they say it in Taiwan
+
+不好意思 for a small sorry, 講 for talking, 跟 for "and", 這支手機, 夾娃娃, 好冰, 掰掰, 不用上課. Readings follow Taiwan's school books
+(朋友 ㄆㄥˊ ㄧㄡˇ, 垃圾 ㄌㄜˋ ㄙㄜˋ). Fixed words are in `WORDS` in tools/readings.js.

@@ -42,9 +42,11 @@ EPISODES.push({
           { e: '🐕', why: 'It says THEN the dog. The dog can relax for a bit.' }, { e: '🍫', why: 'He got the chocs already. The shelf is very empty.' }] },
       then: 'hub' },
 
-    hub: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
+    hub: { bg: 'street', cast: ['bf'], lines: [
       ['bf', 'The cheese is next. But who is the Big Green Boss?'],
-      ['cocoa', '(from inside Butterfly\'s bag) Ask the dogs! Dogs know things!'],
+      ['_', 'A little voice comes from inside Butterfly\'s bag. It is Captain Cocoa.'],
+      { catch: 'Ask the dogs!', who: 'cocoa', ask: 'What did he say?', not: [['Pack the socks!', 'Butterfly packs some socks. "No! Not SOCKS!" says the bag.'], ['Catch the frogs!', 'Butterfly looks for a frog. "No! Not FROGS!" says the bag.']] },
+      ['cocoa', 'Yes! Dogs know things!'],
       ['bf', 'Let\'s ask around town.']
     ], leads: { map: 'mel', ask: 'Who will you ask first?', need: 2, then: 'goCheese', thenT: 'The cheese shop', thenPin: 'cheese',
       list: [{ id: 'pip', pin: 'street', who: 'pip', t: 'Ask Detective Pip', go: 'pip' }, { id: 'granny', pin: 'park', who: 'granny', t: 'Ask Granny Smith', go: 'granny' }, { id: 'goldie', pin: 'pond', who: 'goldie', t: 'Ask Goldie', go: 'goldie' }] } },
@@ -149,10 +151,10 @@ EPISODES.push({
       ['_', 'Butterfly rings 外婆.'],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', '外婆 always says that first.'],
-      ['ama', { zh: '你什麼時候來？', en: 'When are you coming?' }]
-    ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候來？' }, title: '💬 Answer 外婆',
+      ['ama', { zh: '你什麼時候要來？', en: 'When are you coming?' }]
+    ], task: { kind: 'reply', who: 'ama', line: { zh: '你什麼時候要來？' }, title: '💬 Answer 外婆',
       options: [{ zh: '我明天來！', ok: true, back: '太好了！', why: '我明天來 means "I am coming tomorrow!" 外婆 says, "Great!"' },
-        { zh: '我很好！', back: '很好，可是你什麼時候來？', why: '我很好 means "I am very well!" But 外婆 asked WHEN you are coming.' },
+        { zh: '我很好！', back: '很好，可是你什麼時候要來？', why: '我很好 means "I am very well!" But 外婆 asked WHEN you are coming.' },
         { zh: '我不吃。', back: '不吃？你太瘦了！', why: '我不吃 means "I won\'t eat." Never say that to 外婆.' }] },
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [

@@ -1,7 +1,7 @@
 /* The map is how the story moves. There is no other town and no side jobs.
 
    In a scene's lines:   { map: 'mel', to: 'cheese', ask: 'The cheese shop! Quick!' }  (from: 'airport' if she starts somewhere else)
-     she flies Butterfly there herself (drag her, or tap the place), then the lines go on.
+     she flies Butterfly there herself (drag her, or tap the place), then the lines go on. She can look at other places first (visits.js).
    At a hub:             leads: { map: 'tw', ask, list: [{ id, t, go, pin }], need, then, thenT, thenPin }
      the leads are places and people on the map, not a list of buttons.
    Any time:             the 🗺️ button shows the same map and where she is.
@@ -46,7 +46,7 @@ function drawMap(o) {
     const x = o.pins[id]; if (busy || !x || !x.go) return; busy = true;
     const from = M.pins[mapAt(o.map)], to = M.pins[id], ms = window.__fast ? 0 : 500 + Math.hypot(to.x - from.x, to.y - from.y) * 1.3;
     for (let i = 1; i < 9 && ms; i++) { const k = i / 9, d = at(h('i', { class: 'mapdot' }), { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60 }); d.style.animationDelay = k * ms + 'ms'; st.append(d); }
-    fly.classList.toggle('flip', to.x < from.x); fly.style.transition = `left ${ms}ms ease-in-out, top ${ms}ms cubic-bezier(.3,-.35,.6,1)`; at(fly, to); if (ms) pop(620);
+    fly.classList.toggle('flip', to.x < from.x); fly.style.transition = `left ${ms}ms ease-in-out, top ${ms}ms cubic-bezier(.3,-.35,.6,1)`; at(fly, to); if (ms) pop(620); if (ms) flySay();
     const land = () => { if (!fly.isConnected) return; st.querySelectorAll('.mapdot').forEach(d => d.remove()); busy = false; x.go(() => { fly.style.transition = 'left .7s, top .7s'; at(fly, from); }, id); };
     ms ? setTimeout(land, ms + 150) : land();
   };
@@ -65,38 +65,65 @@ function drawMap(o) {
   };
   return { els, goTo };
 }
+// Every third flight or so, Butterfly says "Let's go!" in Zoe's voice, if she has one.
+let flights = 0;
+async function flySay() { if (flights++ % 3 || !(S.myVoice || {}).go) return; const b = await myDB.get('go'); if (b) myPlay(b); }
 function mapTalk(who, text, small) {
-  const t = $('talk'); t.innerHTML = ''; const line = h('div', { class: 'line' }, text);
+  talker = who; const t = $('talk'); t.innerHTML = ''; const line = h('div', { class: 'line' }, text);
   const pen = h('button', { class: 'mini', onclick: () => { if (!spend(1, 'Map line read aloud')) return; penSays(line, text, false, 1); } }); penLabel(pen, 1);
   t.append(who === '_' ? h('div', { class: 'face' }, '') : faceOf(who), h('div', { class: 'words' }, line, pen, small ? h('div', { class: 'small' }, small) : null), h('div', { class: 'btns' }));
 }
 
-// One place to get to. She reads the line, finds it and flies there. The wrong place is a wasted trip.
+/* One place to get to. She reads the line, finds it and flies there. She can look around first, but the pushing gets stronger:
+   someone nags, then the place glows, then a trail of dots leads to it, then everything else is shut. */
 function mapStep(l, then) {
   if (l.from && !(cur.at && cur.at[l.map])) setAt(l.map, l.from);
   cur.map = l.map; save(); paintTop();
-  const text = fillNames(l.ask), who = l.who || 'bf'; let tries = 0;
-  const pins = {}; Object.keys(MAPS[l.map].pins).forEach(id => { if (MAPS[l.map].pins[id].n) pins[id] = { go: (id === mapAt(l.map) && id !== l.to) ? null : arrive }; });
-  const m = drawMap({ map: l.map, pins, rain: l.rain });
-  mapTalk(who, text, 'Drag Butterfly to the right place.');
-  function arrive(home, id) {
-    if (id === l.to) { track('en:map', tries === 0, l.to); if (!tries) earn(2, 'Found the way: ' + l.to); setAt(l.map, id); return setTimeout(then, window.__fast ? 0 : 500); }
-    tries++; mapTalk(who, text, 'Not here! Back we go.'); setTimeout(home, window.__fast ? 0 : 900); if (tries > 1) m.els[l.to].classList.add('hintpin');
-  }
-  window.__map = { solve: () => m.goTo(l.to) };
+  const text = fillNames(l.ask), P = MAPS[l.map].pins, n = roam(), ctx = { ep: EP.id, to: l.to, rain: l.rain }, pins = {}; let open = 0;
+  Object.keys(P).forEach(id => {
+    if (id === l.to) return pins[id] = { go: () => { if (!n) { track('en:map', true, l.to); earn(2, 'Found the way: ' + l.to); } setAt(l.map, id); setTimeout(then, window.__fast ? 0 : 500); } };
+    const v = n < 4 && id !== mapAt(l.map) && newVisit(l.map, id, ctx);
+    if (v) { open++; pins[id] = { go: () => goVisit(l.map, id, v, () => { roam(true); mapStep(l, then); }) }; } else if (P[id].n) pins[id] = {};
+  });
+  const m = drawMap({ map: l.map, pins, rain: l.rain }), push = open ? n : 4;
+  if (!n) mapTalk('bf', text, open ? 'Drag Butterfly there. Or look around first.' : 'Drag Butterfly there.');
+  else nudge(l.map, l.to, push, text);
+  if (push >= 2 && n) glow(m, l.map, l.to, push);
+  window.__map = { solve: () => m.goTo(l.to), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }
-// A hub: every lead is somewhere on the map.
+const placeName = (map, pin) => MAPS[map].pins[pin].n;
+function nudge(map, pin, push, text) {
+  const n = placeName(map, pin).replace(/^The /, 'the '), N = n[0].toUpperCase() + n.slice(1), tw = map === 'tw', bao = tw && epState('ep2').done;
+  if (push === 1) return mapTalk('bf', 'That was fun! Now, where was I? ' + text);
+  if (push === 2) return bao ? mapTalk('bao', '快一點！去' + n + '！') : mapTalk('bf', 'I must not forget! ' + N + '!');
+  if (push === 3) return mapTalk(tw ? 'bf' : EP.id === 'ep1' || cur.scene !== 'shop' ? 'cocoa' : 'bf', N + '! ' + N + '! ' + N + '! Follow the dots!');
+  mapTalk('bf', 'No more stops. ' + N + '!');
+}
+// Make one place stand out: it glows and wiggles, and later a trail of dots leads to it.
+function glow(m, map, pin, push) {
+  const el = m.els[pin]; if (!el) return; el.classList.add('hintpin', 'glowpin'); if (push < 3) return;
+  const from = MAPS[map].pins[mapAt(map)], to = MAPS[map].pins[pin];
+  for (let i = 1; i < 12; i++) { const k = i / 12, d = h('i', { class: 'mapdot guide' }); d.style.left = (from.x + (to.x - from.x) * k) / 12 + '%'; d.style.top = (from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60) / 7 + '%'; d.style.animationDelay = i * .12 + 's'; $('stage').append(d); }
+}
+// A hub: every lead is somewhere on the map. On a town map there are other places to look at, too.
 function mapHub(L, open, ready) {
   cur.map = L.map; save(); paintTop();
   const pins = {}, take = x => () => { cur.leads[x.id] = 1; setAt(L.map, x.pin); playScene(x.go); }, plain = t => fillNames(t).replace(/^[^\p{L}\p{N}]+/u, '').replace(/[▸🚐]\s*$/u, '').trim();
   L.list.forEach(x => { const isOpen = open.includes(x); if (isOpen || cur.leads[x.id]) pins[x.pin] = { n: plain(x.t), who: x.who, done: !isOpen, go: isOpen ? take(x) : null }; });
-  if (ready) pins[L.thenPin] = { n: plain(L.thenT), who: L.thenWho, main: true, go: () => { setAt(L.map, L.thenPin); playScene(L.then); } };
-  const m = drawMap({ map: L.map, pins, rain: L.rain }), nextUp = plain(L.thenT);
+  const n = roam(), P = MAPS[L.map].pins, ctx = { ep: EP.id, rain: L.rain }, left = L.list.filter(x => open.includes(x)).length;
+  if (ready) { cur.stay = (cur.stay || 0) + 1; pins[L.thenPin] = { n: plain(L.thenT), who: L.thenWho, main: true, go: () => { cur.stay = 0; setAt(L.map, L.thenPin); playScene(L.then); } }; }
+  if (n < 4 && open.length) Object.keys(P).forEach(id => {
+    if (pins[id] || !P[id].n || id === L.thenPin || id === mapAt(L.map) || L.list.some(x => x.pin === id)) return;
+    const v = newVisit(L.map, id, ctx); if (v) pins[id] = { go: () => goVisit(L.map, id, v, () => { roam(true); playScene(cur.scene, cur.line); }) };
+  });
+  const m = drawMap({ map: L.map, pins, rain: L.rain }), nextUp = plain(L.thenT), dot = /[?!]$/.test(nextUp) ? '' : '.', stay = ready ? cur.stay : 0;
   // Only one place left to go: no pretend choice, just go.
-  if (!open.length) { mapTalk('bf', 'Off we go! ' + nextUp + (/[?!]$/.test(nextUp) ? '' : '!')); setTimeout(() => m.goTo(L.thenPin), window.__fast ? 0 : 1500); }
-  else if (ready) mapTalk('bf', 'You can go on now: ' + nextUp + ' Or look around some more.'.replace(/^/, /[?!]$/.test(nextUp) ? '' : '.'));
+  if (!open.length) { mapTalk('bf', 'Off we go! ' + nextUp + (dot ? '!' : '')); setTimeout(() => m.goTo(L.thenPin), window.__fast ? 0 : 1500); }
+  else if (stay === 1) mapTalk('bf', 'You can go on now: ' + nextUp + dot + ' Or look around some more.');
+  else if (stay) { mapTalk(L.thenWho || 'bf', (stay === 2 ? 'It is time to go! ' : 'Quick! Before it is too late! ') + nextUp + (dot ? '!' : '')); glow(m, L.map, L.thenPin, stay); }
+  else if (n > 1) { mapTalk('bf', n > 2 ? 'No more playing. We have a robber to catch!' : 'Back to work! Who can help us?'); open.forEach(x => glow(m, L.map, x.pin, 2)); }
   else mapTalk('bf', Object.keys(cur.leads).some(k => L.list.some(x => x.id === k)) ? 'Where to next?' : L.ask);
-  window.__map = { solve: () => m.goTo(open.length ? open[0].pin : L.thenPin) };
+  window.__map = { solve: () => m.goTo(open.length ? open[0].pin : L.thenPin), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }
 // The 🗺️ button: the same map, just to look. It changes nothing.
 function lookMap() {

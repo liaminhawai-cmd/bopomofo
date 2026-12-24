@@ -60,13 +60,16 @@ function isPunch(what) {
   if (PUNCH.some(r => r.test(s))) return true;
   return typeof what === 'string' && (/[A-Z]{3,}/.test(s) || /^\S+( \S+){0,3}[!?]$/.test(s));   // SHOUTING, or a quick reply
 }
+// In these words the character does not mean what its picture shows (麵包 is bread, not noodles).
+const ZH_NOT_PIC = { 麵: /麵包/, 包: /麵包|包起來|紅包|書包/, 龍: /小龍/, 花: /花生/, 車: /冰淇淋車|火車/, 馬: /馬上|馬桶|馬鈴薯|馬阿姨/, 人: /大人|客人|聖誕老人/, 火: /火車/, 門: /門票/, 雪: /雪橇/, 手: /手機/, 熱: /熱鬧/ };
+const okPic = (w, key) => ![NOT_PIC[w], ZH_NOT_PIC[w]].some(no => no && no.test(key));
 // Which words in this line get a picture (none, one, or up to three)?
 function pickCheck(who, what) {
   const key = typeof what === 'string' ? what : what && what.zh;
   if (!key || isPunch(what)) return null;
   if (cur && cur.lastCheck === cur.scene + ':' + (cur.line - 2)) return null;
   const isZh = typeof what !== 'string', bank = isZh ? ZH_PICS : PICS, seen = new Set(), items = [];
-  (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && !(NOT_PIC[w] && NOT_PIC[w].test(key)) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
+  (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && okPic(w, key) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
   items.sort((a, b) => COLOURS.has(a.w) - COLOURS.has(b.w));
   if (!items.length || (items.length === 1 && hashStr(key) % 4)) return null;   // mostly two or more
   const some = items.slice(0, 4), spare = some.length > 1 && decoyFor(some.map(x => x.w), key, isZh);
@@ -276,9 +279,9 @@ Object.assign(TASKS, {
         const v = box.value.trim().replace(/\s+/g, ' ');
         if (!v) { fb.textContent = 'Write something first. It can be silly!'; return; }
         S.names = S.names || {}; S.names[t.name] = v; save();
-        fb.innerHTML = 'Now it is in the diary! +' + reward(true, t.coins || 12, 'Wrote the last line of the diary') + ' 🪙';
+        fb.innerHTML = 'Now it is in the ' + (t.where || 'diary') + '! +' + reward(true, t.coins || 12, 'Wrote: ' + t.title) + ' 🪙';
         box.disabled = true; p.querySelector('.btns').remove(); contBtn(p, done, true);
-      } }, '📔 Put it in the diary')), fb);
+      } }, (t.where ? '💌' : '📔') + ' Put it in the ' + (t.where || 'diary'))), fb);
       if (S.names && S.names[t.name]) box.value = S.names[t.name];
       box.focus();
     });

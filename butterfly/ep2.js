@@ -24,21 +24,21 @@ EPISODES.push({
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
-      { use: 'library', ask: 'It is so far! Butterfly wants to read a book as she flies. What does she need from her bag?' },
+      { use: 'library', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was peas. It is always peas.', stickers: 'She counts all the stickers. That took four seconds.' } },
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
-      ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.'],
+      ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.', { mood: 'laugh' }],
       ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'] }]
     ], ask: 'What will Butterfly do?', choose: [
       { t: '😝 Pull a silly face at the window', go: 'face' },
       { t: '✊ Knock on the window', go: 'knock' }] },
     face: { bg: 'plane', cast: ['bf', 'baron'], lines: [
-      ['_', 'Butterfly sticks out her tongue and crosses her eyes. It is the silliest face in the world.'],
-      ['baron', 'AAAH! A face! On the WING!'],
+      ['_', 'Butterfly sticks out her tongue and crosses her eyes. It is the silliest face in the world.', { mood: { baron: 'shocked' } }],
+      ['baron', 'AAAH! A face! On the WING!', { mood: 'shocked' }],
       ['_', 'The Baron jumps. The broccoli goes up. It lands on his head.', { look: { baron: 'floret' } }],
-      ['baron', 'My monocle! My snack! My DIGNITY!'],
+      ['baron', 'My monocle! My snack! My DIGNITY!', { mood: 'cross' }],
       ['bf', 'Stop, Baron! Give back the chocs!'],
-      ['baron', 'Never! You cannot catch me. I am on a plane and you are a bug!'],
-      ['bf', 'I am NOT a bug!']
+      ['baron', 'Never! You cannot catch me. I am on a plane and you are a bug!', { mood: 'laugh' }],
+      ['bf', 'I am NOT a bug!', { mood: 'cross' }]
     ], go: 'airport' },
     knock: { bg: 'plane', cast: ['bf', 'baron'], lines: [
       ['_', 'Butterfly knocks on the window. Knock, knock, knock!'],
@@ -46,24 +46,24 @@ EPISODES.push({
       ['bf', 'Butterfly!'],
       ['baron', 'Butterfly who?'],
       ['bf', 'Butter-FINGERS! Look down!'],
-      ['_', 'The Baron looks at his fingers. His bowl tips over. Broccoli in his lap. Squish.'],
+      ['_', 'The Baron looks at his fingers. His bowl tips over. Broccoli in his lap. Squish.', { mood: { baron: 'shocked', bf: 'laugh' } }],
       ['bf', 'Give back Mr Mack\'s chocs!'],
-      ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!']
+      ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!', { mood: 'cross' }]
     ], go: 'airport' },
     airport: { travel: 'tw', bg: 'twair', cast: ['bf', 'pa'], lines: [
       ['_', 'The plane lands in Taiwan. Butterfly waits at the door of the plane. She will grab the Baron!'],
       ['pa', { zh: '歡迎來到台灣！', en: 'Welcome to Taiwan!' }],
       ['pa', 'Welcome to Taiwan!'],
       ['_', 'People get off the plane. A man with a bag. A kid with a big hat. A granny. But no Baron!'],
-      ['bf', 'Where is he? He did not get off!'],
+      ['bf', 'Where is he? He did not get off!', { mood: 'shocked' }],
       ['_', 'Then Butterfly looks at the bags going round and round. One bag has a green stalk sticking out of the top.'],
-      ['bf', 'Got you, Baron!'],
+      ['bf', 'Got you, Baron!', { mood: 'laugh' }],
       ['_', 'She grabs the stalk and pulls. It is not the Baron. It is celery!'],
-      ['celery', { zh: '那是我的菜！', en: 'That is my vegetable!' }, { in: ['celery'] }],
+      ['celery', { zh: '那是我的菜！', en: 'That is my vegetable!' }, { in: ['celery'], mood: 'cross' }],
       ['bf', { zh: '不好意思，婆婆！', en: 'Sorry, Granny!' }],
       ['_', 'Then a scooter zooms past the window. Beep, beep! A green man is on it, with his bag of chocs.', { in: ['baron'], look: { baron: 'scooter' } }],
-      ['baron', 'Bye bye, little bug! Mwa ha ha!'],
-      ['bf', 'Oh no. He got away. I will find him. But first... 外婆!', { out: ['baron'] }]
+      ['baron', 'Bye bye, little bug! Mwa ha ha!', { mood: 'laugh' }],
+      ['bf', 'Oh no. He got away. I will find him. But first... 外婆!', { out: ['baron'], mood: 'cross' }]
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
       ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
@@ -89,12 +89,12 @@ EPISODES.push({
 
     bao: { bg: 'amahouse', cast: ['bf', 'ama', 'bao'], lines: [
       ['_', 'Butterfly picks up a bun with her chopsticks. Then the bun talks!', { in: ['bao'] }],
-      ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }],
-      ['bf', { zh: '啊！包子會講話！', en: 'Ah! The bun can talk!' }],
-      ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am 包包!' }],
+      ['bao', { zh: '不要吃我！', en: 'Don\'t eat me!' }, { mood: 'scared' }],
+      ['bf', { zh: '啊！包子會講話！', en: 'Ah! The bun can talk!' }, { mood: 'shocked' }],
+      ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am 包包!' }, { mood: 'cross' }],
       ['_', '包包 is a soup dumpling. He jumped out of the steamer and never went back.'],
       ['bao', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
-      ['bf', 'The Baron! He got off the scooter? Where is he?'],
+      ['bf', 'The Baron! He got off the scooter? Where is he?', { mood: 'shocked' }],
       ['bao', { zh: '在市場！', en: 'At the market!' }],
       ['ama', { zh: '好啊，去市場。幫外婆買東西。', en: 'Good, go to the market. Buy things for 外婆.' }],
       ['_', '外婆 gives Butterfly a list. It is in Chinese.']
@@ -121,13 +121,13 @@ EPISODES.push({
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '魚喔！魚喔！好便宜喔！', en: 'Fish! Fish! Cheap fish!' }],
       ['_', '王伯伯 shouts very loud. A fish on the table winks at Butterfly.'],
-      ['bf', 'Did that fish just wink?'],
+      ['bf', 'Did that fish just wink?', { mood: 'shocked' }],
       ['wang', { zh: '要買什麼？', en: 'What would you like?' }]
     ], task: { kind: 'zy', c: '魚', ask: 'Write 外婆\'s order in ㄅㄆㄇ so 王伯伯 can read it.' }, then: 'fish2' },
     fish2: { bg: 'market', cast: ['bf', 'bao', 'wang'], props: ['🐟', '🐠', '🦐', '🐟', '🦑'], lines: [
       ['wang', { zh: '好！一條大魚！', en: 'Good! One big fish!' }],
       ['_', 'He wraps it up. The fish winks again. 包包 winks back.'],
-      ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }],
+      ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }, { mood: 'cross' }],
       ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.', { look: { bf: 'fishbucket' } }],
       { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }, { zh: '胖胖' }] },
       ['bao', { zh: '{fish}，你好！', en: 'Hello, {fish}!' }],
@@ -142,8 +142,8 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '花', pics: { '花': ['🌸'], '草': ['🌿'], '樹': ['🌳'] }, ask: 'The wind blew 花阿姨\'s signs off! Drag each sign back.' }, then: 'flower2' },
     flower2: { bg: 'market', cast: ['bf', 'bao', 'hua'], props: ['🌸', '🌻', '🌷', '🌹', '🌼'], lines: [
       ['hua', { zh: '你好棒！', en: 'You are great!' }],
-      ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!', { look: { bf: 'flowers' } }],
-      ['bao', { zh: '我不喜歡花啦！', en: 'I don\'t like flowers!' }]
+      ['_', 'She gives Butterfly a big bunch of flowers. 包包 sneezes. Achoo!', { look: { bf: 'flowers' }, act: 'sneeze' }],
+      ['bao', { zh: '我不喜歡花啦！', en: 'I don\'t like flowers!' }, { mood: 'cross' }]
     ], back: true },
 
     agong: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
@@ -152,7 +152,8 @@ EPISODES.push({
       ['agong', { zh: '我在等我的朋友。他……', en: 'I am waiting for my friend. He...' }],
       ['_', '外公 falls asleep as he is talking. Zzzz.', { look: { agong: 'sleep' } }],
       ['bao', 'Zzzz?'],
-      ['_', '包包 pokes 外公 with a chopstick. 外公 wakes up in the middle of a word.', { look: { agong: '' } }],
+      { tap: 'agong', how: 'poke', ask: '包包 gets out a chopstick. Tap 外公 to poke him!' },
+      ['_', '外公 wakes up in the middle of a word.', { look: { agong: '' } }],
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
     ], task: { kind: 'hanzi', c: '木', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
@@ -187,7 +188,7 @@ EPISODES.push({
     truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'maiden', lines: [
       { map: 'tw', to: 'house', ask: 'The bags are full. Time to go back to 外婆.' },
       ['_', 'They walk back to 外婆\'s house. Then they hear a song. Da-da-da-da-da!'],
-      ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],
+      ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }, { mood: 'shocked' }],
       ['_', 'In Taiwan, the rubbish truck plays a song. When it comes, everyone runs out with a bag of rubbish.'],
       ['ama', { hok: 'kinlai' }]
     ], ask: 'What will you do?', choose: [
@@ -200,27 +201,27 @@ EPISODES.push({
       ['ama', { zh: '再吃一碗！', en: 'Eat another bowl!' }]
     ], go: 'night' },
     hide: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
-      ['_', 'Butterfly hides under the table. 外婆 finds her in one second.'],
+      ['_', 'Butterfly hides under the table. 外婆 finds her in one second.', { mood: { bf: 'shocked' } }],
       ['ama', { zh: '出來！', en: 'Come out!' }],
       ['_', '外婆 runs to the truck with the bag and with Butterfly. She throws in the bag, but not Butterfly. Phew!']
     ], go: 'night' },
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
-      ['ama', { zh: '你的包包裡有什麼？種子？', en: 'What is in your bag? A seed?' }],
-      { use: 'seed', ask: '外婆 has a pot for it. The seed only grows if you teach it a word. Get it out of the bag!' },
+      ['ama', { zh: '我有一個空的花盆。', en: 'I have an empty pot.' }],
+      { use: 'seed', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the apple card. "Hmph," says the pot.', library: 'She plants the library card. No books come up.' } },
       ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
       ['bf', '外婆, the Baron is going to the night market. We must go too!', { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
       ['ama', { zh: '魚呢？', en: 'Where is the fish?' }],
-      ['bf', '{fish} is in the bucket, 外婆. He is our friend now. Please do not cook him.'],
+      ['bf', '{fish} is in the bucket, 外婆. He is our friend now. Please do not cook him.', { mood: 'scared' }],
       ['ama', { zh: '好啦，不吃{fish}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
       ['ama', { zh: '這支手機給你。要打給外婆喔！', en: 'This phone is for you. Ring 外婆!' }],
       ['bf', { zh: '謝謝外婆！', en: 'Thank you, 外婆!' }],
       { give: 'phone' },
       ['bf', 'It has no ring! How will I know that 外婆 is on the phone?'],
       { record: 'ringer', who: 'bao', ask: 'Butterfly can make the ring! Read this to the phone, nice and loud.' },
-      ['bao', { zh: '好大聲！', en: 'So loud!' }, { ifMine: 'ringer' }]
+      ['bao', { zh: '好大聲！', en: 'So loud!' }, { ifMine: 'ringer', mood: 'shocked' }]
     ], end: { coins: 20, text: 'Tonight: the night market.' } }
   }
 });

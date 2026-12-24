@@ -23,14 +23,14 @@ EPISODES.push({
       ['bmama', { es: '¡Hola! ¡Qué alegría!', en: 'Hello! What joy!' }],
       ['ama', { hok: 'jiapa', to: 'bmama', en: 'Have you eaten yet?' }],
       ['_', 'They all look at each other. Then they all look at Butterfly.'],
-      ['bf', 'Oh no. I am going to be very busy.']
+      ['bf', 'Oh no. I am going to be very busy.', { mood: 'scared' }]
     ], go: 'burger' },
 
     burger: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
       ['_', 'Dinner one is at the burger shop. 外婆 has never had a burger. She lifts up the top and looks in.'],
       ['ama', { zh: '麵包裡面有肉。這是包子！', en: 'There is meat inside bread. This is a bun!' }],
-      ['bao', { zh: '這不是包子！我也不是包子！', en: 'It is not a bun! And I am not a bun!' }],
-      ['ama', { zh: '這個太小了！', en: 'This is too small!' }],
+      ['bao', { zh: '這不是包子！我也不是包子！', en: 'It is not a bun! And I am not a bun!' }, { mood: 'cross' }],
+      ['ama', { zh: '這個太小了！', en: 'This is too small!' }, { mood: 'cross' }],
       ['shane', 'Is she OK? What did she say?']
     ], task: { kind: 'reply', who: 'shane', line: 'Is she OK? What did she say? 這個太小了！', title: '💬 Tell Shane in English',
       options: [{ t: 'She says it is too small.', ok: true, back: 'Too small? Nobody has ever said that!' },
@@ -41,8 +41,8 @@ EPISODES.push({
       ['bf', { zh: '外婆，全部都要嗎？', en: '外婆, do you want all of it?' }],
       ['ama', { zh: '全部都要！', en: 'I want ALL of it!' }],
       ['_', 'So Shane puts in all of it. Egg, cheese, bacon, onion, pineapple, beetroot. Then the fish. Then the chips. Then the menu.'],
-      ['_', 'The burger is as tall as 外婆. She takes one bite. Something red runs down her arm.'],
-      ['ama', { zh: '流血了！', en: 'It is bleeding!' }],
+      ['_', 'The burger is as tall as 外婆. She takes one bite. Something red runs down her arm.', { mood: { bf: 'shocked', shane: 'laugh' } }],
+      ['ama', { zh: '流血了！', en: 'It is bleeding!' }, { mood: 'scared' }],
       ['bf', 'It is just beetroot, 外婆! It is a vegetable!']
     ], ask: '外婆 does not trust this burger. What now?', choose: [
       { t: '🥢 Give her some chopsticks', go: 'sticks' },
@@ -56,7 +56,7 @@ EPISODES.push({
     kitchen: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
       ['_', '外婆 ties on an apron. She throws out the buns. She puts on a pot of rice.'],
       ['ama', { hok: 'kuaisun', to: 'shane', en: 'Eat it while it is hot!' }],
-      ['shane', 'What did she say?'],
+      ['shane', 'What did she say?', { mood: 'shocked' }],
       ['bf', 'She says you work for her now.'],
       ['shane', 'OK.']
     ], go: 'tang' },
@@ -66,7 +66,7 @@ EPISODES.push({
       ['grandad', 'I want the soup. Soup is 湯. Watch this. Ahem. 糖!'],
       ['zhang', { zh: '糖？好！', en: 'Sugar? OK!' }],
       ['_', 'She brings him a bowl of sugar.'],
-      ['grandad', 'This is very dry soup.'],
+      ['grandad', 'This is very dry soup.', { mood: 'shocked' }],
       ['grandad', 'I will say it louder. 糖!'],
       ['_', 'Now he has two bowls of sugar.'],
       ['bf', 'Grandad, your voice goes UP. That is 糖, sugar. Soup stays flat. Like this: 湯.']
@@ -79,8 +79,8 @@ EPISODES.push({
       ['_', 'Grandad drinks all his soup. He was told to always finish his dinner. An empty bowl says "Thank you".'],
       ['_', 'But 外婆 sees an empty bowl. To her, an empty bowl says "I am still hungry!" So she fills it up.'],
       ['_', 'Grandad finishes it. 外婆 fills it. Grandad finishes it. 外婆 fills it.'],
-      ['grandad', 'Help. I have had eleven.'],
-      ['ama', { zh: '他好會吃！我喜歡他！', en: 'He is so good at eating! I like him!' }]
+      ['grandad', 'Help. I have had eleven.', { mood: 'scared' }],
+      ['ama', { zh: '他好會吃！我喜歡他！', en: 'He is so good at eating! I like him!' }, { mood: 'laugh' }]
     ], ask: 'How can Butterfly save Grandad?', choose: [
       { t: '🤫 Tell him to leave a bit', go: 'leave' },
       { t: '🥣 Put his hat over the bowl', go: 'hatbowl' }] },
@@ -92,13 +92,13 @@ EPISODES.push({
     hatbowl: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['_', 'Butterfly puts a hat over the bowl. 外婆 looks at the hat. She lifts up one side.'],
       ['_', 'In goes the soup.'],
-      ['grandad', 'I give up. Pass me the spoon.']
+      ['grandad', 'I give up. Pass me the spoon.', { mood: 'scared' }]
     ], go: 'bill' },
     bill: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['_', 'Then the bill comes. 外公 wakes up at once. He grabs one end of it. Grandad grabs the other end.'],
-      ['agong', { zh: '我請客！', en: 'This is my treat!' }],
-      ['grandad', 'No, no, mate. I will pay!'],
-      ['_', 'They pull. They pull harder. Rip!'],
+      ['agong', { zh: '我請客！', en: 'This is my treat!' }, { mood: 'cross' }],
+      ['grandad', 'No, no, mate. I will pay!', { mood: 'cross' }],
+      ['_', 'They pull. They pull harder. Rip!', { mood: { agong: 'cross', grandad: 'cross' } }],
       ['_', 'Ama paid ten minutes ago.']
     ], go: 'tapas' },
 
@@ -107,7 +107,7 @@ EPISODES.push({
       ['carmen', { es: '¡Hola! ¿Tienen hambre?', en: 'Hello! Are you hungry?' }],
       ['bmama', { es: '¡Sí, sí, sí!', en: 'Yes, yes, yes!' }],
       ['_', '外公 sits up. He knows that word!'],
-      ['agong', { zh: '四、四、四？她要十二個！', en: 'Four, four, four? She wants twelve!' }],
+      ['agong', { zh: '四、四、四？她要十二個！', en: 'Four, four, four? She wants twelve!' }, { mood: 'shocked' }],
       ['_', 'So 外公 helps. He holds up his fingers. Carmen brings twelve of everything.'],
       ['carmen', { es: '¿Más?', en: 'More?' }],
       ['bmama', { es: '¡Sí!', en: 'Yes!' }],
@@ -123,16 +123,22 @@ EPISODES.push({
       ['bf', 'I know who can help. Carmen, can we take it home?'],
       ['carmen', { es: '¡Sí!', en: 'Yes!' }],
       ['agong', { zh: '四！', en: 'Four!' }],
-      ['_', '外公 winks. He was joking that time.']
+      ['_', '外公 winks. He was joking that time.', { mood: { agong: 'laugh' } }]
     ], go: 'home' },
 
     home: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', 'They take it all back to Bacchus Marsh. They put out one long table under the apple tree.'],
       ['_', 'There are tiny Spanish plates. There is rice. There are two bowls of sugar.'],
+      ['_', 'Then the sun goes down. It is very dark under the tree.', { dark: true }],
+      ['ama', { zh: '太暗了！我看不到誰太瘦！', en: 'It is too dark! I cannot see who is too thin!' }],
+      ['_', 'She puts some rice in front of Grandad. Then she puts some rice in front of the tree.'],
+      { use: 'torch', ask: 'Oh no. 外婆 is feeding the apple tree!', no: { phone: 'She rings 外婆. 外婆 is right next to her. They have a nice chat.', sandwich: 'Now there is even MORE food. And the tree has a sandwich.', seed: 'She could plant one more tree. Then 外婆 would feed that one, too.', library: 'It is too dark to read. That is the problem.', casebook: 'She writes, "It is dark." Nobody can read it.', map: 'The map says TREE. 外婆 cannot see the map.', tea: 'The tree has a bubble tea now, too.', riddles: '"What is green and has had two dinners?" says the card. "The tree," says Butterfly.' } },
+      ['_', 'Click! Now 外婆 can see them all. She looks at them one by one.', { dark: 'dusk', look: { bf: 'torch' } }],
+      ['grandad', 'Hey! That is my old torch!'],
       ['ama', { hok: 'ketsiah', en: 'Eat a bit more!' }],
       ['bmama', { es: '¡Come más!', en: 'Eat some more!' }],
       ['grandad', 'Tuck in!'],
-      ['bf', 'Wait. You are all saying the SAME THING!'],
+      ['bf', 'Wait. You are all saying the SAME THING!', { mood: 'shocked' }],
       ['_', 'Four grandparents look at each other. Then they all look at Butterfly.'],
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
       ['_', 'Ama nods. She did not need Butterfly to tell her what THAT meant.'],

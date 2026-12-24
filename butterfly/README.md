@@ -80,8 +80,16 @@ There is no separate town and there are no side jobs. Everything is the story.
   The 🗺️ button shows the same map, just to look. Maps: `mel`, `tw`, `stalls`, `night`, `beach`.
 - **Looking around (`visits.js`):** on the two town maps every place with something new lights up. A visit is a few lines, then back to
   the map. Each stop makes the push stronger (a nag, a glow, a trail of dots), and after four the rest of the town is shut. No clues in there.
-- **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...' }` asks; she opens the bag and works out which.
+- **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...', no: { map: '...' } }`. The ask says only
+  the problem, never the thing. Everything in the bag can be tried: a wrong thing gets its joke from `no` (or a plain one from
+  `FLOP` in `story.js`), costs nothing, and she tries again. `now: true` = the right thing just works, with no page of its own.
   After the last chapter they can be used freely.
+- **Wrong places on the map** are jokes too: `{ map: 'tw', to: 'hill', ask: clues only, again: 'a hint', wrong: { temple: '...' } }`.
+- **Tap steps:** `{ tap: 'agong', how: 'poke' or 'shake', ask }`. One tap, no score.
+- **Faces:** `mood: 'shocked' | 'cross' | 'laugh' | 'scared'` on a line (the speaker), or `mood: { bf: 'scared' }`. It lasts for that line.
+- **Stage beats on a line:** `act: 'sneeze' | 'clawsock'`, `dark: true | 'dusk' | false`, `bare: true` (the shelf is empty from here on).
+  `props: [...]` on a scene changes what is on the shelf. It must match the words.
+- **A joke for a wrong answer costs no coins** (`gentle`). Only the wait.
 - **Never talk about the game itself:** no "the story", "chapter" or "season" in anything she reads. An empty bag has fluff in it, not a promise from the story.
 - **What someone holds or wears** is a `look` (`LOOKS` in cast-art.js). `wear` on an episode lasts the whole episode.
 - **Coins:** earned coins fly into the piggy bank's slot. Paid help has a coin slot on its button; the pig's coin drops in, then it works.
@@ -176,7 +184,7 @@ the tablet have separate wallets unless you copy the save across.
 - **Phones** (screen.js, phone.html, end of game.css): under 560 px on the short side, the game runs in a frame about 1300 × 600 that phone.html turns
   sideways and shrinks, however the phone is held. Never use the outside page's size or taps: inside the frame everything is already right. The picture
   is on the left and the words on the right. `.phone` in game.css is for phones only. Check new screens at 667×375 too.
-- **Recording is not optional:** only the grown-up password skips a `record` line.
+- **Recording is not optional**, Chinese too. If the mic fails, or hears nothing twice, a skip button shows. It needs the **skip password** (Grown-ups → Her voice), which is not the parent password. It skips that line only and puts it on the "Still to record" list. It never opens parent mode.
 - **Phone calls:** `{ call: 'ama' }` on a line puts a ringing phone with her face on the picture; `{ call: '' }` hangs up. Use it whenever someone talks who is not there.
 - **Jokes:** never explain one before it happens. If an English hint would give it away, leave `en` off that line.
 - **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. The story itself never goes back.

@@ -43,7 +43,7 @@ Object.assign(TASKS, {
       const wrong = el => {
         tries++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
         fb.textContent = 'Not that. Listen again.';
-        oops(board, tries, false); setTimeout(speakIt, 600);
+        oops(board, tries, false, true); setTimeout(speakIt, 600);
       };
       const tryDo = (thingId, spotId) => {
         const st = step();
@@ -105,7 +105,7 @@ Object.assign(TASKS, {
               gap.querySelector('.mend').textContent = e; gap.classList.add('bad');
               setTimeout(() => { gap.classList.remove('bad'); gap.querySelector('.mend').textContent = '＿'; }, 1200);
               fb.textContent = 'Read it with ' + it.base + e + '. Does it sound right?';
-              oops(row, tries);
+              oops(row, tries, true, true);
             }
           };
           row.append(btn);

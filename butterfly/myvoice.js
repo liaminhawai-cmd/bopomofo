@@ -2,7 +2,8 @@
    She records four lines (two English, two Chinese) and things in the story play them back later.
      { record: 'alarm', who: 'cocoa', ask: '...' }                       a step in a scene's lines: she records it
      ['alarm', 'Stop! Put the chocs back!', { play: 'alarm' }]           a line: her recording plays (twice: true = two times)
-   Nothing listens to how she read it and nothing is marked. She can do it again until she likes it, or say not now.
+   Nothing listens to how she read it and nothing is marked. She can do it again until she likes it.
+   There is no "not now": these lines are for her to say. If the microphone does not work, see skipPassword.
    Recordings are only kept in this browser (IndexedDB). They are never sent anywhere and are not in "Copy save".
    With no recording the line is just a line to read, so the story works either way. */
 const MY_LINES = {
@@ -63,7 +64,7 @@ function voicePanel(open) {
   openPanel('🎤 Butterfly\'s voice', p => {
     const spot = h('div', { class: 'recspot' }), all = Object.entries(mySayings()).filter(([id]) => (S.myVoice || {})[id]);
     const record = id => { const m = myLine(id); spot.innerHTML = ''; spot.append(h('div', { class: 'mycard' }, h('div', { class: 'line myline' + (m.zh ? ' cjk' : '') }, m.zh || m.t)),
-      recorder(id, async b => { await myDB.put(id, b); (S.myVoice = S.myVoice || {})[id] = today(); save(); voicePanel(); }, () => { if (S.sayings && S.sayings[id] && !(S.myVoice || {})[id]) { delete S.sayings[id]; save(); } voicePanel(); })); };
+      recorder(id, async b => { await myDB.put(id, b); keptVoice(id); voicePanel(); }, () => { if (S.sayings && S.sayings[id] && !(S.myVoice || {})[id]) { delete S.sayings[id]; save(); } voicePanel(); })); };
     const chips = h('div', { class: 'saychips' }, ...all.map(([id, m]) => h('span', { class: 'saychip' }, h('button', { class: m.zh ? 'cjk' : '', onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '🔊 ' + (m.zh || m.t)),
       h('button', { class: 'mini', 'aria-label': 'Do it again', onclick: () => record(id) }, '🎤'),
       m.own ? h('button', { class: 'mini', 'aria-label': 'Take it out', onclick: async () => { if (!confirm('Take this one out?')) return; myStop(); await myDB.del(id); delete S.sayings[id]; delete S.myVoice[id]; save(); voicePanel(); } }, '✕') : null)));
@@ -113,14 +114,43 @@ async function tidyVoice(blob) {
 }
 
 const MIC_ART = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22 q0 14 13 14 q13 0 13 -14 M24 36 v7 M16 43 h16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+/* Getting past a line she cannot record. It has its own password (S.skipPw, kept as a hash), so she never sees the one that
+   opens Grown-ups. It does one thing: it leaves this one line and puts it on the "Still to record" list in Grown-ups.
+   Nobody has made one yet? Then a grown-up makes one here, with the grown-up password, just that once. */
+const skipHash = t => hash('butterfly-skip:' + t.trim().toLowerCase());
+function setSkipPw(t) {
+  if (t.trim().length < 3) return 'Make it 3 letters or more.';
+  if (hash('butterfly-salt:' + t.trim().toLowerCase()) === CFG.pwHash) return 'Not the grown-up one. Make a new one.';
+  S.skipPw = skipHash(t); save(); return '';
+}
+function skipPassword(ok) {
+  const box = h('div', { class: 'typerow skiprow' }), msg = h('span', { class: 'small' });
+  const field = p => h('input', { type: 'password', class: 'type', placeholder: p, 'aria-label': p, autocomplete: 'off' });
+  if (S.skipPw) {
+    const inp = field('skip password'), go = () => { if (skipHash(inp.value) === S.skipPw) ok(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); setTimeout(() => inp.focus(), 50);
+    box.append(inp, h('button', { class: 'go', onclick: go }, 'Skip this line'));
+  } else {
+    const old = field('grown-up password'), neu = field('new skip password');
+    box.append(h('div', { class: 'small' }, 'Grown-up: make a password just for skipping. It opens nothing else.'), old, neu, h('button', { class: 'go', onclick: () => {
+      if (hash('butterfly-salt:' + old.value.trim().toLowerCase()) !== CFG.pwHash) { old.value = ''; old.placeholder = 'not that one'; return; }
+      const no = setSkipPw(neu.value); if (no) { msg.textContent = no; return; } ok();
+    } }, 'Save and skip'), msg);
+  }
+  return box;
+}
+// Kept: it is not on the list any more. Skipped: it is.
+function keptVoice(id) { (S.myVoice = S.myVoice || {})[id] = today(); if (S.toRecord) delete S.toRecord[id]; save(); }
+function skipVoice(id) { (S.toRecord = S.toRecord || {})[id] = today(); log('Could not record: ' + (myLine(id).zh || myLine(id).t), 0); save(); }
+
 /* The recorder: one big button, then hear it, do it again or keep it. keep(blob) once she likes it.
-   later(): leave it. In the story that needs the grown-up password (must), for when a microphone does not work. */
+   later(): leave it. In the story (must) the way out only shows once the microphone has failed, or has heard nothing twice. */
 function recorder(id, keep, later, must) {
   const box = h('div', { class: 'myrec noruby' }), msg = h('div', { class: 'small myrecmsg' });
-  let clip = null, off = null;
+  let clip = null, off = null, bad = 0;
   const show = (say, ...kids) => { box.innerHTML = ''; box.append(h('div', { class: 'myrecrow' }, ...kids)); msg.textContent = say; };
   const skip = () => { myStop(); later(); };
-  const locked = () => { const b = h('button', { class: 'mini recskip', onclick: () => DEV.parent || DEV.on ? skip() : b.replaceWith(askPassword(skip)) }, '🔒 Grown-up: skip'); return b; };
+  const locked = () => { if (bad < 2 && !DEV.on) return null; const b = h('button', { class: 'mini recskip', onclick: () => DEV.on ? skip() : b.replaceWith(skipPassword(skip)) }, '🔒 Grown-up: skip'); return b; };
   const not = t => later && must ? locked() : later ? h('button', { class: 'mini', onclick: () => { myStop(); later(); } }, t) : null;
   const mic = (cls, f, label) => h('button', { class: 'micbtn ' + cls, onclick: f, 'aria-label': label, html: MIC_ART });
   const idle = say => show(say || 'Tap, then read it out loud.', mic('', start, 'Record'), not('Not now ▸'));
@@ -129,7 +159,7 @@ function recorder(id, keep, later, must) {
     h('button', { class: 'go', onclick: () => { myStop(); keep(clip); } }, 'Keep it ▸'));
   async function start() {
     myStop(); if (window.speechSynthesis) speechSynthesis.cancel(); 
-    const noMic = say => show(say, h('button', { onclick: start }, '🎤 Try again'), not('Keep going ▸'));
+    const noMic = say => { bad = 2; show(say, h('button', { onclick: start }, '🎤 Try again'), not('Keep going ▸')); };
     if (!navigator.mediaDevices || !window.MediaRecorder) return noMic('The microphone does not work here.');
     show('Say yes to the microphone.', h('span', { class: 'micbtn wait', html: MIC_ART }));
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return noMic('The microphone is off. Ask a grown-up to turn it on.'); }
@@ -152,6 +182,7 @@ function recorder(id, keep, later, must) {
     mr.onstop = async () => {
       clearInterval(watch); cancelAnimationFrame(raf); if (ctx) ctx.close(); end(); off = null;
       const c = chunks.length ? await tidyVoice(new Blob(chunks, { type: mr.mimeType })) : null;
+      if (!c) bad++;
       if (!c) return clip ? have('I did not hear you. Here is the one from before.') : idle('I did not hear you. Come close and try again.');
       clip = c; have(); if (box.isConnected) hear();
     };
@@ -170,9 +201,9 @@ function recordStep(l, then) {
   const pen = penButton(() => line.firstChild, text, isZh, CFG.readCost, 'Line read aloud', () => paid[key], () => { paid[key] = 1; }); pen.classList.add('mini');
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
   t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
-    recorder(l.record, async blob => { await myDB.put(l.record, blob); S.myVoice = S.myVoice || {}; if (!S.myVoice[l.record]) earn(5, 'Recorded her voice: ' + text); S.myVoice[l.record] = today();
+    recorder(l.record, async blob => { await myDB.put(l.record, blob); if (!(S.myVoice || {})[l.record]) earn(5, 'Recorded her voice: ' + text); keptVoice(l.record);
       if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('Butterfly has your voice now! Tap her and she talks. 🎤'), 300); }
-      save(); paintTop(); then(); }, then, true)));
+      save(); paintTop(); then(); }, () => { skipVoice(l.record); then(); }, true)));
   placeTail(l.who);
 }
 // A line that plays her recording. Hearing herself again is always free.
@@ -188,12 +219,18 @@ async function playMine(id, twice, who, next, body, speakBtn, part) {
 // In Grown-ups: listen, record again or delete.
 function myVoiceBox() {
   const box = h('div', { class: 'rec' }, h('h3', {}, 'Her voice'), h('p', { class: 'small' }, 'She records these in the story and hears them again later. They stay in this browser on this device.'));
-  Object.entries(Object.assign({}, MY_LINES, mySayings())).forEach(([id, m]) => {
+  // The skip password: only for a line the microphone could not hear.
+  const pw = h('input', { type: 'password', class: 'type', placeholder: 'new skip password', 'aria-label': 'New skip password', autocomplete: 'off' }), said = h('span', { class: 'small' }, S.skipPw ? '✓ set' : 'not set yet');
+  box.append(h('p', { class: 'small' }, 'If the microphone fails, or hears nothing twice, a "Grown-up: skip" button shows up. It has its own password. It skips that one line and opens nothing else.'),
+    h('div', { class: 'recrow noruby skipset' }, h('span', {}, '🔒 Skip password'), pw, h('button', { onclick: () => { const no = setSkipPw(pw.value); said.textContent = no || '✓ saved'; if (!no) pw.value = ''; } }, 'Save'), said));
+  const todo = id => (S.toRecord || {})[id] && !(S.myVoice || {})[id], all = Object.entries(Object.assign({}, MY_LINES, mySayings())), n = all.filter(([id]) => todo(id)).length;
+  if (n) box.append(h('h4', {}, 'Still to record: ' + n));
+  all.sort((a, b) => !!todo(b[0]) - !!todo(a[0])).forEach(([id, m]) => {
     const st = h('span', { class: 'small' }, ''), spot = h('div', {}), text = m.zh ? m.zh + (m.en ? ' (' + m.en + ')' : '') : m.t;
-    const paint = () => myDB.get(id).then(b => { st.textContent = b ? '✓ recorded' : 'not yet'; play.disabled = del.disabled = !b; });
+    const paint = () => myDB.get(id).then(b => { st.textContent = b ? '✓ recorded' : todo(id) ? '⏳ still to record' : 'not yet'; play.disabled = del.disabled = !b; });
     const play = h('button', { onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '▶');
     const del = h('button', { onclick: async () => { if (!confirm('Delete this recording? It can\'t be brought back.')) return; myStop(); await myDB.del(id); if (S.myVoice) delete S.myVoice[id]; save(); paint(); } }, '🗑 Delete');
-    const rec = h('button', { onclick: () => { spot.innerHTML = ''; spot.append(recorder(id, async b => { await myDB.put(id, b); (S.myVoice = S.myVoice || {})[id] = today(); save(); spot.innerHTML = ''; paint(); }, () => { spot.innerHTML = ''; })); } }, '🎤 Record');
+    const rec = h('button', { onclick: () => { spot.innerHTML = ''; spot.append(recorder(id, async b => { await myDB.put(id, b); keptVoice(id); spot.innerHTML = ''; paint(); }, () => { spot.innerHTML = ''; })); } }, '🎤 Record');
     box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), rec, play, del, st), spot); paint();
   });
   return box;

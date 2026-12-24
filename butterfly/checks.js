@@ -243,7 +243,7 @@ Object.assign(TASKS, {
       const two = h('div', { class: 'hidden' }, h('div', { class: 'said' }, portrait(t.who, 'bface2'), h('div', {}, h('div', { class: 'who' }, r.n), line)), ask, row, fb, h('div', { class: 'btns' }, look));
       p.append(one, two);
       const spots = wordSpots(line, t.said).map(x => { const f = t.fix.find(q => q[0] === x.w); return f ? { el: x.el, w: f[1] } : { el: x.el, w: '-' + x.w }; });
-      matchUp(spots, t.fix.map(f => ({ w: f[1], e: f[1] })), row, { words: true,
+      matchUp(spots, t.fix.map(f => ({ w: f[1], e: f[1] })), row, { words: true, gentle: true,
         right: (it, spot) => { spot.el.textContent = it.w; fb.textContent = ''; },
         wrong: () => { fb.textContent = 'Hmm. Is that what the poster said?'; },
         done: tries => { look.remove(); ask.remove(); track('en:read', tries === 0 && !peeked, t.text); fb.innerHTML = 'Now it is right! +' + reward(true, tries ? 4 : (t.coins || 9), 'Fixed the poster') + ' 🪙'; contBtn(p, done, true); } });

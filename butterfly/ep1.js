@@ -5,24 +5,24 @@ EPISODES.push({
   id: 'ep1', title: 'The Choc Shop Robber', zh: '巧克力小偷', flag: '🇦🇺', cover: '🍫', color: '#f3d9c4',
   start: 'open',
   scenes: {
-    open: { bg: 'shop', cast: ['mack'], lines: [
+    open: { bg: 'shop', props: ['🍫', '🍬', '🍫', '🍭', '🍫'], cast: ['mack'], lines: [
       ['_', 'Mr Mack has a shop at the top of a hill.'],
       ['_', 'It is a choc shop. It has lots and lots of chocs.'],
-      ['mack', 'Help! HELP! My chocs! They are all gone!'],
+      ['mack', 'Help! HELP! My chocs! They are all gone!', { bare: true, mood: 'shocked' }],
       ['_', 'Mr Mack loves his chocs more than his own kids. He has no kids.'],
-      ['mack', 'The shelf is bare! Not one choc! Not one chip!'],
+      ['mack', 'The shelf is bare! Not one choc! Not one chip!', { mood: 'scared' }],
       ['_', 'Then a little voice yells from under the shelf.']
     ], go: 'cocoa' },
 
-    cocoa: { bg: 'shop', cast: ['mack', 'cocoa'], lines: [
-      ['cocoa', 'Do not panic! I am CAPTAIN COCOA!'],
+    cocoa: { bg: 'shop', props: [], cast: ['mack', 'cocoa'], lines: [
+      ['cocoa', 'Do not panic! I am CAPTAIN COCOA!', { mood: 'scared' }],
       ['_', 'Captain Cocoa is a choc bar. He has a cape. He thinks he is a hero.'],
       ['cocoa', 'I will catch the robber! I will... um...'],
-      ['cocoa', 'I will hide back under the shelf. Bye!'],
+      ['cocoa', 'I will hide back under the shelf. Bye!', { mood: 'scared' }],
       ['mack', 'Oh no. We need real help.'],
       ['_', 'Then something flaps in the window. Flap, flap, flap!', { in: ['bf'] }],
       ['bf', 'Hi! I am Butterfly. I can fly, and I can help!'],
-      ['mack', 'A butterfly? Can you fly AND help?'],
+      ['mack', 'A butterfly? Can you fly AND help?', { mood: 'shocked' }],
       ['bf', 'I can fly. I can speak English and Chinese. And I am VERY good at clues.'],
       ['mack', 'Then I will pay you for every clue. Put the clues in your bag.'],
       ['mack', 'And here is a piggy bank. The coins go in the slot.'],
@@ -35,7 +35,7 @@ EPISODES.push({
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 
-    note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
+    note1: { bg: 'shop', props: [], cast: ['mack', 'cocoa', 'bf'], lines: [],
       task: { kind: 'readpick', title: '📜 The robber\'s note',
         text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', 
         ask: 'What will he get NEXT?', options: [{ e: '🧀', ok: true, why: 'Yes! The chocs are gone. The cheese is NEXT!' },
@@ -71,7 +71,7 @@ EPISODES.push({
 
     granny: { bg: 'park', cast: ['bf', 'granny'], lines: [
       ['_', 'Granny Smith is a green apple. She sits on a bench and frowns at the ducks.'],
-      ['granny', 'Hmph. A butterfly. What do you want?'],
+      ['granny', 'Hmph. A butterfly. What do you want?', { mood: 'cross' }],
       ['bf', 'Do you know the Big Green Boss?'],
       ['granny', 'I might. But first you must answer my riddle. Then I will tell you.']
     ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I live in a pod. I roll off your plate. What am I?', ask: 'Type the answer.', a: ['peas', 'pea'] }, then: 'granny2' },
@@ -87,7 +87,7 @@ EPISODES.push({
 
     goldie: { bg: 'park', cast: ['bf', 'goldie'], lines: [
       ['_', 'Goldie is a golden retriever. She is the happiest dog in Melbourne.'],
-      ['goldie', 'HI! HI! Hi Butterfly! Hi!']
+      ['goldie', 'HI! HI! Hi Butterfly! Hi!', { mood: 'laugh' }]
     ], task: { kind: 'reply', who: 'goldie', line: 'I saw a big green man! He had a sack! Do you want to play fetch?',
       options: [{ t: 'Yes! But first, where did the green man go?', ok: true, back: 'Oh! I know that! I can tell you!' },
         { t: 'Was it Mr Mack?', back: 'No! Mr Mack is not green. This man was VERY green.' },
@@ -98,7 +98,7 @@ EPISODES.push({
       ['bf', 'How do you know?'],
       ['goldie', 'I followed him! He dropped some cheese! I ate the clue!'],
       ['bf', 'Thank you, Goldie!'],
-      ['goldie', 'You are welcome! I love you! I love sticks! Bye!']
+      ['goldie', 'You are welcome! I love you! I love sticks! Bye!', { mood: 'laugh' }]
     ], back: true },
 
     goCheese: { bg: 'street', cast: ['bf', 'cocoa'], lines: [
@@ -109,7 +109,7 @@ EPISODES.push({
       { t: '🚕 Hop in Gaz\'s taxi', go: 'taxi' }] },
     fly: { bg: 'sky', cast: ['bf', 'cocoa'], lines: [
       ['_', 'Butterfly flaps up high. Captain Cocoa hangs on to her feet.'],
-      ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.'],
+      ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.', { mood: 'scared' }],
       ['_', 'But the sun is hot. It is very, very hot.'],
       ['cocoa', 'Um. Butterfly? I am getting a bit... drippy.'],
       ['_', 'Drip, drip, drip! Captain Cocoa lands in the cheese shop as a puddle.', { look: { cocoa: 'puddle' } }],
@@ -121,26 +121,26 @@ EPISODES.push({
       ['gaz', 'No worries!'],
       ['_', 'Gaz drives very fast. Gaz drives on the footpath. Gaz drives through a car wash.'],
       ['gaz', 'No worries!'],
-      ['cocoa', 'MANY WORRIES!'],
+      ['cocoa', 'MANY WORRIES!', { mood: 'scared' }],
       ['_', 'They get there in one minute. They are very clean.']
     ], go: 'shop2' },
 
-    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
+    shop2: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
       ['_', 'They get to the cheese shop. A man is in the shop with a big sack of cheese.'],
       ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
-      ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!'],
-      ['cocoa', 'Not the chocs! Not ME!'],
+      ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!', { mood: 'laugh' }],
+      ['cocoa', 'Not the chocs! Not ME!', { mood: 'scared' }],
       ['_', 'Captain Cocoa faints.', { look: { cocoa: 'faint' } }],
-      ['bf', 'Stop right there, Baron!'],
-      ['baron', 'Never! I have a plane to catch!'],
+      ['bf', 'Stop right there, Baron!', { mood: 'cross' }],
+      ['baron', 'Never! I have a plane to catch!', { mood: 'cross' }],
       ['_', 'The Baron runs. He drops a bag tag on the floor.', { out: ['baron'], look: { cocoa: '' } }]
     ], go: 'tag' },
 
-    tag: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [],
+    tag: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [],
       task: { kind: 'readpick', title: '🏷️ The bag tag', text: 'Baron von Broccoli. Fly to Taipei, Taiwan. Seat 7B. Pack: a net, green paint, and ten socks.', pics: { fly: '✈️', seat: '💺', net: '🥅', paint: '🎨', socks: '🧦' }, pull: true, why: 'So that is what is in his bag!' },
       then: 'tag2' },
-    tag2: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
+    tag2: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [
       ['bf', 'A net, green paint and ten socks. Why ten socks?'],
       ['cocoa', '(waking up) Maybe he has ten feet.'],
       ['bf', 'And look! There is Chinese on the back of the tag.'],
@@ -149,8 +149,8 @@ EPISODES.push({
       ['cocoa', 'It has a coin slot, too! Does nothing work for free?']
     ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
 
-    call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
-      ['bf', 'He is going to Taipei. In Taiwan! That is where my 外婆 lives!'],
+    call: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [
+      ['bf', 'He is going to Taipei. In Taiwan! That is where my 外婆 lives!', { mood: 'shocked' }],
       ['_', 'Butterfly rings 外婆.', { call: 'ama' }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', '外婆 always says that first.'],
@@ -167,9 +167,9 @@ EPISODES.push({
       ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
       ['bf', 'Captain Cocoa, you stay here and look after the shop.', { call: '' }],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
-      ['cocoa', 'But what if a robber comes? I need an alarm. A LOUD one.'],
+      ['cocoa', 'But what if a robber comes? I need an alarm. A LOUD one.', { mood: 'scared' }],
       { record: 'alarm', who: 'cocoa', ask: 'Will you be my alarm? Read this in a big, loud voice!' },
-      ['cocoa', 'Perfect. I am scared already.', { ifMine: 'alarm' }],
+      ['cocoa', 'Perfect. I am scared already.', { ifMine: 'alarm', mood: 'scared' }],
       ['cocoa', 'Take my library card. It is a long way. You will need a book.'],
       { give: 'library' },
       ['_', 'Butterfly packs her bag. She packs socks, a toothbrush and a snack for the trip.'],

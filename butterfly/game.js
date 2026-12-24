@@ -799,7 +799,7 @@ function resetBox() {
         eps.forEach((x, k) => { if (k > i) delete S.story.eps[x.id]; }); S.story.cur = null; S.mode = 'story'; S.place = null; }) }, 'Chapter ' + (i + 2)) : null),
       h('button', { onclick: go('Start the story again from chapter 1? The bag is emptied. Coins and practice records stay.', story) }, 'Whole story'),
       h('button', { onclick: go('Clear the practice records (skills, words, characters, log)? Coins and the story stay.', () => put(['skills', 'trouble', 'en', 'owned', 'hz', 'newOn', 'log', 'days'])) }, 'Practice records'),
-      h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = freshState(); }) }, 'Everything, coins too'),
+      h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = Object.assign(freshState(), { skipPw: S.skipPw }); }) }, 'Everything, coins too'),
       localStorage.getItem(BK) ? h('button', { onclick: () => { if (!confirm('Put the game back to just before the last reset? Anything since then is lost.')) return; S = Object.assign(freshState(), JSON.parse(localStorage.getItem(BK))); save(); localStorage.removeItem(BK); location.reload(); } }, '↩ Undo the last reset') : null));
 }
 function askPassword(ok) {
@@ -852,11 +852,16 @@ function grownUps() {
     p.append(askPassword(() => DEV.parentOn()));
   });
 }
+let grownTab = 'Coins and log';   // the tab stays where it was
 function grownPanel() {
   openPanel('Grown-ups', p => {
     const days = Object.entries(S.days).slice(-7).reverse();
     p.append(h('div', { class: 'btns' }, h('button', { onclick: () => DEV.open() }, '🛠 Developer'), h('button', { onclick: DEV.parentOff }, 'Turn parent mode off')), installBox());
-    p.append(h('div', { class: 'gu' },
+    // One tab at a time, so nothing hides below the edge of the screen.
+    const tabs = {}, spot = h('div', { class: 'gutab' }), row = h('div', { class: 'btns gutabs noruby' }); p.append(row, spot);
+    const show = t => { grownTab = tabs[t] ? t : Object.keys(tabs)[0]; row.querySelectorAll('button').forEach(b => b.classList.toggle('go', b.textContent === grownTab)); spot.replaceChildren(...tabs[grownTab]); };
+    const tab = (t, ...kids) => { tabs[t] = kids.filter(Boolean); row.append(h('button', { onclick: () => show(t) }, t)); };
+    tab('Coins and log', h('div', { class: 'gu' },
       h('div', {}, h('h3', {}, 'Wallet'),
         h('p', {}, h('b', {}, S.coins + ' coins = ' + cents(S.coins)), ' (' + CFG.coinsPerCent + ' coins = 1c)'),
         h('p', { class: 'small' }, 'Earned all time: ' + S.earned + ' coins. Paid out: ' + cents(S.paidOut * 1) ),
@@ -866,7 +871,6 @@ function grownPanel() {
         h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),
         h('div', { class: 'log' }, ...S.log.slice(-120).reverse().map(l => h('div', { class: l.ok ? '' : 'miss' }, l.t.slice(5) + '  ' + (l.ok ? '' : '✗ ') + l.what + (l.coins ? '  (' + (l.coins > 0 ? '+' : '') + l.coins + ')' : '')))))));
-    p.append(resetBox());
     const rec = h('div', { class: 'rec' }, h('h3', {}, '外婆 & 外公\'s Taiwanese (record each phrase)'));
     let lastWho = null;
     const RECS = [...C.hokkien.filter(p => p.who === 'ama'), ...HOK_EXTRA, ...C.hokkien.filter(p => p.who !== 'ama')];
@@ -907,12 +911,12 @@ function grownPanel() {
       }
       rec.append(h('div', { class: 'recrow noruby' }, h('span', {}, ph.say + ' — ' + ph.en), btn, h('button', { onclick: () => file.click() }, '📁 Load'), file, h('button', { onclick: () => playClip(ph.id) }, '▶'), st));
     });
-    p.append(myVoiceBox(), rec);
-    if (window.skillReport) p.append(skillReport());
+    tab('Her voice', myVoiceBox()); tab('外婆 and 外公', rec); tab('Skills', skillReport());
     const box = h('textarea', { class: 'savebox', placeholder: 'Paste a save here to load it' });
-    p.append(h('div', { class: 'btns' },
+    tab('Save and start again', resetBox(), h('div', { class: 'btns' },
       h('button', { onclick: () => { box.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); box.select(); } }, 'Copy save (to move to another device)'),
       h('button', { onclick: () => { try { S = Object.assign(freshState(), JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))))); save(); location.reload(); } catch (e) { box.value = 'That did not load.'; } } }, 'Load save')), box);
+    show(grownTab);
   });
 }
 

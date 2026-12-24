@@ -27,7 +27,7 @@ EPISODES.push({
       ['bmama', 'We are still in our street.'],
       ['_', 'They drive past a hill. They drive past a lot of sheep. They drive past more sheep.'],
       ['grandad', 'Are we there yet?'],
-      ['bmama', 'YOU are driving!'],
+      ['bmama', 'YOU are driving!', { mood: 'cross' }],
       ['bao', { zh: '我們到了嗎？', en: 'Are we there yet?' }],
       ['grandad', 'What did the dumpling say?']
     ], task: { kind: 'reply', who: 'grandad', line: 'What did the dumpling say? 我們到了嗎？', title: '💬 Tell Grandad in English',
@@ -38,32 +38,34 @@ EPISODES.push({
     drive2: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.'],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
+      { give: 'sandwich' },
       ['_', 'That is one bag of food gone. There are five to go.']
     ], go: 'lookout' },
     // The view first, then down to the sand.
     lookout: { bg: 'lookout', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'At last! They stop at the top of a hill. There is a lake on this side and the sea on that side.'],
       ['grandad', 'Are we there yet?'],
-      ['bmama', 'YES!'],
+      ['bmama', 'YES!', { mood: 'laugh' }],
       ['grandad', 'Good. Then I can have a nap.']
     ], go: 'lakes' },
 
     lakes: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'They run down to the beach. It is so long that Butterfly cannot see the end of it.'],
       ['_', 'Grandad falls asleep before he can sit down. Ama puts one toe in the sea.', { look: { grandad: 'sleep' } }],
-      ['bmama', { es: '¡Qué fría!', en: 'It is so cold!' }]
+      ['bmama', { es: '¡Qué fría!', en: 'It is so cold!' }, { mood: 'shocked' }]
     ], ask: 'What will Butterfly do first?', choose: [
       { t: '🏰 Make a sandcastle', go: 'castle' },
       { t: '🐚 Look for shells', go: 'shells' }] },
     castle: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], look: { grandad: 'sleep' }, lines: [
       ['_', 'Butterfly makes a big sandcastle. 包包 sits on top of it.'],
-      ['bao', { zh: '我是國王！', en: 'I am the king!' }],
-      ['_', 'Then a wave comes. Splash! Now he is the king of a puddle.']
+      ['bao', { zh: '我是國王！', en: 'I am the king!' }, { mood: 'laugh' }],
+      ['_', 'She gives the king three shells. One is pink. One is black. One has legs.'],
+      ['_', 'Then a wave comes. Splash! Now he is the king of a puddle.', { mood: { bao: 'cross', bf: 'laugh' } }]
     ], go: 'kev' },
     shells: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], look: { grandad: 'sleep' }, lines: [
       ['_', 'Butterfly finds a pink shell. Then she finds a black shell. Then she finds a shell with legs.'],
       ['_', 'The shell with legs walks up to 包包. It has pinchers.'],
-      ['bao', { zh: '不要夾我！', en: 'Do not pinch me!' }]
+      ['bao', { zh: '不要夾我！', en: 'Do not pinch me!' }, { mood: 'scared' }]
     ], go: 'kev' },
 
     kev: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
@@ -71,35 +73,45 @@ EPISODES.push({
       ['kev', 'Mmf.'],
       ['bf', 'Hello! What have you got in there?'],
       ['kev', 'Mmmmf mmf.'],
-      ['_', 'Something in his beak goes clink.']
-    ], ask: 'How will you get him to open his beak?', choose: [
-      { t: '🥪 Hold up a sandwich', go: 'sandwich' },
-      { t: '🎵 Ask him to sing', go: 'sing' }] },
+      ['_', 'Something in his beak goes clink.'],
+      { use: 'sandwich', ask: 'He will NOT open his beak! What would make him open it?', no: { torch: 'Click! She lights up his beak. It is a very nice beak. It is still shut.', phone: 'She rings 外婆. 外婆 says the bird is too thin.', riddles: '"What has a big beak and will not open it?" says the card. Kev nods.', library: 'Kev looks at the library card. He has no books to give back.', seed: 'Kev does not eat seeds. He looks at Butterfly. He may eat bugs.', tea: 'Kev drinks the tea with a straw. His beak stays shut.', map: 'Kev looks at the map. He points to the sea with his foot.', voice: 'Butterfly sings to him. Kev hums. You can hum with your beak shut.' } }
+    ], go: 'sandwich' },
     sandwich: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
       ['_', 'Butterfly holds up a cheese sandwich. The pelican looks at it. He opens his beak as wide as he can.'],
       ['_', 'In goes the sandwich. Out come a fish, a wet sock, a green bottle and some keys.'],
       ['kev', 'More, please.'],
-      ['bmama', 'At last! Somebody who likes to eat!']
+      ['bmama', 'At last! Somebody who likes to eat!', { mood: 'laugh' }]
+    ], go: 'swap' },
+    // What he says he wants is the clue. The other shell is the funny one.
+    swap: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'Butterfly picks up the green bottle. Kev holds on to the other end.'],
+      ['kev', 'That is my best bottle! I will swap it for a shell.'],
+      ['kev', 'I want a pink one. And NO LEGS. Legs tickle.']
+    ], ask: 'Which shell will you give him?', choose: [
+      { t: '🐚 The pink shell', go: 'pink' },
+      { t: '🐚 The shell with legs', go: 'legs' }] },
+    pink: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['kev', 'Ooh! It goes with my beak.'],
+      ['_', 'He puts it away with the fish and the wet sock. Then he lets go of the bottle.']
     ], go: 'bottle' },
-    sing: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
-      ['bf', 'Can you sing us a song?'],
-      ['kev', 'LAAAAAA!'],
-      ['_', 'Out come a fish, a wet sock, a green bottle and some keys.'],
-      ['kev', 'I know one more. It is a sad song about a chip.']
+    legs: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'The shell walks into his beak. It walks all the way round.'],
+      ['kev', 'Hee hee! HEE HEE HEE! Get it OUT!', { mood: 'laugh' }],
+      ['_', 'He kicks. He flaps. The bottle flies up in the air and lands on Grandad. Grandad wakes up.', { look: { grandad: '' }, mood: { grandad: 'shocked', kev: 'laugh' } }]
     ], go: 'bottle' },
     bottle: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
-      ['grandad', 'Those are the keys to my UTE!'],
+      ['grandad', 'Those are the keys to my UTE!', { mood: 'shocked' }],
       ['kev', 'They were on the sand.'],
-      ['grandad', 'They were in my POCKET!'],
+      ['grandad', 'They were in my POCKET!', { mood: 'cross' }],
       ['bf', 'Look! There is a note in the bottle!'],
       ['_', 'She pulls the cork. Pop! The note is in Chinese. But it looks a bit odd.'],
-      ['bao', { zh: '這些字壞掉了！', en: 'These characters are broken!' }],
+      ['bao', { zh: '這些字壞掉了！', en: 'These characters are broken!' }, { mood: 'shocked' }],
       ['bf', 'I think the sea washed bits of them off! I can fix it.']
     ], task: { kind: 'zhpick', c: '龍', title: '🧩 Fix the note', ask: 'Each broken character has bits missing. Drag the whole one onto it.',
       pics: { '龍': ['龙', 'dragon'], '長': ['长', 'long'], '來': ['来', 'come'], '過': ['过', 'pass'], '牆': ['墙', 'wall'] } }, then: 'bottle2' },
     bottle2: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
       ['bmama', 'Clever girl! What does it say?'],
-      ['bf', 'I put all the ㄅㄆㄇ in. Now I can read it. It is from a kid!']
+      ['bf', 'I put all the ㄅㄆㄇ in. Now I can read it. It is from a kid!', { mood: 'laugh' }]
     ], task: { kind: 'zhstory', title: '📜 The note, all fixed', text: '你好！我叫小龍。我家後面有一道牆，很長很長。過年來我家玩！',
       ask: 'What is behind 小龍\'s house?', options: [{ e: '🧱', label: 'a very long wall', ok: true, why: '一道牆，很長很長 means "a wall. It is very, very long."' },
         { e: '🐕', label: 'a very long dog', why: 'Pip would like that! But 牆 is a wall.' }, { e: '🌳', label: 'a very old tree', why: '長 means long, and 牆 is a wall.' }] }, then: 'bottle3' },
@@ -112,7 +124,7 @@ EPISODES.push({
       ['bf', 'Not that one. Chinese New Year! It has dumplings and red packets and LOTS of bangs.'],
       ['bao', { zh: '我不喜歡餃子那一段。', en: 'I do not like the bit about the dumplings.' }],
       ['_', 'Butterfly sends a photo of the note to 外公 in Taiwan. He rings her back.', { call: 'agong' }],
-      ['agong', { zh: '誰把這個字吃掉了？', en: 'Who ate this character?' }],
+      ['agong', { zh: '誰把這個字吃掉了？', en: 'Who ate this character?' }, { mood: 'shocked' }],
       ['_', '外公 turns his phone upside down. It does not help.'],
       ['agong', { zh: '小龍住在中國。我帶你去！', en: '小龍 lives in China. I will take you!' }],
       ['agong', { zh: '我會講台語，大家都聽得懂！', en: 'I speak Taiwanese. Everybody will understand me!' }],

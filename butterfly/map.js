@@ -2,6 +2,8 @@
 
    In a scene's lines:   { map: 'mel', to: 'cheese', ask: 'The cheese shop! Quick!' }  (from: 'airport' if she starts somewhere else)
      she flies Butterfly there herself (drag her, or tap the place), then the lines go on. She can look at other places first (visits.js).
+                         { map: 'tw', to: 'hill', ask: 'Where IS he?', wrong: { temple: 'The cat looks at you.' } }
+     nobody tells her where: she works it out from the clues. Each wrong place has its own joke and costs nothing (guessStep).
    At a hub:             leads: { map: 'tw', ask, list: [{ id, t, go, pin }], need, then, thenT, thenPin }
      the leads are places and people on the map, not a list of buttons.
    Any time:             the 🗺️ button shows the same map and where she is.
@@ -31,29 +33,31 @@ function setAt(m, pin) { cur.at = cur.at || {}; cur.at[m] = pin; cur.map = m; sa
    Every pin with a go is a place she can fly to. */
 function drawMap(o) {
   const M = MAPS[o.map], st = $('stage'); st.innerHTML = ''; st.className = 'story storymap' + (o.map === 'night' ? ' dark' : '') + (o.rain ? ' rain' : '');
-  st.append(h('div', { class: 'world noruby', 'aria-hidden': 'true', html: '<svg viewBox="0 0 1200 700" preserveAspectRatio="none">' + MAP_ART[o.map](o) + '</svg>' }));
+  // The map keeps its shape (12 x 7, give or take a bit). Behind it, a soft copy fills a taller or wider screen.
+  const art = MAP_ART[o.map](o), pic = (fit, cls) => h('div', { class: 'world noruby ' + cls, 'aria-hidden': 'true', html: `<svg viewBox="0 0 1200 700" preserveAspectRatio="${fit}">${art}</svg>` }), bx = h('div', { class: 'mapbox' }, pic('none', ''));
+  st.append(pic('xMidYMid slice', 'mapback'), bx);
   const at = (el, p) => { el.style.left = p.x / 12 + '%'; el.style.top = p.y / 7 + '%'; return el; };
   const els = {};
   Object.entries(M.pins).forEach(([id, p]) => {
     const x = o.pins[id]; if (!x) return;
     const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : ''), 'data-pin': id },
       h('span', { class: 'spot' }), x.who ? h('span', { class: 'pinwho' }, ...[].concat(x.who).map(w => figure(w))) : null, h('span', { class: 'pinsign' }, (x.done ? '✓ ' : '') + (x.n || p.n))), p);
-    els[id] = b; st.append(b);
+    els[id] = b; bx.append(b);
   });
-  const fly = at(h('div', { class: 'mapfly' }, figure('bf')), M.pins[mapAt(o.map)]); st.append(h('div', { class: 'where' }, M.title), fly);
+  const fly = at(h('div', { class: 'mapfly' }, figure('bf')), M.pins[mapAt(o.map)]); bx.append(fly); st.append(h('div', { class: 'where' }, M.title));
   let busy = false;
   const goTo = id => {
-    const x = o.pins[id]; if (busy || !x || !x.go) return; busy = true;
+    const x = o.pins[id]; if (busy || o.hold && o.hold() || !x || !x.go) return; busy = true;
     const from = M.pins[mapAt(o.map)], to = M.pins[id], ms = window.__fast ? 0 : 500 + Math.hypot(to.x - from.x, to.y - from.y) * 1.3;
-    for (let i = 1; i < 9 && ms; i++) { const k = i / 9, d = at(h('i', { class: 'mapdot' }), { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60 }); d.style.animationDelay = k * ms + 'ms'; st.append(d); }
+    for (let i = 1; i < 9 && ms; i++) { const k = i / 9, d = at(h('i', { class: 'mapdot' }), { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60 }); d.style.animationDelay = k * ms + 'ms'; bx.append(d); }
     fly.classList.toggle('flip', to.x < from.x); fly.style.transition = `left ${ms}ms ease-in-out, top ${ms}ms cubic-bezier(.3,-.35,.6,1)`; at(fly, to); if (ms) pop(620); if (ms) flySay();
     const land = () => { if (!fly.isConnected) return; st.querySelectorAll('.mapdot').forEach(d => d.remove()); busy = false; x.go(() => { fly.style.transition = 'left .7s, top .7s'; at(fly, from); }, id); };
     ms ? setTimeout(land, ms + 150) : land();
   };
   Object.entries(els).forEach(([id, b]) => { b.onclick = () => goTo(id); });
   if (!o.look) fly.onpointerdown = e => {
-    if (busy) return; e.preventDefault(); fly.classList.add('lifted'); fly.style.transition = 'none'; let over = null;
-    const r = st.getBoundingClientRect();
+    if (busy || o.hold && o.hold()) return; e.preventDefault(); fly.classList.add('lifted'); fly.style.transition = 'none'; let over = null;
+    const r = bx.getBoundingClientRect();
     const move = ev => {
       const x = ev.clientX - r.left, y = ev.clientY - r.top; fly.style.left = x + 'px'; fly.style.top = y + 40 + 'px';
       let best = null, d = r.width * .11;
@@ -77,6 +81,7 @@ function mapTalk(who, text, small) {
 /* One place to get to. She reads the line, finds it and flies there. She can look around first, but the pushing gets stronger:
    someone nags, then the place glows, then a trail of dots leads to it, then everything else is shut. */
 function mapStep(l, then) {
+  if (l.wrong) return guessStep(l, then);
   if (l.from && !(cur.at && cur.at[l.map])) setAt(l.map, l.from);
   cur.map = l.map; save(); paintTop();
   const text = fillNames(l.ask), P = MAPS[l.map].pins, n = roam(), ctx = { ep: EP.id, to: l.to, rain: l.rain }, pins = {}; let open = 0;
@@ -91,6 +96,16 @@ function mapStep(l, then) {
   if (push >= 2 && n) glow(m, l.map, l.to, push);
   window.__map = { solve: () => m.goTo(l.to), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }
+// She works out the place from what she has read. A wrong place is a joke, then Butterfly comes back and she can try again.
+function guessStep(l, then) {
+  cur.map = l.map; save(); paintTop();
+  let tries = 0, held = false; const pins = {}, P = MAPS[l.map].pins, ask = fillNames(l.ask), again = fillNames(l.again || l.ask);
+  Object.keys(l.wrong).forEach(id => { if (P[id]) pins[id] = { go: back => { tries++; held = true; pop(260); mapTalk('_', fillNames(l.wrong[id])); m.els[id].classList.add('nothere');
+    setTimeout(() => { if (!m.els[id].isConnected) return; held = false; back(); const t = $('talk').querySelector('.words'); if (t) t.append(h('div', { class: 'line small' }, tries > 2 ? again : ask)); if (tries > 2) glow(m, l.map, l.to, tries > 4 ? 3 : 2); }, window.__fast ? 0 : 2200); } }; });
+  pins[l.to] = { go: () => { track('en:map', !tries, l.to); earn(tries ? 2 : 5, 'Worked it out: ' + l.to); setAt(l.map, l.to); setTimeout(then, window.__fast ? 0 : 500); } };
+  const m = drawMap({ map: l.map, pins, rain: l.rain, hold: () => held }); mapTalk('bf', ask);
+  window.__map = { solve: () => m.goTo(l.to), visit: id => m.goTo(id), open: () => Object.keys(pins) };
+}
 const placeName = (map, pin) => MAPS[map].pins[pin].n;
 function nudge(map, pin, push, text) {
   const n = placeName(map, pin).replace(/^The /, 'the '), N = n[0].toUpperCase() + n.slice(1), tw = map === 'tw', bao = tw && epState('ep2').done;
@@ -103,7 +118,7 @@ function nudge(map, pin, push, text) {
 function glow(m, map, pin, push) {
   const el = m.els[pin]; if (!el) return; el.classList.add('hintpin', 'glowpin'); if (push < 3) return;
   const from = MAPS[map].pins[mapAt(map)], to = MAPS[map].pins[pin];
-  for (let i = 1; i < 12; i++) { const k = i / 12, d = h('i', { class: 'mapdot guide' }); d.style.left = (from.x + (to.x - from.x) * k) / 12 + '%'; d.style.top = (from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60) / 7 + '%'; d.style.animationDelay = i * .12 + 's'; $('stage').append(d); }
+  for (let i = 1; i < 12; i++) { const k = i / 12, d = h('i', { class: 'mapdot guide' }); d.style.left = (from.x + (to.x - from.x) * k) / 12 + '%'; d.style.top = (from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 60) / 7 + '%'; d.style.animationDelay = i * .12 + 's'; el.parentNode.append(d); }
 }
 // A hub: every lead is somewhere on the map. On a town map there are other places to look at, too.
 function mapHub(L, open, ready) {

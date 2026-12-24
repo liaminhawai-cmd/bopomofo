@@ -46,7 +46,7 @@ const CAST = {
 
 /* ─────────── Backdrops ─────────── */
 const BG = {
-  shop:    { sky: '#fde9d9', ground: '#e8c9a8', props: ['🍫', '🍬', '🧃', '🍭', '🥤'], where: 'Melbourne' },
+  shop:    { sky: '#fde9d9', ground: '#e8c9a8', props: ['🍬', '🧃', '🍭', '🥤'], where: 'Melbourne' },
   street:  { sky: '#d9ecfb', ground: '#c9d2bf', props: ['🌳', '🏘️', '🚋', '🌳'], where: 'Melbourne' },
   park:    { sky: '#d6f0ff', ground: '#bfe3a5', props: ['🌳', '🦆', '🌳', '🪑', '🌿'], where: 'Melbourne' },
   cheese:  { sky: '#fff3c8', ground: '#e9d79b', props: ['🧀', '🧀', '🥛', '🧀'], where: 'Melbourne' },
@@ -109,18 +109,48 @@ const ITEMS = {
   seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed. It grows when it hears a new word.', use: () => treeTask(null) },
   phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number. And 外公, when he is awake.', use: () => phoneTask() },
   tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. One free tea. Write the order in ㄅㄆㄇ.', use: () => teaTask() },
-  torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' }
+  torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' },
+  sandwich: { e: '🥪', n: 'Ama\'s sandwich', d: 'It is a cheese one. If you eat it, she gives you two more.', use: 'now' }
 };
-/* The story needs something from the bag. She works out what, opens the bag and picks it. */
+/* What happens when she tries the wrong thing. It costs nothing: it is a joke, and the problem is still there.
+   These fit anywhere. A { use } line can have better ones for its own problem in no: { map: '...' }. */
+const FLOP = {
+  map: 'The map says, "You are here." She knew that.',
+  casebook: 'She writes it all down. Now it is a problem in a book.',
+  riddles: '"What is green and round?" says the card. "Not NOW!" says Butterfly.',
+  library: 'She reads page one. It is very good. But the problem is still there.',
+  seed: 'She waits for the seed to help. It is a seed. It just sits there.',
+  phone: 'She rings 外婆. 外婆 asks if she has eaten.',
+  tea: 'She has a bubble tea. Now she has the same problem, and she needs a wee.',
+  torch: 'Click! Now she can see the problem much better.',
+  sandwich: 'She eats it. Yum! Now the problem has crumbs on it.',
+  voice: 'She sings a little song. The problem does not like it.',
+  stickers: 'She puts a sticker on the problem. It looks nice. It is still a problem.'
+};
+/* The story needs something from the bag:  { use: 'torch', ask: 'It is SO dark up here!', no: { map: '...' } }
+   ask says what is wrong, never what to get or who gave it. She works out what helps, opens the bag and tries it.
+   now: true = it does its job in the story straight away, with no game of its own. */
 function useStep(l, then) {
   const at = S.story.cur, sceneId = cur.scene, t = $('talk'); t.innerHTML = '';
   const text = fillNames(l.ask), line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
   t.append(faceOf('bf'), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Open the bag')));
   $('bagBtn').classList.add('askbag');
-  bagWant = { id: l.use, run: () => {
+  let miss = 0;
+  // The wrong thing: it falls out over the picture and something silly happens. Then she can look in the bag again.
+  const flop = id => {
+    miss++; closeBag(); const st = $('stage'), old = st.querySelector('.flop'); if (old) old.remove();
+    const f = h('div', { class: 'flop noruby', 'aria-hidden': 'true' }, ITEMS[id].e); st.append(f); setTimeout(() => f.remove(), 2600); pop(300);
+    const joke = fillNames((l.no || {})[id] || FLOP[id] || FLOP.map), said = h('div', { class: 'line caption' }, joke), again = h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Try again');
+    const read = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(said, joke, false, 1); } }); penLabel(read, CFG.readCost);
+    t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line small' }, text), said, read), h('div', { class: 'btns' }, again)); readWait(again, joke);
+  };
+  bagWant = { id: l.use, flop, run: () => {
     const it = ITEMS[l.use], end = () => { mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
-    closeBag(); track('en:bag', true, l.use);
-    if (it.use === 'now') { document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 1500); return setTimeout(end, window.__fast ? 0 : 900); }
+    closeBag(); track('en:bag', !miss, l.use);
+    if (l.now || it.use === 'now') {
+      if (l.use === 'torch') { document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 1500); }
+      return setTimeout(end, window.__fast ? 0 : 900);
+    }
     const read = () => Object.values(S.books || {}).reduce((a, b) => a + b, 0), had = S.earned, books = read(), missed = misses; mustDo = 'use'; it.use();
     // One go is enough, right or wrong. (A book: to the end.)
     const did = () => l.use === 'library' ? read() > books : S.earned > had || misses > missed;
@@ -200,7 +230,7 @@ function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x
 
 /* ─────────── Playing ─────────── */
 // Scenes that are gone, for a save that stopped in one.
-const MOVED = { 'ep4:van2': 'van', 'ep5:ask': 'flyup' };
+const MOVED = { 'ep4:van2': 'van', 'ep5:ask': 'flyup', 'ep6:sing': 'sandwich' };
 function startEpisode(id, fresh) {
   EP = window.EPISODES.find(e => e.id === id);
   const es = epState(id);
@@ -217,7 +247,7 @@ function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
   const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  const loose = PROP_SPOT[sc.bg] < 400 ? bg.props.filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
+  const loose = PROP_SPOT[sc.bg] < 400 ? (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
   const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
   const cast = h('div', { class: 'castrow' });
   [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
@@ -257,14 +287,22 @@ function bio(id) {
      ['bf', 'Hi!', { in: ['bf'] }]                          someone comes in (not there before)
      ['_', 'She rings 外婆.', { call: 'ama' }]              a phone with her on it, until { call: '' }
      ['_', '...', { look: { baron: 'scooter fishball' } }]  how someone looks now ('' = as normal)
-   A scene can start with look: { ... } too. Looks are in LOOKS (cast-art.js). */
+     ['mack', 'My chocs!', { mood: 'shocked' }]              a face, for this line only: shocked, cross, laugh or scared.
+                                                            mood: { baron: 'cross', bf: 'laugh' } for other people
+     ['_', '...', { act: 'clawsock' }]                       something moves in the picture, for this line only (ACTS in scenery.js)
+     ['_', '...', { dark: true }]                            the picture goes dark, until { dark: false }. 'dusk' is not so dark
+     ['mack', '...', { bare: true }]                         the things on the shelf are gone
+   A scene can start with look, mood or dark too. Looks are in LOOKS (cast-art.js). */
 const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 const comers = sc => lineFx(sc).flatMap(f => f.in || []);
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
-  let call = '';
-  lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
-  return { away, look, up, call };
+  let call = '', dark = !!sc.dark, bare = false;
+  lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; if (f.dark !== undefined) dark = f.dark; if (f.bare) bare = true; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
+  // The face for the line on screen now.
+  const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;
+  Object.keys(mood).forEach(id => { look[id] = ((look[id] || '') + ' ' + mood[id]).trim(); });
+  return { away, look, up, call, dark, bare, act: f.act };
 }
 // A phone call: a big phone on the picture with the other person on its screen. It rings when it starts.
 function onPhone(id, quiet) {
@@ -275,7 +313,7 @@ function onPhone(id, quiet) {
   if (!quiet && !window.__fast) tune([76, 79, 76, 79, 76, 79, 0, 0, 76, 79, 76, 79, 76, 79], .07);
 }
 function stageNow(sc, quiet) {
-  const now = stageAt(sc); onPhone(now.call, quiet);
+  const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); stageAct(now.act);
   document.querySelectorAll('#stage .castrow .av').forEach(a => {
     const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
     if (was !== is && !quiet && !window.__fast) {
@@ -283,15 +321,15 @@ function stageNow(sc, quiet) {
       else { a.classList.remove('away'); a.animate([{ transform: 'translateX(60cqw)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,1.2,.5,1)' }); }
     } else a.classList.toggle('away', is);
     wear(a, now.look[id]);
-    a.querySelector('.an').textContent = now.look[id] === 'sack' ? '???' : CAST[id].n;
+    a.querySelector('.an').textContent = /^sack\b/.test(now.look[id] || '') ? '???' : CAST[id].n;
   });
 }
 function wear(box, look) {
   look = look || ''; if ((box.dataset.look || '') === look) return;
   box.dataset.look = look;
   const svg = box.querySelector('svg'); if (!svg) return;
-  svg.querySelectorAll('.look').forEach(g => g.remove());
-  look.split(' ').forEach(k => LOOKS[k] && svg.insertAdjacentHTML('beforeend', '<g class="look">' + LOOKS[k] + '</g>'));
+  svg.querySelectorAll('.look').forEach(g => g.remove()); box.classList.remove('moody');
+  look.split(' ').forEach(k => MOODS[k] ? putMood(box, svg, k) : LOOKS[k] && svg.insertAdjacentHTML('beforeend', '<g class="look">' + LOOKS[k] + '</g>'));
 }
 
 function playScene(id, from) {
@@ -320,6 +358,7 @@ function nextLine() {
     if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); paintBackdrop(sc); stageNow(sc, true); nextLine(); });
     if (l && l.use) { if (!hasItem(l.use)) { cur.line++; continue; } return useStep(l, () => { cur.line++; save(); nextLine(); }); }
     if (l && l[2] && l[2].ifMine && !(S.myVoice || {})[l[2].ifMine]) { cur.line++; continue; }   // only makes sense if she recorded it
+    if (l && l.tap) return tapStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.catch) { if (!window.speechSynthesis) { cur.line++; showLine([l.who, HAN.test(l.catch) ? { zh: l.catch } : l.catch]); return; } return catchStep(l, () => { cur.line++; save(); nextLine(); }); }
     if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
@@ -331,6 +370,21 @@ function nextLine() {
     return;
   }
   afterScene(sc);
+}
+/* Something she does herself, with one tap:  { tap: 'agong', how: 'poke', ask: 'Tap 外公 to poke him.' }
+   The one to tap wiggles. how: 'poke' or 'shake' (game.css: .did-poke, .did-shake). No score, no wrong answer. */
+function tapStep(l, then) {
+  const t = $('talk'), el = document.querySelector('#stage .castrow .av[data-id="' + l.tap + '"]'); if (!el) return then();
+  document.querySelectorAll('.av').forEach(a => a.classList.remove('talking')); stageNow(sceneOf(cur.scene));
+  const text = fillNames(l.ask), line = h('div', { class: 'line caption' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
+  t.innerHTML = ''; t.append(h('div', { class: 'face' }, ''), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' })); placeTail('_');
+  el.classList.add('tapme'); let done = false;
+  const go = e => {
+    if (e) { e.stopImmediatePropagation(); e.preventDefault(); } if (done) return; done = true;
+    el.classList.remove('tapme'); el.classList.add('did-' + l.how); (l.how === 'shake' ? [380, 520, 420, 600, 460, 660] : [240, 700]).forEach((f, i) => setTimeout(() => pop(f), window.__fast ? 0 : i * 130));
+    setTimeout(() => { el.removeEventListener('click', go, true); el.classList.remove('did-' + l.how); then(); }, window.__fast ? 0 : l.how === 'shake' ? 1300 : 800);
+  };
+  el.addEventListener('click', go, true); window.__tap = go;
 }
 // Does 外婆 tease this time? The first time yes, then half the time, but never the same three times in a row.
 function teaseNow() {
@@ -685,7 +739,7 @@ const TASKS = {
             } else {
               b.classList.add('wrong'); b.disabled = true;
               chat.append(bubble(who, says(o.back || HUH[(tries - 1) % HUH.length]))); if (o.why) chat.append(noteLine(o.why));
-              list.classList.remove('hidden'); oops(list, tries); chat.scrollTop = chat.scrollHeight; setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 150);
+              list.classList.remove('hidden'); oops(list, tries, true, true); chat.scrollTop = chat.scrollHeight; setTimeout(() => { chat.scrollTop = chat.scrollHeight; }, 150);
             }
           }, 2300);
         } });

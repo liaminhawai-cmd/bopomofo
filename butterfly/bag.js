@@ -61,7 +61,7 @@ function inspectItem(id) {
       h('div', { class: 'small' }, itemNote(id)),
       h('div', { class: 'btns' },
         h('button', { onclick: openBag }, '◂ Bag'),
-        bagWant ? (bagWant.id === id ? h('button', { class: 'go big', onclick: () => bagWant.run() }, 'Use it ▸') : h('span', { class: 'small' }, 'Not this one.')) : it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
+        bagWant ? h('button', { class: 'go big', onclick: () => bagWant.id === id ? bagWant.run() : bagWant.flop(id) }, 'Use it ▸') : it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
 }
 
 // A new thing from the story: it spins in over a sunburst, then flies into the bag.

@@ -21,7 +21,7 @@ EPISODES.push({
       ['_', 'You must not shout on the train. So 包包 whispers.'],
       { catch: '我餓了。', who: 'bao', ask: 'What did he say?', yes: 'Yes! He is hungry. He is always hungry.', not: [['我累了。', 'Butterfly finds him a seat. 包包 shakes his head.'], ['我熱了。', 'Butterfly fans him with her wings. 包包 shakes his head.']] },
       ['_', '包包 gets out a snack. A lady looks at him. She looks at him a LOT.', { in: ['lady'] }],
-      ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }]
+      ['lady', { zh: '捷運上不能吃東西！', en: 'You can\'t eat on the MRT!' }, { mood: 'cross' }]
     ], task: { kind: 'reply', who: 'lady', line: { zh: '捷運上不能吃東西！' }, me: 'bao', title: '💬 What does 包包 say?',
       options: [{ zh: '不好意思！', ok: true, back: '好。下次不可以喔！', why: '不好意思 means "Sorry!" She says, "OK. Not next time!"' },
         { zh: '我要吃！', back: '不可以！', why: '我要吃 means "I want to eat!" She says, "You may not!"' },
@@ -62,8 +62,10 @@ EPISODES.push({
     ], task: { kind: 'zy', c: '大', ask: '包包 wants a BIG one. Write 大 in ㄅㄆㄇ on 林阿姨\'s order slip.' }, then: 'tea2' },
     tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
       ['_', '林阿姨 makes a bubble tea as big as 包包. 包包 climbs in.', { look: { bao: 'cup' } }],
+      { tap: 'bao', how: 'shake', ask: 'A bubble tea needs a good shake. Tap 包包!' },
+      ['bao', { zh: '我好暈！', en: 'I am so dizzy!' }, { mood: 'shocked' }],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
-      ['bf', 'Ten green teas! What a weird snack.'],
+      ['bf', 'Ten green teas! What a weird snack.', { mood: 'shocked' }],
       ['lin', { zh: '他跑去臭豆腐那邊了。', en: 'He went over towards the stinky tofu.' }],
       ['lin', { zh: '這張卡給你，下次再來喔！', en: 'Take this card. Come again!' }],
       ['bf', { zh: '謝謝阿姨！', en: 'Thank you, Auntie!' }],
@@ -87,7 +89,7 @@ EPISODES.push({
 
     claw: { bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'Next is a shop with claw machines. In one of them is a green sock. Butterfly looks at it again.'],
-      ['bf', 'That is one of the Baron\'s ten socks! It is a clue!'],
+      ['bf', 'That is one of the Baron\'s ten socks! It is a clue!', { mood: 'shocked' }],
       ['bao', { zh: '我們來夾！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
     ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
@@ -96,9 +98,9 @@ EPISODES.push({
         { e: '🔴', why: 'It says do NOT push the red button! The last man who pushed it is still in there with the toys.' }, { e: '🔵', why: 'There is no blue button. You just pushed a man\'s nose.' }] },
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
-      ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.'],
+      ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.', { act: 'clawsock' }],
       ['_', 'Then it grabs 包包!', { look: { bao: 'claw' } }],
-      ['bao', { zh: '救命啊！', en: 'Help!' }],
+      ['bao', { zh: '救命啊！', en: 'Help!' }, { mood: 'scared' }],
       ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { look: { bao: 'squash' } }],
       ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' } }]
     ], back: true },
@@ -116,10 +118,10 @@ EPISODES.push({
     ], back: true },
 
     chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
-      ['bf', 'Shhh. The Baron must not hear us. Not one sound.'],
+      ['bf', 'Shhh. The Baron must not hear us. Not one sound.', { mood: 'scared' }],
       ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
-      ['_', 'It is the phone in the bag! All over the night market, people sit up straight and hide their snacks.'],
-      { use: 'phone', ask: 'Quick! Get the phone out!' },
+      ['_', 'The noise comes from the bag! All over the night market, people sit up straight and hide their snacks.', { mood: { bf: 'shocked', bao: 'shocked' } }],
+      { use: 'phone', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up the library card. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
@@ -131,10 +133,10 @@ EPISODES.push({
 
     baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [
       ['_', 'Then they see him. The Baron is on top of the bubble tea stall with a paint gun.'],
-      ['baron', 'Mwa ha ha! I will paint the WHOLE night market green! Then it will all be broccoli!'],
+      ['baron', 'Mwa ha ha! I will paint the WHOLE night market green! Then it will all be broccoli!', { mood: 'laugh' }],
       ['_', 'Splat! A stall goes green. Splat! A dog goes green. The dog is fine with it.'],
-      ['bao', { zh: '怎麼辦？', en: 'What do we do?' }],
-      ['bf', 'Oh no! But I have a plan. I think.']
+      ['bao', { zh: '怎麼辦？', en: 'What do we do?' }, { mood: 'scared' }],
+      ['bf', 'Oh no! But I have a plan. I think.', { mood: 'scared' }]
     ], go: 'plan' },
     plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [],
       ask: 'What is the plan?', choose: [
@@ -142,33 +144,33 @@ EPISODES.push({
         { t: '🧋 Give him a bubble tea', go: 'teaPlan' },
         { t: '🪶 Tickle him', go: 'tickle' }] },
     teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
-      { use: 'tea', ask: 'The Baron is up on the tea stall. 林阿姨 gave you something for free tea. Get it out!' },
+      { use: 'tea', ask: 'I need a tea for the Baron. But I am NOT going to pay for it!', no: { phone: 'She rings 外婆. 外婆 can make him soup. It will take three hours.', seed: 'A mango tea! It will be ready when the tree is big. That is five years.', library: 'You can borrow a book. You cannot borrow a tea.', casebook: 'She writes, "Buy the Baron a tea." Then she rubs it out.' } },
       ['_', 'Butterfly gives the Baron a bubble tea.', { look: { baron: 'drink' } }],
       ['baron', 'Oh. Thank you. That is very kind.'],
       ['_', 'He had ten green teas before. This is number eleven. His tummy goes slosh.'],
-      ['baron', 'Oh no. I need a wee. I need a WEE!'],
+      ['baron', 'Oh no. I need a wee. I need a WEE!', { mood: 'scared' }],
       ['_', 'He runs. He does not look where he runs. Plop! He falls into a bucket of fish balls.', { look: { baron: 'bucket' } }]
     ], go: 'sorry' },
     tickle: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
       ['_', 'Butterfly flies up and tickles the Baron with her wing.'],
-      ['baron', 'Hee! Hee hee! Stop! Broccoli are not TICKLISH! Hee hee!'],
-      ['_', 'He laughs so much that he paints his own face green. But he is already green. So nothing happens.'],
-      ['baron', 'Hee hee! Not the TUMMY!'],
+      ['baron', 'Hee! Hee hee! Stop! Broccoli are not TICKLISH! Hee hee!', { mood: 'laugh' }],
+      ['_', 'He laughs so much that he paints his own face green. But he is already green. So nothing happens.', { mood: { baron: 'laugh' } }],
+      ['baron', 'Hee hee! Not the TUMMY!', { mood: 'laugh' }],
       ['_', 'He laughs so much that he falls off the stall. Plop! He lands in a bucket of fish balls.', { look: { baron: 'bucket' } }]
     ], go: 'sorry' },
     tofu: { bg: 'stall', cast: ['bf', 'bao', 'baron'], sound: 'ta', lines: [
       ['_', 'Butterfly throws the stinky tofu. It flies through the air. It lands on the Baron\'s nose.', { look: { baron: 'tofu' } }],
-      ['baron', 'What is that SMELL?! It is worse than ME!'],
+      ['baron', 'What is that SMELL?! It is worse than ME!', { mood: 'shocked' }],
       ['_', 'The Baron goes white. Then yellow. Then green again. Then he faints into a bucket of fish balls.', { look: { baron: 'bucket' } }],
-      ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }, { in: ['chou'] }]
+      ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }, { in: ['chou'], mood: 'laugh' }]
     ], go: 'sorry' },
     sorry: { bg: 'stall', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
-      ['bf', 'Now, Baron. You must say sorry.']
+      ['bf', 'Now, Baron. You must say sorry.', { mood: 'cross' }]
     ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', decoys: ['not', 'cheese'] }, then: 'escape' },
     escape: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
-      ['baron', 'I am sorry I took the chocs. There. I said it.'],
+      ['baron', 'I am sorry I took the chocs. There. I said it.', { mood: 'cross' }],
       ['_', 'Then he jumps out of the bucket and onto a scooter. A fish ball is stuck on his monocle.', { look: { baron: 'scooter fishball' } }],
-      ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!'],
+      ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!', { mood: 'laugh' }],
       ['_', 'Zoom! He is gone.', { out: ['baron'] }],
       ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
       ['bf', 'Then so are we. 包包, do you want to come to Melbourne?'],

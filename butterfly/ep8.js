@@ -11,6 +11,8 @@ EPISODES.push({
   scenes: {
     land: { travel: 'home', bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', '小龍 has never been on a plane before. He asked for the window. 外公 asked for the pillow.'],
+      ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
+      ['_', 'That is the airport speaker. Every man in the airport holds on to his hat.'],
       ['agong', { zh: '回家了！大家都聽得懂我講話！', en: 'Home! Everybody understands me!' }],
       ['_', '外公 says hello to a man. He says hello to a shop. He says hello to a bin.'],
       ['agong', { hok: 'lihoo', to: 'bin', en: 'Hello!' }],
@@ -20,16 +22,19 @@ EPISODES.push({
       ['bf', 'I can teach you. Let\'s start with fish!']
     ], task: { kind: 'zyread', c: '魚', title: '🐟 Teach 小龍 the fish bones', ask: 'Show him how to write 魚 in ㄅㄆㄇ.' }, then: 'land2' },
     land2: { bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
-      ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }],
-      ['_', 'He reads every sign in the airport. It takes two hours. He reads one that says "Do not stand here" while he stands there.']
+      ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }, { mood: 'laugh' }],
+      ['_', 'He reads every sign in the airport. It takes two hours. He reads one that says "Do not stand here" while he stands there.'],
+      ['_', 'Then there are no signs left. So he starts again from the first one.'],
+      { use: 'library', ask: 'We will be here all NIGHT! He just wants to read, and read, and read.', no: { map: 'He reads the map. It says PARK. It says POND. No fish bones at all!', casebook: 'He reads all the clues. Then he looks under a seat for the Baron.', riddles: 'He looks at the card. It is an apple with a frown. No fish bones.', torch: 'He reads the torch. It says ON.', phone: 'He reads the phone. One, two, three. Then he runs out of numbers.', sandwich: 'He reads the sandwich. It says cheese.', tea: 'He reads the tea card nine times. It is a very small card.' } },
+      ['_', 'He likes the book so much that he walks into a door.']
     ], go: 'name' },
     name: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [
       ['_', '外公 has always wanted to hold up a sign at the airport. So he runs on ahead.', { out: ['agong'] }],
       ['_', 'Now he stands at the door with his sign. 小龍 walks right past him.', { in: ['agong'] }],
       ['_', '外公 runs round to the front. He holds the sign up higher. 小龍 walks past him again.'],
       ['long', { zh: '他在等誰？', en: 'Who is he waiting for?' }],
-      ['bf', 'YOU! That is your name!'],
-      ['long', { zh: '我的名字沒有這麼多筆！', en: 'My name does not have this many lines!' }],
+      ['bf', 'YOU! That is your name!', { mood: 'laugh' }],
+      ['long', { zh: '我的名字沒有這麼多筆！', en: 'My name does not have this many lines!' }, { mood: 'shocked' }],
       ['_', '小龍 counts. At home, his dragon has 5 lines. Here it has 16.']
     ], task: { kind: 'zhpick', c: '龍', back: true, title: '🐉 Too many lines', ask: '小龍 cannot read the words here. Drag the one he knows onto each word.',
       pics: { '龙': ['龍', 'dragon'], '车': ['車', 'car'], '门': ['門', 'door'], '飞': ['飛', 'fly'] } }, then: 'name2' },
@@ -37,12 +42,12 @@ EPISODES.push({
       ['_', '小龍 writes his name the Taiwan way. He starts before lunch. He ends after lunch.']
     ], go: 'fruit' },
 
-    fruit: { bg: 'market', cast: ['bf', 'bao', 'long', 'cai'], lines: [
+    fruit: { bg: 'market', props: ['🍍', '🥬', '🍍', '🥭', '🍉'], cast: ['bf', 'bao', 'long', 'cai'], lines: [
       ['_', 'They go to the market. 小龍 wants some pineapple.'],
       ['long', { zh: '我要菠蘿！', en: 'I want pineapple!' }],
-      ['cai', { zh: '菠蘿？去麵包店買！', en: 'Pineapple? Go to the bread shop!' }],
+      ['cai', { zh: '菠蘿？去麵包店買！', en: 'Pineapple? Go to the bread shop!' }, { mood: 'shocked' }],
       ['_', 'That is odd. But 小龍 goes to the bread shop. He comes back with a bun. He looks inside it.', { in: ['long'] }],
-      ['long', { zh: '裡面沒有菠蘿！', en: 'There is no pineapple in it!' }],
+      ['long', { zh: '裡面沒有菠蘿！', en: 'There is no pineapple in it!' }, { mood: 'shocked' }],
       ['bao', { zh: '菠蘿麵包裡面沒有菠蘿。', en: 'There is no pineapple in a pineapple bun.' }],
       ['bf', 'It just LOOKS like a pineapple. The fruit has another name here. It is 鳳梨!'],
       ['cai', { zh: '小朋友，你要什麼？', en: 'What would you like, kids?' }]
@@ -50,7 +55,7 @@ EPISODES.push({
       options: [{ zh: '我要買鳳梨！', ok: true, back: '鳳梨！很甜喔！', why: 'In Taiwan the fruit is 鳳梨. She says, "Pineapple! It is very sweet!"' },
         { zh: '我要買菠蘿！', back: '麵包店在那邊！', why: 'She says, "The bread shop is over there!" Now 小龍 has two buns.' },
         { zh: '我要買魚骨頭！', back: '魚骨頭？給貓吃嗎？', why: 'You asked for fish bones! She says, "Is it for a cat?"' }] }, then: 'fruit2' },
-    fruit2: { bg: 'market', cast: ['bf', 'bao', 'long', 'cai'], lines: [
+    fruit2: { bg: 'market', props: ['🥬', '🍍', '🥭', '🍉'], cast: ['bf', 'bao', 'long', 'cai'], lines: [
       ['cai', { zh: '告訴你一個祕密……鳳梨很刺！', en: 'I will tell you a secret... pineapples are prickly!' }],
       ['long', { zh: '我知道。我抱著它了。', en: 'I know. I am hugging it.' }]
     ], go: 'dinner' },
@@ -64,18 +69,18 @@ EPISODES.push({
       ['ama', { zh: '太瘦了！多吃一點！', en: 'Too thin! Eat a bit more!' }],
       ['_', '小龍 eats one bowl. He eats two bowls. He eats five bowls. Then he holds up his bowl.'],
       ['long', { zh: '還有嗎？', en: 'Is there any more?' }],
-      ['_', 'Nobody has ever asked 外婆 that. She has to sit down.'],
+      ['_', 'Nobody has ever asked 外婆 that. She has to sit down.', { mood: { ama: 'shocked' } }],
       ['ama', { zh: '好孩子！', en: 'What a good boy!' }]
     ], go: 'truck' },
 
     truck: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], sound: 'maiden', lines: [
       ['_', 'After dinner they hear a song in the street. Da-da-da-da-da! Butterfly knows that song. 小龍 does not.'],
-      ['long', { zh: '冰淇淋車！', en: 'An ice cream truck!' }],
+      ['long', { zh: '冰淇淋車！', en: 'An ice cream truck!' }, { mood: 'laugh' }],
       ['_', 'He runs out with his coins. A big yellow truck comes. All the neighbours are there in a line.'],
       ['_', 'They all have bags. The bags do not smell like ice cream.'],
       ['long', { zh: '我要巧克力的！', en: 'I want a choc one!' }],
-      ['ama', { zh: '那是垃圾車！', en: 'That is the rubbish truck!' }],
-      ['_', '小龍 looks into the back of the truck. Then he puts his spoon away.'],
+      ['ama', { zh: '那是垃圾車！', en: 'That is the rubbish truck!' }, { mood: 'laugh' }],
+      ['_', '小龍 looks into the back of the truck. Then he puts his spoon away.', { mood: { long: 'shocked' } }],
       ['ama', { zh: '來，幫我丟垃圾！', en: 'Come on, help me throw out the rubbish!' }]
     ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '🚛 Quick, before the truck goes!', intro: '外婆 tells you what goes where. Listen!',
       things: [{ id: 'banana', e: '🍌' }, { id: 'bottle', e: '🍾' }, { id: 'paper', e: '📰' }, { id: 'sock', e: '🧦' }],
@@ -84,12 +89,22 @@ EPISODES.push({
     truck2: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], lines: [
       ['_', 'The truck drives off with its pretty tune. 小龍 still looks sad.']
     ], ask: 'How will you cheer him up?', choose: [
-      { t: '🍧 Get him a real ice', go: 'ice' },
+      { t: '🍦 Get him a choc ice cream', go: 'ice' },
+      { t: '🍦 Get him a pineapple ice cream', go: 'pine' },
       { t: '🎵 Teach him a rubbish dance', go: 'dance' }] },
     ice: { bg: 'seven', cast: ['bf', 'bao', 'long', 'chen'], lines: [
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~' }],
       ['long', { zh: '他也會唱歌！他也是垃圾車嗎？', en: 'He sings too! Is he a rubbish truck, too?' }],
-      ['_', '陳先生 stops singing for the first time in nine years. Then 小龍 buys four ice creams, and he starts again.']
+      ['_', '陳先生 stops singing for the first time in nine years. Then 小龍 buys four ice creams, and he starts again.'],
+      ['long', { zh: '巧克力的！', en: 'A choc one!' }, { mood: 'laugh' }],
+      ['_', 'It is what he asked the truck for. But this one does not smell of fish.']
+    ], go: 'post' },
+    pine: { bg: 'seven', cast: ['bf', 'bao', 'long', 'chen'], lines: [
+      ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~' }],
+      ['long', { zh: '他也會唱歌！他也是垃圾車嗎？', en: 'He sings too! Is he a rubbish truck, too?' }],
+      ['_', '小龍 gets his ice cream. He does not lick it. He looks inside it first.'],
+      ['long', { zh: '裡面真的有鳳梨！', en: 'There really is pineapple in it!' }, { mood: 'laugh' }],
+      ['_', 'He has been let down by a bun and a truck today. This is the best ice cream in the world.']
     ], go: 'post' },
     dance: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], lines: [
       ['_', 'Butterfly holds up a bag. She spins. She throws it. She misses.'],
@@ -100,7 +115,7 @@ EPISODES.push({
     post: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
       ['_', 'Then it is time for 小龍 to go home. He has a pineapple, six buns and a bag of 外婆\'s fish.'],
       ['long', { zh: '我會再寫信給你！', en: 'I will write to you again!' }],
-      ['bf', 'OK. But NOT in the toilet!'],
+      ['bf', 'OK. But NOT in the toilet!', { mood: 'cross' }],
       ['bf', 'I will put a note in your bag. You can read it on the plane.']
     ], task: { kind: 'ownline', name: 'longnote', title: '💌 A note for 小龍', ask: 'What will Butterfly\'s note say? You are the writer!', where: 'bag', coins: 12 }, then: 'post2' },
     post2: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
@@ -108,7 +123,7 @@ EPISODES.push({
       ['long', { zh: '謝謝你，Butterfly！', en: 'Thank you, Butterfly!' }],
       ['_', 'He has a new card for 外公. It says 愛. This time he put the heart in.'],
       ['_', 'He hugs everybody. He is still holding the pineapple.', { out: ['long'] }],
-      ['agong', { zh: '好痛！', en: 'Ouch!' }],
+      ['agong', { zh: '好痛！', en: 'Ouch!' }, { mood: 'shocked' }],
       ['_', 'The house is very quiet. 外婆 looks at all the food. There is nobody to eat it.'],
       ['ama', { zh: '我們去澳洲！那裡的人都太瘦了！', en: 'Let us go to Australia! They are all too thin there!' }]
     ], end: { coins: 25, text: 'Next time: three dinners, four grandparents and one Butterfly in the middle.' } }

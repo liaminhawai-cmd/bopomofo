@@ -1,7 +1,7 @@
 # Taiwanese (Hokkien) phrases to record
 
 Waipo 外婆 and Waigong 外公 (in Taiwan) speak Taiwanese in the game.
-Until a phrase is recorded, they say the Mandarin instead.
+A phrase with no recording is said in Mandarin instead.
 
 To put a voice message in the game: **Grown-ups → 📁 Load** next to the phrase (or 🎙 Record to use the microphone).
 
@@ -48,8 +48,8 @@ To put a voice message in the game: **Grown-ups → 📁 Load** next to the phra
 
 ### Putting them in the game
 
-Waipo's are already built in (`audio/waipo/`, listed in `voices.js`). Play them all on `sounds.html`.
-To use a different take on one device, or to add Waigong's:
+Both sets are built in (`audio/waipo/`, `audio/waigong/`, listed in `voices.js`). Play them all on `sounds.html`.
+To use a different take on one device:
 
 Save each voice message to the phone (m4a is fine). Then go to **Grown-ups → Taiwanese**, and under Waipo or Waigong press
 **📁 Load ONE long recording**. The game cuts it at the pauses, one clip per phrase. Press ▶ on each to check.

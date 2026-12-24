@@ -102,7 +102,7 @@ const ITEMS = {
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'A new riddle each day. Hmph.', use: () => appleTask() },
   library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', use: () => openLibrary() },
   seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed. It grows when it hears a new word.', use: () => treeTask(null) },
-  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number.', use: () => phoneTask() },
+  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number. And 外公, when he is awake.', use: () => phoneTask() },
   tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. One free tea. Write the order in ㄅㄆㄇ.', use: () => teaTask() },
   torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' }
 };
@@ -141,10 +141,10 @@ function clueRecap() {
   const last = clueList().slice(-4), pics = Object.assign({}, ...last.map(c => c[3] || {}));
   TASKS.readpick({ title: '📒 The clues', text: last.map(c => c[2]).join(' '), pics, why: 'That is all the clues!' }, (ok, n, what) => earn(n, what), closePanel);
 }
-// 外婆 rings. She says something in Taiwanese; drag what it means into the box.
+// 外婆 or 外公 rings. They say something in Taiwanese; drag what it means into the box.
 function phoneTask() {
-  const all = C.hokkien.filter(p => p.who === 'ama'), ph = all[Math.floor(Math.random() * all.length)];
-  TASKS.listen({ title: '📱 外婆 is on the phone', lang: 'hok', say: ph.id, options: [ph, ...shuffle(all.filter(x => x !== ph)).slice(0, 2)].map(x => ({ ok: x === ph, e: x.pick, label: x.en })) }, (ok, n, what) => earn(n, what), closePanel);
+  const who = Math.random() < .5 ? 'ama' : 'agong', all = C.hokkien.filter(p => p.who === who), ph = all[Math.floor(Math.random() * all.length)];
+  TASKS.listen({ title: '📱 ' + CAST[who].n + ' is on the phone', lang: 'hok', say: ph.id, options: [ph, ...shuffle(all.filter(x => x !== ph)).slice(0, 2)].map(x => ({ ok: x === ph, e: x.pick, label: x.en })) }, (ok, n, what) => earn(n, what), closePanel);
 }
 function hasItem(id) { return !!(S.items && S.items[id]); }
 // Saves from before items existed: hand over what earlier chapters gave.
@@ -331,7 +331,9 @@ function showLine(l) {
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
-    const tease = h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，不是中國人！」'), look = h('div', { class: 'typing hidden' }, '•••');
+    // 外婆 teases her. 外公 just says "What?!"
+    const back = who === 'agong' ? 'siannmih' : HOK_EXTRA[0].id;
+    const tease = who === 'agong' ? h('div', { class: 'line hidden tease' }, '“Siánn-mih?!”') : h('div', { class: 'line cjk hidden tease' }, '「你是台灣人，不是中國人！」'), look = h('div', { class: 'typing hidden' }, '•••');
     // Her answer: written for this line, or Butterfly's next line, or one that fits the phrase.
     const after = (sceneOf(cur.scene).lines || [])[cur.line], nextIsMine = !what.re && after && after[0] === 'bf' && after[1].zh;
     const re = what.re || (nextIsMine ? fillNames(after[1]).zh : HOK_REPLY[what.hok] || '好！'), reZh = CJK.test(re) && !/[a-z]{3}/.test(re);
@@ -347,7 +349,7 @@ function showLine(l) {
       wait(3800, async () => {
         look.classList.add('hidden'); tease.classList.remove('hidden');
         if (window.__fast) return mandarin();
-        if (!await playClip(HOK_EXTRA[0].id, () => wait(1500, mandarin))) { zh(HOK_EXTRA[0].zh); wait(4500, mandarin); }
+        if (!await playClip(back, () => wait(1500, mandarin))) { if (back !== 'siannmih') zh(HOK_EXTRA[0].zh); wait(4500, mandarin); }
       });
     } }, '🤷 聽不懂！');
     const row = h('div', { class: 'hokrow' }, huh, answer);
@@ -426,7 +428,7 @@ function fillNames(w) {
 }
 // What Butterfly can answer when the grandparents speak Taiwanese.
 const HOK_REPLY = { jiapa: '還沒！', kinlai: '來了！', suiah: '謝謝！', hoo: '很好吃！', ketsiah: '我吃飽了！', kuaisun: '謝謝外婆！', siosim: '好！',
-  mthang: '對不起！', siunn: '我也想你！', khun: '晚安！', lihoo: '外公好！', khiau: '謝謝外公！', lohhoo: '好大的雨！', tosia: '不客氣！' };
+  mthang: '對不起！', siunn: '我也想你！', khun: '晚安！', lihoo: '外公好！', khiau: '謝謝外公！', lohhoo: '好大的雨！', tosia: '不客氣！', behkhun: '晚安！' };
 function pickLine(l) {
   const t = $('talk'); t.innerHTML = '';
   t.append(h('div', { class: 'face' }, l.e || '✏️'), h('div', { class: 'words' }, h('div', { class: 'line' }, fillNames(l.ask))),

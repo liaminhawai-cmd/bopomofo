@@ -27,20 +27,20 @@
 </head>
 <body>
 <main>
-  <h1>外婆 sound check</h1>
+  <h1>外婆 and 外公 sound check</h1>
   <p>Press a phrase to hear it. Tap ✓ if it matches or ✗ if it doesn't.</p>
   <div id="list"></div>
   <p id="sum" aria-live="polite"></p>
 </main>
-<script src="ch1.js?v=2612221220"></script>
-<script src="voices.js?v=2612221220"></script>
+<script src="ch1.js?v=2612240756"></script>
+<script src="voices.js?v=2612240756"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
   const m = p.say.match(/^(.*?)\s*\((.*)\)\s*$/);
-  return { id: p.id, hok: m[2], rom: m[1], mean: p.zh + ' ' + p.en };
+  return { id: p.id, hok: m[2], rom: m[1], mean: (p.who === 'agong' ? '外公: ' : '外婆: ') + p.zh + ' ' + p.en };
 });
-rows.push({ id: 'tease', hok: '你是台灣人，不是中國人！', rom: 'Taiwanese first, then Mandarin', mean: 'You are Taiwanese, not Chinese!' });
+rows.push({ id: 'tease', hok: '你是台灣人，不是中國人！', rom: 'Taiwanese first, then Mandarin', mean: '外婆: You are Taiwanese, not Chinese!' });
 
 const marks = {}, list = document.getElementById('list'), sum = document.getElementById('sum');
 let now = null;

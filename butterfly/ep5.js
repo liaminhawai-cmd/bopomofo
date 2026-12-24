@@ -95,8 +95,9 @@ EPISODES.push({
       ['agong', { zh: '幫我寫一個字：「門」。我們要關門。', en: 'Help me write a character: 門 (door). We need to shut the door.' }]
     ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for 外公.' }, then: 'agong2' },
     agong2: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
-      ['agong', { hok: 'khiau' }],
-      ['agong', { zh: '門關好了。現在……', en: 'Very good! The door is shut. Now...' }],
+      ['agong', { hok: 'tosia' }],
+      ['agong', { zh: '門關好了。現在……', en: 'The door is shut. Now...' }],
+      ['agong', { hok: 'behkhun' }],
       ['_', '外公 is asleep again. The typhoon cannot wake him up. Nothing can.', { look: { agong: 'sleep' } }]
     ], back: true },
 

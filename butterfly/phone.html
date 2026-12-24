@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Butterfly's Town · 蝴蝶的小鎮</title>
+<link rel="icon" href="butterfly.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffedcf">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #ffedcf; overscroll-behavior: none; }
+#room { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<!-- The game on a phone. The game is laid out 600 high and always lies along the long side of the phone, whichever way the phone is held
+     and even if the phone's own turning is switched off. It is one frame, turned and shrunk as a whole, so taps and drags land in the right place. -->
+<div id="room"></div>
+<script>
+const HIGH = 600, room = document.getElementById('room'), game = document.createElement('iframe');
+game.title = "Butterfly's Town"; game.allow = 'microphone; autoplay; fullscreen'; game.src = './' + location.search + location.hash;
+function fit() {
+  let el = null; try { el = game.contentDocument.activeElement; } catch (e) {}
+  if (game.style.width && el && /^(INPUT|TEXTAREA)$/.test(el.tagName)) return;   // typing: the keyboard is up, so this is not the real height
+  const w = room.clientWidth, h = room.clientHeight, up = h > w, s = Math.min(w, h) / HIGH;
+  game.style.width = Math.round(Math.max(w, h) / s) + 'px'; game.style.height = HIGH + 'px';
+  game.style.transform = up ? `translate(${w}px, 0) rotate(90deg) scale(${s})` : `scale(${s})`;
+}
+fit(); room.append(game); addEventListener('resize', fit); game.addEventListener('load', fit);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.installAsk = e; });
+// The installed app can turn the whole screen, clock and all.
+if (matchMedia('(display-mode: standalone)').matches) try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+</script>
+</body>
+</html>

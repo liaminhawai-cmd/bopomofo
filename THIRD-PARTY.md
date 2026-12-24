@@ -60,6 +60,10 @@ check with whoever made the original file before relying on them.
 owner's own recordings, from <https://github.com/liaminhawai-cmd/Phonics>
 (`recordings/au/phonemes`). Made by `butterfly/tools/my-sounds.py`.
 
+## 外公's Mandarin lines
+
+`butterfly/audio/waigong/zh/` was made with [Kokoro-82M-v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache License 2.0), a stock voice.
+
 ## Photos
 
 In `butterfly/photos/`, from [Wikimedia Commons](https://commons.wikimedia.org/). Each was made smaller. The credit also shows in the game.

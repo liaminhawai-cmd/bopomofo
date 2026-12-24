@@ -173,10 +173,16 @@ the tablet have separate wallets unless you copy the save across.
   translator both take a whole Chinese word (明天), split by the same list.
 - **Icons:** every emoji is drawn by our own font (`fonts/story-emoji.woff2`), so none are missing on older devices. After using a new emoji run `tools/emoji.py`.
 - **App:** manifest.json, install.js and sw.js make it installable and playable offline. `tools/stamp.sh` writes the file list in sw.js: always run it before a push.
+- **Phones** (screen.js, phone.html, end of game.css): under 560 px on the short side, the game runs in a frame about 1300 × 600 that phone.html turns
+  sideways and shrinks, however the phone is held. Never use the outside page's size or taps: inside the frame everything is already right. The picture
+  is on the left and the words on the right. `.phone` in game.css is for phones only. Check new screens at 667×375 too.
 - **Recording is not optional:** only the grown-up password skips a `record` line.
 - **Phone calls:** `{ call: 'ama' }` on a line puts a ringing phone with her face on the picture; `{ call: '' }` hangs up. Use it whenever someone talks who is not there.
 - **Jokes:** never explain one before it happens. If an English hint would give it away, leave `en` off that line.
 - **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. The story itself never goes back.
+- **外公's Mandarin:** `AGONG_ZH` in voices.js, clips in `audio/waigong/zh/`. Made with Kokoro v1.1-zh (sherpa-onnx, speaker 58, speed 0.82), the stock man closest to
+  外公's own pitch (about 115 Hz) and tone. Not a copy of his voice. The engine puts a stray vowel before s, sh, x and h at the start of a line: cut it off. Real recordings can take their place, one file at a time.
+- **After a voice, wait for its end** (`sayOut` in story.js), not for a clock: tablets start talking late, and the next voice cuts the last one off.
 - **Real voices:** `REAL` in voices.js: lines said by the real person. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see

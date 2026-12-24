@@ -805,3 +805,24 @@ button.flip:not(.cjk) { font-family: 'Story Emoji', 'Andika', sans-serif; }
 #stage > .stagesign { position: absolute; right: 3%; top: 5%; z-index: 1; }
 .av { position: relative; } .av > .stagesign.held { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 6%); z-index: 4; }
 .av > .stagesign.held:not(.card)::after { content: ''; position: absolute; left: calc(50% - 3px); top: 100%; width: 6px; height: 2cqh; background: #7a5a42; }
+
+/* ─────────── Phones (screen.js, phone.html) ───────────
+   Always sideways, about 1300 × 600: the picture on the left, the words on the right. */
+.phone #app { max-width: none; }
+.phone #app:has(#stage.story) { grid-template: auto minmax(0, 1fr) / minmax(0, 57fr) minmax(0, 43fr); }
+.phone #app:has(#stage.story) #top { grid-column: 1 / -1; }
+.phone #app:has(#stage.story) #stage { margin: 0 0 12px 12px; }
+.phone #app:has(#stage.story) #talk { margin: 0 12px 12px; max-height: none; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); align-content: stretch; }
+.phone #app:has(#stage.story) #talk > .face { justify-self: start; }
+.phone #app:has(#stage.story) #talk > .words { align-self: center; }
+.phone #app:has(#stage.story) #talk > .btns { grid-row: 3; }
+.phone #app:has(#stage.story) #talk:not(:has(> .face)) { grid-template: none; align-content: center; }
+/* a small screen: bigger words */
+.phone #talk .line { font-size: 33px; } .phone #talk .zhbig { font-size: 40px; } .phone #talk .line.small { font-size: 24px; } .phone #talk .who { font-size: 24px; }
+.phone #talk .face, .phone #talk .face.emoji { width: 84px; height: 84px; } .phone #talk .linebtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.phone #talk .nextb { min-width: 110px; min-height: 84px; }
+/* the bag: everything at once, no scrolling */
+.phone .bagcard { width: min(1180px, 96vw); max-width: none; max-height: 96vh; padding: 14px 22px; box-sizing: border-box; }
+.phone .baghead { margin-bottom: 6px; } .phone .bigbag { font-size: 64px; line-height: 1.1; }
+.phone .baghead > div:last-child { display: flex; align-items: center; gap: 24px; } .phone .baghead .daily { margin: 0; }
+.phone .igrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .phone .icard { min-height: 0; padding: 8px 6px; gap: 2px; } .phone .icard .ie { font-size: 58px; }

@@ -14,3 +14,50 @@ const REAL = {
   bmama: { hola: '¡Hola, cariño!', comer: '¡A comer!', muybien: '¡Muy bien!', calor: '¡Qué calor!', fria: '¡Qué fría!', cuidado: '¡Cuidado, cariño!', comemas: '¡Come más!', sisisi: '¡Sí, sí, sí!', driving: 'YOU are driving!', sandwiches: 'Take some sandwiches.' }
 };
 Object.entries(REAL).forEach(([who, l]) => Object.keys(l).forEach(k => { VOICES[who + '-' + k] = 'audio/' + who + '/' + k + '.m4a'; }));
+/* 外公's Mandarin. Most tablets only have a woman's Taiwan voice, so his lines are built in: a computer man, chosen to be close to
+   how high and how warm 外公's own recordings are. It is not a copy of his voice. A new line for him needs a clip here, or the tablet says it.
+   How they were made: README, "外公's Mandarin". The words must be exactly the ones in the story. */
+const AGONG_ZH = {
+  tree: '……是一棵樹。你會寫「木」嗎？',
+  rain: '下雨了！',
+  notthis: '不是這個！我要土豆！',
+  hokkien: '不用怕。我會講台語！',
+  noscare: '不要怕！',
+  what: '什麼？',
+  hello: '你好！',
+  fours: '四、四、四？她要十二個！',
+  four: '四！',
+  home: '回家了！大家都聽得懂我講話！',
+  whyfour: '她為什麼一直說「四」？',
+  yum: '好吃！',
+  okok: '好啦好啦。',
+  ouch: '好痛！',
+  clever: '好聰明！',
+  long: '小龍住在中國。我帶你去！',
+  door: '幫我寫一個字：「門」。我們要關門。',
+  letsgo: '我們走吧！',
+  old: '我兩千歲了！',
+  friend: '我在等我的朋友。他……',
+  everybody: '我會講台語，大家都聽得懂！',
+  green: '我看到一個綠色的人！',
+  feel: '我知道你的感覺。',
+  peanut: '我要土豆！',
+  nap: '我要睡一下。',
+  sleep: '我要睡覺。',
+  treat: '我請客！',
+  slide: '滑！',
+  cow: '牛的臉？我不要吃！',
+  fu: '福「倒」了，福就「到」了！',
+  greenq: '綠色的人？我看到……',
+  who: '誰把這個字吃掉了？',
+  thanks: '謝謝！',
+  woods: '讚喔！兩個木是「林」。三個木是「森」！',
+  bpm: '這不是ㄅㄆㄇ！',
+  noheart: '這個愛沒有心！',
+  pillow: '這是我的枕頭。',
+  shut: '門關好了。現在……',
+  typhoon: '颱風來了！'
+};
+const AGONG_CLIP = Object.fromEntries(Object.entries(AGONG_ZH).map(([k, t]) => ['agongzh-' + k, t]));
+Object.keys(AGONG_ZH).forEach(k => { VOICES['agongzh-' + k] = 'audio/waigong/zh/' + k + '.m4a'; });
+const agongClip = t => (Object.entries(AGONG_CLIP).find(([, x]) => x === t) || [])[0];

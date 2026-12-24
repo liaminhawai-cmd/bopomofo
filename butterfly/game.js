@@ -159,12 +159,28 @@ function realLine(who, text) {
   while (rest < text.length && /[^A-Za-z0-9]/.test(text[rest])) rest++;
   return { id: who + '-' + hit[0], from: 0, rest };
 }
+// Where a Chinese recording is up to: each character takes about as long as the next, and a stop in the middle takes a bit.
+function followClip(text, onAt) {
+  const job = voxJob, w = [...text].map(c => /[\u3400-\u9fff\u3105-\u3129]/.test(c) ? 1 : /[。？！]/.test(c) ? 1.2 : /[，、：]/.test(c) ? .7 : 0), all = w.reduce((a, b) => a + b, 0); let was = -1;
+  const look = () => {
+    if (job !== voxJob || VOX.ended) return;
+    let left = VOX.currentTime / (VOX.duration || 99) * all, i = 0; while (i < w.length - 1 && left >= w[i]) left -= w[i++];
+    if (w[i] === 1 && i !== was) onAt(was = i);
+    setTimeout(look, 60);
+  };
+  look();
+}
 function speak(text, lang, rate, onAt, onEnd, noReal) {
   const who = talker, real = !noReal && who && /^(en|es)/.test(lang) && realLine(who, String(text));
   if (real && real.from) return speak(String(text).slice(0, real.from), lang, rate, onAt, () => { talker = who; speak(String(text).slice(real.from), lang, rate, onAt && (i => onAt(real.from + i)), onEnd); }, true);
   if (real) {
     const rest = String(text).slice(real.rest), end = () => { if (!rest) return onEnd && onEnd(); talker = who; speak(rest, lang, rate, onAt && (i => onAt(real.rest + i)), onEnd, true); };
     playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });
+    return true;
+  }
+  const his = !noReal && who === 'agong' && lang.startsWith('zh') && agongClip(String(text));
+  if (his) {
+    playClip(his, onEnd).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) followClip(String(text), onAt); });
     return true;
   }
   if (!window.speechSynthesis) return false;

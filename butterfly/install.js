@@ -11,7 +11,8 @@ function installBox() {
   if (matchMedia('(display-mode: standalone)').matches) return h('p', { class: 'small' }, 'This is the installed app.');
   const msg = h('span', { class: 'small' });
   return h('div', { class: 'btns' }, h('button', { onclick: async () => {
+    installAsk = installAsk || parent.installAsk || null;   // on a phone the outside page (phone.html) gets it
     if (!installAsk) { msg.textContent = 'Use the browser menu (⋮), then "Add to home screen" or "Install app".'; return; }
-    installAsk.prompt(); await installAsk.userChoice; installAsk = null;
+    installAsk.prompt(); await installAsk.userChoice; installAsk = parent.installAsk = null;
   } }, '📲 Install on this device'), msg);
 }

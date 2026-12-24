@@ -379,6 +379,13 @@ function showLine(l) {
     // (teaseNow), then says it in Mandarin. Then she can answer. { to: 'ma' } = they are talking to somebody else: no tease, or it sounds like it is for
     // that person. The tease stays up: it must not come and go while nobody is looking.
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
+    // Say it all, then go on after a little gap. Tablets can be slow to start talking, so wait for the end, not for a clock.
+    // It never waits more than 7 seconds, in case the voice never says it has stopped. At least 1.2 seconds, in case there is no voice.
+    const sayOut = (text, isZh, gap, then) => {
+      let went = false; const t0 = Date.now(), go = () => { if (!went) { went = true; if (row.isConnected) then(); } };
+      if (window.__fast) { (isZh ? zh : en)(text); return wait(0, go); }
+      speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, null, () => wait(Math.max(gap, 1200 - (Date.now() - t0)), go)); wait(7000, go);
+    };
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
     const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」', h('button', { class: 'mini', onclick: async () => { if (!await playClip(HOK_EXTRA[0].id)) zh(HOK_EXTRA[0].zh); } }, '🔊')), look = h('div', { class: 'typing hidden' }, '•••');
@@ -388,20 +395,20 @@ function showLine(l) {
     const answer = h('button', { class: 'choice hokbtn go hidden' + (reZh ? ' cjk' : ''), onclick: () => {
       row.querySelectorAll('button').forEach(b => b.disabled = true);
       if (nextIsMine) return nextLine();
-      talker = 'bf'; (reZh ? zh : en)(re); wait(reZh ? 2000 : 3000, nextLine);
+      talker = 'bf'; sayOut(re, reZh, 300, nextLine);
     } }, re);
     const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
-      huh.remove(); again.disabled = true; answer.classList.add('hidden'); talker = 'bf'; zh('聽不懂！'); talker = who;
-      const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
-      if (who === 'agong') return wait(1300, mandarin);
-      wait(1300, () => look.classList.remove('hidden'));
-      wait(3800, async () => {
+      huh.remove(); again.disabled = true; answer.classList.add('hidden');
+      const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); talker = who; const ready = () => answer.classList.remove('hidden'); if (ph && ph.zh) sayOut(ph.zh, true, 200, ready); else ready(); };
+      const tooHard = then => { talker = 'bf'; sayOut('聽不懂！', true, 400, () => { talker = who; then(); }); };
+      if (who === 'agong') return tooHard(mandarin);
+      tooHard(() => { look.classList.remove('hidden'); wait(2500, async () => {
         look.classList.add('hidden'); if (what.to || !teaseNow()) return mandarin(); tease.classList.remove('hidden');
         if (window.__fast) return mandarin();
         // Always up for a good while, whatever the sound does.
-        let went = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } }), tell = () => { zh(HOK_EXTRA[0].zh); on(4500)(); };
+        let went = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } }), tell = () => sayOut(HOK_EXTRA[0].zh, true, 0, on(500));
         if (!await playClip(HOK_EXTRA[0].id, on(1500))) tell(); else on(14000)();   // her clip is nearly 8 s long
-      });
+      }); });
     } }, '🤷 聽不懂！');
     tease.querySelector('button').classList.add('hidden');
     const again = h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊');

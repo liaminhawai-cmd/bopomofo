@@ -37,9 +37,9 @@
   <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
   <div id="snd"></div>
 </main>
-<script src="ch1.js?v=2612241228"></script>
-<script src="phonics-audio.js?v=2612241228"></script>
-<script src="voices.js?v=2612241228"></script>
+<script src="ch1.js?v=2612242254"></script>
+<script src="phonics-audio.js?v=2612242254"></script>
+<script src="voices.js?v=2612242254"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -51,6 +51,8 @@ rows[0].head = '外婆 and 外公';
 // Grandad's and Ama's lines, straight from the game's list.
 const EN = { hola: 'Hello, darling!', comer: 'Time to eat!', muybien: 'Very good!', calor: 'It is so hot!', fria: 'It is so cold!', cuidado: 'Be careful, darling!', comemas: 'Eat some more!', sisisi: 'Yes, yes, yes!' };
 [['grandad', 'Grandad'], ['bmama', 'Ama']].forEach(([who, name]) => Object.entries(REAL[who]).forEach(([k, t], i) => rows.push({ id: who + '-' + k, hok: t, mean: name + (EN[k] ? ': ' + EN[k] : ''), head: i ? '' : name })));
+
+Object.entries(AGONG_CLIP).forEach(([id, t], i) => rows.push({ id, hok: t, mean: '', head: i ? '' : '外公 in Mandarin (a computer man)' }));
 
 const marks = {}, list = document.getElementById('list'), sum = document.getElementById('sum');
 let now = null;

@@ -356,7 +356,8 @@ function showLine(l) {
   } else if (what.hok) {
     // Taiwanese: the grandparents' recording. No skipping: she says 聽不懂 or she
     // answers. After 聽不懂 there is a long look, the tease, then the Mandarin, and
-    // then she can answer. The tease stays up: it must not come and go while nobody is looking.
+    // then she can answer. { to: 'ma' } = they are talking to somebody else: no tease, or it sounds like it is for
+    // that person. The tease stays up: it must not come and go while nobody is looking.
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
@@ -375,7 +376,7 @@ function showLine(l) {
       const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
       wait(1300, () => look.classList.remove('hidden'));
       wait(3800, async () => {
-        look.classList.add('hidden'); tease.classList.remove('hidden');
+        look.classList.add('hidden'); if (what.to) return mandarin(); tease.classList.remove('hidden');
         if (window.__fast) return mandarin();
         // Always up for a good while, whatever the sound does.
         let went = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } }), tell = () => { zh(HOK_EXTRA[0].zh); on(4500)(); };

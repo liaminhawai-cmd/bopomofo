@@ -12,7 +12,7 @@ EPISODES.push({
       ['_', '小龍 has never been on a plane before. He asked for the window. 外公 asked for the pillow.'],
       ['agong', { zh: '回家了！大家都聽得懂我講話！', en: 'Home! Everybody understands me!' }],
       ['_', '外公 says hello to a man. He says hello to a shop. He says hello to a bin.'],
-      ['agong', { hok: 'lihoo', en: 'Hello!' }],
+      ['agong', { hok: 'lihoo', to: 'bin', en: 'Hello!' }],
       ['long', { zh: '這些字旁邊怎麼有魚骨頭？', en: 'Why are there fish bones next to the words?' }],
       ['bf', 'Fish bones? Oh! That is ㄅㄆㄇ! It tells you how to say the word.'],
       ['long', { zh: '我們用ABC。', en: 'We use ABC.' }],
@@ -43,7 +43,7 @@ EPISODES.push({
 
     dinner: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
       ['_', '外婆 is waiting at home. She looks at 小龍 from top to toe.'],
-      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?', re: '小龍，你吃飽了沒？' }],
+      ['ama', { hok: 'jiapa', to: 'long', en: 'Have you eaten yet?', re: '小龍，你吃飽了沒？' }],
       ['long', { zh: '聽不懂！', en: 'I do not understand!' }],
       ['_', '外公 puts a hand on his arm.'],
       ['agong', { zh: '我知道你的感覺。', en: 'I know how you feel.' }],

@@ -162,9 +162,9 @@ EPISODES.push({
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       { map: 'tw', to: 'house', ask: 'Look where he fell! That is 外婆\'s garden. Run back to 外婆家!' },
       ['_', 'They run back. The Baron is in 外婆\'s garden. 外婆 is looking at him.'],
-      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?', re: 'Baron, she wants to know if you have eaten.' }],
+      ['ama', { hok: 'jiapa', to: 'baron', en: 'Have you eaten yet?', re: 'Baron, she wants to know if you have eaten.' }],
       ['baron', 'What? Eaten? I... no. I have not.'],
-      ['ama', { hok: 'jiapa', re: '他還沒吃！' }],
+      ['ama', { hok: 'jiapa', to: 'baron', re: '他還沒吃！' }],
       ['ama', { zh: '太瘦了！進來吃飯！', en: 'Too thin! Come in and eat!' }],
       ['_', '外婆 feeds the Baron rice and soup and fish. She gives him dumplings, but not 包包. Then she gives him more rice.'],
       ['_', 'Then 外婆 looks at Captain Cocoa. She picks up her chopsticks.'],
@@ -172,7 +172,7 @@ EPISODES.push({
       ['ama', { zh: '好，好，不吃你。', en: 'OK, OK, I won\'t eat you.' }],
       ['cocoa', 'It works! It WORKS! She speaks button!'],
       ['baron', 'I... am so full... I cannot be evil when I am this full...'],
-      ['ama', { hok: 'ketsiah', re: '他吃飽了！' }],
+      ['ama', { hok: 'ketsiah', to: 'baron', re: '他吃飽了！' }],
     ], go: 'speech' },
     speech: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       ['_', 'The typhoon goes away. The sun comes out. The Baron stands up. He wants to say something.'],

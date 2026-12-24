@@ -48,11 +48,7 @@ function penRead(x, y, target) {
   const w = wordAt(x, y, target);
   setPen(false);
   if (!w) return;
-  if (S.coins < PEN_COST) {
-    const b = $('penBtn'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-    toast('The pen is hungry. No coins left! 🪙');
-    return;
-  }
+  if (S.coins < PEN_COST) return tooPoor(PEN_COST);
   const bits = penBits(w), whole = () => { talker = null; track(w.zh ? 'zh:pen' : 'en:pen', false, w.text); };
   lastTap = $('penBtn'); spend(PEN_COST, (bits ? 'Sounded out: ' : 'Talking pen: ') + w.text);
   if (!bits) whole();

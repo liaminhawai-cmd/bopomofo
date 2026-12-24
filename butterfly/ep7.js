@@ -34,10 +34,10 @@ EPISODES.push({
     taxi: { travel: 'cn', bg: 'beijing', cast: ['bf', 'bao', 'agong', 'ma'], lines: [
       ['_', 'They land in Beijing. It is so cold that Butterfly can see her own breath. There are red lanterns in every street.'],
       ['_', '外公 walks up to a taxi. He gives the driver a big smile.', { in: ['ma'] }],
-      ['agong', { hok: 'lihoo', en: 'Hello!', re: '你好！' }],
+      ['agong', { hok: 'lihoo', to: 'ma', en: 'Hello!', re: '你好！' }],
       ['ma', { zh: '什麼？聽不懂！', en: 'What? I do not understand!' }],
       ['_', '外公 stops smiling. He has said that to a lot of people. Nobody has ever said it to HIM.'],
-      ['agong', { hok: 'siannmih', re: '她聽不懂！' }],
+      ['agong', { hok: 'siannmih', to: 'ma', re: '她聽不懂！' }],
       ['ma', { zh: '還是聽不懂！', en: 'I still do not understand!' }],
       ['bf', 'Now you know how it feels, 外公.'],
       ['ma', { zh: '小妹妹，你們要去哪裡？', en: 'Where do you want to go, little girl?' }]
@@ -180,7 +180,7 @@ EPISODES.push({
       ['bf', 'Yes! Come with us! You will love it. They have stairs that move and a cat that knows things.'],
       ['long', { zh: '他們聽得懂我講話嗎？', en: 'Will they understand me?' }],
       ['_', '外公 opens one eye.', { look: { agong: '' } }],
-      ['agong', { hok: 'holah', re: '外公說好！' }],
+      ['agong', { hok: 'holah', to: 'long', re: '外公說好！' }],
       ['bf', 'Hmm. We will see.']
     ], end: { coins: 25, text: 'Next time: 小龍 goes to Taiwan. What are all those little fish bones next to the words?' } }
   }

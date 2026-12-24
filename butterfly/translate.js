@@ -45,7 +45,7 @@ function transRead(x, y, target) {
   if (to && to[0] === '(') return toast('“' + w.text + '” ' + to.slice(1, -1) + '.');
   if (name) return toast('“' + w.text + '” is a name. It stays the same!');
   if (!to) return toast('The old translator goes beep. It does not know that one.');
-  if (S.coins < CFG.transCost) { const b = $('transBtn'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return toast('It costs ' + CFG.transCost + ' 🪙. You have ' + S.coins + '.'); }
+  if (S.coins < CFG.transCost) return tooPoor(CFG.transCost);
   lastTap = $('transBtn'); spend(CFG.transCost, 'Translated: ' + w.text); track(w.zh ? 'zh:pen' : 'en:pen', false, w.text);
   const page = w.range.startContainer;
   setTimeout(() => { if (page.isConnected) flipWord(w, to); }, window.__fast ? 0 : COIN_MS);

@@ -62,8 +62,20 @@ function earn(n, what) {
   log(what, n, true); save(); coinsIn(n); paintTop();
   return n;
 }
+// Messages stay up long enough for her to read them.
+{ const was = toast; toast = m => { was(m); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600 + String(m).length * 70); }; }
+// Not enough coins: the pig shakes and a sign by her finger shows what she needs. The page she is reading stays as it is.
+function tooPoor(n) {
+  const old = document.querySelector('.poor'); if (old) old.remove();
+  const row = (t, k) => h('div', {}, h('span', {}, t), h('b', {}, k + ' 🪙')), box = h('div', { class: 'poor noruby', role: 'status' }, h('div', { class: 'poorhead' }, 'Not enough coins!'), row('You need', n), row('You have', S.coins));
+  document.body.append(box);
+  box.style.left = Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, lastXY[0] - box.offsetWidth / 2)) + 'px';
+  box.style.top = (lastXY[1] - box.offsetHeight - 26 > 8 ? lastXY[1] - box.offsetHeight - 26 : Math.min(innerHeight - box.offsetHeight - 8, lastXY[1] + 30)) + 'px';
+  const pig = $('wallet'); pig.classList.remove('shake'); void pig.offsetWidth; pig.classList.add('shake');
+  setTimeout(() => box.remove(), 3500); return false;
+}
 function spend(n, what) {
-  if (S.coins < n) { say(null, 'You need ' + n + ' coins for that. You have ' + S.coins + '.'); return false; }
+  if (S.coins < n) return tooPoor(n);
   S.coins -= n; log(what, -n, true); save(); paintTop(); coinsOut(n);
   return true;
 }

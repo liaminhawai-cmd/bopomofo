@@ -19,9 +19,9 @@ EPISODES.push({
     meet: { travel: 'au', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', '外婆 and 外公 come to Australia. Ama and Grandad give them a big wave.'],
       ['grandad', 'G\'day!'],
-      ['agong', { hok: 'lihoo', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
+      ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
       ['bmama', { es: '¡Hola! ¡Qué alegría!', en: 'Hello! What joy!' }],
-      ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
+      ['ama', { hok: 'jiapa', to: 'bmama', en: 'Have you eaten yet?' }],
       ['_', 'They all look at each other. Then they all look at Butterfly.'],
       ['bf', 'Oh no. I am going to be very busy.']
     ], go: 'burger' },
@@ -55,7 +55,7 @@ EPISODES.push({
     ], go: 'tang' },
     kitchen: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
       ['_', '外婆 ties on an apron. She throws out the buns. She puts on a pot of rice.'],
-      ['ama', { hok: 'kuaisun', en: 'Eat it while it is hot!' }],
+      ['ama', { hok: 'kuaisun', to: 'shane', en: 'Eat it while it is hot!' }],
       ['shane', 'What did she say?'],
       ['bf', 'She says you work for her now.'],
       ['shane', 'OK.']

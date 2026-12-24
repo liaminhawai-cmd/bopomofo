@@ -12,7 +12,11 @@ const CFG = {
   coinsPerCent: 10,     // 10 coins = 1 real cent, so ~150 coins ≈ 15c for a half hour
   dayGoal: 30,          // minutes; the sun sets after this
   lateAfter: 45,        // minutes; after this, rewards are halved
-  readCost: 3,          // coins to have Butterfly read a note aloud
+  soundCost: 1,         // coins for the pen to sound a word out
+  wordCost: 3,          // coins for the pen to say the whole word
+  readCost: 3,          // coins to have a line, note or page read aloud
+  ticketCost: 100,      // coins for a tablet-time ticket
+  ticketMin: 15,        // minutes on one ticket
   hintCost: 2,          // coins for a bopomofo hint
   newHanziPerDay: 2,
   ownAfter: 3,          // correct typings before a word goes in the notebook
@@ -36,7 +40,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + Strin
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
 function freshState() {
-  return { coins: 0, earned: 0, paidOut: 0, flags: {}, jobsDone: {}, job: null, jobMiss: 0, jobStep: 0,
+  return { coins: 0, earned: 0, paidOut: 0, tickets: [], flags: {}, jobsDone: {}, job: null, jobMiss: 0, jobStep: 0,
            diaryDone: {}, appleN: 0, en: {}, owned: [], hz: {}, newOn: {}, days: {},
            plots: [null, null, null, null], inv: {}, heard: {}, log: [], place: null, metButterfly: false };
 }
@@ -753,14 +757,54 @@ function resetBox() {
       h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = freshState(); }) }, 'Everything, coins too'),
       localStorage.getItem(BK) ? h('button', { onclick: () => { if (!confirm('Put the game back to just before the last reset? Anything since then is lost.')) return; S = Object.assign(freshState(), JSON.parse(localStorage.getItem(BK))); save(); localStorage.removeItem(BK); location.reload(); } }, '↩ Undo the last reset') : null));
 }
+function askPassword(ok) {
+  const inp = h('input', { type: 'password', class: 'type', placeholder: 'password' });
+  const go = () => { if (hash('butterfly-salt:' + inp.value.trim().toLowerCase()) === CFG.pwHash) ok(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  setTimeout(() => inp.focus(), 50);
+  return h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: go }, 'Open'));
+}
+/* ─── Tablet-time tickets ───
+   She buys one with coins in the piggy bank. The game cannot change the tablet's time itself:
+   a grown-up adds it in Family Link (Screen time, Bonus time), then ticks the ticket off. */
+function ticketDone(t, back, then) {
+  if (!S.tickets.includes(t)) return then();
+  S.tickets = S.tickets.filter(x => x !== t);
+  if (back) S.coins += t.cost;
+  log(back ? 'Ticket given back' : 'Ticket used: ' + t.min + ' minutes', back ? t.cost : 0); save(); paintTop(); then();
+}
+const ticketButtons = (t, then) => h('div', { class: 'tickettodo' },
+  h('p', { class: 'small' }, 'Add ' + t.min + ' minutes in Family Link (Screen time, Bonus time). Then tap Time added.'),
+  h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => ticketDone(t, false, then) }, 'Time added'), h('button', { onclick: () => ticketDone(t, true, then) }, 'Give the coins back')));
+function ticketBox() {
+  const box = h('div', { class: 'tickets' });
+  const paint = () => {
+    const short = CFG.ticketCost - S.coins; box.innerHTML = '';
+    S.tickets.forEach(t => {
+      const row = h('div', { class: 'ticket' }, h('b', {}, '🎟️ ' + t.min + ' minutes'), h('span', {}, 'Show this to a grown-up.'));
+      const use = h('button', { onclick: () => { use.remove(); if (DEV.parent) return row.append(ticketButtons(t, paint)); const pw = askPassword(() => pw.replaceWith(ticketButtons(t, paint))); row.append(pw); } }, 'I am a grown-up');
+      row.append(use); box.append(row);
+    });
+    if (short > 0) { box.append(h('p', {}, '🎟️ A ticket for ' + CFG.ticketMin + ' minutes on the tablet costs ' + CFG.ticketCost + ' 🪙. You need ' + short + ' more.')); return; }
+    // Two taps, so a stray one does not cost 100 coins.
+    const ask = h('button', { class: 'go', onclick: () => {
+      const buy = h('button', { class: 'go', onclick: () => {
+        if (buy.disabled || !spend(CFG.ticketCost, 'Ticket: ' + CFG.ticketMin + ' minutes')) return;
+        buy.disabled = no.disabled = true; S.tickets.push({ min: CFG.ticketMin, cost: CFG.ticketCost, t: today() }); save();
+        setTimeout(() => openWalletAgain(box), window.__fast ? 0 : 1500);
+      } }, 'Yes, buy it ', coinSlot(CFG.ticketCost)), no = h('button', { onclick: paint }, 'No');
+      ask.replaceWith(h('div', { class: 'btns' }, buy, no));
+    } }, '🎟️ Buy ' + CFG.ticketMin + ' minutes on the tablet ', coinSlot(CFG.ticketCost));
+    box.append(ask);
+  };
+  paint(); return box;
+}
+// Show the new number of coins too, if she is still looking at the piggy bank.
+function openWalletAgain(box) { if (box.isConnected) openWallet(); }
 function grownUps() {
   if (DEV.parent) return grownPanel();
   openPanel('Grown-ups', p => {
-    const inp = h('input', { type: 'password', class: 'type', placeholder: 'password' });
-    const go = () => { if (hash('butterfly-salt:' + inp.value.trim().toLowerCase()) === CFG.pwHash) DEV.parentOn(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-    p.append(h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: go }, 'Open')));
-    setTimeout(() => inp.focus(), 50);
+    p.append(askPassword(() => DEV.parentOn()));
   });
 }
 function grownPanel() {
@@ -772,6 +816,7 @@ function grownPanel() {
         h('p', {}, h('b', {}, S.coins + ' coins = ' + cents(S.coins)), ' (' + CFG.coinsPerCent + ' coins = 1c)'),
         h('p', { class: 'small' }, 'Earned all time: ' + S.earned + ' coins. Paid out: ' + cents(S.paidOut * 1) ),
         coinBox(),
+        S.tickets.length ? h('h3', {}, 'Tablet tickets waiting') : null, ...S.tickets.map(t => h('div', { class: 'ticket' }, h('b', {}, '🎟️ ' + t.min + ' minutes'), h('span', { class: 'small' }, 'bought ' + t.t), ticketButtons(t, grownPanel))),
         h('h3', {}, 'Last 7 days'),
         h('table', { class: 'days' }, ...days.map(([d, x]) => h('tr', {}, h('td', {}, d), h('td', {}, Math.round(x.min) + ' min'), h('td', {}, x.coins + ' coins'))))),
       h('div', { class: 'logwrap' }, h('h3', {}, 'What she did (✗ = missed)'),

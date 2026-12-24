@@ -109,7 +109,7 @@ const ITEMS = {
 /* The story needs something from the bag. She works out what, opens the bag and picks it. */
 function useStep(l, then) {
   const at = S.story.cur, sceneId = cur.scene, t = $('talk'); t.innerHTML = '';
-  const text = fillNames(l.ask), line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(1, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, 1);
+  const text = fillNames(l.ask), line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
   t.append(faceOf('bf'), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Open the bag')));
   $('bagBtn').classList.add('askbag');
   bagWant = { id: l.use, run: () => {
@@ -166,7 +166,8 @@ function openWallet() {
         h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly'),
           h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'),
           h('div', { class: 'small' }, 'Since: ' + (started || today())))),
-      h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')));
+      h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')),
+      ticketBox());
   });
 }
 
@@ -186,7 +187,7 @@ function showHome() {
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
   st.append(h('div', { class: 'restgrid' }, h('div', { class: 'baggrid' }, ...bagItems())));
-  say(BF, 'That is all of my story for now. More is coming! You can still use the things in your bag.', { zh: '還有更多故事喔！' });
+  say(BF, 'I need a nap. What is in the bag?', { zh: '我要睡覺了！' });
 }
 function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
 function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x => x.due <= t).length; const fresh = Math.max(0, CFG.newHanziPerDay - (S.newOn[t] || 0)); return due + fresh ? (due + fresh) + ' to do' : 'all done'; }
@@ -315,16 +316,16 @@ function showLine(l) {
     body.append(lineEl = h('div', { class: 'line' + (who === '_' ? ' caption' : '') }, what));
     const paid = (S.story.heard = S.story.heard || {});
     const key = EP.id + ':' + what.slice(0, 40);
-    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(1, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); } } }));
-    penLabel(speakBtn, paid[key] ? 0 : 1);
+    body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); } } }));
+    penLabel(speakBtn, paid[key] ? 0 : CFG.readCost);
   } else if (what.zh) {
-    // Read it first. Hearing it or seeing the English costs a coin (once per line).
+    // Read it first. Hearing it (3 coins) or seeing the English (1 coin) is paid once per line.
     lineEl = h('span', {}, what.zh);
     const paid = (S.story.heard = S.story.heard || {}), key = EP.id + ':' + what.zh;
     const meaning = h('div', { class: 'line small hidden' }, what.en || '');
-    const buy = (k, fn) => () => { if (paid[k] || spend(1, k.startsWith('en:') ? 'English meaning' : 'Chinese line read aloud')) { paid[k] = 1; save(); fn(); } };
+    const buy = (k, fn) => () => { if (paid[k] || (k.startsWith('en:') ? spend(1, 'English meaning') : spend(CFG.readCost, 'Chinese line read aloud'))) { paid[k] = 1; save(); fn(); } };
     const hear = h('button', { class: 'mini', onclick: () => { const cost = paid[key] ? 0 : 1; buy(key, () => { setTimeout(() => penLabel(hear), cost && !window.__fast ? COIN_MS : 0); penSays(lineEl, what.zh, true, cost); })(); } });
-    penLabel(hear, paid[key] ? 0 : 1);
+    penLabel(hear, paid[key] ? 0 : CFG.readCost);
     const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English ', coinSlot(1)) : null;
     if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);

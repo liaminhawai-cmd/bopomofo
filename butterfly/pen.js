@@ -1,12 +1,12 @@
 /* The talking pen (點讀筆, like the ones Taiwanese kids use). It is the ONE thing
    that reads story, notes and books out loud.
    - The pen at the top: tap it, then tap any word. For one coin it sounds the word out, bit by bit
-     (sh·i·p, or ㄅ·ㄚ·ˋ). She puts it together. For one more coin it says the whole word.
+     (sh·i·p, or ㄅ·ㄚ·ˋ). She puts it together. For three more coins it says the whole word.
    - The small pen by a line, note or page: it reads all of it.
    Both look the same: the pen flies out of the top bar, slides along under the
    words as they are said, and flies home. Coins fly out of the wallet to pay it.
    The top pen switches itself off after each word, so a stray tap costs nothing. */
-const PEN_COST = 1, COIN_MS = 800;
+const PEN_COST = CFG.soundCost, WORD_COST = CFG.wordCost, COIN_MS = 800;
 let penOn = false;
 
 function setPen(on) {
@@ -98,10 +98,10 @@ function soundCard(w, bits, whole) {
   const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, w.zh ? h('span', { class: 'bitchar' }, w.text) : null, ...els);
   const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh)); if (me !== run) return; } light(null); };
   const big = h('button', { class: 'go wholebtn', onclick: () => {
-    if (!paid && !spend(PEN_COST, 'Talking pen: ' + w.text)) return;
+    if (!paid && !spend(WORD_COST, 'Talking pen: ' + w.text)) return;
     const first = !paid; paid = true; if (first) whole(); run++; light(null);
     setTimeout(() => { if (!card.isConnected) return; big.textContent = '🔊 Say it again'; penSwipe([{ at: 0, range: w.range }], w.text, w.zh, true); }, first && !window.__fast ? COIN_MS : 0);
-  } }, 'Say the ' + (w.zh ? 'character ' : 'whole word '), coinSlot(PEN_COST));
+  } }, 'Say the ' + (w.zh ? 'character ' : 'whole word '), coinSlot(WORD_COST));
   const card = h('div', { class: 'soundcard noruby' }, row, h('div', { class: 'cardbtns' }, h('button', { onclick: all }, '🔊 Again'), big));
   document.body.append(card);
   const cw = card.offsetWidth, ch = card.offsetHeight, up = r.top - ch - 14;

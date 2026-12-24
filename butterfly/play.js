@@ -58,7 +58,7 @@ function allStickers() {
   (window.EPISODES || []).forEach(ep => Object.keys(ep.scenes).forEach(id => { const s = stickerFor(ep.id, id); if (s) out.push(s); }));
   return out;
 }
-ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals hide in the story. Tap them to stick them in here!', look: () => showStickers() };
+ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals like to hide. Tap them and they jump in here!', look: () => showStickers() };
 function showStickers() {
   const all = allStickers(), got = Object.fromEntries(all.filter(s => (S.stickers || {})[s.key]).map(s => [s.key, 1]));
   openPanel('📒 Sticker book', p => {

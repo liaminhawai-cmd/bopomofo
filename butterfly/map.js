@@ -70,7 +70,7 @@ let flights = 0;
 async function flySay() { if (flights++ % 3 || !(S.myVoice || {}).go) return; const b = await myDB.get('go'); if (b) myPlay(b); }
 function mapTalk(who, text, small) {
   talker = who; const t = $('talk'); t.innerHTML = ''; const line = h('div', { class: 'line' }, text);
-  const pen = h('button', { class: 'mini', onclick: () => { if (!spend(1, 'Map line read aloud')) return; penSays(line, text, false, 1); } }); penLabel(pen, 1);
+  const pen = h('button', { class: 'mini', onclick: () => { if (!spend(CFG.readCost, 'Map line read aloud')) return; penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
   t.append(who === '_' ? h('div', { class: 'face' }, '') : faceOf(who), h('div', { class: 'words' }, line, pen, small ? h('div', { class: 'small' }, small) : null), h('div', { class: 'btns' }));
 }
 

@@ -82,6 +82,7 @@ There is no separate town and there are no side jobs. Everything is the story.
   the map. Each stop makes the push stronger (a nag, a glow, a trail of dots), and after four the rest of the town is shut. No clues in there.
 - **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...' }` asks; she opens the bag and works out which.
   After the last chapter they can be used freely.
+- **Never talk about the game itself:** no "the story", "chapter" or "season" in anything she reads. An empty bag has fluff in it, not a promise from the story.
 - **What someone holds or wears** is a `look` (`LOOKS` in cast-art.js). `wear` on an episode lasts the whole episode.
 - **Coins:** earned coins fly into the piggy bank's slot. Paid help has a coin slot on its button; the pig's coin drops in, then it works.
   `earn()`, `spend()` and `coinLost()` in game.js do this, so use them and don't change `S.coins` directly.
@@ -116,7 +117,10 @@ Grown-ups can listen, record again and delete.
 
 10 coins = 1 real cent (change `coinsPerCent` in `game.js`). A half hour
 earns roughly 100–200 coins, so 10–20c. After 45 minutes in a day, rewards
-are halved. Having Butterfly read a note out loud costs 3 coins.
+are halved. Prices are in `CFG` (game.js): sounding a word out 1 coin, the whole word 3, a whole line or note 3.
+
+**Tablet tickets:** 100 coins buy a 15-minute ticket in the piggy bank (`ticketBox` in game.js). The game cannot change the
+tablet's time: a grown-up opens the ticket with the password, adds Bonus time in Family Link, and taps Time added (or gives the coins back).
 
 The **Grown-ups** link (bottom right) opens the wallet, a log of everything
 she did and missed, the Hokkien recorder, and a way to copy the save to another
@@ -160,7 +164,7 @@ the tablet have separate wallets unless you copy the save across.
 ## Other parts
 
 - **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen on a word: 1 coin sounds it out bit by bit
-  (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 1 more coin says the whole word. Tapping a bit again is free. The small
+  (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 more coins say the whole word. Tapping a bit again is free. The small
   pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
   English words); the sounds are in `phonics-audio.js` (`tools/phonics-audio.py`). Check them by ear on sounds.html.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).

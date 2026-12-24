@@ -41,7 +41,7 @@ function openBag() {
     h('div', { class: 'bagcard' },
       h('button', { class: 'bagx', onclick: closeBag, 'aria-label': 'Close' }, '✕'),
       h('div', { class: 'baghead' }, big, h('div', {}, h('h2', {}, 'Butterfly\'s bag'), dailyBars())),
-      ids.length ? grid : h('p', { class: 'empty' }, 'Just a choc wrapper and some fluff. The story will put things in here.')));
+      ids.length ? grid : h('p', { class: 'empty' }, 'Just a choc wrapper and some fluff.')));
   view.addEventListener('click', e => { if (e.target === view) closeBag(); });
   document.body.append(view);
   setTimeout(() => view.classList.remove('opening'), 700);

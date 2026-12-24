@@ -15,6 +15,7 @@ const CFG = {
   soundCost: 1,         // coins for the pen to sound a word out
   wordCost: 3,          // coins for the pen to say the whole word
   readCost: 3,          // coins to have a line, note or page read aloud
+  meaningCost: 5,       // coins to see a Chinese line in English (more than hearing it: it gives the answer away)
   ticketCost: 100,      // coins for a tablet-time ticket
   ticketMin: 15,        // minutes on one ticket
   hintCost: 2,          // coins for a bopomofo hint

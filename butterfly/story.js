@@ -319,26 +319,26 @@ function showLine(l) {
     body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); } } }));
     penLabel(speakBtn, paid[key] ? 0 : CFG.readCost);
   } else if (what.zh) {
-    // Read it first. Hearing it (3 coins) or seeing the English (1 coin) is paid once per line.
+    // Read it first. Hearing it (3 coins) or seeing the English (5 coins) is paid once per line.
     lineEl = h('span', {}, what.zh);
     const paid = (S.story.heard = S.story.heard || {}), key = EP.id + ':' + what.zh;
     const meaning = h('div', { class: 'line small hidden' }, what.en || '');
-    const buy = (k, fn) => () => { if (paid[k] || (k.startsWith('en:') ? spend(1, 'English meaning') : spend(CFG.readCost, 'Chinese line read aloud'))) { paid[k] = 1; save(); fn(); } };
+    const buy = (k, fn) => () => { if (paid[k] || (k.startsWith('en:') ? spend(CFG.meaningCost, 'English meaning') : spend(CFG.readCost, 'Chinese line read aloud'))) { paid[k] = 1; save(); fn(); } };
     const hear = h('button', { class: 'mini', onclick: () => { const cost = paid[key] ? 0 : 1; buy(key, () => { setTimeout(() => penLabel(hear), cost && !window.__fast ? COIN_MS : 0); penSays(lineEl, what.zh, true, cost); })(); } });
     penLabel(hear, paid[key] ? 0 : CFG.readCost);
-    const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English ', coinSlot(1)) : null;
+    const hint = what.en ? h('button', { class: 'mini', onclick: buy('en:' + key, () => { meaning.classList.remove('hidden'); hint.remove(); }) }, '💡 English ', coinSlot(CFG.meaningCost)) : null;
     if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
     speakBtn = hear;
   } else if (what.hok) {
     // Taiwanese: the grandparents' recording. No skipping: she says 聽不懂 or she
     // answers. After 聽不懂 there is a long look, the tease, then the Mandarin, and
-    // then she can answer. With no recording yet, only the Mandarin and the answer.
+    // then she can answer. The tease stays up: it must not come and go while nobody is looking.
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
     // They both tease her. 外婆 has a recording of it. 外公 has one of "What?!", and then the device says the rest.
-    const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」'), look = h('div', { class: 'typing hidden' }, '•••');
+    const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」', h('button', { class: 'mini', onclick: async () => { if (who === 'agong' || !await playClip(HOK_EXTRA[0].id)) zh(HOK_EXTRA[0].zh); } }, '🔊')), look = h('div', { class: 'typing hidden' }, '•••');
     // Her answer: written for this line, or Butterfly's next line, or one that fits the phrase.
     const after = (sceneOf(cur.scene).lines || [])[cur.line], nextIsMine = !what.re && after && after[0] === 'bf' && after[1].zh;
     const re = what.re || (nextIsMine ? fillNames(after[1]).zh : HOK_REPLY[what.hok] || '好！'), reZh = CJK.test(re) && !/[a-z]{3}/.test(re);
@@ -348,8 +348,8 @@ function showLine(l) {
       talker = 'bf'; (reZh ? zh : en)(re); wait(reZh ? 2000 : 3000, nextLine);
     } }, re);
     const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
-      huh.remove(); answer.classList.add('hidden'); talker = 'bf'; zh('聽不懂！'); talker = who;
-      const mandarin = () => { tease.classList.add('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
+      huh.remove(); again.disabled = true; answer.classList.add('hidden'); talker = 'bf'; zh('聽不懂！'); talker = who;
+      const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
       wait(1300, () => look.classList.remove('hidden'));
       wait(3800, async () => {
         look.classList.add('hidden'); tease.classList.remove('hidden');
@@ -360,10 +360,12 @@ function showLine(l) {
         else if (!await playClip(HOK_EXTRA[0].id, on(1500))) tell(); else on(14000)();   // her clip is nearly 8 s long
       });
     } }, '🤷 聽不懂！');
+    tease.querySelector('button').classList.add('hidden');
+    const again = h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊');
     const row = h('div', { class: 'hokrow' }, huh, answer);
-    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊')), look, tease, zhEl, row);
+    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), again), look, tease, zhEl, row);
     next.classList.add('hidden');
-    hokSay(ph); hasClip(what.hok).then(had => { if (had) huh.classList.remove('hidden'); else if (ph && ph.zh) zhEl.classList.remove('hidden'); answer.classList.remove('hidden'); });
+    hokSay(ph); huh.classList.remove('hidden'); answer.classList.remove('hidden');
   } else if (what.es) {
     // Ama's bits of Spanish: heard, with the meaning underneath. Not reading practice.
     body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => es(what.es) }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));

@@ -130,15 +130,21 @@ EPISODES.push({
       ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!'],
       ['bao', { zh: '不要！', en: 'No!' }]
     ], ask: 'What will you do?', choose: [
-      { t: '✂️ Cut the kite string', go: 'cut' },
-      { t: '🙏 Ask the typhoon to stop', go: 'ask' }] },
-    ask: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
+      { t: '🦋 Fly up to the kite', go: 'flyup' },
+      { t: '🧦 Climb up the sock tail', go: 'climb' }] },
+    flyup: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['bf', 'Please stop, typhoon!'],
       ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then a duck flies past and waves.'],
-      ['bf', 'Hmm. That did not work.']
-    ], ask: 'Try something else!', choose: [{ t: '✂️ Cut the kite string', go: 'cut' }] },
+      ['_', 'So Butterfly flies past the duck. She flaps and flaps as hard as she can. She is up at the kite!']
+    ], go: 'cut' },
+    climb: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
+      ['_', 'Butterfly climbs up the socks. One sock. Two socks. Three socks.'],
+      ['_', 'Sock four smells of stinky tofu. After that she climbs much faster.'],
+      ['baron', 'Get off my socks! I have not washed them!'],
+      ['bf', 'I KNOW!'],
+      ['_', 'Eight socks. Nine socks. She is up at the kite!']
+    ], go: 'cut' },
     cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat', baron: 'kite' }, lines: [
-      ['_', 'Butterfly flies into the wind. She flaps and flaps as hard as she can.'],
       ['_', 'Captain Cocoa throws her his gnome hat. The pointy bit on top is very sharp!', { look: { cocoa: '', bf: 'hat' } }],
       ['_', 'The Baron\'s kite has three strings. He put a tag on each one, so he would not get mixed up. How kind of him!']
     ], task: { kind: 'tags', title: '✂️ Cut the right string', ask: 'It is dark! Move the torch to read the tags. Then drag the pointy hat to the string that will stop the kite.',

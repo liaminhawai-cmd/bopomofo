@@ -144,20 +144,24 @@ EPISODES.push({
       { use: 'tea', ask: 'The Baron is up on the tea stall. 林阿姨 gave you something for free tea. Get it out!' },
       ['_', 'Butterfly gives the Baron a bubble tea.', { look: { baron: 'drink' } }],
       ['baron', 'Oh. Thank you. That is very kind.'],
-      ['_', 'He drinks it. He likes it so much that he paints Butterfly green for free.', { look: { bf: 'green' } }],
-      ['bf', 'Hmm. That plan did not work.']
-    ], go: 'plan' },
+      ['_', 'He had ten green teas before. This is number eleven. His tummy goes slosh.'],
+      ['baron', 'Oh no. I need a wee. I need a WEE!'],
+      ['_', 'He runs. He does not look where he runs. Plop! He falls into a bucket of fish balls.', { look: { baron: 'bucket' } }]
+    ], go: 'sorry' },
     tickle: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
       ['_', 'Butterfly flies up and tickles the Baron with her wing.'],
       ['baron', 'Hee! Hee hee! Stop! Broccoli are not TICKLISH! Hee hee!'],
-      ['_', 'He laughs so much he paints his own face green. But he is already green. So nothing happens.'],
-      ['bf', 'Hmm. Not that one.']
-    ], go: 'plan' },
+      ['_', 'He laughs so much that he paints his own face green. But he is already green. So nothing happens.'],
+      ['baron', 'Hee hee! Not the TUMMY!'],
+      ['_', 'He laughs so much that he falls off the stall. Plop! He lands in a bucket of fish balls.', { look: { baron: 'bucket' } }]
+    ], go: 'sorry' },
     tofu: { bg: 'stall', cast: ['bf', 'bao', 'baron'], sound: 'ta', lines: [
       ['_', 'Butterfly throws the stinky tofu. It flies through the air. It lands on the Baron\'s nose.', { look: { baron: 'tofu' } }],
       ['baron', 'What is that SMELL?! It is worse than ME!'],
       ['_', 'The Baron goes white. Then yellow. Then green again. Then he faints into a bucket of fish balls.', { look: { baron: 'bucket' } }],
-      ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }, { in: ['chou'] }],
+      ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }, { in: ['chou'] }]
+    ], go: 'sorry' },
+    sorry: { bg: 'stall', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
       ['bf', 'Now, Baron. You must say sorry.']
     ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', decoys: ['not', 'cheese'] }, then: 'escape' },
     escape: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [

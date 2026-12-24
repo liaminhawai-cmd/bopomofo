@@ -91,8 +91,11 @@ function mapHub(L, open, ready) {
   const pins = {}, take = x => () => { cur.leads[x.id] = 1; setAt(L.map, x.pin); playScene(x.go); }, plain = t => fillNames(t).replace(/^[^\p{L}\p{N}]+/u, '').replace(/[▸🚐]\s*$/u, '').trim();
   L.list.forEach(x => { const isOpen = open.includes(x); if (isOpen || cur.leads[x.id]) pins[x.pin] = { n: plain(x.t), who: x.who, done: !isOpen, go: isOpen ? take(x) : null }; });
   if (ready) pins[L.thenPin] = { n: plain(L.thenT), who: L.thenWho, main: true, go: () => { setAt(L.map, L.thenPin); playScene(L.then); } };
-  const m = drawMap({ map: L.map, pins, rain: L.rain });
-  mapTalk('bf', L.ask);
+  const m = drawMap({ map: L.map, pins, rain: L.rain }), nextUp = plain(L.thenT);
+  // Only one place left to go: no pretend choice, just go.
+  if (!open.length) { mapTalk('bf', 'Off we go! ' + nextUp + (/[?!]$/.test(nextUp) ? '' : '!')); setTimeout(() => m.goTo(L.thenPin), window.__fast ? 0 : 1500); }
+  else if (ready) mapTalk('bf', 'You can go on now: ' + nextUp + ' Or look around some more.'.replace(/^/, /[?!]$/.test(nextUp) ? '' : '.'));
+  else mapTalk('bf', Object.keys(cur.leads).some(k => L.list.some(x => x.id === k)) ? 'Where to next?' : L.ask);
   window.__map = { solve: () => m.goTo(open.length ? open[0].pin : L.thenPin) };
 }
 // The 🗺️ button: the same map, just to look. It changes nothing.
@@ -105,7 +108,7 @@ function lookMap() {
   drawMap({ map: m, pins, look: true });
   t.innerHTML = '';
   t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, 'I am here!')), h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => {
-    st.innerHTML = ''; st.className = cls; was.forEach(x => st.append(x)); t.innerHTML = ''; kids.forEach(x => t.append(x)); } }, 'Back ▸')));
+    st.innerHTML = ''; st.className = cls; was.forEach(x => st.append(x)); t.innerHTML = ''; kids.forEach(x => t.append(x)); } }, '✕ Close the map')));
 }
 
 /* ─── The drawings: little buildings with a front, a side and a roof ─── */

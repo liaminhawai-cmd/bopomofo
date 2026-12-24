@@ -735,3 +735,7 @@ button.fed { animation: gulp .35s ease; }
 .sparesay { margin-top: 2px; }
 .av .saybub { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); background: #fff; border: 3px solid var(--ink); border-radius: 16px; padding: 2px 14px; font-size: 22px; white-space: nowrap; z-index: 6; } .av { position: relative; }
 .saychips { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px; } .saychip { display: inline-flex; gap: 4px; align-items: center; background: #fff3c4; border-radius: 999px; padding: 4px 8px 4px 4px; } .saychip .mini { min-height: 40px; }
+
+#panel.mustdo #panelX { display: none; }
+.onward { justify-content: center; } .onward .go { min-width: 180px; min-height: 64px; font-size: 28px; }
+.biocard { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; max-width: min(620px, 84%); background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 8px 18px 8px 10px; text-align: left; font-weight: 400; z-index: 7; } .biocard .face { width: 64px; height: 64px; flex: none; } .biocard b { display: block; font-size: 18px; } .biot { font-size: 22px; }

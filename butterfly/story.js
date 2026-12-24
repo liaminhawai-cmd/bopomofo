@@ -113,21 +113,21 @@ function useStep(l, then) {
   t.append(faceOf('bf'), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Open the bag')));
   $('bagBtn').classList.add('askbag');
   bagWant = { id: l.use, run: () => {
-    const it = ITEMS[l.use], end = () => { bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
+    const it = ITEMS[l.use], end = () => { mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
     closeBag(); track('en:bag', true, l.use);
     if (it.use === 'now') { document.body.classList.add('torchlit'); setTimeout(() => document.body.classList.remove('torchlit'), 1500); return setTimeout(end, window.__fast ? 0 : 900); }
-    const read = () => Object.values(S.books || {}).reduce((a, b) => a + b, 0), had = S.earned, books = read(); it.use();
-    const did = () => l.use === 'library' ? read() > books : S.earned > had;
+    const read = () => Object.values(S.books || {}).reduce((a, b) => a + b, 0), had = S.earned, books = read(), missed = misses; mustDo = 'use'; it.use();
+    // One go is enough, right or wrong. (A book: to the end.)
+    const did = () => l.use === 'library' ? read() > books : S.earned > had || misses > missed;
     const watch = setInterval(() => {
       const body = $('panelBody');
       if (!$('panel').classList.contains('hidden')) {   // done: one way on, back to the story
         if (!did() || body.querySelector('.backstory') || ['phone', 'casebook'].includes(l.use)) return;
         body.querySelectorAll('.btns').forEach(b => b.classList.add('hidden'));
-        return body.append(h('div', { class: 'btns' }, h('button', { class: 'go big backstory', onclick: closePanel }, 'Back to the story ▸')));
+        return body.append(h('div', { class: 'btns onward' }, h('button', { class: 'go big backstory', onclick: closePanel }, 'Next ▸')));
       }
       clearInterval(watch);
-      if (S.story.cur !== at || cur.scene !== sceneId) return;
-      if (S.earned > had) end(); else useStep(l, then);   // closed too soon: ask again
+      if (S.story.cur === at && cur.scene === sceneId) end();
     }, window.__fast ? 40 : 250);
   } };
 }
@@ -192,11 +192,15 @@ function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {
 function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x => x.due <= t).length; const fresh = Math.max(0, CFG.newHanziPerDay - (S.newOn[t] || 0)); return due + fresh ? (due + fresh) + ' to do' : 'all done'; }
 
 /* ─────────── Playing ─────────── */
+// Scenes that are gone, for a save that stopped in one.
+const MOVED = { 'ep4:van2': 'van', 'ep5:ask': 'flyup' };
 function startEpisode(id, fresh) {
   EP = window.EPISODES.find(e => e.id === id);
   const es = epState(id);
   if (fresh || !S.story.cur || S.story.cur.ep !== id) S.story.cur = { ep: id, scene: EP.start, line: 0, flags: {}, count: {}, leads: {} };
-  cur = S.story.cur; S.mode = 'story'; save();
+  cur = S.story.cur; S.mode = 'story';
+  if (!EP.scenes[cur.scene]) { cur.scene = MOVED[id + ':' + cur.scene] || EP.start; cur.line = 0; }
+  save();
   paintTop();
   playScene(cur.scene, cur.line);
 }
@@ -221,10 +225,9 @@ function avatar(id, small) {
 function faceOf(id) { const c = CAST[id] || {}; return portrait(id, 'face') || h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + (c.c || '#eee') }, c.e); }
 function bio(id) {
   const c = CAST[id]; if (!c || !c.bio) return;
-  const t = $('talk'); const old = t.innerHTML; const kids = [...t.childNodes];
-  t.innerHTML = '';
-  t.append(faceOf(id), h('div', { class: 'words' }, h('div', { class: 'who' }, c.n + (c.zh ? ' ' + c.zh : '')), h('div', { class: 'line' }, c.bio)),
-    h('div', { class: 'btns' }, h('button', { onclick: () => { t.innerHTML = ''; kids.forEach(k => t.append(k)); } }, 'Back ▸')));
+  const st = $('stage'), was = st.querySelector('.biocard'); if (was) { was.remove(); if (was.dataset.id === id) return; }
+  const card = h('button', { class: 'biocard', 'data-id': id, onclick: () => card.remove() }, faceOf(id), h('span', {}, h('b', {}, c.n), h('span', { class: 'biot' }, c.bio)));
+  st.append(card); setTimeout(() => card.remove(), 7000);
 }
 
 /* ---------- The picture keeps up with the words ----------
@@ -262,6 +265,7 @@ function wear(box, look) {
 
 function playScene(id, from) {
   const sc = sceneOf(id);
+  mustDo = ''; if (cur.did && cur.did[0] !== id) delete cur.did;
   bagWant = null; $('bagBtn').classList.remove('askbag'); myStop();
   cur.scene = id; cur.line = from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
   if (sc.flag) G.flag(sc.flag);
@@ -395,11 +399,12 @@ function afterScene(sc) {
     return;
   }
   if (sc.task) {
+    const on = ok => { mustDo = ''; playScene(ok && sc.win || !ok && sc.lose || sc.then); };
+    if (cur.did && cur.did[0] === cur.scene) return on(cur.did[1]);
     t.innerHTML = '';
-    t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, 'Your turn! (If you closed it, open it again.)')),
-      h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => afterScene(sc) }, 'Open it again')));
-    const key = cur.scene;
-    runTask(sc.task, ok => { if (ok && sc.win) return playScene(sc.win); if (!ok && sc.lose) return playScene(sc.lose); playScene(sc.then); }, key);
+    t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, 'Your turn!')), h('div', { class: 'btns' }, h('button', { class: 'go nextb', onclick: () => afterScene(sc) }, '▸')));
+    mustDo = 'task';
+    runTask(sc.task, on, cur.scene);
     return;
   }
   if (sc.end) return endEpisode(sc.end);
@@ -413,7 +418,7 @@ function endEpisode(end) {
   const more = nextChapter();
   t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
-    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, more ? 'Keep going ▸' : '▸')));
+    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, 'Next ▸')));
 }
 
 /* ─────────── Little choices that come back later ───────────
@@ -459,8 +464,12 @@ function runTask(task, done, key) {
     return got;
   }, done);
 }
-/* A finished task shows a Continue button inside the panel. */
-function contBtn(p, done, ok) { p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: () => { closePanel(); done(ok); } }, 'Keep reading ▸'))); }
+/* A finished task has one button: Next. */
+function contBtn(p, done, ok) {
+  if (mustDo === 'task' && cur) { cur.did = [cur.scene, ok]; save(); }   // done is done, even after a reload
+  p.querySelectorAll('.btns').forEach(b => b.classList.add('hidden'));   // one button left, and it goes on
+  p.append(h('div', { class: 'btns onward' }, h('button', { class: 'go big', onclick: () => { closePanel(); done(ok); } }, 'Next ▸')));
+}
 
 const TASKS = {
   /* Type a word. */
@@ -748,7 +757,7 @@ function readBook(id, page) {
     const hk = id + ':' + page;
     p.append(h('div', { class: 'bookpage' }, h('div', { class: 'bookpic' }, pg.pic), text));
     p.append(h('div', { class: 'btns bookbtns' },
-      h('button', { disabled: page === 0, onclick: () => readBook(id, page - 1) }, '◀'),
+      h('button', { onclick: () => page ? readBook(id, page - 1) : openLibrary(b.lang) }, page ? '◀' : '📚 Books'),
       penButton(() => text, pg.t, b.lang === 'zh', 1, 'Book page read aloud', () => S.bookHeard[hk], () => { S.bookHeard[hk] = 1; }),
       h('button', { class: 'go', onclick: () => page + 1 < n ? readBook(id, page + 1) : bookQuiz(b, 0, 0) }, page + 1 < n ? '▶' : 'Questions ▶')));
   });

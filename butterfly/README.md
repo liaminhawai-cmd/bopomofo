@@ -141,6 +141,10 @@ the tablet have separate wallets unless you copy the save across.
 ## Getting around
 
 - 🗺️ **Map** is in the top bar once Mr Mack gives it to her: a look at where she is, then Back.
+- **One way on:** the story never goes back. A task in the story has no ✕; when it is done there is one button, Next, and it stays
+  done after a reload. A thing used from the bag needs one go, right or wrong.
+- **Choices:** every `choose` has two or more options, and every option works and moves on in its own way. No failed plans that
+  come back to the same menu, no one-button choices. On a map, places left out are fine; when only one is left Butterfly just goes.
 - **Flights:** a scene with `travel: 'tw'` or `travel: 'au'` first shows the world map (travel.js): the plane
   flies Melbourne ⇄ Taiwan, then zooms into Taoyuan airport or Melbourne airport.
 

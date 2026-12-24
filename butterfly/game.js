@@ -44,7 +44,7 @@ let S;
 try { S = Object.assign(freshState(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = freshState(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function day() { const t = today(); if (!S.days[t]) S.days[t] = { min: 0, coins: 0 }; return S.days[t]; }
-function log(what, coins, ok) {
+function log(what, coins, ok) { if (ok === false) misses++;
   S.log.push({ t: new Date().toISOString().slice(0, 16).replace('T', ' '), what, coins: coins || 0, ok: ok !== false });
   if (S.log.length > 400) S.log.splice(0, S.log.length - 400);
 }
@@ -339,7 +339,10 @@ function bf(key, extra) { const l = C.butterfly[key]; if (l) say(BF, l[0], Objec
 
 /* ─────────── Panel (for tasks) ─────────── */
 let panelClose = null, keyHandler = null;
+// mustDo: the story is waiting for this one ('task', or 'use' for a thing from the bag). No ✕, one way on.
+let mustDo = '', misses = 0;
 function openPanel(title, build, onClose) {
+  $('panel').classList.toggle('mustdo', !!mustDo);
   const p = $('panelBody'); p.innerHTML = '';
   p.append(h('h2', {}, title));
   build(p);
@@ -414,7 +417,6 @@ function countWord(w) {
 /* ─────────── Talking apples ─────────── */
 function appleTask() {
   S.appleN++; save();
-  if (Rec && S.appleN % 3 === 0) return readAloudTask();
   const pool = C.apples.filter(a => !a.after || S.jobsDone[a.after]);
   const a = pool[(S.appleN * 7) % pool.length];
   let paidRead = false;
@@ -439,31 +441,6 @@ function appleTask() {
       paintTop();
       p.append(h('div', { class: 'btns' }, h('button', { class: 'go', onclick: appleTask }, 'Next apple 🍎'), h('button', { onclick: closePanel }, 'Done')));
     });
-  });
-}
-function readAloudTask() {
-  const s = C.readAloud[(S.appleN * 5) % C.readAloud.length];
-  openPanel('🍎 "Read it to me!"', p => {
-    const words = s.replace(/[.,!?]/g, '').toLowerCase().split(/\s+/);
-    const line = h('div', { class: 'note big' }, ...s.split(/\s+/).map(w => h('span', { class: 'rw' }, w + ' ')));
-    const fb = h('div', { class: 'fb' });
-    const btn = h('button', { class: 'go' }, '🎤 Tap, then read it out loud');
-    btn.onclick = () => {
-      btn.disabled = true; btn.textContent = '👂 Listening…'; fb.textContent = '';
-      listen('en-AU', alts => {
-        btn.disabled = false; btn.textContent = '🎤 Try again';
-        if (alts === null) { fb.innerHTML = 'The microphone is not working here. A grown-up can check the browser lets this page use it.'; return; }
-        if (!alts.length) { fb.textContent = 'I did not hear anything. Tap and read it out loud.'; return; }
-        const heard = alts.join(' ').toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
-        let hit = 0;
-        line.querySelectorAll('.rw').forEach((sp, i) => { const ok = heard.includes(words[i]); sp.classList.toggle('ok', ok); sp.classList.toggle('miss', !ok); if (ok) hit++; });
-        const ok = hit / words.length >= 0.8;
-        fb.innerHTML = 'I heard: <i>“' + esc(alts[0]) + '”</i><br>' + (ok ? 'Yes! +' + earn(6, 'Read aloud: ' + s) + ' 🪙' : 'The pink words I did not hear. Read it again, nice and clear.');
-        if (ok) btn.remove();
-      });
-    };
-    p.append(line, h('div', { class: 'btns' }, btn, h('button', { onclick: appleTask }, 'Next apple 🍎')), fb,
-      h('p', { class: 'small' }, 'The computer listens, but it can get it wrong. It shows you what it heard.'));
   });
 }
 

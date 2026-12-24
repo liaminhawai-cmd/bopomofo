@@ -165,20 +165,23 @@ EPISODES.push({
       { t: '🦸 Captain Cocoa jumps on the Baron', go: 'jump' }] },
     jump: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [
       ['cocoa', 'Captain Cocoa to the rescue! HI-YAH!'],
-      ['_', 'Captain Cocoa jumps. But it is VERY hot. He melts in the air. He lands as a puddle.', { look: { cocoa: 'puddle' } }],
+      ['_', 'Captain Cocoa jumps. But it is VERY hot. He melts in the air. Splat! He lands all over the van window.', { look: { cocoa: 'puddle' } }],
+      ['baron', 'I cannot see! It is all CHOC! Where are the wipers?'],
+      ['_', 'Swish, swish! Now there is choc on ALL of the window.'],
+      ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.'],
       ['cocoa', '(puddle) I meant to do that.'],
-      ['bf', 'Hmm. Let\'s try something else.']
-    ], go: 'van2' },
-    van2: { bg: 'van', cast: ['bf', 'bao', 'baron'], lines: [], ask: 'Try again. What is the plan?', choose: [
-      { t: '♨️ 包包 steams up the van windows', go: 'steam' }] },
+      ['_', 'Butterfly scoops him up. He needs a freezer, quick! There is one in the van.']
+    ], go: 'freezer' },
     steam: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat' }, lines: [
       ['bao', { zh: '看我的！', en: 'Watch me!' }],
       ['_', '包包 climbs on the van. He gets very, very hot. Steam! Steam everywhere!'],
       ['baron', 'I cannot see! My monocle is all foggy!'],
-      ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.'],
+      ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.']
+    ], go: 'freezer' },
+    freezer: { bg: 'van', cast: ['bf', 'bao', 'baron'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Butterfly flies into the back of the van. She opens the freezer and looks in.'],
       ['bf', 'All of Mr Mack\'s chocs! And they are COLD! They did not melt!'],
-      ['cocoa', 'My friends! You are safe!'],
+      ['cocoa', 'My friends! You are safe!', { in: ['cocoa'] }],
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
     ], task: { kind: 'readpick', title: '📋 The Baron\'s plan', text: 'Step one: get the chocs. Step two: get the van. Step three: make the ice cream green. Step four: fly back to Taiwan when the big storm comes.', 
       ask: 'What will he do when the big storm comes?', options: [{ e: '✈️', ok: true, why: 'Yes! He will fly back to Taiwan.' },

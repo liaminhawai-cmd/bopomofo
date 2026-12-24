@@ -326,6 +326,11 @@ function nextLine() {
   }
   afterScene(sc);
 }
+// Does 外婆 tease this time? The first time yes, then half the time, but never the same three times in a row.
+function teaseNow() {
+  const last = S.story.teases = S.story.teases || [], yes = !last.length || (last.length > 1 && last[0] === last[1] ? !last[0] : Math.random() < .5);
+  S.story.teases = [last[last.length - 1], yes].filter(x => x !== undefined); save(); return yes;
+}
 function showLine(l) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
   const c = CAST[who] || CAST._;
@@ -364,14 +369,13 @@ function showLine(l) {
     speakBtn = hear;
   } else if (what.hok) {
     // Taiwanese: the grandparents' recording. No skipping: she says 聽不懂 or she
-    // answers. After 聽不懂 there is a long look, the tease, then the Mandarin, and
-    // then she can answer. { to: 'ma' } = they are talking to somebody else: no tease, or it sounds like it is for
+    // answers. After 聽不懂, 外公 just says it in Mandarin. 外婆 gives a long look, teases about half the time
+    // (teaseNow), then says it in Mandarin. Then she can answer. { to: 'ma' } = they are talking to somebody else: no tease, or it sounds like it is for
     // that person. The tease stays up: it must not come and go while nobody is looking.
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
-    // They both tease her. 外婆 has a recording of it. 外公 has one of "What?!", and then the device says the rest.
-    const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」', h('button', { class: 'mini', onclick: async () => { if (who === 'agong' || !await playClip(HOK_EXTRA[0].id)) zh(HOK_EXTRA[0].zh); } }, '🔊')), look = h('div', { class: 'typing hidden' }, '•••');
+    const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」', h('button', { class: 'mini', onclick: async () => { if (!await playClip(HOK_EXTRA[0].id)) zh(HOK_EXTRA[0].zh); } }, '🔊')), look = h('div', { class: 'typing hidden' }, '•••');
     // Her answer: written for this line, or Butterfly's next line, or one that fits the phrase.
     const after = (sceneOf(cur.scene).lines || [])[cur.line], nextIsMine = !what.re && after && after[0] === 'bf' && after[1].zh;
     const re = what.re || (nextIsMine ? fillNames(after[1]).zh : HOK_REPLY[what.hok] || '好！'), reZh = CJK.test(re) && !/[a-z]{3}/.test(re);
@@ -383,14 +387,14 @@ function showLine(l) {
     const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
       huh.remove(); again.disabled = true; answer.classList.add('hidden'); talker = 'bf'; zh('聽不懂！'); talker = who;
       const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); if (ph && ph.zh) zh(ph.zh); wait(1500, () => answer.classList.remove('hidden')); };
+      if (who === 'agong') return wait(1300, mandarin);
       wait(1300, () => look.classList.remove('hidden'));
       wait(3800, async () => {
-        look.classList.add('hidden'); if (what.to) return mandarin(); tease.classList.remove('hidden');
+        look.classList.add('hidden'); if (what.to || !teaseNow()) return mandarin(); tease.classList.remove('hidden');
         if (window.__fast) return mandarin();
         // Always up for a good while, whatever the sound does.
         let went = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } }), tell = () => { zh(HOK_EXTRA[0].zh); on(4500)(); };
-        if (who === 'agong') { if (!await playClip('siannmih', () => wait(200, tell))) tell(); else on(9000)(); }
-        else if (!await playClip(HOK_EXTRA[0].id, on(1500))) tell(); else on(14000)();   // her clip is nearly 8 s long
+        if (!await playClip(HOK_EXTRA[0].id, on(1500))) tell(); else on(14000)();   // her clip is nearly 8 s long
       });
     } }, '🤷 聽不懂！');
     tease.querySelector('button').classList.add('hidden');

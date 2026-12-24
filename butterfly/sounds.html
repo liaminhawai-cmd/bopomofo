@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Sound check · 外婆</title>
+<title>Sound check</title>
 <link rel="icon" href="butterfly.jpg">
 <style>
   :root { --bg: #fdf6ec; --card: #fff; --ink: #33291f; --soft: #75675a; --line: #e6d8c6; --go: #b8431f; --yes: #2c7a4b; --no: #b3261e; }
@@ -22,18 +22,24 @@
   .mark { flex: none; width: 48px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; font-size: 20px; color: var(--soft); }
   .mark[aria-pressed=true].y { background: var(--yes); border-color: var(--yes); color: var(--bg); }
   .mark[aria-pressed=true].n { background: var(--no); border-color: var(--no); color: var(--bg); }
+  h2 { font-size: 20px; margin: 32px 0 4px; } #snd { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  #snd button { padding: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; } #snd b { font-size: 21px; } #snd span { color: var(--soft); font-size: 14px; display: block; }
   #sum { margin-top: 18px; font-weight: 600; color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
-  <h1>外婆 and 外公 sound check</h1>
+  <h1>Sound check</h1>
   <p>Press a phrase to hear it. Tap ✓ if it matches or ✗ if it doesn't.</p>
   <div id="list"></div>
   <p id="sum" aria-live="polite"></p>
+  <h2>The talking pen: English sounds</h2>
+  <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
+  <div id="snd"></div>
 </main>
-<script src="ch1.js?v=2612240837"></script>
-<script src="voices.js?v=2612240837"></script>
+<script src="ch1.js?v=2612240907"></script>
+<script src="phonics-audio.js?v=2612240907"></script>
+<script src="voices.js?v=2612240907"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -50,6 +56,13 @@ function total() {
   const bad = rows.map((r, i) => marks[r.id] === 'n' ? '#' + (i + 1) : '').filter(Boolean), done = Object.keys(marks).length;
   sum.textContent = !done ? '' : bad.length ? "Doesn't match: " + bad.join(', ') : done === rows.length ? 'All ' + done + ' match! 🎉' : done + ' of ' + rows.length + ' checked';
 }
+// Each sound with a word it is in.
+const WORDS = { a: 'a cat', E: 'e bed', I: 'i pig', O: 'o dog', V: 'u bug', U: 'oo book', '@': 'er sister', 'i:': 'ee green', 'u:': 'oo moon', 'A:': 'ar car', 'O:': 'or fork', '3:': 'ir bird', eI: 'ai rain', aI: 'igh night', OI: 'oy boy', aU: 'ow cow', '@U': 'oa boat', 'I@': 'ear ear', 'e@': 'air chair', 'aU@': 'our flour', '@l': 'le apple',
+  s: 's sun', z: 'z zip', S: 'sh ship', Z: 's treasure', f: 'f fish', v: 'v van', T: 'th thin', D: 'th this', m: 'm map', n: 'n net', N: 'ng ring', l: 'l leg', r: 'r red', p: 'p pig', b: 'b bat', t: 't tap', d: 'd dog', k: 'c cat', g: 'g gum', tS: 'ch chip', dZ: 'j jam', h: 'h hat', w: 'w wet', j: 'y yes' };
+Object.keys(SOUND_AUDIO).forEach(k => {
+  const [t, w] = (WORDS[k] || k + ' ').split(' '), b = el('button', ''); b.append(el('b', '', t), el('span', '', w));
+  b.onclick = () => { stop(); new Audio('data:audio/mpeg;base64,' + SOUND_AUDIO[k]).play().catch(() => {}); }; document.getElementById('snd').append(b);
+});
 rows.forEach((r, n) => {
   const row = el('div', 'row'), b = el('button', 'play'), i = el('span', 'ico', '▶'), t = el('span', '');
   const line = (c, s) => { const d = el('div', c, s); t.append(d); };

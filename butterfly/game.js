@@ -139,7 +139,20 @@ function pickVoice(vs, lg, man) {
   return her(here) || her(near) || here[0] || near[0] || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
 }
 // onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
-function speak(text, lang, rate, onAt, onEnd) {
+// Is there a real recording of this line, or of how it starts? → { id, rest: where the computer has to go on }
+function realLine(who, text) {
+  const say = bareSay(text), hit = Object.entries(REAL[who] || {}).find(([, t]) => say === bareSay(t) || say.startsWith(bareSay(t) + ' ')); if (!hit) return null;
+  let rest = 1; while (rest < text.length && bareSay(text.slice(0, rest)) !== bareSay(hit[1])) rest++;
+  while (rest < text.length && /[^A-Za-z0-9]/.test(text[rest])) rest++;
+  return { id: who + '-' + hit[0], rest };
+}
+function speak(text, lang, rate, onAt, onEnd, noReal) {
+  const who = talker, real = !noReal && who && lang.startsWith('en') && realLine(who, String(text));
+  if (real) {
+    const rest = String(text).slice(real.rest), end = () => { if (!rest) return onEnd && onEnd(); talker = who; speak(rest, lang, rate, onAt && (i => onAt(real.rest + i)), onEnd, true); };
+    playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });
+    return true;
+  }
   if (!window.speechSynthesis) return false;
   speechSynthesis.cancel(); stopVox();
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };

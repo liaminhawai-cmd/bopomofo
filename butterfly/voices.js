@@ -6,3 +6,9 @@ const VOICES = Object.fromEntries([
     .map(id => [id, 'audio/waipo/' + id + '.m4a']),
   ...['tosia', 'lihoo', 'holah', 'siannmih', 'khiau', 'behkhun', 'lohhoo', 'hongthai', 'biankiann', 'laikhi']
     .map(id => [id, 'audio/waigong/' + id + '.m4a'])]);
+/* English lines said by the real person. "Read it" plays the recording instead of the computer's voice, and tapping
+   that person on the picture plays one she has already read. The words must be the start of the line in the story. */
+const REAL = {
+  grandad: { gday: 'G\'day, Butterfly', thereyet: 'Are we there yet?', keys: 'Those are the keys to my UTE!', drysoup: 'That is very dry soup.', eleven: 'Help. I have had eleven.', pay: 'No, no, mate. I will pay!', tuckin: 'Tuck in!' }
+};
+Object.entries(REAL).forEach(([who, l]) => Object.keys(l).forEach(k => { VOICES[who + '-' + k] = 'audio/' + who + '/' + k + '.m4a'; }));

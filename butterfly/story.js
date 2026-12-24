@@ -221,11 +221,21 @@ function paintBackdrop(sc) {
 }
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
-  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: async e => { const el = e.currentTarget; if (id !== 'bf' || !await sayAny(el)) bio(id); } },
+  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: async e => { const el = e.currentTarget; if (id === 'bf' ? !await sayAny(el) : !await sayReal(id, el)) bio(id); } },
     figure(id) || h('span', { class: 'ae ' + (c.cls || '') }, c.e),
     h('span', { class: 'an' }, c.n));
 }
 function faceOf(id) { const c = CAST[id] || {}; return portrait(id, 'face') || h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + (c.c || '#eee') }, c.e); }
+// Tap Grandad: he says something he has said before, in his own voice. The first tap still shows his card.
+async function sayReal(id, el) {
+  const ids = Object.keys(REAL[id] || {}).filter(k => (S.met || {})[id + '-' + k]); if (!ids.length) return false;
+  sayReal.n = (sayReal.n === undefined ? -1 : sayReal.n) + 1; if (!sayReal.n) return false;
+  const k = ids[sayReal.n % ids.length], old = document.querySelector('.saybub'), bub = h('div', { class: 'saybub' }, REAL[id][k]); if (old) old.remove();
+  const card = document.querySelector('.biocard'); if (card) card.remove();
+  el.append(bub); const gone = () => setTimeout(() => bub.remove(), 500);
+  if (await playClip(id + '-' + k, gone)) return true;
+  bub.remove(); return false;
+}
 function bio(id) {
   const c = CAST[id]; if (!c || !c.bio) return;
   const st = $('stage'), was = st.querySelector('.biocard'); if (was) { was.remove(); if (was.dataset.id === id) return; }
@@ -316,6 +326,7 @@ function nextLine() {
 }
 function showLine(l) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
+  const real = typeof what === 'string' && realLine(who, what); if (real) { (S.met = S.met || {})[real.id] = 1; save(); }
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   stageNow(sceneOf(cur.scene));

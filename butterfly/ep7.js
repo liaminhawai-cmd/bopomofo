@@ -11,6 +11,7 @@ Object.assign(CAST, {
 Object.assign(BG, {
   beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: 'Beijing, China' },
   doors:    { sky: '#f4ead8', ground: '#cfc3b0', props: [], where: 'Beijing, China' },
+  wallview: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   wall:     { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   duck:     { sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
   soldiers: { sky: '#d9cbb0', ground: '#b89a72', props: [], where: 'The clay army, Xi\'an' },
@@ -62,7 +63,8 @@ EPISODES.push({
       ['_', '外公 runs in. He says thank you to Butterfly, to 包包 and to the door.']
     ], go: 'wall' },
 
-    wall: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    // The first look is a real photo (summer!), the snowy walk is drawn.
+    wall: { bg: 'wallview', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They get to 小龍\'s house. He is waiting for them at the door.', { in: ['long'] }],
       ['long', { zh: '你看到我的信了！', en: 'You got my note!' }],
       ['bf', 'It went all the way to Australia! Did you put it in the sea?'],
@@ -72,7 +74,9 @@ EPISODES.push({
       ['_', 'It goes up a hill and down a hill. It goes on and on until it is too small to see.'],
       ['bf', 'That is not a wall! That is the GREAT WALL!'],
       ['long', { zh: '很長吧？', en: 'It is long, right?' }],
-      ['bf', 'It is longer than Grandad\'s fence.'],
+      ['bf', 'It is longer than Grandad\'s fence.']
+    ], go: 'walltop' },
+    walltop: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They walk along the top. There is snow on the steps. There is a sign, too.']
     ], task: { kind: 'zhstory', title: '⚠️ The sign on the wall', text: '小心！地很滑！', ask: 'What does the sign want you to do?',
       options: [{ e: '🚶', label: 'walk with care', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },

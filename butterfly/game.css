@@ -753,3 +753,5 @@ button.fed { animation: gulp .35s ease; }
 .glowpin .spot { background: rgba(255, 170, 40, .85) !important; box-shadow: 0 0 34px 16px rgba(255, 200, 60, .85); } .mapdot.guide { background: #ffd84d; pointer-events: none; }
 .heardline { margin-bottom: 6px; } .choice.caught { background: #dff3dc; }
 .writewrap.checked { display: block; } .writewrap.checked > .prompt, .writewrap.checked > .square { display: none; } .writewrap.checked .strokepair .square { width: min(240px, 34vh); height: min(240px, 34vh); }
+.world .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scenery .photoby { position: absolute; right: 12px; top: 8px; font: 11px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; opacity: .85; }

@@ -3,7 +3,7 @@
 const SCENE_KIND = {
   shop: 'indoor', cheese: 'indoor', amahouse: 'indoor', seven: 'indoor', airport: 'indoor', mrt: 'tunnel',
   street: 'city', taxi: 'city', twstreet: 'city', market: 'city', temple: 'temple',
-  park: 'hills', twpark: 'hills', beach: 'beach', van: 'beach',
+  park: 'hills', twpark: 'hills', beach: 'beach', van: 'beach', lakes: 'beach',
   sky: 'flying', plane: 'flying', night: 'night', claw: 'night', stall: 'night',
   storm: 'storm', rainy: 'rain', marsh: 'hills', twair: 'indoor', cabin: 'cabin', cabinstorm: 'cabin'
 };

@@ -61,6 +61,18 @@ are cut from words spoken by the Piper voice `en_GB-cori-medium`
 (<https://github.com/rhasspy/piper>), which was trained on LibriVox recordings
 and is in the public domain. Made by `butterfly/tools/phonics-audio.py`.
 
+## Photos
+
+In `butterfly/photos/`, from [Wikimedia Commons](https://commons.wikimedia.org/). Each was made smaller. The credit also shows in the game.
+The two CC BY-SA photos stay under that licence.
+
+| File | Photo | By | Licence |
+|---|---|---|---|
+| `lookout.jpg` | [Entrance (3114224949)](https://commons.wikimedia.org/wiki/File:Entrance_(3114224949).jpg) | Phil Whitehouse | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `lakes.jpg` | [Ninety-Mile Beach at Lakes Entrance](https://commons.wikimedia.org/wiki/File:Ninety-Mile_Beach_at_Lakes_Entrance.JPG) | Roni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `wall.jpg` | [The Great Wall of China at Jinshanling](https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg) | Severin.stalder | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| `soldiers.jpg` | [51714-Terracota-Army](https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg) | xiquinhosilva | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+
 ## Everything else
 
 The pages, stylesheet, engine, build scripts, the hand-traced zhuyin strokes in

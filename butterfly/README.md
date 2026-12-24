@@ -152,6 +152,8 @@ the tablet have separate wallets unless you copy the save across.
   come back to the same menu, no one-button choices. On a map, places left out are fine; when only one is left Butterfly just goes.
 - **Flights:** a scene with `travel: 'tw'`, `'au'`, `'cn'` (Taiwan to Beijing) or `'home'` (Beijing to Taiwan) first shows the world map
   (`ROUTES` in travel.js). `noMap: true` on a chapter hides the 🗺️ button when the story is somewhere the maps do not show.
+- **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load.
+  Only free licences, credit on screen and in ../THIRD-PARTY.md, and the photo must match the words (no summer photo when it snows).
 - **China (ep6 note, ep7):** simplified characters and pinyin only show on signs and in matching tasks, never as lines to read. Everything she reads is
   full characters with ㄅㄆㄇ. Jokes there are real mix-ups (土豆, NAN and MEN, 小心地滑, 福 upside down).
 

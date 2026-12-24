@@ -7,6 +7,7 @@ Object.assign(CAST, {
 });
 Object.assign(BG, {
   drive: { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'On the road, Victoria' },
+  lookout: { sky: '#bde6ff', ground: '#8fae9a', props: [], where: 'Lakes Entrance, Victoria' },
   lakes: { sky: '#bde6ff', ground: '#f3dfa2', props: [], where: 'Lakes Entrance, Victoria' }
 });
 
@@ -38,13 +39,17 @@ EPISODES.push({
       ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.'],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
       ['_', 'That is one bag of food gone. There are five to go.']
+    ], go: 'lookout' },
+    // The view first, then down to the sand.
+    lookout: { bg: 'lookout', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'At last! They stop at the top of a hill. There is a lake on this side and the sea on that side.'],
+      ['grandad', 'Are we there yet?'],
+      ['bmama', 'YES!'],
+      ['grandad', 'Good. Then I can have a nap.']
     ], go: 'lakes' },
 
     lakes: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
-      ['_', 'At last! There is a lake on this side and the sea on that side. In the middle is a long, thin beach.'],
-      ['grandad', 'Are we there yet?'],
-      ['bmama', 'YES!'],
-      ['grandad', 'Good. Then I can have a nap.'],
+      ['_', 'They run down to the beach. It is so long that Butterfly cannot see the end of it.'],
       ['_', 'Grandad falls asleep before he can sit down. Ama puts one toe in the sea.', { look: { grandad: 'sleep' } }],
       ['bmama', { es: '¡Qué fría!', en: 'It is so cold!' }]
     ], ask: 'What will Butterfly do first?', choose: [

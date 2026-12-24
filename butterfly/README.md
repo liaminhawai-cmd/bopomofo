@@ -150,8 +150,10 @@ the tablet have separate wallets unless you copy the save across.
   done after a reload. A thing used from the bag needs one go, right or wrong.
 - **Choices:** every `choose` has two or more options, and every option works and moves on in its own way. No failed plans that
   come back to the same menu, no one-button choices. On a map, places left out are fine; when only one is left Butterfly just goes.
-- **Flights:** a scene with `travel: 'tw'` or `travel: 'au'` first shows the world map (travel.js): the plane
-  flies Melbourne ⇄ Taiwan, then zooms into Taoyuan airport or Melbourne airport.
+- **Flights:** a scene with `travel: 'tw'`, `'au'`, `'cn'` (Taiwan to Beijing) or `'home'` (Beijing to Taiwan) first shows the world map
+  (`ROUTES` in travel.js). `noMap: true` on a chapter hides the 🗺️ button when the story is somewhere the maps do not show.
+- **China (ep6 note, ep7):** simplified characters and pinyin only show on signs and in matching tasks, never as lines to read. Everything she reads is
+  full characters with ㄅㄆㄇ. Jokes there are real mix-ups (土豆, NAN and MEN, 小心地滑, 福 upside down).
 
 ## Other parts
 

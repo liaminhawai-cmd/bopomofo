@@ -12,7 +12,7 @@ Object.assign(BG, {
 
 EPISODES.push({
   id: 'ep6', title: 'The Note in the Bottle', zh: '瓶子裡的信', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍾', color: '#d3eef0',
-  start: 'pack',
+  noMap: true, start: 'pack',
   scenes: {
     pack: { travel: 'au', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'Butterfly and 包包 fly back to Melbourne. It is hot. Ama and Grandad are packing the old ute.'],

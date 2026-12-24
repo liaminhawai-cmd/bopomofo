@@ -1,0 +1,183 @@
+/* Episode 7 — 外公 Goes to China (Beijing, the Great Wall, Xi'an), at Chinese New Year.
+   The joke is turned round: 外公 talks Taiwanese and now nobody understands HIM. Real mix-ups only:
+   pinyin on doors (NAN, MEN), 小心地滑, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
+   Chinese lines stay in full characters with ㄅㄆㄇ. Simplified characters and pinyin only show on signs, as pictures. */
+Object.assign(CAST, {
+  ma:    { n: '馬阿姨', zh: '馬阿姨', e: '👩🏻', c: '#f7dcd0', bio: 'She drives a taxi in Beijing. She has seen it all. Not this, though.' },
+  long:  { n: '小龍', zh: '小龍', e: '👦🏻', c: '#dcefe0', bio: 'He is seven. There is a very long wall behind his house.' },
+  liu:   { n: '劉先生', zh: '劉先生', e: '🧑🏻‍🍳', c: '#e6e2f3', bio: 'A waiter. You want it? You get it. All of it.' },
+  guide: { n: '高小姐', zh: '高小姐', e: '👩🏻', c: '#e8e4d2', bio: 'She counts the clay soldiers. Every day. All of them.' }
+});
+Object.assign(BG, {
+  beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: 'Beijing, China' },
+  doors:    { sky: '#f4ead8', ground: '#cfc3b0', props: [], where: 'Beijing, China' },
+  wall:     { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
+  duck:     { sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
+  soldiers: { sky: '#d9cbb0', ground: '#b89a72', props: [], where: 'The clay army, Xi\'an' },
+  newyear:  { sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true }
+});
+Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
+Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
+
+EPISODES.push({
+  id: 'ep7', title: '外公 Goes to China', zh: '外公去中國', flag: '🇨🇳', wear: { bao: 'sticker' }, cover: '🏯', color: '#f6d9cf',
+  noMap: true, start: 'packing',
+  scenes: {
+    packing: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'ama', 'agong'], lines: [
+      ['_', 'Butterfly and 包包 fly to Taiwan to get 外公. He has a very big bag. There is one thing in it.'],
+      ['agong', { zh: '這是我的枕頭。', en: 'This is my pillow.' }],
+      ['ama', { zh: '中國很冷！多穿一點！', en: 'China is cold! Put more clothes on!' }],
+      ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.'],
+      ['agong', { zh: '不用怕。我會講台語！', en: 'Do not worry. I can speak Taiwanese!' }]
+    ], go: 'taxi' },
+    taxi: { travel: 'cn', bg: 'beijing', cast: ['bf', 'bao', 'agong', 'ma'], lines: [
+      ['_', 'They land in Beijing. It is so cold that Butterfly can see her own breath. There are red lanterns in every street.'],
+      ['_', '外公 walks up to a taxi. He gives the driver a big smile.', { in: ['ma'] }],
+      ['agong', { hok: 'lihoo', en: 'Hello!', re: '你好！' }],
+      ['ma', { zh: '什麼？聽不懂！', en: 'What? I do not understand!' }],
+      ['_', '外公 stops smiling. He has said that to a lot of people. Nobody has ever said it to HIM.'],
+      ['agong', { hok: 'siannmih', re: '她聽不懂！' }],
+      ['ma', { zh: '還是聽不懂！', en: 'I still do not understand!' }],
+      ['bf', 'Now you know how it feels, 外公.'],
+      ['ma', { zh: '小妹妹，你們要去哪裡？', en: 'Where do you want to go, little girl?' }]
+    ], task: { kind: 'reply', who: 'ma', line: { zh: '你們要去哪裡？' }, title: '💬 Tell the taxi driver',
+      options: [{ zh: '我們要去長城！', ok: true, back: '好！上車！', why: '長城 is the Great Wall. 長 means long. She says, "OK! Get in!"' },
+        { zh: '我們要吃長城！', back: '那個很硬喔！', why: '吃 means eat! She says, "That is very hard, you know!"' },
+        { zh: '我們要睡覺！', back: '在我的車上？', why: '睡覺 means sleep. She says, "In my taxi?" 外公 thinks it is a good idea.' }] }, then: 'doors' },
+
+    doors: { bg: 'doors', cast: ['bf', 'bao', 'agong'], lines: [
+      ['_', 'It is a long drive. They stop so 外公 can go to the toilet. But there is a problem.'],
+      ['agong', { zh: '這不是ㄅㄆㄇ！', en: 'This is not ㄅㄆㄇ!' }],
+      ['bf', 'It is ABC! That door says NAN. That one must be for grandmas.'],
+      ['_', '外公 is not a nan. He crosses his legs and waits.'],
+      ['bf', 'And that one says MEN!'],
+      ['_', '外公 runs in. Then he comes out again. He was in the street.', { out: ['agong'] }],
+      ['bao', { zh: '那是拼音！', en: 'That is pinyin!' }, { in: ['agong'] }],
+      ['bf', 'Oh! In China, kids use ABC to write the sounds. So NAN is how you say 男!']
+    ], task: { kind: 'zhpick', c: '男', title: '🚪 Quick! Which door?', ask: 'Stick the right character on each door before 外公 pops!',
+      pics: { '男': ['🚹', 'nán'], '女': ['🚺', 'nǚ'], '門': ['🚪', 'mén'] } }, then: 'doors2' },
+    doors2: { bg: 'doors', cast: ['bf', 'bao', 'agong'], lines: [
+      ['_', 'NAN is for boys. NÜ is for girls. And MEN is just a door.'],
+      ['agong', { hok: 'tosia', en: 'Thank you!' }],
+      ['_', '外公 runs in. He says thank you to Butterfly, to 包包 and to the door.']
+    ], go: 'wall' },
+
+    wall: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', 'They get to 小龍\'s house. He is waiting for them at the door.', { in: ['long'] }],
+      ['long', { zh: '你看到我的信了！', en: 'You got my note!' }],
+      ['bf', 'It went all the way to Australia! Did you put it in the sea?'],
+      ['long', { zh: '沒有，我把它沖進馬桶！', en: 'No, I flushed it down the toilet!' }],
+      ['_', 'Butterfly looks at her hands. Then she wipes them on 包包.'],
+      ['long', { zh: '你看！這是我家後面的牆！', en: 'Look! This is the wall behind my house!' }],
+      ['_', 'It goes up a hill and down a hill. It goes on and on until it is too small to see.'],
+      ['bf', 'That is not a wall! That is the GREAT WALL!'],
+      ['long', { zh: '很長吧？', en: 'It is long, right?' }],
+      ['bf', 'It is longer than Grandad\'s fence.'],
+      ['_', 'They walk along the top. There is snow on the steps. There is a sign, too.']
+    ], task: { kind: 'zhstory', title: '⚠️ The sign on the wall', text: '小心！地很滑！', ask: 'What does the sign want you to do?',
+      options: [{ e: '🚶', label: 'walk with care', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },
+        { e: '🛝', label: 'have a good slide', why: '滑 can mean slide. But here it means the ground is slippery! Look at 小心 at the start.' },
+        { e: '🏃', label: 'run fast', why: 'Not on this ground! 小心 means "be careful."' }] }, then: 'wall2' },
+    wall2: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['agong', { zh: '小心地……滑！', en: 'Carefully... slide!' }],
+      ['bf', '外公, no! That is not what it says!'],
+      ['_', 'Too late. 外公 sits down on his pillow.'],
+      ['agong', { hok: 'laikhi', en: 'Let\'s go!' }],
+      ['_', 'Wheeee! 外公 slides away down the Great Wall of China.', { out: ['agong'] }]
+    ], ask: 'How will you catch him?', choose: [
+      { t: '🛷 Slide after him', go: 'slide' },
+      { t: '🦋 Fly after him', go: 'chase' }] },
+    slide: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
+      ['_', 'Butterfly sits on 包包. 包包 is very good at sliding. He is round and a bit greasy.'],
+      ['bao', { zh: '我不是雪橇！', en: 'I am not a sled!' }],
+      ['_', 'They pass a man with a flag. They pass his whole tour group. The tour group claps.']
+    ], go: 'wall3' },
+    chase: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
+      ['_', 'Butterfly flaps after him. 外公 goes past a man with a flag and thirty people in red hats.'],
+      ['_', 'They think he is their guide. They all sit down and slide after him.'],
+      ['bf', 'Stop! He does not know where he is going!']
+    ], go: 'wall3' },
+    wall3: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], look: { agong: 'sleep' }, lines: [
+      ['_', 'At the bottom is a big pile of snow. 外公 is in it. He is fast asleep.'],
+      ['long', { zh: '你外公好厲害！', en: 'Your grandpa is amazing!' }]
+    ], go: 'food' },
+
+    food: { bg: 'duck', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+      ['_', '小龍 takes them to eat duck. The waiter looks at 包包 and gets out a plate.'],
+      ['bao', { zh: '我是客人！', en: 'I am a customer!' }],
+      ['liu', { zh: '您要什麼？', en: 'What would you like?' }],
+      ['_', '外公 wants some peanuts. In Taiwan, a peanut can be called 土豆. So that is what he asks for.'],
+      ['agong', { zh: '我要土豆！', en: 'I want peanuts!' }],
+      ['liu', { zh: '好的！土豆！', en: 'OK! Potatoes!' }],
+      ['_', 'The waiter brings him a plate of potato.'],
+      ['agong', { zh: '不是這個！我要土豆！', en: 'Not this! I want peanuts!' }],
+      ['liu', { zh: '還要土豆？好的！', en: 'More potatoes? OK!' }],
+      ['_', 'Now 外公 has two plates of potato. He asks again, louder. Now he has nine.'],
+      ['long', { zh: '在這裡，土豆是馬鈴薯！', en: 'Here, 土豆 means potato!' }],
+      ['bf', 'So he needs a different word! 包包 says a peanut is 花生, too.']
+    ], task: { kind: 'reply', who: 'liu', line: { zh: '您還要什麼？' }, title: '💬 Get 外公 his peanuts',
+      options: [{ zh: '我們要花生，謝謝！', ok: true, back: '啊！花生！', why: '花生 means peanuts, here AND in Taiwan. The waiter says, "Ah! PEANUTS!"' },
+        { zh: '我們要土豆，謝謝！', back: '好的！土豆！', why: 'Oh no! That is plate number ten.' },
+        { zh: '我們要包包，謝謝！', back: '好的！我去拿盤子！', why: 'He says, "OK! I will get a plate!" 包包 hides under the table.' }] }, then: 'food2' },
+    food2: { bg: 'duck', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+      ['_', 'The waiter brings one tiny bowl of peanuts. 外公 has never been so happy.'],
+      ['agong', { zh: '好吃！', en: 'Yum!' }],
+      ['bf', 'Who is going to eat all this potato?'],
+      ['_', 'They all look at the nine plates. Butterfly thinks of Ama. Ama would know what to do.'],
+      ['long', { zh: '我們帶去火車上吃！', en: 'Let us take it to eat on the train!' }]
+    ], go: 'army' },
+
+    army: { bg: 'soldiers', cast: ['bf', 'bao', 'long', 'guide'], lines: [
+      ['_', 'The train is very fast. When they get off, there is no potato left and nobody can do up their coat.'],
+      ['_', 'They have come to see the clay army. Thousands of clay soldiers stand in rows. They are more than two thousand years old.'],
+      ['guide', { zh: '每個人的臉都不一樣。', en: 'Every one of them has a different face.' }],
+      ['bf', 'Wow! Look, 外公! Um. 外公?'],
+      ['_', '外公 is not there.'],
+      ['guide', { zh: '奇怪，多了一個人！', en: 'That is odd. There is one too many!' }],
+      ['_', 'One of the clay soldiers has glasses. He has two coats on, and he is snoring.'],
+      { catch: '我要睡覺。', who: 'agong', ask: 'The soldier talks in his sleep! What does he say?', yes: 'Yes! He wants to sleep. That is 外公!', not: [['我要跳舞。', 'Butterfly dances with the soldier next to him. It does not dance back.'], ['我要吃飯。', 'Butterfly holds up a potato. The soldier shakes his head and snores.']] },
+      ['bf', 'We must wake him up! But he can sleep through a typhoon.'],
+      { record: 'wake', who: 'long', ask: 'He will only wake up for you! Say it as loud as you can.' },
+      ['bf', { zh: '外公，起床！', en: '外公, wake up!' }, { play: 'wake' }],
+      ['_', '外公 jumps up. All the visitors scream. One of the clay soldiers has just put his glasses straight!', { in: ['agong'] }]
+    ], ask: 'What will you tell the visitors?', choose: [
+      { t: '🗿 He is a soldier. He is on a break.', go: 'break' },
+      { t: '👴🏻 He is my grandpa. Sorry!', go: 'sorry' }] },
+    break: { bg: 'soldiers', cast: ['bf', 'bao', 'agong', 'long', 'guide'], lines: [
+      ['_', 'The visitors believe her. They all want a photo with him.'],
+      ['agong', { zh: '我兩千歲了！', en: 'I am two thousand years old!' }],
+      ['_', '"You look very good for it," says a man from Perth.']
+    ], go: 'eve' },
+    sorry: { bg: 'soldiers', cast: ['bf', 'bao', 'agong', 'long', 'guide'], lines: [
+      ['guide', { zh: '他睡得很好。他可以來上班！', en: 'He sleeps very well. He can come and work here!' }],
+      ['_', '外公 thinks about it. Standing still, all day, with his eyes shut. It is the best job in the world.'],
+      ['bf', 'No, 外公. You live in Taiwan.']
+    ], go: 'eve' },
+
+    eve: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', 'They go back to Beijing. It is the night before Chinese New Year. All of 小龍\'s family is there.'],
+      ['_', 'There are dumplings for dinner. 包包 sits with his back to them.'],
+      ['_', '外公 sees a red sign on the door. The character is upside down.'],
+      ['agong', { zh: '這個字倒了！', en: 'This character is upside down!' }],
+      ['_', 'He turns it the right way up. He is very pleased with himself.'],
+      ['long', { zh: '不行！福要倒過來！', en: 'No! 福 has to be upside down!' }],
+      ['bao', { zh: '福「倒」了，福就「到」了！', en: '福 is upside down, so 福 is here! They sound the same!' }],
+      ['bf', 'I get it! It is a word joke! 福 means good luck.'],
+      ['_', '外公 thinks about the joke for a long time. Then he laughs so much that he needs the NAN door again.']
+    ], task: { kind: 'tags', title: '🧧 Three red packets', ask: 'The street is dark. Move the light to read the tags. Which red packet is for Butterfly?',
+      tags: [{ t: 'For the girl with wings.', ok: true },
+        { t: 'For the man who sleeps.', back: 'That one is for 外公. There is a tiny pillow in it.' },
+        { t: 'For the dumpling. Sorry about dinner.', back: 'That one is for 包包. He says he will think about it.' }] }, then: 'eve2' },
+    eve2: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['bf', { zh: '新年快樂！', en: 'Happy New Year!' }],
+      ['_', 'BANG! BANG! BANG! The sky goes red and gold and green. It is so loud that the cars all beep.'],
+      ['_', '外公 is asleep.', { look: { agong: 'sleep' } }],
+      ['long', { zh: '我也想去台灣玩！', en: 'I want to visit Taiwan, too!' }],
+      ['bf', 'Yes! Come with us! You will love it. They have stairs that move and a cat that knows things.'],
+      ['long', { zh: '他們聽得懂我講話嗎？', en: 'Will they understand me?' }],
+      ['_', '外公 opens one eye.', { look: { agong: '' } }],
+      ['agong', { hok: 'holah', re: '外公說好！' }],
+      ['bf', 'Hmm. We will see.']
+    ], end: { coins: 25, text: 'Next time: 小龍 goes to Taiwan. What are all those little fish bones next to the words?' } }
+  }
+});

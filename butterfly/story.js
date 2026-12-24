@@ -226,11 +226,13 @@ function avatar(id, small) {
     h('span', { class: 'an' }, c.n));
 }
 function faceOf(id) { const c = CAST[id] || {}; return portrait(id, 'face') || h('div', { class: 'face emoji ' + (c.cls || ''), style: 'background:' + (c.c || '#eee') }, c.e); }
-// Tap Grandad: he says something he has said before, in his own voice. The first tap still shows his card.
+// Tap Grandad or Ama: the card about them. Tap again: they say the last thing they said here, in their own voice.
+// Only something from this scene that she has already heard. A line from somewhere else makes no sense.
 async function sayReal(id, el) {
-  const ids = Object.keys(REAL[id] || {}).filter(k => (S.met || {})[id + '-' + k]); if (!ids.length) return false;
-  sayReal.n = (sayReal.n === undefined ? -1 : sayReal.n) + 1; if (!sayReal.n) return false;
-  const k = ids[sayReal.n % ids.length], old = document.querySelector('.saybub'), bub = h('div', { class: 'saybub' }, REAL[id][k]); if (old) old.remove();
+  if (!cur || !EP || !REAL[id]) return false;
+  const said = (sceneOf(cur.scene).lines || []).slice(0, cur.line).filter(l => Array.isArray(l) && l[0] === id).map(l => realLine(id, typeof l[1] === 'string' ? fillNames(l[1]) : l[1] && l[1].es || '')).filter(Boolean).pop();
+  if (!said || !document.querySelector('.biocard[data-id="' + id + '"]')) return false;
+  const k = said.id.slice(id.length + 1), old = document.querySelector('.saybub'), bub = h('div', { class: 'saybub' }, REAL[id][k]); if (old) old.remove();
   const card = document.querySelector('.biocard'); if (card) card.remove();
   el.append(bub); const gone = () => setTimeout(() => bub.remove(), 500);
   if (await playClip(id + '-' + k, gone)) return true;
@@ -326,7 +328,6 @@ function nextLine() {
 }
 function showLine(l) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
-  const real = realLine(who, typeof what === 'string' ? what : what && what.es || ''); if (real) { (S.met = S.met || {})[real.id] = 1; save(); }
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   stageNow(sceneOf(cur.scene));

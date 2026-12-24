@@ -125,8 +125,8 @@ setInterval(() => {
   if (document.visibilityState !== 'visible' || Date.now() - lastInput > 120000) return;
   const d = day(), before = d.min;
   d.min += 0.25; save(); paintSun();
-  if (before < CFG.dayGoal && d.min >= CFG.dayGoal) bf('sunset');
-  if (before < CFG.lateAfter && d.min >= CFG.lateAfter) bf('late');
+  if (before < CFG.dayGoal && d.min >= CFG.dayGoal) toast('The sun is going down. That was a big day!');   // never in the talk box: that would wipe out the line and its button
+  if (before < CFG.lateAfter && d.min >= CFG.lateAfter) toast('It is late. You get half as many coins at night.');
 }, 15000);
 
 /* ─────────── Voices ─────────── */
@@ -380,7 +380,6 @@ function say(who, text, opts) {
   t.append(pic || h('div', { class: 'face emoji', style: who && who.style || '' }, who ? who.e || '' : ''), body, btns);
 }
 const BF = { n: 'Butterfly', img: 'butterfly.jpg' };
-function bf(key, extra) { const l = C.butterfly[key]; if (l) say(BF, l[0], Object.assign({ zh: l[1] }, extra || {})); }
 
 /* ─────────── Panel (for tasks) ─────────── */
 let panelClose = null, keyHandler = null;

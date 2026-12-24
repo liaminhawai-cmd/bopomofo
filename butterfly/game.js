@@ -16,6 +16,7 @@ const CFG = {
   wordCost: 3,          // coins for the pen to say the whole word
   readCost: 3,          // coins to have a line, note or page read aloud
   meaningCost: 5,       // coins to see a Chinese line in English (more than hearing it: it gives the answer away)
+  transCost: 5,         // coins to flip one word into the other language
   ticketCost: 100,      // coins for a tablet-time ticket
   ticketMin: 15,        // minutes on one ticket
   hintCost: 2,          // coins for a bopomofo hint
@@ -324,7 +325,7 @@ function paintTop() {
   const it = S.items || {};
   $('wallet').classList.toggle('hidden', !it.wallet);
   $('bagBtn').classList.toggle('hidden', !it.bag);
-  $('penBtn').classList.toggle('hidden', !it.pen);
+  $('penBtn').classList.toggle('hidden', !it.pen); $('transBtn').classList.toggle('hidden', !it.trans);
   $('mapBtn').classList.toggle('hidden', S.mode !== 'story' || !it.map || !!(typeof EP !== 'undefined' && EP && EP.noMap));
 }
 function paintSun() {
@@ -811,7 +812,7 @@ function grownUps() {
 function grownPanel() {
   openPanel('Grown-ups', p => {
     const days = Object.entries(S.days).slice(-7).reverse();
-    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => DEV.open() }, '🛠 Developer'), h('button', { onclick: DEV.parentOff }, 'Turn parent mode off')));
+    p.append(h('div', { class: 'btns' }, h('button', { onclick: () => DEV.open() }, '🛠 Developer'), h('button', { onclick: DEV.parentOff }, 'Turn parent mode off')), installBox());
     p.append(h('div', { class: 'gu' },
       h('div', {}, h('h3', {}, 'Wallet'),
         h('p', {}, h('b', {}, S.coins + ' coins = ' + cents(S.coins)), ' (' + CFG.coinsPerCent + ' coins = 1c)'),

@@ -96,6 +96,7 @@ const G = {
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
   pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'It lives at the top. Feed it a coin and it reads a word or a line.' },
+  trans:    { e: '📟', n: '外公\'s old translator 翻譯機', d: 'It lives at the top. Feed it coins and it flips a word into the other language.' },
   wallet:   { e: '🐷', n: 'A piggy bank', d: 'Mr Mack pays you for clues. The coins go in the slot.' },
   map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'It shows where to go.', look: () => lookMap() },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'All the clues so far, and the words she knows.', look: () => notebook(), use: () => clueRecap() },
@@ -155,6 +156,7 @@ function catchUpItems() {
     if (!epState(e.id).done) return;
     Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
   });
+  const at = S.story && S.story.cur; if (at && at.ep === 'ep1' && ['call', 'pack'].includes(at.scene)) S.items.trans = S.items.trans || today();   // saves from before the translator
   save();
 }
 function openWallet() {
@@ -235,17 +237,27 @@ function bio(id) {
    A line can end with what changes in the scene:
      ['_', 'Zoom! He is gone.', { out: ['baron'] }]        he leaves (up: true: he flies off)
      ['bf', 'Hi!', { in: ['bf'] }]                          someone comes in (not there before)
+     ['_', 'She rings 外婆.', { call: 'ama' }]              a phone with her on it, until { call: '' }
      ['_', '...', { look: { baron: 'scooter fishball' } }]  how someone looks now ('' = as normal)
    A scene can start with look: { ... } too. Looks are in LOOKS (cast-art.js). */
 const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 const comers = sc => lineFx(sc).flatMap(f => f.in || []);
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
-  lineFx(sc).slice(0, cur.line).forEach(f => { (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
-  return { away, look, up };
+  let call = '';
+  lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
+  return { away, look, up, call };
+}
+// A phone call: a big phone on the picture with the other person on its screen. It rings when it starts.
+function onPhone(id, quiet) {
+  const st = $('stage'), was = st.querySelector('.phonecall'); $('talk').dataset.call = id || '';
+  if (was && was.dataset.id === id) return; if (was) was.remove(); if (!id) return;
+  st.append(h('div', { class: 'phonecall noruby' + (quiet ? '' : ' ringing'), 'data-id': id },
+    h('div', { class: 'phonetop' }, '📞 On the phone'), faceOf(id), h('b', { class: 'cjk', html: rubyHTML(CAST[id].n) })));
+  if (!quiet && !window.__fast) tune([76, 79, 76, 79, 76, 79, 0, 0, 76, 79, 76, 79, 76, 79], .07);
 }
 function stageNow(sc, quiet) {
-  const now = stageAt(sc);
+  const now = stageAt(sc); onPhone(now.call, quiet);
   document.querySelectorAll('#stage .castrow .av').forEach(a => {
     const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
     if (was !== is && !quiet && !window.__fast) {
@@ -375,7 +387,9 @@ function showLine(l) {
     setTimeout(() => ja(what.ja), 150);
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
-  wear(face, stageAt(sceneOf(cur.scene)).look[who]);
+  const at = stageAt(sceneOf(cur.scene)); wear(face, at.look[who]);
+  t.classList.toggle('oncall', !!who && at.call === who);
+  document.querySelectorAll('.phonecall').forEach(p => p.classList.toggle('talking', at.call === who));
   t.append(face, body, h('div', { class: 'btns' }, next));
   if (mine) { placeTail(who); readWait(next, what); playMine(mine, l[2].twice, who, next, body, speakBtn); }
   else {

@@ -73,6 +73,11 @@ The two CC BY-SA photos stay under that licence.
 | `wall.jpg` | [The Great Wall of China at Jinshanling](https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg) | Severin.stalder | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `soldiers.jpg` | [51714-Terracota-Army](https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg) | xiquinhosilva | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
+## Icons
+
+`butterfly/fonts/story-emoji.woff2` is a part of Noto Color Emoji, Copyright 2021 Google Inc., under the SIL Open Font License 1.1
+(`butterfly/fonts/LICENSE-Noto-Emoji.txt`). Made with `butterfly/tools/emoji.py`.
+
 ## Everything else
 
 The pages, stylesheet, engine, build scripts, the hand-traced zhuyin strokes in

@@ -1,0 +1,30 @@
+{
+ "name": "Butterfly's Town",
+ "short_name": "Butterfly",
+ "description": "A silly detective story to read, in English and Chinese.",
+ "lang": "en",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffedcf",
+ "theme_color": "#ffedcf",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

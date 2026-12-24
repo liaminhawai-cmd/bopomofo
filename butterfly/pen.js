@@ -10,6 +10,7 @@ const PEN_COST = CFG.soundCost, WORD_COST = CFG.wordCost, COIN_MS = 800;
 let penOn = false;
 
 function setPen(on) {
+  if (on && transOn) setTrans(false);
   penOn = on;
   document.body.classList.toggle('penmode', on);
   const b = $('penBtn'); if (b) b.classList.toggle('on', on); if (on) { loadZyAudio(); wakeTAC(); }
@@ -19,7 +20,16 @@ function setPen(on) {
 }
 function wordAt(x, y, target) {
   const zc = target.closest && target.closest('.zc');
-  if (zc) { const c = zc.querySelector('.zh'); return c ? { text: c.textContent, zh: true, zz: zc.querySelector('.zz'), range: rangeOf(c.firstChild, 0, c.textContent.length) } : null; }
+  if (zc) {
+    // The whole Chinese word, not just the one character: 明天, not 明.
+    const run = [zc], isC = e => e && e.classList && e.classList.contains('zc') && !e.classList.contains('flipped');
+    while (isC(run[0].previousSibling)) run.unshift(run[0].previousSibling);
+    while (isC(run[run.length - 1].nextSibling)) run.push(run[run.length - 1].nextSibling);
+    const chars = run.map(e => { const c = e.querySelector('.zh'); return c ? c.textContent : ''; }), [a, b] = zhWordAt(chars, run.indexOf(zc)), zcs = run.slice(a, b);
+    if (zcs.some(e => !e.querySelector('.zh'))) return null;
+    const r = document.createRange(); r.setStart(zcs[0].querySelector('.zh').firstChild, 0); r.setEnd(zcs[zcs.length - 1].querySelector('.zh').firstChild, 1);
+    return { text: chars.slice(a, b).join(''), zh: true, zcs, range: r };
+  }
   if (target.closest && target.closest('.zz')) return null;
   let node, off;
   if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (!r) return null; node = r.startContainer; off = r.startOffset; }
@@ -52,11 +62,13 @@ function penRead(x, y, target) {
    The bits of a word: { t: what it looks like, say: its sounds, ranges: where it is on the page }. No say = silent. */
 function penBits(w) {
   if (w.zh) {
-    let zy = '', els = [];
-    if (w.zz) { const bs = [...w.zz.querySelectorAll('b')], light = bs.find(b => b.classList.contains('lt')), body = bs.filter(b => b !== light), tm = w.zz.querySelector('.tm'); zy = (light ? '˙' : '') + body.map(b => b.firstChild.nodeValue).join('') + (tm ? tm.textContent : ''); els = body.concat(light || tm || []); }
+    // A word of two characters is sounded out one after the other.
+    if (w.zcs && w.zcs.length > 1) { const all = w.zcs.map((e, i) => penBits({ zh: true, text: [...w.text][i], zcs: [e] })); return all.some(b => !b) ? null : all.flat(); }
+    let zy = '', els = []; const zz = w.zcs && w.zcs[0].querySelector('.zz');
+    if (zz) { const bs = [...zz.querySelectorAll('b')], light = bs.find(b => b.classList.contains('lt')), body = bs.filter(b => b !== light), tm = zz.querySelector('.tm'); zy = (light ? '˙' : '') + body.map(b => b.firstChild.nodeValue).join('') + (tm ? tm.textContent : ''); els = body.concat(light || tm || []); }
     else zy = zyOf([w.text], 0) || '';
     const syms = zySyms(zy); if (!syms.length) return null;
-    return syms.map((s, i) => ({ t: s, say: [s], tone: !!TONES[s], vowel: lastVowel(syms.slice(0, i)), ranges: els[i] ? [els[i]] : [] }));
+    return syms.map((s, i) => ({ t: s, ch: i ? '' : w.text, say: [s], tone: !!TONES[s], vowel: lastVowel(syms.slice(0, i)), ranges: els[i] ? [els[i]] : [] }));
   }
   const src = SOUND_IT[w.text.toLowerCase()]; if (!src || typeof SOUND_AUDIO === 'undefined') return null;
   const at = w.range.startOffset + w.range.toString().indexOf(w.text), node = w.range.startContainer, bits = []; let k = 0;
@@ -95,13 +107,13 @@ function soundCard(w, bits, whole) {
   };
   const wait = ms => new Promise(f => setTimeout(f, window.__fast ? 0 : ms));
   const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; wakeTAC(); light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
-  const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, w.zh ? h('span', { class: 'bitchar' }, w.text) : null, ...els);
+  const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, ...bits.flatMap((b, i) => [b.ch ? h('span', { class: 'bitchar' }, b.ch) : null, els[i]]));
   const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh)); if (me !== run) return; } light(null); };
   const big = h('button', { class: 'go wholebtn', onclick: () => {
     if (!paid && !spend(WORD_COST, 'Talking pen: ' + w.text)) return;
     const first = !paid; paid = true; if (first) whole(); run++; light(null);
     setTimeout(() => { if (!card.isConnected) return; big.textContent = '🔊 Say it again'; penSwipe([{ at: 0, range: w.range }], w.text, w.zh, true); }, first && !window.__fast ? COIN_MS : 0);
-  } }, 'Say the ' + (w.zh ? 'character ' : 'whole word '), coinSlot(WORD_COST));
+  } }, 'Say the whole word ', coinSlot(WORD_COST));
   const card = h('div', { class: 'soundcard noruby' }, row, h('div', { class: 'cardbtns' }, h('button', { onclick: all }, '🔊 Again'), big));
   document.body.append(card);
   const cw = card.offsetWidth, ch = card.offsetHeight, up = r.top - ch - 14;
@@ -143,7 +155,7 @@ function rangeOf(node, a, b) { const r = document.createRange(); r.setStart(node
 const PEN_UNIT = /[A-Za-z0-9']+|[㐀-鿿]/g;
 // Every word (or character) of text, with its place on the page. Skips the ㄅㄆㄇ and the pictures.
 function penUnits(el, text) {
-  const spots = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.zz, .gotpic, .zy') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const spots = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.zz, .gotpic, .zy, .flip') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   for (let n; (n = walk.nextNode());) for (const m of n.nodeValue.matchAll(PEN_UNIT)) spots.push({ w: m[0], range: rangeOf(n, m.index, m.index + m[0].length) });
   const units = []; let k = 0;
   for (const m of text.matchAll(PEN_UNIT)) {

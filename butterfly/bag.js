@@ -16,7 +16,7 @@ function rustle() {
 }
 function chime() { if (typeof tune === 'function') tune([79, 84, 88, 91], 0.09); }
 
-function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && hasItem(id)); }
+function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && id !== 'trans' && hasItem(id)); }
 function isNew(id) { return !(S.itemSeen || {})[id]; }
 function itemNote(id) { return S.mode !== 'home' ? '' : id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''; }
 
@@ -78,7 +78,7 @@ function giveItem(id, then) {
     h('div', { class: 'gotname' }, h('div', { class: 'small' }, 'You got...'), h('b', {}, it.n + '!'), h('div', {}, it.d)));
   const go = () => {
     ok.disabled = true;
-    const dest = id === 'wallet' ? $('wallet') : $('bagBtn');
+    const dest = id === 'wallet' ? $('wallet') : id === 'trans' ? $('transBtn') : $('bagBtn');
     const a = emo.getBoundingClientRect(), b = dest.getBoundingClientRect();
     emo.style.transition = 'transform .7s cubic-bezier(.5,-0.3,.6,1), opacity .7s';
     emo.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.2) rotate(-200deg)`;
@@ -86,7 +86,8 @@ function giveItem(id, then) {
     setTimeout(() => { ov.remove(); rustle(); dest.classList.remove('shake'); void dest.offsetWidth; dest.classList.add('shake'); then(); }, 720);
   };
   const ok = h('button', { class: 'go big', onclick: go }, 'Put it in the bag ▸');
-  if (id === 'wallet') ok.textContent = 'Keep it ▸';
+  if (id === 'wallet' || id === 'trans') ok.textContent = 'Keep it ▸';
+  if (id === 'trans') { emo.innerHTML = TRANS_ART; emo.classList.add('gotart'); }
   ov.append(ok);
   document.body.append(ov);
   // the talk box stays quiet underneath

@@ -143,12 +143,15 @@ EPISODES.push({
     tag2: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
       ['bf', 'A net, green paint and ten socks. Why ten socks?'],
       ['cocoa', '(waking up) Maybe he has ten feet.'],
-      ['bf', 'And look! There is Chinese on the back of the tag.']
+      ['bf', 'And look! There is Chinese on the back of the tag.'],
+      ['bf', 'I have 外公\'s old translator. It knows every word. It does not know what year it is.'],
+      { give: 'trans' },
+      ['cocoa', 'It has a coin slot, too! Does nothing work for free?']
     ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
 
     call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
       ['bf', 'He is going to Taipei. In Taiwan! That is where my 外婆 lives!'],
-      ['_', 'Butterfly rings 外婆.'],
+      ['_', 'Butterfly rings 外婆.', { call: 'ama' }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', '外婆 always says that first.'],
       ['ama', { zh: '你什麼時候要來？', en: 'When are you coming?' }]
@@ -159,9 +162,10 @@ EPISODES.push({
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
       { map: 'mel', to: 'airport', ask: 'We must catch the Baron. Quick, to the airport!' },
+      ['_', 'Ring, ring! It is 外婆 again.', { call: 'ama' }],
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
-      ['bf', 'Captain Cocoa, you stay here and look after the shop.'],
+      ['bf', 'Captain Cocoa, you stay here and look after the shop.', { call: '' }],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
       ['cocoa', 'But what if a robber comes? I need an alarm. A LOUD one.'],
       { record: 'alarm', who: 'cocoa', ask: 'Will you be my alarm? Read this in a big, loud voice!' },

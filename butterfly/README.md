@@ -167,6 +167,13 @@ the tablet have separate wallets unless you copy the save across.
   (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 more coins say the whole word. Tapping a bit again is free. The small
   pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
   English words); the sounds are in `phonics-audio.js` (`tools/phonics-audio.py`). Check them by ear on sounds.html.
+- **Translator 翻譯機** (translate.js, words in trans-words.js): tap it, then a word, and the word flips to the other language for 5 coins;
+  tapping it again flips it back for free. Names stay as they are. New words in the story need a line in trans-words.js. The pen and the
+  translator both take a whole Chinese word (明天), split by the same list.
+- **Icons:** every emoji is drawn by our own font (`fonts/story-emoji.woff2`), so none are missing on older devices. After using a new emoji run `tools/emoji.py`.
+- **App:** manifest.json, install.js and sw.js make it installable and playable offline. `tools/stamp.sh` writes the file list in sw.js: always run it before a push.
+- **Recording is not optional:** only the grown-up password skips a `record` line.
+- **Phone calls:** `{ call: 'ama' }` on a line puts a ringing phone with her face on the picture; `{ call: '' }` hangs up. Use it whenever someone talks who is not there.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see
   and she finds it; `hear: 'bf'` on a `build` task has someone say the sentence and she writes it down.

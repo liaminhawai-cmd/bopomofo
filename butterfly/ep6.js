@@ -111,7 +111,7 @@ EPISODES.push({
       ['bmama', 'New Year? But we just had New Year!'],
       ['bf', 'Not that one. Chinese New Year! It has dumplings and red packets and LOTS of bangs.'],
       ['bao', { zh: '我不喜歡餃子那一段。', en: 'I do not like the bit about the dumplings.' }],
-      ['_', 'Butterfly sends a photo of the note to 外公 in Taiwan. He rings her back.'],
+      ['_', 'Butterfly sends a photo of the note to 外公 in Taiwan. He rings her back.', { call: 'agong' }],
       ['agong', { zh: '誰把這個字吃掉了？', en: 'Who ate this character?' }],
       ['_', '外公 turns his phone upside down. It does not help.'],
       ['agong', { zh: '小龍住在中國。我帶你去！', en: '小龍 lives in China. I will take you!' }],

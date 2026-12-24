@@ -113,12 +113,15 @@ async function tidyVoice(blob) {
 }
 
 const MIC_ART = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22 q0 14 13 14 q13 0 13 -14 M24 36 v7 M16 43 h16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
-/* The recorder: one big button, then hear it, do it again or keep it. keep(blob) once she likes it; later() for not now. */
-function recorder(id, keep, later) {
+/* The recorder: one big button, then hear it, do it again or keep it. keep(blob) once she likes it.
+   later(): leave it. In the story that needs the grown-up password (must), for when a microphone does not work. */
+function recorder(id, keep, later, must) {
   const box = h('div', { class: 'myrec noruby' }), msg = h('div', { class: 'small myrecmsg' });
   let clip = null, off = null;
   const show = (say, ...kids) => { box.innerHTML = ''; box.append(h('div', { class: 'myrecrow' }, ...kids)); msg.textContent = say; };
-  const not = t => later ? h('button', { class: 'mini', onclick: () => { myStop(); later(); } }, t) : null;
+  const skip = () => { myStop(); later(); };
+  const locked = () => { const b = h('button', { class: 'mini recskip', onclick: () => DEV.parent || DEV.on ? skip() : b.replaceWith(askPassword(skip)) }, '🔒 Grown-up: skip'); return b; };
+  const not = t => later && must ? locked() : later ? h('button', { class: 'mini', onclick: () => { myStop(); later(); } }, t) : null;
   const mic = (cls, f, label) => h('button', { class: 'micbtn ' + cls, onclick: f, 'aria-label': label, html: MIC_ART });
   const idle = say => show(say || 'Tap, then read it out loud.', mic('', start, 'Record'), not('Not now ▸'));
   const hear = () => { const b = box.querySelector('.hearme'); if (b) b.classList.add('on'); myPlay(clip, 1, () => { if (b) b.classList.remove('on'); }); };
@@ -164,12 +167,12 @@ function recordStep(l, then) {
   const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = '';
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === l.who));
   const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text)), paid = S.story.heard = S.story.heard || {}, key = 'me:' + l.record;
-  const pen = penButton(() => line.firstChild, text, isZh, 1, 'Line read aloud', () => paid[key], () => { paid[key] = 1; }); pen.classList.add('mini');
+  const pen = penButton(() => line.firstChild, text, isZh, CFG.readCost, 'Line read aloud', () => paid[key], () => { paid[key] = 1; }); pen.classList.add('mini');
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
   t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
     recorder(l.record, async blob => { await myDB.put(l.record, blob); S.myVoice = S.myVoice || {}; if (!S.myVoice[l.record]) earn(5, 'Recorded her voice: ' + text); S.myVoice[l.record] = today();
       if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('Butterfly has your voice now! Tap her and she talks. 🎤'), 300); }
-      save(); paintTop(); then(); }, then)));
+      save(); paintTop(); then(); }, then, true)));
   placeTail(l.who);
 }
 // A line that plays her recording. Hearing herself again is always free.

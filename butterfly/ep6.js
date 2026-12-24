@@ -1,0 +1,120 @@
+/* Episode 6 — The Note in the Bottle (Lakes Entrance, Victoria). A short one.
+   Mostly English. The note is from China, so it is in simplified characters: Butterfly and 包包 think the sea washed bits off.
+   Simplified characters are only ever shown as pictures to match (zhpick), never as something to read aloud.
+   Sets up chapter 7: 小龍's very long wall, and 外公 who thinks everybody will understand his Taiwanese. */
+Object.assign(CAST, {
+  kev: { n: 'Kev', e: '🦤', c: '#e6eff5', bio: 'A pelican. Yes, he can fit that in his beak.' }
+});
+Object.assign(BG, {
+  drive: { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'On the road, Victoria' },
+  lakes: { sky: '#bde6ff', ground: '#f3dfa2', props: [], where: 'Lakes Entrance, Victoria' }
+});
+
+EPISODES.push({
+  id: 'ep6', title: 'The Note in the Bottle', zh: '瓶子裡的信', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍾', color: '#d3eef0',
+  start: 'pack',
+  scenes: {
+    pack: { travel: 'au', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'Butterfly and 包包 fly back to Melbourne. It is hot. Ama and Grandad are packing the old ute.'],
+      ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
+      ['bmama', 'Quick, get in! We are going to the beach at Lakes Entrance!'],
+      ['grandad', 'It is a long drive. It takes more than four hours.'],
+      ['_', 'Ama packs one bag of clothes. Then she packs six bags of food.']
+    ], go: 'drive' },
+    drive: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['grandad', 'Are we there yet?'],
+      ['bmama', 'We are still in our street.'],
+      ['_', 'They drive past a hill. They drive past a lot of sheep. They drive past more sheep.'],
+      ['grandad', 'Are we there yet?'],
+      ['bmama', 'YOU are driving!'],
+      ['bao', { zh: '我們到了嗎？', en: 'Are we there yet?' }],
+      ['grandad', 'What did the dumpling say?']
+    ], task: { kind: 'reply', who: 'grandad', line: 'What did the dumpling say? 我們到了嗎？', title: '💬 Tell Grandad in English',
+      options: [{ t: 'He said, "Are we there yet?"', ok: true, back: 'Good question. Are we?' },
+        { t: 'He said, "I like your ute."', back: 'Really? He did not look at the ute.' },
+        { t: 'He said, "Can I drive?"', back: 'He cannot reach the pedals, mate.' }] },
+      then: 'drive2' },
+    drive2: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.'],
+      ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
+      ['_', 'That is one bag of food gone. There are five to go.']
+    ], go: 'lakes' },
+
+    lakes: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'At last! There is a lake on this side and the sea on that side. In the middle is a long, thin beach.'],
+      ['grandad', 'Are we there yet?'],
+      ['bmama', 'YES!'],
+      ['grandad', 'Good. Then I can have a nap.'],
+      ['_', 'Grandad falls asleep before he can sit down. Ama puts one toe in the sea.', { look: { grandad: 'sleep' } }],
+      ['bmama', { es: '¡Qué fría!', en: 'It is so cold!' }]
+    ], ask: 'What will Butterfly do first?', choose: [
+      { t: '🏰 Make a sandcastle', go: 'castle' },
+      { t: '🐚 Look for shells', go: 'shells' }] },
+    castle: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'Butterfly makes a big sandcastle. 包包 sits on top of it.'],
+      ['bao', { zh: '我是國王！', en: 'I am the king!' }],
+      ['_', 'Then a wave comes. Splash! Now he is the king of a puddle.']
+    ], go: 'kev' },
+    shells: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'Butterfly finds a pink shell. Then she finds a black shell. Then she finds a shell with legs.'],
+      ['_', 'The shell with legs walks up to 包包. It has pinchers.'],
+      ['bao', { zh: '不要夾我！', en: 'Do not pinch me!' }]
+    ], go: 'kev' },
+
+    kev: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'A pelican walks up the beach. His beak is very, very full.', { in: ['kev'] }],
+      ['kev', 'Mmf.'],
+      ['bf', 'Hello! What have you got in there?'],
+      ['kev', 'Mmmmf mmf.'],
+      ['_', 'Something in his beak goes clink.']
+    ], ask: 'How will you get him to open his beak?', choose: [
+      { t: '🥪 Hold up a sandwich', go: 'sandwich' },
+      { t: '🎵 Ask him to sing', go: 'sing' }] },
+    sandwich: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['_', 'Butterfly holds up a cheese sandwich. The pelican looks at it. He opens his beak as wide as he can.'],
+      ['_', 'In goes the sandwich. Out come a fish, a wet sock, a green bottle and some keys.'],
+      ['kev', 'More, please.'],
+      ['bmama', 'At last! Somebody who likes to eat!']
+    ], go: 'bottle' },
+    sing: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
+      ['bf', 'Can you sing us a song?'],
+      ['kev', 'LAAAAAA!'],
+      ['_', 'Out come a fish, a wet sock, a green bottle and some keys.'],
+      ['kev', 'I know one more. It is a sad song about a chip.']
+    ], go: 'bottle' },
+    bottle: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
+      ['grandad', 'Those are the keys to my UTE!'],
+      ['kev', 'They were on the sand.'],
+      ['grandad', 'They were in my POCKET!'],
+      ['bf', 'Look! There is a note in the bottle!'],
+      ['_', 'She pulls the cork. Pop! The note is in Chinese. But it looks a bit odd.'],
+      ['bao', { zh: '這些字壞掉了！', en: 'These characters are broken!' }],
+      ['bf', 'I think the sea washed bits of them off! I can fix it.']
+    ], task: { kind: 'zhpick', c: '龍', title: '🧩 Fix the note', ask: 'Each broken character has bits missing. Drag the whole one onto it.',
+      pics: { '龍': ['龙', 'dragon'], '長': ['长', 'long'], '來': ['来', 'come'], '過': ['过', 'pass'], '牆': ['墙', 'wall'] } }, then: 'bottle2' },
+    bottle2: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
+      ['bmama', 'Clever girl! What does it say?'],
+      ['bf', 'I will read it. It is from a kid!']
+    ], task: { kind: 'zhstory', title: '📜 The note, all fixed', text: '你好！我叫小龍。我家後面有一道牆，很長很長。過年來我家玩！',
+      ask: 'What is behind 小龍\'s house?', options: [{ e: '🧱', label: 'a very long wall', ok: true, why: '一道牆，很長很長 means "a wall. It is very, very long."' },
+        { e: '🐕', label: 'a very long dog', why: 'Pip would like that! But 牆 is a wall.' }, { e: '🌳', label: 'a very old tree', why: '長 means long, and 牆 is a wall.' }] }, then: 'bottle3' },
+    bottle3: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
+      ['grandad', 'A long wall? I have a long fence. It goes all the way to the shed.'],
+      ['bmama', 'And what is the last bit? I cannot read Chinese, darling.']
+    ], task: { kind: 'build', title: '✏️ Tell Ama in English', ask: 'The last bit says 過年來我家玩！ Write it for Ama.', answer: 'come and play at my house for New Year', say: 'Come and play at my house for New Year!', decoys: ['wall', 'eat'] }, then: 'call' },
+    call: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
+      ['bmama', 'New Year? But we just had New Year!'],
+      ['bf', 'Not that one. Chinese New Year! It has dumplings and red packets and LOTS of bangs.'],
+      ['bao', { zh: '我不喜歡餃子那一段。', en: 'I do not like the bit about the dumplings.' }],
+      ['_', 'Butterfly sends a photo of the note to 外公 in Taiwan. He rings her back.'],
+      ['agong', { zh: '誰把這個字吃掉了？', en: 'Who ate this character?' }],
+      ['_', '外公 turns his phone upside down. It does not help.'],
+      ['agong', { zh: '小龍住在中國。我帶你去！', en: '小龍 lives in China. I will take you!' }],
+      ['agong', { zh: '我會講台語，大家都聽得懂！', en: 'I speak Taiwanese. Everybody will understand me!' }],
+      ['bao', { zh: '……', en: '...' }],
+      ['bmama', 'China! That is a long way. Take some sandwiches.'],
+      ['_', 'Ama gives them five bags of sandwiches. Kev looks at the bags. Then he looks at Butterfly.'],
+      ['kev', 'I could come too.']
+    ], end: { coins: 20, text: 'Next time: 外公 goes to China, and nobody understands him.' } }
+  }
+});

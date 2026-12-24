@@ -123,7 +123,7 @@ const MAN = /pablo|[aá]lvaro|jorge|juan|diego|enrique|ra[uú]l|carlos|zhiwei|yu
 const TALK = {
   baron: { p: .45, r: .85, man: 1 }, cocoa: { p: 1.75, r: 1.12 }, pip: { p: .65, r: .85, man: 1 }, goldie: { p: 1.35, r: 1.25 }, granny: { p: .75, r: .82 }, mack: { p: .9, r: 1, man: 1 }, gaz: { p: .8, r: 1.15, man: 1 },
   bf: { p: 1.3, r: 1 }, bao: { p: 1.9, r: 1.05 }, ama: { p: .85, r: .95 }, agong: { p: .6, r: .8, man: 1 }, bmama: { p: .9, r: 1 }, grandad: { p: .6, r: .9, man: 1 }, pa: { p: 1.05, r: .85 }, biscuit: { p: .8, r: 1.2, man: 1 },
-  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.6, r: 1 }, kenji: { p: 1.3, r: 1 }
+  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, kev: { p: .5, r: .95, man: 1 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.6, r: 1 }, kenji: { p: 1.3, r: 1 }
 };
 let talker = null;
 function pickVoice(vs, lg, man) {

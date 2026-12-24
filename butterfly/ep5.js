@@ -199,6 +199,6 @@ EPISODES.push({
       ['_', 'And the last line of the diary says: “{lastline}”'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],
       ['_', 'The end. For now!']
-    ], end: { coins: 30, text: 'Season 1 is done! Butterfly will be back with more adventures.' } }
+    ], end: { coins: 30, text: 'Season 1 is done! Next time: a day at the beach, and something in the sea.' } }
   }
 });

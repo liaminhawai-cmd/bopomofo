@@ -53,7 +53,7 @@ const out = {};
 Object.keys(c).sort().forEach(k => { if (SKIP.includes(k)) return; out[k] = FIX[k] || Object.entries(c[k]).sort((a, b) => b[1] - a[1])[0][0]; });
 // As Taiwan's school books write them: 朋友, 聰明, 便宜 and 豆腐 keep their full second tone (the light tone there is a northern habit).
 const WORDS = { 睡覺: [0, 'ㄐㄧㄠˋ'], 便宜: [0, 'ㄧˊ'], 豆腐: [0, 'ㄈㄨˇ'], 手和: [0, 'ㄏㄢˋ'], 媽媽: [0, '˙ㄇㄚ'], 爸爸: [0, '˙ㄅㄚ'], 哥哥: [0, '˙ㄍㄜ'],
-  妹妹: [0, '˙ㄇㄟ'], 姐姐: [0, '˙ㄐㄧㄝ'], 弟弟: [0, '˙ㄉㄧ'], 謝謝: [0, '˙ㄒㄧㄝ'], 奶奶: [0, '˙ㄋㄞ'], 爺爺: [0, '˙ㄧㄝ'], 什麼: [0, '˙ㄇㄜ'], 怎麼: [0, '˙ㄇㄜ'], 朋友: [0, 'ㄧㄡˇ'], 東西: [0, '˙ㄒㄧ'], 聰明: [0, 'ㄇㄧㄥˊ'], 漂亮: [0, '˙ㄌㄧㄤ'], 了解: ['ㄌㄧㄠˇ', 0] };
+  妹妹: [0, '˙ㄇㄟ'], 姐姐: [0, '˙ㄐㄧㄝ'], 弟弟: [0, '˙ㄉㄧ'], 謝謝: [0, '˙ㄒㄧㄝ'], 奶奶: [0, '˙ㄋㄞ'], 爺爺: [0, '˙ㄧㄝ'], 什麼: [0, '˙ㄇㄜ'], 怎麼: [0, '˙ㄇㄜ'], 朋友: [0, 'ㄧㄡˇ'], 餃子: [0, '˙ㄗ'], 得懂: ['˙ㄉㄜ', 0], 東西: [0, '˙ㄒㄧ'], 聰明: [0, 'ㄇㄧㄥˊ'], 漂亮: [0, '˙ㄌㄧㄤ'], 了解: ['ㄌㄧㄠˇ', 0] };
 fs.writeFileSync(path.join(dir, 'readings.js'), `/* Bopomofo for every character the game shows (Taiwan readings).
    Made by tools/readings.js from the game's own text: run it again after adding
    new Chinese lines. CHARACTERS (../data) and ZY_EXTRA win over this list.

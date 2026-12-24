@@ -158,7 +158,7 @@ the tablet have separate wallets unless you copy the save across.
 - **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load.
   Only free licences, credit on screen and in ../THIRD-PARTY.md, and the photo must match the words (no summer photo when it snows).
 - **China (ep6 note, ep7):** simplified characters and pinyin only show on signs and in matching tasks, never as lines to read. Everything she reads is
-  full characters with ㄅㄆㄇ. Jokes there are real mix-ups (土豆, NAN and MEN, 小心地滑, 福 upside down).
+  full characters with ㄅㄆㄇ. Jokes there are real mix-ups (土豆, NAN and MEN, a snowy sign with only 滑 showing, 福 upside down).
 
 ## Other parts
 

@@ -1,6 +1,6 @@
 /* Episode 7 — 外公 Goes to China (Beijing, the Great Wall, Xi'an), at Chinese New Year.
    The joke is turned round: 外公 talks Taiwanese and now nobody understands HIM. Real mix-ups only:
-   pinyin on doors (NAN, MEN), 小心地滑, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
+   pinyin on doors (NAN, MEN), a sign with only 滑 showing, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
    Chinese lines stay in full characters with ㄅㄆㄇ. Simplified characters and pinyin only show on signs, as pictures. */
 Object.assign(CAST, {
   ma:    { n: '馬阿姨', zh: '馬阿姨', e: '👩🏻', c: '#f7dcd0', bio: 'She drives a taxi in Beijing. She has seen it all. Not this, though.' },
@@ -12,6 +12,7 @@ Object.assign(BG, {
   beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: 'Beijing, China' },
   doors:    { sky: '#f4ead8', ground: '#cfc3b0', props: [], where: 'Beijing, China' },
   wallview: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
+  wallsnow: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   wall:     { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   duck:     { sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
   soldiers: { sky: '#d9cbb0', ground: '#b89a72', props: [], where: 'The clay army, Xi\'an' },
@@ -76,18 +77,22 @@ EPISODES.push({
       ['long', { zh: '很長吧？', en: 'It is long, right?' }],
       ['bf', 'It is longer than Grandad\'s fence.']
     ], go: 'walltop' },
-    walltop: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
-      ['_', 'They walk along the top. There is snow on the steps. There is a sign, too.']
-    ], task: { kind: 'zhstory', title: '⚠️ The sign on the wall', text: '小心！地很滑！', ask: 'What does the sign want you to do?',
-      options: [{ e: '🚶', label: 'walk with care', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },
-        { e: '🛝', label: 'have a good slide', why: '滑 can mean slide. But here it means the ground is slippery! Look at 小心 at the start.' },
-        { e: '🏃', label: 'run fast', why: 'Not on this ground! 小心 means "be careful."' }] }, then: 'wall2' },
-    wall2: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], lines: [
-      ['agong', { zh: '小心地……滑！', en: 'Carefully... slide!' }],
-      ['bf', '外公, no! That is not what it says!'],
-      ['_', 'Too late. 外公 sits down on his pillow.'],
+    // Snow hides all of the sign but 滑, so that is all 外公 reads. She finds out what it really says after he has gone.
+    walltop: { bg: 'wallsnow', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', 'They walk along the top. There is snow on the steps. There is snow on a sign, too. They can only see one character.'],
+      ['agong', { zh: '滑！', en: 'Slide!' }],
+      ['bf', 'Slide? Up here?'],
+      ['_', '外公 loves a slide. He sits down on his pillow.'],
       ['agong', { hok: 'laikhi', en: 'Let\'s go!' }],
-      ['_', 'Wheeee! 外公 slides away down the Great Wall of China.', { out: ['agong'] }]
+      ['_', 'Wheeee! 外公 slides away down the Great Wall of China.', { out: ['agong'] }],
+      ['_', 'Butterfly wipes the snow off the sign.']
+    ], task: { kind: 'zhstory', title: '⚠️ The whole sign', text: '小心！地很滑！', ask: 'What does it really say?',
+      options: [{ e: '🚶', label: 'be careful', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },
+        { e: '🛝', label: 'have a slide', why: 'That is what 外公 did! But look at 小心 at the start.' },
+        { e: '🏃', label: 'run fast', why: 'Not on this ground! Look at 小心 at the start.' }] }, then: 'wall2' },
+    wall2: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
+      ['bf', '外公, STOP! It says BE CAREFUL!'],
+      ['_', '外公 cannot hear her. He is a very small dot now.']
     ], ask: 'How will you catch him?', choose: [
       { t: '🛷 Slide after him', go: 'slide' },
       { t: '🦋 Fly after him', go: 'chase' }] },
@@ -163,13 +168,14 @@ EPISODES.push({
     eve: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They go back to Beijing. It is the night before Chinese New Year. All of 小龍\'s family is there.'],
       ['_', 'There are dumplings for dinner. 包包 sits with his back to them.'],
-      ['_', '外公 sees a red sign on the door. The character is upside down.'],
-      ['agong', { zh: '這個字倒了！', en: 'This character is upside down!' }],
-      ['_', 'He turns it the right way up. He is very pleased with himself.'],
-      ['long', { zh: '不行！福要倒過來！', en: 'No! 福 has to be upside down!' }],
-      ['bao', { zh: '福「倒」了，福就「到」了！', en: '福 is upside down, so 福 is here! They sound the same!' }],
-      ['bf', 'I get it! It is a word joke! 福 means good luck.'],
-      ['_', '外公 thinks about the joke for a long time. Then he laughs so much that he needs the NAN door again.']
+      // The grandpa knows why. The kids do not.
+      ['_', 'There is a red sign on the door. The character is upside down.'],
+      ['bf', 'Oh no! 福 is the wrong way up. I can fix it.'],
+      ['_', 'She turns it the right way up. 外公 turns it back. She turns it again. He turns it back again.'],
+      ['long', { zh: '為什麼要倒過來？', en: 'Why does it have to be upside down?' }],
+      ['agong', { zh: '福「倒」了，福就「到」了！', en: '福 is upside down, so 福 is here! They sound the same!' }],
+      ['bf', 'Oh! 倒 is upside down. 到 is here. So good luck is HERE!'],
+      ['_', '外公 laughs so much at his own joke that he needs the NAN door again.']
     ], task: { kind: 'tags', title: '🧧 Three red packets', ask: 'The street is dark. Move the light to read the tags. Which red packet is for Butterfly?',
       tags: [{ t: 'For the girl with wings.', ok: true },
         { t: 'For the man who sleeps.', back: 'That one is for 外公. There is a tiny pillow in it.' },

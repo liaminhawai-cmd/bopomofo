@@ -143,7 +143,7 @@ EPISODES.push({
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
       ['_', 'Ama nods. She did not need Butterfly to tell her what THAT meant.'],
       ['_', 'And Butterfly gets four dinners.']
-    ], end: { coins: 30, text: 'Butterfly is full. The end, for now!' } }
+    ], end: { coins: 30, text: 'Next time: four dinners make a lot of rubbish, and 外婆 hears a song.' } }
   }
 });
 Object.assign(MY_LINES, { soup: { e: '🍲', at: 'Grandad\'s best Chinese', zh: '我要湯！', en: 'I want soup!' } });

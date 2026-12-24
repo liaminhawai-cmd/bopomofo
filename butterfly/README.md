@@ -206,3 +206,5 @@ the tablet have separate wallets unless you copy the save across.
 
 不好意思 for a small sorry, 講 for talking, 跟 for "and", 這支手機, 夾娃娃, 好冰, 掰掰, 不用上課. Readings follow Taiwan's school books
 (朋友 ㄆㄥˊ ㄧㄡˇ, 垃圾 ㄌㄜˋ ㄙㄜˋ). Fixed words are in `WORDS` in tools/readings.js.
+
+**The truck that sings:** in Australia it has ice cream (Greensleeves), in Taiwan it has rubbish (The Maiden's Prayer). That mix-up belongs to chapter 10, both ways round. Chapter 8 only has 小龍 clapping for the truck.

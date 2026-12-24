@@ -1,5 +1,5 @@
 /* Episode 8 — 小龍 Goes to Taiwan. The mix-ups go the other way: he can talk to everybody, but
-   ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and the ice cream truck is not an ice cream truck. */
+   ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and he claps for the rubbish truck. (The ice cream mix-up is chapter 10.) */
 Object.assign(BG, {
   truck: { sky: '#ffd9a8', ground: '#c9d2bf', props: [], where: '外婆\'s street, Taiwan' },
   namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', props: [], where: 'The airport, Taiwan' }
@@ -75,19 +75,19 @@ EPISODES.push({
 
     truck: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], sound: 'maiden', lines: [
       ['_', 'After dinner they hear a song in the street. Da-da-da-da-da! Butterfly knows that song. 小龍 does not.'],
-      ['long', { zh: '冰淇淋車！', en: 'An ice cream truck!' }, { mood: 'laugh' }],
-      ['_', 'He runs out with his coins. A big yellow truck comes. All the neighbours are there in a line.'],
-      ['_', 'They all have bags. The bags do not smell like ice cream.'],
-      ['long', { zh: '我要巧克力的！', en: 'I want a choc one!' }],
+      ['long', { zh: '有人在開演唱會！', en: 'Somebody is having a concert!' }, { mood: 'laugh' }],
+      ['_', 'He puts on his good shirt and runs out. A big yellow truck comes. All the neighbours are there in a line.'],
+      ['_', 'They all have bags. 小龍 has a flower to throw.'],
+      ['long', { zh: '再唱一次！', en: 'Sing it again!' }],
       ['ama', { zh: '那是垃圾車！', en: 'That is the rubbish truck!' }, { mood: 'laugh' }],
-      ['_', '小龍 looks into the back of the truck. Then he puts his spoon away.', { mood: { long: 'shocked' } }],
+      ['_', '小龍 looks into the back of the truck. He throws in the flower. It needs it more than he does.', { mood: { long: 'shocked' } }],
       ['ama', { zh: '來，幫我丟垃圾！', en: 'Come on, help me throw out the rubbish!' }]
     ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '🚛 Quick, before the truck goes!', intro: '外婆 tells you what goes where. Listen!',
       things: [{ id: 'banana', e: '🍌' }, { id: 'bottle', e: '🍾' }, { id: 'paper', e: '📰' }, { id: 'sock', e: '🧦' }],
       spots: [{ id: 'red', e: '🟥' }, { id: 'blue', e: '🟦' }, { id: 'green', e: '🟩' }],
       steps: [{ say: '香蕉丟綠色的！', drag: 'banana', to: 'green' }, { say: '瓶子丟藍色的！', drag: 'bottle', to: 'blue' }, { say: '襪子丟紅色的！', drag: 'sock', to: 'red' }] }, then: 'truck2' },
     truck2: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], lines: [
-      ['_', 'The truck drives off with its pretty tune. 小龍 still looks sad.']
+      ['_', 'The truck drives off with its pretty tune. 小龍 claps and claps. It does not come back.']
     ], ask: 'How will you cheer him up?', choose: [
       { t: '🍦 Get him a choc ice cream', go: 'ice' },
       { t: '🍦 Get him a pineapple ice cream', go: 'pine' },
@@ -97,14 +97,14 @@ EPISODES.push({
       ['long', { zh: '他也會唱歌！他也是垃圾車嗎？', en: 'He sings too! Is he a rubbish truck, too?' }],
       ['_', '陳先生 stops singing for the first time in nine years. Then 小龍 buys four ice creams, and he starts again.'],
       ['long', { zh: '巧克力的！', en: 'A choc one!' }, { mood: 'laugh' }],
-      ['_', 'It is what he asked the truck for. But this one does not smell of fish.']
+      ['_', 'He claps for the ice cream, too.']
     ], go: 'post' },
     pine: { bg: 'seven', cast: ['bf', 'bao', 'long', 'chen'], lines: [
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~' }],
       ['long', { zh: '他也會唱歌！他也是垃圾車嗎？', en: 'He sings too! Is he a rubbish truck, too?' }],
       ['_', '小龍 gets his ice cream. He does not lick it. He looks inside it first.'],
       ['long', { zh: '裡面真的有鳳梨！', en: 'There really is pineapple in it!' }, { mood: 'laugh' }],
-      ['_', 'He has been let down by a bun and a truck today. This is the best ice cream in the world.']
+      ['_', 'The bun had no pineapple in it. This is the best ice cream in the world.']
     ], go: 'post' },
     dance: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], lines: [
       ['_', 'Butterfly holds up a bag. She spins. She throws it. She misses.'],

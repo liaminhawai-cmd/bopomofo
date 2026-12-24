@@ -56,10 +56,9 @@ from the original single-file version of this app. Provenance beyond that is
 not recorded here — if these need to be republished under a specific licence,
 check with whoever made the original file before relying on them.
 
-`butterfly/phonics-audio.js` holds one short clip per English sound. The clips
-are cut from words spoken by the Piper voice `en_GB-cori-medium`
-(<https://github.com/rhasspy/piper>), which was trained on LibriVox recordings
-and is in the public domain. Made by `butterfly/tools/phonics-audio.py`.
+`butterfly/phonics-audio.js` holds one short clip per English sound: the repo
+owner's own recordings, from <https://github.com/liaminhawai-cmd/Phonics>
+(`recordings/au/phonemes`). Made by `butterfly/tools/my-sounds.py`.
 
 ## Photos
 

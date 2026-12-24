@@ -92,7 +92,8 @@ async function sayBit(b, isZh) {
   if (!b.say) return 0;
   if (isZh) { if (b.tone) playTone(b.vowel, b.say[0]); else playSym(b.say[0]); return 750; }
   let at = 0;
-  try { for (const c of b.say) { const buf = await sndBuf(c), src = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(TAC.currentTime + at + .02); at += Math.max(.12, buf.duration - .04) * (b.say.length > 1 ? .8 : 1); } } catch (e) { return 400; }
+  const say = b.say.join() === 'j,u:' ? ['ju:'] : b.say;   // you, cute: one recording
+  try { for (const c of say) { const buf = await sndBuf(c), src = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(TAC.currentTime + at + .02); at += Math.max(.12, buf.duration - .04) * (say.length > 1 ? .8 : 1); } } catch (e) { return 400; }
   return at * 1000 + 190;
 }
 let cardOff = null;

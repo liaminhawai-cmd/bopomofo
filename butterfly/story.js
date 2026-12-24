@@ -326,7 +326,7 @@ function nextLine() {
 }
 function showLine(l) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
-  const real = typeof what === 'string' && realLine(who, what); if (real) { (S.met = S.met || {})[real.id] = 1; save(); }
+  const real = realLine(who, typeof what === 'string' ? what : what && what.es || ''); if (real) { (S.met = S.met || {})[real.id] = 1; save(); }
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   stageNow(sceneOf(cur.scene));
@@ -391,8 +391,8 @@ function showLine(l) {
     hokSay(ph); huh.classList.remove('hidden'); answer.classList.remove('hidden');
   } else if (what.es) {
     // Ama's bits of Spanish: heard, with the meaning underneath. Not reading practice.
-    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => es(what.es) }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));
-    setTimeout(() => es(what.es), 150);
+    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));
+    setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
     setTimeout(() => ja(what.ja), 150);

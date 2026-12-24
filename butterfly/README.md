@@ -166,7 +166,7 @@ the tablet have separate wallets unless you copy the save across.
 - **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen on a word: 1 coin sounds it out bit by bit
   (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 more coins say the whole word. Tapping a bit again is free. The small
   pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
-  English words); the sounds are in `phonics-audio.js` (`tools/phonics-audio.py`). Check them by ear on sounds.html.
+  English words); the sounds are in `phonics-audio.js` (dad's own recordings from the Phonics repo, `tools/my-sounds.py`). Check them by ear on sounds.html.
 - **Translator 翻譯機** (translate.js, words in trans-words.js): tap it, then a word, and the word flips to the other language for 5 coins;
   tapping it again flips it back for free. Names stay as they are. New words in the story need a line in trans-words.js. The pen and the
   translator both take a whole Chinese word (明天), split by the same list.

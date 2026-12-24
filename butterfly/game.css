@@ -420,20 +420,17 @@ body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px
 .worldsvg .land { fill: #cfe3a8; stroke: #8aa96a; stroke-width: 2; stroke-linejoin: round; }
 .worldsvg .land.taiwan { fill: #f7c97a; stroke: #c9913c; }
 .worldsvg .land.australia, .worldsvg .land.tassie { fill: #f0c9a0; stroke: #c48d5a; }
-.worldsvg .cname { font: bold 26px 'Story Emoji', system-ui, sans-serif; fill: #4b5b3a; opacity: .75; }
-.worldsvg .cname.small { font-size: 16px; }
 .worldsvg .city { fill: #e5484d; stroke: #fff; stroke-width: 3; }
-.worldsvg .city-l { font: bold 18px 'Story Emoji', system-ui, sans-serif; fill: #3a2a2a; }
 .worldsvg .trail { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .9; }
 .travel .wplane { position: absolute; font-size: 44px; pointer-events: none; filter: drop-shadow(0 4px 3px #0004); transition: font-size .8s, opacity .8s; }
 .travel .wplane.landed { font-size: 20px; opacity: 0; }
 .travel .tpin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; font-size: 46px; animation: pinDrop .5s cubic-bezier(.3,1.6,.5,1); }
-.travel .tpin b { font-size: 18px; background: #fff; padding: 4px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 3px 8px #0002; }
+.travel .tpin > b { font-size: 18px; background: #fff; padding: 4px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 3px 8px #0002; }
 @keyframes pinDrop { from { transform: translate(-50%, -260%); opacity: 0; } }
 .travel .tbtns { min-height: 52px; }
 .worldsvg .land, .worldsvg .trail, .worldsvg .city { vector-effect: non-scaling-stroke; }
-.worldsvg .cname, .worldsvg .city-l, .worldsvg .city { transition: opacity .6s; }
-.worldsvg .zoomer.zoom .cname, .worldsvg .zoomer.zoom .city-l, .worldsvg .zoomer.zoom .city { opacity: 0; }
+.worldsvg .city { transition: opacity .6s; }
+.worldsvg .zoomer.zoom .city { opacity: 0; }
 /* Grandad's torch: a beam of light sweeps the screen */
 body.torchlit::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; background: radial-gradient(circle at 50% 45%, #fff8 0 14%, #000c 34%); animation: torch 2.5s ease; }
 @keyframes torch { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
@@ -776,3 +773,9 @@ button.flip.was { background: none; } button.flip.hidden { display: none; }
 #talk.oncall { border-style: dashed; } #talk.oncall > .face { border-radius: 16px; } #talk.oncall .who::before { content: '📞 '; }
 button.flip:not(.cjk) { font-family: 'Story Emoji', 'Andika', sans-serif; }
 .soundcard { max-width: calc(100vw - 16px); } .bits { flex-wrap: wrap; }
+/* Names on the flight map */
+.travel .tbox { container-type: inline-size; }
+.wnames { position: absolute; inset: 0; pointer-events: none; transition: opacity .6s; } .wnames.zoom { opacity: 0; }
+.wnames > span { position: absolute; transform: translateY(-50%); white-space: nowrap; font: bold max(15px, 3.7cqw) 'Story Emoji', 'Fredoka', system-ui, sans-serif; color: #33412a; }
+.wnames .city-l { background: #fffd; color: #24425c; border-radius: 10px; padding: 2px 8px; } .wnames .city-l.left { transform: translate(-100%, -50%); }
+.travel .zc .zz { font-size: .54em; }

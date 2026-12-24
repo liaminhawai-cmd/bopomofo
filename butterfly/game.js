@@ -139,15 +139,20 @@ function pickVoice(vs, lg, man) {
   return her(here) || her(near) || here[0] || near[0] || vs.find(v => v.lang.startsWith(lg.slice(0, 2)));
 }
 // onAt(i): the voice is at letter i of text. onEnd: it has stopped. The pen follows it.
-// Is there a real recording of this line, or of how it starts? → { id, rest: where the computer has to go on }
+// Is there a real recording of this line, or of its start or end? → { id, from: where it starts, rest: where the computer has to go on }
 function realLine(who, text) {
-  const say = bareSay(text), hit = Object.entries(REAL[who] || {}).find(([, t]) => say === bareSay(t) || say.startsWith(bareSay(t) + ' ')); if (!hit) return null;
+  const say = bareSay(text), hit = Object.entries(REAL[who] || {}).find(([, t]) => say === bareSay(t) || say.startsWith(bareSay(t) + ' '));
+  if (!hit) {
+    const end = Object.entries(REAL[who] || {}).find(([, t]) => text.endsWith(' ' + t));
+    return end ? { id: who + '-' + end[0], from: text.length - end[1].length, rest: text.length } : null;
+  }
   let rest = 1; while (rest < text.length && bareSay(text.slice(0, rest)) !== bareSay(hit[1])) rest++;
   while (rest < text.length && /[^A-Za-z0-9]/.test(text[rest])) rest++;
-  return { id: who + '-' + hit[0], rest };
+  return { id: who + '-' + hit[0], from: 0, rest };
 }
 function speak(text, lang, rate, onAt, onEnd, noReal) {
-  const who = talker, real = !noReal && who && lang.startsWith('en') && realLine(who, String(text));
+  const who = talker, real = !noReal && who && /^(en|es)/.test(lang) && realLine(who, String(text));
+  if (real && real.from) return speak(String(text).slice(0, real.from), lang, rate, onAt, () => { talker = who; speak(String(text).slice(real.from), lang, rate, onAt && (i => onAt(real.from + i)), onEnd); }, true);
   if (real) {
     const rest = String(text).slice(real.rest), end = () => { if (!rest) return onEnd && onEnd(); talker = who; speak(rest, lang, rate, onAt && (i => onAt(real.rest + i)), onEnd, true); };
     playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });

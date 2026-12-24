@@ -43,11 +43,13 @@ function worldSVG() {
     p.setAttribute('class', 'land ' + k);
     g.append(p);
   });
-  const label = (x, y, t, cls) => { const e = document.createElementNS(NS, 'text'); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('class', cls); e.textContent = t; g.append(e); return e; };
+  // Names sit on top of the map as ordinary text, so they get their ㄅㄆㄇ like everything else.
+  const names = h('div', { class: 'wnames' });
+  const label = (x, y, t, cls) => { const e = h('span', { class: cls, style: 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%' }, t); names.append(e); return e; };
   label(...GEO(128, -25), '澳洲 Australia', 'cname');
   label(...GEO(100, 30), '亞洲 Asia', 'cname');
-  label(...GEO(122.6, 22.6), '台灣', 'cname small');
-  return { svg, g, label };
+  label(...GEO(122.8, 19.6), '台灣', 'cname small');
+  return { svg, g, label, names };
 }
 
 // The plane's path: a curve from a to b, bending out over the sea.
@@ -58,8 +60,8 @@ function flyTo(dest) {
     if (window.__fast) return done();
     const go = ROUTES[dest], from = PLACES_W[go.from], to = PLACES_W[go.to];
     const ctrl = go.bend;
-    const ov = h('div', { id: 'travel', class: 'travel noruby' });
-    const { svg, g, label } = worldSVG();
+    const ov = h('div', { id: 'travel', class: 'travel' });
+    const { svg, g, label, names } = worldSVG();
     const NS = 'http://www.w3.org/2000/svg';
     // dotted trail behind the plane
     const trail = document.createElementNS(NS, 'path');
@@ -67,11 +69,12 @@ function flyTo(dest) {
     trail.setAttribute('d', 'M' + pts.map(p => p.join(',')).join(' L'));
     trail.setAttribute('class', 'trail'); g.append(trail);
     [from, to].forEach(p => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p.at[0]); c.setAttribute('cy', p.at[1]); c.setAttribute('r', 7); c.setAttribute('class', 'city'); g.append(c); });
-    label(from.at[0] + 12, from.at[1] + 6, from.zh + ' ' + from.en, 'city-l');
+    const left = from.at[0] > 500;   // near the edge: the name goes on the other side
+    label(from.at[0] + (left ? -18 : 18), from.at[1], from.zh + ' ' + from.en, 'city-l' + (left ? ' left' : ''));
     const plane = h('div', { class: 'wplane' }, '✈️');
     const cap = h('div', { class: 'tcap' }, go.off);
     const btn = h('button', { class: 'go hidden', onclick: () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); } }, 'Land ▸');
-    const box = h('div', { class: 'tbox' }, svg, plane);
+    const box = h('div', { class: 'tbox' }, svg, names, plane);
     ov.append(cap, box, h('div', { class: 'tbtns' }, btn));
     document.body.append(ov);
     const place = (x, y, ang) => {
@@ -93,7 +96,7 @@ function flyTo(dest) {
       plane.classList.add('landed'); trail.style.strokeDasharray = 'none';
       const k = go.k;   // zoom in, with the airport in the middle
       g.style.transform = 'translate(' + (380 - to.at[0] * k) + 'px,' + (365 - to.at[1] * k) + 'px) scale(' + k + ')';
-      g.classList.add('zoom');
+      g.classList.add('zoom'); names.classList.add('zoom');
       setTimeout(() => {
         const pin = h('div', { class: 'tpin' }, h('b', {}, to.pin), '📍');
         box.append(pin);

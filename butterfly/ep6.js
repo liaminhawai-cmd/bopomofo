@@ -99,7 +99,7 @@ EPISODES.push({
       pics: { '龍': ['龙', 'dragon'], '長': ['长', 'long'], '來': ['来', 'come'], '過': ['过', 'pass'], '牆': ['墙', 'wall'] } }, then: 'bottle2' },
     bottle2: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
       ['bmama', 'Clever girl! What does it say?'],
-      ['bf', 'I will read it. It is from a kid!']
+      ['bf', 'I put all the ㄅㄆㄇ in. Now I can read it. It is from a kid!']
     ], task: { kind: 'zhstory', title: '📜 The note, all fixed', text: '你好！我叫小龍。我家後面有一道牆，很長很長。過年來我家玩！',
       ask: 'What is behind 小龍\'s house?', options: [{ e: '🧱', label: 'a very long wall', ok: true, why: '一道牆，很長很長 means "a wall. It is very, very long."' },
         { e: '🐕', label: 'a very long dog', why: 'Pip would like that! But 牆 is a wall.' }, { e: '🌳', label: 'a very old tree', why: '長 means long, and 牆 is a wall.' }] }, then: 'bottle3' },

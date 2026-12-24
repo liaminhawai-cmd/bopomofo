@@ -509,7 +509,7 @@ const TASKS = {
   type(t, reward, done) {
     openPanel(t.title || '✏️ Write it', p => {
       if (t.text) p.append(h('div', { class: 'note' }, t.text));
-      p.append(h('div', { class: 'q' }, t.ask));
+      p.append(askBox(t));
       const tb = typeBox(p, t.a, (ok, tries, v) => {
         track('en:spell', ok && tries === 1, t.a[0]); trackUnits(t.a[0], ok && tries === 1);
         if (ok) { const own = v === t.a[0] && countWord(t.a[0]); tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(t.a[0]) + '</b> +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Spelled ' + t.a[0]) + ' 🪙' + (own ? '<br>📒 <b>' + esc(t.a[0]) + '</b> is in your notebook now.' : ''); }
@@ -521,7 +521,7 @@ const TASKS = {
   /* Build a sentence from word tiles (writing). */
   build(t, reward, done) {
     openPanel(t.title || '✏️ Make the sentence', p => {
-      p.append(h('div', { class: 'q' }, t.ask));
+      p.append(askBox(t));
       // hear: someone says it and she writes down what she hears. Hearing it again, or slowly, is free.
       const tell = slow => { talker = t.hear; speak(t.say || t.answer, 'en-AU', slow ? 0.5 : 0.8); };
       if (t.hear && window.speechSynthesis) { p.append(h('div', { class: 'askline hearrow' }, h('button', { class: 'go', onclick: () => tell() }, '🔊 Hear it'), h('button', { onclick: () => tell(true) }, '🐢 Slowly'))); setTimeout(tell, window.__fast ? 0 : 600, false); }
@@ -556,7 +556,7 @@ const TASKS = {
     const order = t.say || (c.c + '，' + c.w + '的' + c.c);
     let tries = 0;
     openPanel(t.title || '🔊 Write it in ㄅㄆㄇ', p => {
-      if (t.ask) p.append(h('div', { class: 'q' }, t.ask));
+      if (t.ask) p.append(askBox(t));
       p.append(h('div', { class: 'order' }, h('button', { class: 'big go', onclick: () => zh(order) }, '🔊 Listen')));
       const fb = h('div', { class: 'fb' });
       const pad = zyPad(p, got => {
@@ -578,7 +578,7 @@ const TASKS = {
     const c = Object.assign({}, CHAR[t.c] || {}, t);
     let tries = 0;
     openPanel(t.title || '🀄 How do you say it?', p => {
-      if (t.ask) p.append(h('div', { class: 'q' }, t.ask));
+      if (t.ask) p.append(askBox(t));
       p.append(h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c)));
       const fb = h('div', { class: 'fb' });
       const pad = zyPad(p, got => {
@@ -599,7 +599,7 @@ const TASKS = {
   hanzi(t, reward, done) {
     const c = CHAR[t.c];
     openPanel(t.title || '✍️ Write the character', p => {
-      if (t.ask) p.append(h('div', { class: 'q' }, t.ask));
+      if (t.ask) p.append(askBox(t));
       const square = h('div', { class: 'square' }), ink = h('div', { class: 'inklayer' });
       square.append(ink); square.insertBefore(gridLines(square), ink);
       const fb = h('div', { class: 'fb' });
@@ -683,6 +683,8 @@ function zyOf(chars, i, extra) {
   return (CHAR[ch] && CHAR[ch].zy) || ZY_EXTRA[ch] || (typeof ZY_READ !== 'undefined' && ZY_READ[ch]);
 }
 const CJK = /[\u3400-\u9fff]/;
+// What to do, above a task. It has its ㄅㄆㄇ, but not on the character she has to write the ㄅㄆㄇ for.
+const askBox = t => h('div', { class: 'q' }, ...(/^zy/.test(t.kind) && t.c ? t.ask.split(t.c).flatMap((x, i) => i ? [h('span', { class: 'cjk noruby' }, t.c), x] : [x]) : [t.ask]));
 function rubyHTML(text, extra) {
   const chars = [...text];
   return chars.map((ch, i) => {
@@ -696,7 +698,7 @@ function rubyHTML(text, extra) {
 }
 /* Bopomofo beside every Chinese character on screen, wherever it comes from.
    Left off where the character IS the question (say it, type its ㄅㄆㄇ, pick it). */
-const NO_RUBY = '.noruby, .zc, .rb, .answer, .pickbig, .pick, .square, .zypad, .zyshow, .zy, .meet, .q, .nb, .zk, #top, input, textarea, script, style, option';
+const NO_RUBY = '.noruby, .zc, .rb, .answer, .pickbig, .pick, .square, .zypad, .zyshow, .zy, .meet, .nb, .zk, #top, input, textarea, script, style, option';
 function rubyText(root) {
   if (!root || !CJK.test(root.textContent || '')) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => CJK.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(NO_RUBY)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });

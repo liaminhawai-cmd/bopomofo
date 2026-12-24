@@ -295,7 +295,7 @@ Object.assign(TASKS, {
       const row = h('div', { class: 'wigrow noruby' + (t.pics && t.pull ? ' slots' : '') });
       const win = tries => { track(skill, tries === 0, t.ask || t.title); fb.innerHTML = esc(t.why || 'Yes!') + ' +' + reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + (t.title || t.ask)) + ' 🪙'; contBtn(p, done, true); };
       let note = null;
-      if (t.text) p.append(note = h('div', { class: 'note' + (isZh ? ' zhnote cjk noruby' : '') }, t.text));
+      if (t.text) p.append(note = h('div', { class: 'note' + (isZh ? ' zhnote cjk' : ''), html: isZh ? rubyHTML(t.text) : esc(t.text) }));
       let heard = false;
       const listen = t.text ? h('div', { class: 'btns' }, penButton(() => note, t.text, isZh, CFG.readCost, isZh ? 'Chinese story read aloud' : 'Note read aloud', () => heard, () => { heard = true; })) : null;
       if (t.pics) {

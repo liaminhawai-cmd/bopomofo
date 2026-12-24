@@ -388,7 +388,7 @@ let panelClose = null, keyHandler = null;
 let mustDo = '', misses = 0;
 function openPanel(title, build, onClose) {
   $('panel').classList.toggle('mustdo', !!mustDo); talker = null;
-  const p = $('panelBody'); p.innerHTML = '';
+  const p = $('panelBody'); p.innerHTML = ''; p.classList.remove('noruby');
   p.append(h('h2', {}, title));
   build(p);
   $('panel').classList.remove('hidden');

@@ -199,7 +199,7 @@ function TracePad(square) {
   const canvas = document.createElement('canvas');
   square.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  let drawing = false, dirty = false;
+  let drawing = false, dirty = false, lines = [];     // lines: every stroke as [x, y] points in a 1024 box
 
   function size() {
     const r = square.getBoundingClientRect();
@@ -221,25 +221,27 @@ function TracePad(square) {
     const r = canvas.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   }
+  function keepPoint(p) { const r = canvas.getBoundingClientRect(); lines[lines.length - 1].push([p[0] / r.width * 1024, p[1] / r.height * 1024]); }
   canvas.addEventListener('pointerdown', e => {
     drawing = true; dirty = true;
     canvas.setPointerCapture(e.pointerId);
-    const p = at(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]);
+    const p = at(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); lines.push([]); keepPoint(p);
     e.preventDefault();
   });
   canvas.addEventListener('pointermove', e => {
     if (!drawing) return;
-    const p = at(e); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    const p = at(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); keepPoint(p);
     e.preventDefault();
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev =>
     canvas.addEventListener(ev, () => { drawing = false; }));
 
   return {
+    get strokes() { return lines; },
     clear() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      size(); dirty = false;
+      size(); dirty = false; lines = [];
     },
     get used() { return dirty; }
   };

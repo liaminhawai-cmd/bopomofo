@@ -173,6 +173,7 @@ the tablet have separate wallets unless you copy the save across.
 - **App:** manifest.json, install.js and sw.js make it installable and playable offline. `tools/stamp.sh` writes the file list in sw.js: always run it before a push.
 - **Recording is not optional:** only the grown-up password skips a `record` line.
 - **Phone calls:** `{ call: 'ama' }` on a line puts a ringing phone with her face on the picture; `{ call: '' }` hangs up. Use it whenever someone talks who is not there.
+- **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. The story itself never goes back.
 - **Real voices:** `REAL` in voices.js: lines said by the real person. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see

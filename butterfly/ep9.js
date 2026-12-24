@@ -66,7 +66,7 @@ EPISODES.push({
       ['grandad', 'I want the soup. Soup is 湯. Watch this. Ahem. 糖!'],
       ['zhang', { zh: '糖？好！', en: 'Sugar? OK!' }],
       ['_', 'She brings him a bowl of sugar.'],
-      ['grandad', 'That is very dry soup.'],
+      ['grandad', 'This is very dry soup.'],
       ['grandad', 'I will say it louder. 糖!'],
       ['_', 'Now he has two bowls of sugar.'],
       ['bf', 'Grandad, your voice goes UP. That is 糖, sugar. Soup stays flat. Like this: 湯.']

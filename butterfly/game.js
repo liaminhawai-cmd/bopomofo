@@ -353,6 +353,7 @@ function paintTop() {
   $('wallet').classList.toggle('hidden', !it.wallet);
   $('bagBtn').classList.toggle('hidden', !it.bag);
   $('penBtn').classList.toggle('hidden', !it.pen); $('transBtn').classList.toggle('hidden', !it.trans);
+  $('memBtn').classList.toggle('hidden', S.mode !== 'story' || !((S.story || {}).past || []).length);
   $('mapBtn').classList.toggle('hidden', S.mode !== 'story' || !it.map || !!(typeof EP !== 'undefined' && EP && EP.noMap));
 }
 function paintSun() {

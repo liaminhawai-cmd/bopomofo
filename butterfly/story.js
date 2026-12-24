@@ -330,6 +330,7 @@ function showLine(l) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
+  keepMemory(who, what);
   stageNow(sceneOf(cur.scene));
   const t = $('talk'); t.innerHTML = '';
   // A line with a real voice: she reads it, and when she taps ▸ they say it. Then the story goes on. Tapping again goes on at once.
@@ -429,7 +430,7 @@ function afterScene(sc) {
   if (sc.choose) {
     t.innerHTML = '';
     t.append(h('div', { class: 'face' }, '🤔'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')),
-      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.t))));
+      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.t))));
     return;
   }
   if (sc.leads) {

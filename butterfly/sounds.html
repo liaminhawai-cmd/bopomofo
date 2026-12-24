@@ -37,9 +37,9 @@
   <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
   <div id="snd"></div>
 </main>
-<script src="ch1.js?v=2612241051"></script>
-<script src="phonics-audio.js?v=2612241051"></script>
-<script src="voices.js?v=2612241051"></script>
+<script src="ch1.js?v=2612241053"></script>
+<script src="phonics-audio.js?v=2612241053"></script>
+<script src="voices.js?v=2612241053"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -47,6 +47,10 @@ const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).ma
   return { id: p.id, hok: m[2], rom: m[1], mean: (p.who === 'agong' ? '外公: ' : '外婆: ') + p.zh + ' ' + p.en };
 });
 rows.push({ id: 'tease', hok: '你是台灣人，不是中國人！', rom: 'Taiwanese first, then Mandarin', mean: '外婆: You are Taiwanese, not Chinese!' });
+rows[0].head = '外婆 and 外公';
+// Grandad's and Ama's lines, straight from the game's list.
+const EN = { hola: 'Hello, darling!', comer: 'Time to eat!', muybien: 'Very good!', calor: 'It is so hot!', fria: 'It is so cold!', cuidado: 'Be careful, darling!', comemas: 'Eat some more!', sisisi: 'Yes, yes, yes!' };
+[['grandad', 'Grandad'], ['bmama', 'Ama']].forEach(([who, name]) => Object.entries(REAL[who]).forEach(([k, t], i) => rows.push({ id: who + '-' + k, hok: t, mean: name + (EN[k] ? ': ' + EN[k] : ''), head: i ? '' : name })));
 
 const marks = {}, list = document.getElementById('list'), sum = document.getElementById('sum');
 let now = null;
@@ -58,7 +62,7 @@ function total() {
 }
 // Each sound with a word it is in.
 const WORDS = { a: 'a cat', E: 'e bed', I: 'i pig', O: 'o dog', V: 'u bug', U: 'oo book', '@': 'er sister', 'i:': 'ee green', 'u:': 'oo moon', 'A:': 'ar car', 'O:': 'or fork', '3:': 'ir bird', eI: 'ai rain', aI: 'igh night', OI: 'oy boy', aU: 'ow cow', '@U': 'oa boat', 'I@': 'ear ear', 'aI@': 'ire fire', 'e@': 'air chair', 'aU@': 'our flour', '@l': 'le apple',
-  s: 's sun', z: 'z zip', S: 'sh ship', Z: 's treasure', f: 'f fish', v: 'v van', T: 'th thin', D: 'th this', m: 'm map', n: 'n net', N: 'ng ring', l: 'l leg', r: 'r red', p: 'p pig', b: 'b bat', t: 't tap', d: 'd dog', k: 'c cat', g: 'g gum', tS: 'ch chip', dZ: 'j jam', h: 'h hat', w: 'w wet', j: 'y yes' };
+  s: 's sun', z: 'z zip', S: 'sh ship', Z: 's treasure', f: 'f fish', v: 'v van', T: 'th thin', D: 'th this', m: 'm map', n: 'n net', N: 'ng ring', l: 'l leg', r: 'r red', p: 'p pig', b: 'b bat', t: 't tap', d: 'd dog', k: 'c cat', g: 'g gum', tS: 'ch chip', dZ: 'j jam', h: 'h hat', w: 'w wet', j: 'y yes', 'ju:': 'u cute' };
 Object.keys(SOUND_AUDIO).forEach(k => {
   const [t, w] = (WORDS[k] || k + ' ').split(' '), b = el('button', ''); b.append(el('b', '', t), el('span', '', w));
   b.onclick = () => { stop(); new Audio('data:audio/mpeg;base64,' + SOUND_AUDIO[k]).play().catch(() => {}); }; document.getElementById('snd').append(b);
@@ -66,7 +70,8 @@ Object.keys(SOUND_AUDIO).forEach(k => {
 rows.forEach((r, n) => {
   const row = el('div', 'row'), b = el('button', 'play'), i = el('span', 'ico', '▶'), t = el('span', '');
   const line = (c, s) => { const d = el('div', c, s); t.append(d); };
-  line('hok', (n + 1) + '. ' + r.hok); line('rom', r.rom); line('mean', r.mean);
+  if (r.head) list.append(el('h2', '', r.head));
+  line('hok', (n + 1) + '. ' + r.hok); if (r.rom) line('rom', r.rom); line('mean', r.mean);
   b.append(i, t);
   b.onclick = () => {
     const again = now && now.b === b; stop(); if (again) return;

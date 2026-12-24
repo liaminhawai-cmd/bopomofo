@@ -1,6 +1,6 @@
 /* Episode 7 — 外公 Goes to China (Beijing, the Great Wall, Xi'an), at Chinese New Year.
    The joke is turned round: 外公 talks Taiwanese and now nobody understands HIM. Real mix-ups only:
-   pinyin on doors (NAN, MEN), a sign with only 滑 showing, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
+   pinyin on doors (NAN, MEN), a sign with only 滑 showing, 面 (noodles there, a face in Taiwan), 爱 with no heart in it, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
    Chinese lines stay in full characters with ㄅㄆㄇ. Simplified characters and pinyin only show on signs, as pictures. */
 Object.assign(CAST, {
   ma:    { n: '馬阿姨', zh: '馬阿姨', e: '👩🏻', c: '#f7dcd0', bio: 'She drives a taxi in Beijing. She has seen it all. Not this, though.' },
@@ -14,9 +14,11 @@ Object.assign(BG, {
   wallview: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   wallsnow: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
   wall:     { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
-  duck:     { sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
+  noodles:  { sign: { t: '牛肉面', cls: 'red' }, sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
   soldiers: { sky: '#d9cbb0', ground: '#b89a72', props: [], where: 'The clay army, Xi\'an' },
-  newyear:  { sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true }
+  newyear:  { sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true },
+  noheart:  { sign: { t: '爱', cls: 'card', by: 'long' }, sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true },
+  heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true }
 });
 Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
 Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
@@ -109,14 +111,25 @@ EPISODES.push({
     wall3: { bg: 'wall', cast: ['bf', 'bao', 'agong', 'long'], look: { agong: 'sleep' }, lines: [
       ['_', 'At the bottom is a big pile of snow. 外公 is in it. He is fast asleep.'],
       ['long', { zh: '你外公好厲害！', en: 'Your grandpa is amazing!' }]
-    ], go: 'food' },
+    ], go: 'lunch' },
 
-    food: { bg: 'duck', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
-      ['_', '小龍 takes them to eat duck. The waiter looks at 包包 and gets out a plate.'],
+    // The sign over the kitchen says 牛肉面. 外公 reads it the Taiwan way: 面 is a face.
+    lunch: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+      ['_', '小龍 takes them to lunch. The waiter looks at 包包 and gets out a plate.'],
       ['bao', { zh: '我是客人！', en: 'I am a customer!' }],
+      ['_', '外公 reads the big red sign. Then he holds on to his own face.'],
+      ['agong', { zh: '牛的臉？我不要吃！', en: 'A cow\'s face? I do not want to eat that!' }],
+      ['liu', { zh: '很好吃！大家都愛吃！', en: 'It is yummy! Everybody loves it!' }],
+      ['_', 'He puts down a big bowl. 外公 shuts his eyes. Butterfly looks in. It is full of noodles.'],
+      ['long', { zh: '這是牛肉麵！', en: 'These are beef noodles!' }],
+      ['bf', 'Oh! 外公 writes noodles like this: 麵. Here they just write 面. But in Taiwan, 面 is a FACE!']
+    ], task: { kind: 'zhpick', c: '麵', title: '🍜 The menu', ask: '外公 cannot read the menu. Drag the word he knows onto each one.',
+      pics: { '麵': ['面', 'noodles'], '雞': ['鸡', 'chicken'], '魚': ['鱼', 'fish'], '飯': ['饭', 'rice'] } }, then: 'food' },
+    food: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+      ['_', '外公 eats all his noodles. He says sorry to the cow.'],
       ['liu', { zh: '您要什麼？', en: 'What would you like?' }],
       // No English on the next lines, and nobody says what 土豆 is until he has nine plates: that is the joke.
-      ['_', 'There is duck for everybody. But 外公 knows what HE wants.'],
+      ['_', 'But 外公 is still hungry. He knows what HE wants.'],
       ['agong', { zh: '我要土豆！' }],
       ['liu', { zh: '好的！土豆！' }],
       ['_', 'The waiter brings him a plate of potato. 外公 looks at it. Then he looks under it.'],
@@ -130,7 +143,7 @@ EPISODES.push({
       options: [{ zh: '我們要花生，謝謝！', ok: true, back: '啊！花生！', why: '花生 means peanuts, here AND in Taiwan. The waiter says, "Ah! PEANUTS!"' },
         { zh: '我們要土豆，謝謝！', back: '好的！土豆！', why: 'Oh no! That is plate number ten.' },
         { zh: '我們要包包，謝謝！', back: '好的！我去拿盤子！', why: 'He says, "OK! I will get a plate!" 包包 hides under the table.' }] }, then: 'food2' },
-    food2: { bg: 'duck', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+    food2: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
       ['_', 'The waiter brings one tiny bowl of peanuts. 外公 has never been so happy.'],
       ['agong', { zh: '好吃！', en: 'Yum!' }],
       ['bf', 'Who is going to eat all this potato?'],
@@ -179,7 +192,18 @@ EPISODES.push({
     ], task: { kind: 'tags', title: '🧧 Three red packets', ask: 'The street is dark. Move the light to read the tags. Which red packet is for Butterfly?',
       tags: [{ t: 'For the girl with wings.', ok: true },
         { t: 'For the man who sleeps.', back: 'That one is for 外公. There is a tiny pillow in it.' },
-        { t: 'For the dumpling. Sorry about dinner.', back: 'That one is for 包包. He says he will think about it.' }] }, then: 'eve2' },
+        { t: 'For the dumpling. Sorry about dinner.', back: 'That one is for 包包. He says he will think about it.' }] }, then: 'card' },
+    // The card is in the picture: 爱, with no 心 in the middle.
+    card: { bg: 'noheart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', '小龍 has made a big card for 外公. He wrote on it all by himself.'],
+      ['agong', { zh: '這個愛沒有心！', en: 'This love has no heart!' }],
+      ['long', { zh: '我們都這樣寫。', en: 'We all write it like this.' }],
+      ['bf', '外公 writes it like this: 愛. Look in the middle. That bit is 心, a heart!']
+    ], task: { kind: 'hanzi', c: '心', show: true, ask: 'Put the heart back in! Write 心 on the card.' }, then: 'card2' },
+    card2: { bg: 'heart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', '外公 looks at the card for a long time. Then he blows his nose on 包包.'],
+      ['bao', { zh: '我不是衛生紙！', en: 'I am not a tissue!' }]
+    ], go: 'eve2' },
     eve2: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['bf', { zh: '新年快樂！', en: 'Happy New Year!' }],
       ['_', 'BANG! BANG! BANG! The sky goes red and gold and green. It is so loud that the cars all beep.'],

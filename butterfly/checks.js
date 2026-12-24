@@ -16,7 +16,7 @@ const PICS = {
   nap: '😴', asleep: '😴', hot: '🥵', cold: '🥶', photo: '📸', seat: '💺', typhoon: '🌀', storm: '🌀', wind: '💨', torch: '🔦', candles: '🕯️', ladder: '🪜',
   truck: '🚛', slippers: '🩴', chopsticks: '🥢', foot: '🦶', hand: '✋', trees: '🌳', beach: '🏖️', water: '💧', night: '🌃', smoke: '💨', roof: '🏠', chess: '♟️',
   red: '🔴', green: '🟢', yellow: '🟡',
-  scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💳', ball: '⚽', sticker: '🏷️', puddle: '💧'
+  scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💌', ball: '⚽', sticker: '🏷️', puddle: '💧'
 };
 const ZH_PICS = { 吃: '😋', 睡: '😴', 冷: '🥶', 熱: '🥵', 腳: '🦶', 夜: '🌃', 包: '🥟', 綠: '🟢', 魚: '🐟', 貓: '🐈', 狗: '🐕', 鳥: '🐦', 花: '🌸', 雨: '🌧️', 水: '💧', 山: '⛰️', 日: '☀️', 月: '🌙', 樹: '🌳', 木: '🪵',
   車: '🚗', 書: '📖', 牛: '🐄', 羊: '🐑', 馬: '🐴', 手: '✋', 口: '👄', 目: '👁️', 火: '🔥', 雲: '☁️', 門: '🚪', 雞: '🐔', 蛋: '🥚',
@@ -314,16 +314,17 @@ Object.assign(TASKS, {
     });
   },
   zhstory(t, reward, done) { TASKS.readpick(Object.assign({ zhText: true }, t), reward, done); },
-  /* Signs with one character each: drag every sign onto its picture. pics: { 花: '🌸' } */
+  /* Signs with one character each: drag every sign onto its picture. pics: { 花: '🌸' }
+     back: true = she drags the China one (龙) onto the Taiwan one (龍, with its ㄅㄆㄇ). */
   zhpick(t, reward, done) {
     openPanel(t.title || '🀄 Put up the signs', p => {
       p.append(h('div', { class: 'q' }, t.ask));
       const fb = h('div', { class: 'fb' }), top = h('div', { class: 'wigrow slots noruby' }), row = h('div', { class: 'wigrow noruby' });
-      const spots = shuffle(Object.entries(t.pics)).map(([w, e]) => { const el = h('div', { class: 'slot' }, e[0], h('span', { class: 'cap' }, e[1])); top.append(el); return { el, w }; });
+      const spots = shuffle(Object.entries(t.pics)).map(([w, e]) => { const el = h('div', { class: 'slot' }, t.back ? h('span', { class: 'cjk', html: rubyHTML(e[0]) }) : e[0], h('span', { class: 'cap' }, e[1])); top.append(el); return { el, w }; });
       p.append(top, row, fb);
       matchUp(spots, Object.keys(t.pics).map(w => ({ w, e: w })), row, { words: true,
-        right: (it, sp) => { sp.el.append(h('span', { class: 'got cjk', html: rubyHTML(it.w) })); zh(it.w); },
-        wrong: it => { const o = CHAR[it.w]; if (o) fb.innerHTML = '<span class="cjk noruby">' + it.w + ' ' + o.zy + '</span> means ' + esc(o.m) + '.'; },
+        right: (it, sp) => { sp.el.append(h('span', { class: 'got cjk', html: t.back ? it.w : rubyHTML(it.w) })); zh(t.back ? t.pics[it.w][0] : it.w); },
+        wrong: it => { const o = CHAR[it.w]; if (!o) fb.textContent = 'That one means ' + t.pics[it.w][1] + '.'; else fb.innerHTML = '<span class="cjk noruby">' + it.w + ' ' + o.zy + '</span> means ' + esc(o.m) + '.'; },
         done: tries => { track('hz:pick', tries === 0, t.c); fb.innerHTML = 'Yes! +' + reward(true, tries ? 3 : 6, 'Matched signs: ' + Object.keys(t.pics).join('')) + ' 🪙'; contBtn(p, done, true); } });
     });
   },

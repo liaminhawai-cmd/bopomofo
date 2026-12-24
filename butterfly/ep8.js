@@ -1,7 +1,8 @@
 /* Episode 8 — 小龍 Goes to Taiwan. The mix-ups go the other way: he can talk to everybody, but
-   ㄅㄆㄇ looks like fish bones, a pineapple is not a 菠蘿, and the ice cream truck is not an ice cream truck. */
+   ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and the ice cream truck is not an ice cream truck. */
 Object.assign(BG, {
-  truck: { sky: '#ffd9a8', ground: '#c9d2bf', props: [], where: '外婆\'s street, Taiwan' }
+  truck: { sky: '#ffd9a8', ground: '#c9d2bf', props: [], where: '外婆\'s street, Taiwan' },
+  namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', props: [], where: 'The airport, Taiwan' }
 });
 
 EPISODES.push({
@@ -21,6 +22,19 @@ EPISODES.push({
     land2: { bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }],
       ['_', 'He reads every sign in the airport. It takes two hours. He reads one that says "Do not stand here" while he stands there.']
+    ], go: 'name' },
+    name: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [
+      ['_', '外公 has always wanted to hold up a sign at the airport. So he runs on ahead.', { out: ['agong'] }],
+      ['_', 'Now he stands at the door with his sign. 小龍 walks right past him.', { in: ['agong'] }],
+      ['_', '外公 runs round to the front. He holds the sign up higher. 小龍 walks past him again.'],
+      ['long', { zh: '他在等誰？', en: 'Who is he waiting for?' }],
+      ['bf', 'YOU! That is your name!'],
+      ['long', { zh: '我的名字沒有這麼多筆！', en: 'My name does not have this many lines!' }],
+      ['_', '小龍 counts. At home, his dragon has 5 lines. Here it has 16.']
+    ], task: { kind: 'zhpick', c: '龍', back: true, title: '🐉 Too many lines', ask: '小龍 cannot read the words here. Drag the one he knows onto each word.',
+      pics: { '龙': ['龍', 'dragon'], '车': ['車', 'car'], '门': ['門', 'door'], '飞': ['飛', 'fly'] } }, then: 'name2' },
+    name2: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [
+      ['_', '小龍 writes his name the Taiwan way. He starts before lunch. He ends after lunch.']
     ], go: 'fruit' },
 
     fruit: { bg: 'market', cast: ['bf', 'bao', 'long', 'cai'], lines: [
@@ -54,7 +68,7 @@ EPISODES.push({
       ['ama', { zh: '好孩子！', en: 'What a good boy!' }]
     ], go: 'truck' },
 
-    truck: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], sound: 'elise', lines: [
+    truck: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], sound: 'maiden', lines: [
       ['_', 'After dinner they hear a song in the street. Da-da-da-da-da! Butterfly knows that song. 小龍 does not.'],
       ['long', { zh: '冰淇淋車！', en: 'An ice cream truck!' }],
       ['_', 'He runs out with his coins. A big yellow truck comes. All the neighbours are there in a line.'],
@@ -92,6 +106,7 @@ EPISODES.push({
     post2: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
       ['_', 'He does not wait for the plane. He reads it at the door: “{longnote}”'],
       ['long', { zh: '謝謝你，Butterfly！', en: 'Thank you, Butterfly!' }],
+      ['_', 'He has a new card for 外公. It says 愛. This time he put the heart in.'],
       ['_', 'He hugs everybody. He is still holding the pineapple.', { out: ['long'] }],
       ['agong', { zh: '好痛！', en: 'Ouch!' }],
       ['_', 'The house is very quiet. 外婆 looks at all the food. There is nobody to eat it.'],

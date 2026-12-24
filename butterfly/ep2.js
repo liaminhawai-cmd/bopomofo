@@ -184,7 +184,7 @@ EPISODES.push({
       text: '今天早上，一個綠色的大人來了。他買了很多菜。他說：「我要去夜市！」', pics: { '早上': '🌅', '人': '🧍', '菜': '🥬', '夜市': '🏮' }, why: '我要去夜市 means "I am going to the night market!"' },
       then: 'truck' },
 
-    truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'elise', lines: [
+    truck: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], sound: 'maiden', lines: [
       { map: 'tw', to: 'house', ask: 'The bags are full. Time to go back to 外婆.' },
       ['_', 'They walk back to 外婆\'s house. Then they hear a song. Da-da-da-da-da!'],
       ['bao', { zh: '垃圾車來了！', en: 'The rubbish truck is coming!' }],

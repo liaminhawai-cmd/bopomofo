@@ -72,9 +72,13 @@ function tune(notes, step) {
     t0 += step;
   });
 }
+// A real recording behind a scene. It stops when the next scene starts.
+let sceneSound = null;
+function playSound(name) { soundOff(); const a = sceneSound = new Audio('audio/sounds/' + name + '.m4a'); a.volume = .55; a.play().catch(() => {}); }
+function soundOff() { if (sceneSound) { sceneSound.pause(); sceneSound = null; } }
 const SOUNDS = {
-  // The rubbish truck: every truck in Taiwan plays this.
-  elise: () => tune([76, 75, 76, 75, 76, 71, 74, 72, 69, 0, 60, 64, 69, 71, 0, 64, 68, 71, 72], 0.2),
+  // The rubbish truck: a real one in Taiwan, playing "The Maiden's Prayer".
+  maiden: () => playSound('truck'),
   ta: () => tune([72, 76, 79, 84], 0.12)
 };
 
@@ -218,6 +222,8 @@ function paintBackdrop(sc) {
   const cast = h('div', { class: 'castrow' });
   [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
   st.append(scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
+  // A sign the joke is about. It hangs in the corner, or somebody holds it up, so it shows on any shape of screen.
+  if (bg.sign) { const who = bg.sign.by && cast.querySelector('[data-id=' + bg.sign.by + ']'), el = h('span', { class: 'stagesign noruby ' + (bg.sign.cls || '') + (who ? ' held' : ''), 'aria-hidden': 'true' }, bg.sign.t); (who || st).append(el); }
 }
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
@@ -296,7 +302,7 @@ function playScene(id, from) {
   if (sc.flag) G.flag(sc.flag);
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
-  if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
+  soundOff(); if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
   stageNow(sc, true);
   // A flight: the world map first (only when the scene starts, not on a reload mid-scene).

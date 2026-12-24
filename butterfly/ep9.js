@@ -106,7 +106,7 @@ EPISODES.push({
       ['_', 'Dinner three is at a Spanish restaurant. Ama is so happy. She can talk Spanish all night!'],
       ['carmen', { es: '¡Hola! ¿Tienen hambre?', en: 'Hello! Are you hungry?' }],
       ['bmama', { es: '¡Sí, sí, sí!', en: 'Yes, yes, yes!' }],
-      ['_', '外公 sits up. He knows that word! In Chinese, 四 means four.'],
+      ['_', '外公 sits up. He knows that word!'],
       ['agong', { zh: '四、四、四？她要十二個！', en: 'Four, four, four? She wants twelve!' }],
       ['_', 'So 外公 helps. He holds up his fingers. Carmen brings twelve of everything.'],
       ['carmen', { es: '¿Más?', en: 'More?' }],

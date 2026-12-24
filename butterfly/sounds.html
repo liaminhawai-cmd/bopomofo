@@ -37,9 +37,9 @@
   <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
   <div id="snd"></div>
 </main>
-<script src="ch1.js?v=2612241053"></script>
-<script src="phonics-audio.js?v=2612241053"></script>
-<script src="voices.js?v=2612241053"></script>
+<script src="ch1.js?v=2612241057"></script>
+<script src="phonics-audio.js?v=2612241057"></script>
+<script src="voices.js?v=2612241057"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -61,7 +61,7 @@ function total() {
   sum.textContent = !done ? '' : bad.length ? "Doesn't match: " + bad.join(', ') : done === rows.length ? 'All ' + done + ' match! 🎉' : done + ' of ' + rows.length + ' checked';
 }
 // Each sound with a word it is in.
-const WORDS = { a: 'a cat', E: 'e bed', I: 'i pig', O: 'o dog', V: 'u bug', U: 'oo book', '@': 'er sister', 'i:': 'ee green', 'u:': 'oo moon', 'A:': 'ar car', 'O:': 'or fork', '3:': 'ir bird', eI: 'ai rain', aI: 'igh night', OI: 'oy boy', aU: 'ow cow', '@U': 'oa boat', 'I@': 'ear ear', 'aI@': 'ire fire', 'e@': 'air chair', 'aU@': 'our flour', '@l': 'le apple',
+const WORDS = { a: 'a cat', E: 'e bed', I: 'i pig', O: 'o dog', V: 'u bug', U: 'oo book', '@': 'a about', 'i:': 'ee green', 'u:': 'oo moon', 'A:': 'ar car', 'O:': 'or fork', '3:': 'er her', eI: 'ai rain', aI: 'igh night', OI: 'oy boy', aU: 'ow cow', '@U': 'oa boat', 'I@': 'ear ear', 'aI@': 'ire fire', 'e@': 'air chair', 'aU@': 'our flour', '@l': 'le apple',
   s: 's sun', z: 'z zip', S: 'sh ship', Z: 's treasure', f: 'f fish', v: 'v van', T: 'th thin', D: 'th this', m: 'm map', n: 'n net', N: 'ng ring', l: 'l leg', r: 'r red', p: 'p pig', b: 'b bat', t: 't tap', d: 'd dog', k: 'c cat', g: 'g gum', tS: 'ch chip', dZ: 'j jam', h: 'h hat', w: 'w wet', j: 'y yes', 'ju:': 'u cute' };
 Object.keys(SOUND_AUDIO).forEach(k => {
   const [t, w] = (WORDS[k] || k + ' ').split(' '), b = el('button', ''); b.append(el('b', '', t), el('span', '', w));

@@ -70,7 +70,7 @@ function penBits(w) {
   const at = w.range.startOffset + w.range.toString().indexOf(w.text), node = w.range.startContainer, bits = []; let k = 0;
   src.split(' ').forEach(x => {
     const cut = x.lastIndexOf('/'), t = x.slice(0, cut), snd = x.slice(cut + 1), rg = rangeOf(node, at + k, at + k + t.length); k += t.length;
-    const bit = { t: w.text.slice(k - t.length, k), say: snd === '-' || snd === '~' ? null : snd.split('+'), ranges: [rg] };
+    const bit = { t: w.text.slice(k - t.length, k), say: snd === '-' || snd === '~' ? null : snd === '@' && t.toLowerCase() === 'er' ? ['3:'] : snd.split('+')   /* er says "er", not "uh" */, ranges: [rg] };
     // cake: the e lights up with the a
     if (snd === '~') { const v = bits.slice().reverse().find(b => b.say && /[aeiouy]/i.test(b.t)); if (v) { v.ranges.push(rg); bit.pal = v; } }
     bits.push(bit);
@@ -92,6 +92,7 @@ async function sayBit(b, isZh) {
   try { for (const c of say) { const buf = await sndBuf(c), src = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(TAC.currentTime + at + .02); at += Math.max(.12, buf.duration - .04) * (say.length > 1 ? .8 : 1); } } catch (e) { return 400; }
   return at * 1000 + 190;
 }
+const SOUND_GAP = 1000;   // sounding out is slow: a second of quiet after each sound. She can tap any sound to hear just that one.
 let cardOff = null;
 function soundCard(w, bits, whole) {
   if (cardOff) cardOff(); if (penStop) penStop(); if (w.zh) loadZyAudio(); wakeTAC();
@@ -105,7 +106,7 @@ function soundCard(w, bits, whole) {
   const wait = ms => new Promise(f => setTimeout(f, window.__fast ? 0 : ms));
   const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; wakeTAC(); light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
   const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, ...bits.flatMap((b, i) => [b.ch ? h('span', { class: 'bitchar' }, b.ch) : null, els[i]]));
-  const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh)); if (me !== run) return; } light(null); };
+  const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh) + SOUND_GAP); if (me !== run) return; } light(null); };
   const big = h('button', { class: 'go wholebtn', onclick: () => {
     if (!paid && !spend(WORD_COST, 'Talking pen: ' + w.text)) return;
     const first = !paid; paid = true; if (first) whole(); run++; light(null);

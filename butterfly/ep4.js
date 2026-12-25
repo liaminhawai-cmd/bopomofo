@@ -112,9 +112,9 @@ EPISODES.push({
     ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.', pics: { swim: '🏊', red: '🔴', yellow: '🟡', hand: '✋' }, pull: true, why: 'So 包包 must swim between the flags.' },
       then: 'flags2' },
     tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'Kylie is up in her tall chair. She shouts through a big megaphone. You cannot read a shout. You have to listen!'],
-      ['kylie', 'Oi! Beach helpers! Listen up!']
-    ], task: { kind: 'act', who: 'kylie', lang: 'en', title: '📣 Kylie\'s megaphone', intro: 'Listen to Kylie. Do what she says.',
+      ['_', 'Kylie is up in her tall chair. She shouts into her big megaphone. It just goes QUACK.'],
+      ['kylie', 'Oh, not again. Oi! Beach helpers! Can you read?']
+    ], task: { kind: 'act', who: 'kylie', lang: 'en', read: true, title: '🪧 Kylie\'s signs', intro: 'Kylie holds up a sign. Do what it says.',
       things: [{ id: 'hat', e: '👒' }, { id: 'chips', e: '🍟' }, { id: 'flag', e: '🚩' }, { id: 'cream', e: '🧴' }],
       spots: [{ id: 'cocoa', e: '🍫' }, { id: 'gary', e: '🐦' }, { id: 'sand', e: '🏖️' }, { id: 'ruby', e: '👧🏽' }],
       steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
@@ -195,11 +195,15 @@ EPISODES.push({
       ['bao', { zh: '他要回台灣了！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear my hat!'],
+      ['_', 'Ring, ring! It is the phone in the Baron\'s van. Butterfly picks it up.', { call: 'grandad' }],
+      ['grandad', 'Is that the ice cream van? I want my money back. That was NOT mint.', { mood: 'cross' }],
+      ['bf', 'Grandad?', { mood: 'shocked' }],
+      ['grandad', 'Butterfly! Is that green bloke with you? He is in my paper! Come and see!'],
+      ['bf', 'The Baron is in the paper? We are on our way!', { call: '' }]
     ], go: 'marsh' },
 
     marsh: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
-      { map: 'mel', to: 'marsh', ask: 'The plane to Taiwan goes tomorrow. Ama and Grandad live in Bacchus Marsh. Go and see them!' },
-      ['_', 'The plane to Taiwan goes tomorrow. So today they go to see Ama and Grandad. They live in Bacchus Marsh.'],
+      { map: 'mel', to: 'marsh', ask: 'Grandad knows something about the Baron! He and Ama live in Bacchus Marsh.' },
       ['_', 'Ama and Grandad have a big garden with lots and lots of apple trees. It is very hot.'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bmama', 'Come in, come in! Get out of the sun!'],
@@ -208,11 +212,11 @@ EPISODES.push({
       ['grandad', 'A choc and a dumpling. Righto. Keep the choc in the shade, then.'],
       ['bmama', { es: '¡Qué calor!', en: 'It is so hot!' }],
       ['cocoa', 'I agree with this lady. I do not know what she said. But I agree.'],
-      ['_', 'Grandad goes up a ladder into an apple tree. He shouts down to them.', { out: ['grandad'] }]
-    ], task: { kind: 'act', who: 'grandad', lang: 'en', title: '🍎 Grandad is up the tree', intro: 'You cannot see Grandad. He is in the leaves! Listen and do what he says.',
+      ['_', 'Grandad goes up a ladder into an apple tree. He shouts, "Mmmf mmf!" His mouth is full of apple. So he drops down a note.', { out: ['grandad'] }]
+    ], task: { kind: 'act', who: 'grandad', lang: 'en', read: true, title: '🍎 Grandad is up the tree', intro: 'A note drops out of the tree. Do what it says.',
       things: [{ id: 'red', e: '🍎' }, { id: 'green', e: '🍏' }, { id: 'pear', e: '🍐' }, { id: 'water', e: '💧' }],
       spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao', e: '🥟' }, { id: 'box', e: '📦' }, { id: 'cocoa', e: '🍫' }],
-      steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to 包包!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is melting!', drag: 'water', to: 'cocoa' }] },
+      steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to 包包!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is about to melt!', drag: 'water', to: 'cocoa' }] },
       then: 'marsh2' },
     marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], look: { cocoa: 'hat' }, lines: [
       ['grandad', 'Good on ya. That is a lot of apples.'],
@@ -224,7 +228,7 @@ EPISODES.push({
         { t: 'a sausage in bread', also: { amafoodshort: 'a sausage', amafoodzh: '香腸' } }] },
       ['_', 'Butterfly eats {amafood}. It is so good that she licks the plate. 包包 licks his plate too.'],
       ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
-      ['grandad', 'Now. About this Baron. He is in the paper.']
+      ['grandad', 'Now. That green bloke. Here he is, on page one.']
     ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', 
       ask: 'What fell out of his bag?', options: [{ e: '🌱', ok: true, why: 'Yes! Seeds fell out of the hole in his bag.' },
         { e: '🍫', why: 'Not chocs. We got the chocs back. Captain Cocoa counted them twice.' }, { e: '🧦', why: 'Not socks. He is very careful with his socks now.' }] },
@@ -235,9 +239,11 @@ EPISODES.push({
       ['bf', 'Thank you, Grandad!'],
       { give: 'torch' },
       ['bmama', { es: '¡Cuidado, cariño!', en: 'Be careful, darling!' }],
-      ['bmama', 'And say hello to 外婆 and 外公 for us.'],
-      { map: 'mel', to: 'airport', ask: 'It is the next day. Grandad will drive us in his old ute. To the airport!' },
-      ['_', 'The next day, Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
+      ['bmama', 'And say hello to 外婆 and 外公 for us.']
+    ], go: 'utedrive' },
+    utedrive: { bg: 'drive', cast: ['bf', 'bao', 'cocoa', 'grandad'], look: { cocoa: 'hat' }, ride: { car: 'ute', road: 'bush', seats: ['grandad', 'cocoa', 'bao', 'bf'] }, lines: [
+      { map: 'mel', to: 'airport', ask: 'It is the next day. The plane to Taiwan goes today, and the Baron will be on it! To the airport!' },
+      ['_', 'Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
       ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
       { use: 'riddles', goal: 'Find something that will make him think.', hint: 'Granny Smith gave it to you.', ask: 'He has said it ninety times! He needs something else to think about.', no: { map: '"We are HERE," says Butterfly. "Is here there?" says Captain Cocoa.', phone: 'She rings 外婆. Captain Cocoa asks 外婆 if we are there yet.', torch: 'Click! Now he can SEE that we are not there yet.', library: 'He reads a book. It takes him one minute. "Are we there yet?"', tea: 'A hot tea, next to a choc? No. NO.', seed: 'He looks at the seed. "Is IT there yet?"', casebook: 'He writes in the case book. He writes, "Are we there yet?"' } },
       ['cocoa', 'That was fun! ... Are we there yet?']

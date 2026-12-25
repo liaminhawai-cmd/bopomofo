@@ -95,6 +95,7 @@ const VISITORS = { flying: ['🕊️', '🦅', '🎈'], beach: ['🦀', '🐦'],
 let visitT = null;
 function sendVisitor(st, kind) {
   if (!st.isConnected || !st.classList.contains('story') || document.hidden) return;
+  if (st.querySelector('.car')) return;   // nobody can keep up with a car
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // it could not walk, so it would sit at the edge
   const list = VISITORS[kind] || VISITORS.city, e = list[Math.floor(Math.random() * list.length)];
   const sky = ['🕊️', '🦅', '🎈', '🦋', '🐦', '🦇', '🍃', '☂️', '🦆', '🪰'].includes(e);

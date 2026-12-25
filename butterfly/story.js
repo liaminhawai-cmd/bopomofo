@@ -50,7 +50,7 @@ const BG = {
   street:  { sky: '#d9ecfb', ground: '#c9d2bf', props: ['🌳', '🏘️', '🚋', '🌳'], where: 'Melbourne' },
   park:    { sky: '#d6f0ff', ground: '#bfe3a5', props: ['🌳', '🦆', '🌳', '🪑', '🌿'], where: 'Melbourne' },
   cheese:  { sky: '#fff3c8', ground: '#e9d79b', props: ['🧀', '🧀', '🥛', '🧀'], where: 'Melbourne' },
-  taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', props: ['🚕', '🚦', '🏢'], where: 'Melbourne' },
+  taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', props: [], where: 'Gaz\'s taxi, Melbourne' },
   airport: { sky: '#cfe6ff', ground: '#d9d9d9', props: ['✈️', '🧳', '🛄', '🧳'], where: 'Melbourne Airport' },
   sky:     { sky: '#9fd0ff', ground: '#6fb3e8', props: ['☁️', '✈️', '☁️', '🐟', '☁️'], where: 'Over the sea' },
   amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: '外婆\'s house, Taiwan' },
@@ -254,11 +254,12 @@ function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
   const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  const loose = PROP_SPOT[sc.bg] < 400 ? (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
+  const loose = PROP_SPOT[sc.bg] ? (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
   const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
   const cast = h('div', { class: 'castrow' });
   [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
-  st.append(scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
+  if (sc.ride) rideCar(sc.ride, cast);
+  st.append(sc.ride ? rideRoad(sc.ride.road) : scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
   // A sign the joke is about. It hangs in the corner, or somebody holds it up, so it shows on any shape of screen.
   if (bg.sign) { const who = bg.sign.by && cast.querySelector('[data-id=' + bg.sign.by + ']'), el = h('span', { class: 'stagesign noruby ' + (bg.sign.cls || '') + (who ? ' held' : ''), 'aria-hidden': 'true' }, bg.sign.t); (who || st).append(el); }
 }
@@ -305,12 +306,12 @@ const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 const comers = sc => { const seen = {}; lineFx(sc).forEach(f => { (f.in || []).forEach(x => { seen[x] = seen[x] || 'in'; }); (f.out || []).forEach(x => { seen[x] = seen[x] || 'out'; }); }); return Object.keys(seen).filter(x => seen[x] === 'in'); };
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
-  let call = '', dark = !!sc.dark, bare = false;
-  lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; if (f.dark !== undefined) dark = f.dark; if (f.bare) bare = true; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
+  let call = '', dark = !!sc.dark, bare = false, go = sc.ride && (sc.ride.parked ? 'stop' : 'go');
+  lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; if (f.dark !== undefined) dark = f.dark; if (f.bare) bare = true; if (f.go) go = f.go; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
   // The face for the line on screen now.
   const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;
   Object.keys(mood).forEach(id => { look[id] = ((look[id] || '') + ' ' + mood[id]).trim(); });
-  return { away, look, up, call, dark, bare, act: f.act };
+  return { away, look, up, call, dark, bare, go, act: f.act };
 }
 // A phone call: a big phone on the picture with the other person on its screen. It rings when it starts.
 function onPhone(id, quiet) {
@@ -321,7 +322,7 @@ function onPhone(id, quiet) {
   if (!quiet && !window.__fast) tune([76, 79, 76, 79, 76, 79, 0, 0, 76, 79, 76, 79, 76, 79], .07);
 }
 function stageNow(sc, quiet) {
-  const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); stageAct(now.act);
+  const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); stageAct(now.act); if (sc.ride) rideAt(now.go, quiet);
   document.querySelectorAll('#stage .castrow .av').forEach(a => {
     const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
     if (was !== is && !quiet && !window.__fast) {
@@ -368,6 +369,8 @@ function nextLine() {
     if (l && l[2] && l[2].ifMine && !(S.myVoice || {})[l[2].ifMine]) { cur.line++; continue; }   // only makes sense if she recorded it
     if (l && l.tap) return tapStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.catch) { if (!window.speechSynthesis) { cur.line++; showLine([l.who, HAN.test(l.catch) ? { zh: l.catch } : l.catch]); return; } return catchStep(l, () => { cur.line++; save(); nextLine(); }); }
+    // Before the first line in Taiwanese: what Butterfly says when she does not understand, in Zoe's voice.
+    if (l && l[1] && l[1].hok && !(S.myVoice || {}).huh && !(S.toRecord || {}).huh) return recordStep({ record: 'huh', who: 'bf', ask: 'Sometimes 外婆 and 外公 speak Taiwanese. I do not get it! Then I say this. Will you say it for me?' }, () => { save(); nextLine(); });
     if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
@@ -399,14 +402,37 @@ function teaseNow() {
   const last = S.story.teases = S.story.teases || [], yes = !last.length || (last.length > 1 && last[0] === last[1] ? !last[0] : Math.random() < .5);
   S.story.teases = [last[last.length - 1], yes].filter(x => x !== undefined); save(); return yes;
 }
-function showLine(l) {
+/* The talker says it all, there is a little gap, and only then somebody else talks (then). For two people talking in one line.
+   Butterfly gets a speech bubble, and Zoe's own voice if she has recorded it. host: stop if this is gone. back: who talks after her.
+   Tablets and some computers start talking late or say too soon that they have stopped, so it waits for the end, for silence, and for as long as the words need.
+   It never waits more than 8 seconds, in case there is no voice. */
+function sayLine(host, back, text, isZh, gap, then) {
+  const by = talker, wait = (ms, f) => setTimeout(() => { if (host.isConnected) f(); }, window.__fast ? 0 : ms), light = id => document.querySelectorAll('#stage .castrow .av').forEach(a => a.classList.toggle('talking', a.dataset.id === id));
+  const av = by === 'bf' && document.querySelector('#stage .castrow .av[data-id="bf"]'), was = document.querySelector('.saybub'); if (was) was.remove();
+  const bub = av && h('div', { class: 'saybub' + (isZh ? ' cjk' : '') }, text); if (bub) { av.append(bub); light('bf'); }
+  let went = false; const go = () => { if (went) return; went = true; if (bub) { bub.remove(); light(back); } if (host.isConnected) then(); };
+  if (window.__fast) { (isZh ? zh : en)(text); return wait(0, go); }
+  const machine = again => {
+    const t0 = Date.now(), need = 700 + text.length * (isZh ? 300 : 70), S0 = window.speechSynthesis; let over = false; talker = by;
+    speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, null, () => {
+      if (over) return; over = true;
+      if (Date.now() - t0 < 250 && !again) return wait(300, () => machine(true));   // it never got to say it
+      const hush = () => S0 && (S0.speaking || S0.pending) ? wait(150, hush) : wait(gap, go);
+      wait(need - (Date.now() - t0), hush);
+    });
+  };
+  const hers = by === 'bf' && sayingIn(isZh ? { zh: text } : text), id = hers && hers.whole && (S.myVoice || {})[hers.id] && hers.id;
+  if (id) myDB.get(id).then(b => b ? myPlay(b, 1, () => wait(gap, go)) : machine()); else machine();
+  wait(8000 + gap, go);
+}
+function showLine(l, again) {
   const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
-  keepMemory(who, what);
+  if (!again) keepMemory(who, what);   // again: the same line in English, already in what she remembers
   stageNow(sceneOf(cur.scene));
   const t = $('talk'); t.innerHTML = '';
-  // A line with a real voice: she reads it, and when she taps ▸ they say it. Then the story goes on. Tapping again goes on at once.
+  // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
   const real = typeof what === 'string' && realLine(who, what); let heardIt = !real || !!window.__fast;
   const next = h('button', { class: 'go nextb', onclick: () => {
     if (heardIt) { if (real) stopVox(); return nextLine(); }
@@ -441,13 +467,7 @@ function showLine(l) {
     // (teaseNow), then says it in Mandarin. Then she can answer. { to: 'ma' } = they are talking to somebody else: no tease, or it sounds like it is for
     // that person. The tease stays up: it must not come and go while nobody is looking.
     const ph = C.hokkien.find(p => p.id === what.hok), wait = (ms, f) => setTimeout(() => { if (row.isConnected) f(); }, window.__fast ? 0 : ms);
-    // Say it all, then go on after a little gap. Tablets can be slow to start talking, so wait for the end, not for a clock.
-    // It never waits more than 7 seconds, in case the voice never says it has stopped. At least 1.2 seconds, in case there is no voice.
-    const sayOut = (text, isZh, gap, then) => {
-      let went = false; const t0 = Date.now(), go = () => { if (!went) { went = true; if (row.isConnected) then(); } };
-      if (window.__fast) { (isZh ? zh : en)(text); return wait(0, go); }
-      speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, null, () => wait(Math.max(gap, 1200 - (Date.now() - t0)), go)); wait(7000, go);
-    };
+    const sayOut = (...a) => sayLine(row, who, ...a);
     const roman = ph ? ph.say.replace(/\s*\(.*\)\s*$/, '') : '';
     const zhEl = h('div', { class: 'line cjk hidden' }, ph && ph.zh || '');
     const tease = h('div', { class: 'line cjk hidden tease' }, '「' + HOK_EXTRA[0].zh + '」', h('button', { class: 'mini', onclick: async () => { if (!await playClip(HOK_EXTRA[0].id)) zh(HOK_EXTRA[0].zh); } }, '🔊')), look = h('div', { class: 'typing hidden' }, '•••');
@@ -462,28 +482,37 @@ function showLine(l) {
     const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
       huh.remove(); again.disabled = true; answer.classList.add('hidden');
       const mandarin = () => { again.disabled = false; tease.querySelector('button').classList.remove('hidden'); zhEl.classList.remove('hidden'); talker = who; const ready = () => answer.classList.remove('hidden'); if (ph && ph.zh) sayOut(ph.zh, true, 200, ready); else ready(); };
-      const tooHard = then => { talker = 'bf'; sayOut('聽不懂！', true, 400, () => { talker = who; then(); }); };
+      const tooHard = then => { talker = 'bf'; sayOut('聽不懂！', true, 800, () => { talker = who; then(); }); };
       if (who === 'agong') return tooHard(mandarin);
       tooHard(() => { look.classList.remove('hidden'); wait(2500, async () => {
         look.classList.add('hidden'); if (what.to || !teaseNow()) return mandarin(); tease.classList.remove('hidden');
         if (window.__fast) return mandarin();
         // Always up for a good while, whatever the sound does.
-        let went = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } }), tell = () => sayOut(HOK_EXTRA[0].zh, true, 0, on(500));
-        if (!await playClip(HOK_EXTRA[0].id, on(1500))) tell(); else on(14000)();   // her clip is nearly 8 s long
+        // The Mandarin only comes when the tease has been heard: if the clip stops early or never moves, she says it with the computer's voice.
+        let went = false, told = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } });
+        const tell = () => { if (told || went) return; told = true; if (window.speechSynthesis) speechSynthesis.cancel(); wait(250, () => sayOut(HOK_EXTRA[0].zh, true, 300, on(500))); };
+        const t0 = Date.now(), ended = () => Date.now() - t0 < 3000 ? tell() : on(1500)();
+        if (!await playClip(HOK_EXTRA[0].id, ended)) tell();
+        else { wait(2500, () => { if (VOX.currentTime < .3) { stopVox(); tell(); } }); wait(14000, () => { if (!told) on(0)(); }); }   // her clip is nearly 8 s long
       }); });
     } }, '🤷 聽不懂！');
     tease.querySelector('button').classList.add('hidden');
     const again = h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊');
+    if (who === 'ama' && !what.to) loadClip(HOK_EXTRA[0].id);
     const row = h('div', { class: 'hokrow' }, huh, answer);
     body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), again), look, tease, zhEl, row);
     next.classList.add('hidden');
     hokSay(ph); huh.classList.remove('hidden'); answer.classList.remove('hidden');
   } else if (what.es) {
-    // Ama's bits of Spanish: heard, with the meaning underneath. Not reading practice.
-    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('span', { class: 'small' }, '(Spanish) '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), h('div', { class: 'line small' }, '“' + what.en + '”'));
+    // Ama's bits of Spanish. Zoe can say she does not know Spanish, and then Ama says it in English, as a line like any other.
+    // Or she goes on: she does not have to ask every time. Nothing in the story hangs on it.
+    const ask = h('button', { class: 'choice hokbtn', onclick: () => {
+      ask.disabled = true; talker = 'bf'; sayLine(ask, who, ask.textContent, false, 600, () => showLine([who, what.en], true));
+    } }, c.n + ', I don\'t know Spanish!');
+    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), h('div', { class: 'hokrow' }, ask));
     setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
-    body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line small' }, what.en));
+    body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));
     setTimeout(() => ja(what.ja), 150);
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);
@@ -497,6 +526,7 @@ function showLine(l) {
     const s = who === 'bf' && sayingIn(what);   // Butterfly says this one in her voice
     if (s && (S.myVoice || {})[s.id]) playMine(s.id, false, 'bf', next, body, speakBtn, !s.whole);
   }
+  if (real && !heardIt) setTimeout(() => { if (!next.isConnected || heardIt) return; const av = document.querySelector('#stage .av[data-id="' + who + '"]'); if (av) av.classList.add('aloud'); playClip(real.id, () => av && av.classList.remove('aloud')).then(ok => { if (ok) heardIt = true; else if (av) av.classList.remove('aloud'); }); }, 350);
   next.focus({ preventScroll: true });
 }
 

@@ -164,8 +164,8 @@ the tablet have separate wallets unless you copy the save across.
   外公 just says it in Mandarin. 外婆 teases her first about half the time.
 - **One real voice, one part.** A family member's voice is only ever one character. Mum and dad are either one character each or
   only the sounds (dad's are the English letter sounds already), never several people in the story.
-- **Ama and Grandad** live in Bacchus Marsh (chapter 4). Ama drops in a little Spanish (spoken, with the
-  meaning shown). Grandad gives Butterfly his old torch 🔦 for the typhoon.
+- **Ama and Grandad** live in Bacchus Marsh (chapter 4). Ama drops in a little Spanish. Zoe can tap
+  "Ama, I don't know Spanish!" and then Ama says it in English. She can also just go on. Grandad gives Butterfly his old torch 🔦 for the typhoon.
 
 ## Getting around
 
@@ -203,7 +203,7 @@ the tablet have separate wallets unless you copy the save across.
 - **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. The story itself never goes back.
 - **外公's Mandarin:** `AGONG_ZH` in voices.js, clips in `audio/waigong/zh/`. Made with Kokoro v1.1-zh (sherpa-onnx, speaker 58, speed 0.82), the stock man closest to
   外公's own pitch (about 115 Hz) and tone. Not a copy of his voice. The engine puts a stray vowel before s, sh, x and h at the start of a line: cut it off. Real recordings can take their place, one file at a time.
-- **After a voice, wait for its end** (`sayOut` in story.js), not for a clock: tablets start talking late, and the next voice cuts the last one off.
+- **After a voice, wait for its end** (`sayLine` in story.js), not for a clock: some computers start talking late, or say too soon that they have stopped. Two people in one line: Butterfly gets a speech bubble, then a gap, then the other one talks.
 - **Real voices:** `REAL` in voices.js: lines said by the real person. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see
@@ -211,7 +211,10 @@ the tablet have separate wallets unless you copy the save across.
 - **Stroke order** (strokes.js): after Check it numbers her strokes, finds any out of order or started at the wrong end, and shows the real one.
   When her writing is too far from the model to tell, she judges it herself.
 - **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
-- **Puzzles** (puzzles.js): `act` (listen and do), `morph` (word endings), `radicals` (a torn note as a jigsaw: drag each piece of the character into its place; jigsaw.js).
+- **Rides** (ride.js): `ride: { car, road, seats }` on a scene puts the people in a moving car. The scenery rolls past in strips. `{ go: 'fast' }` at the end of a line changes the speed.
+- **No English listening tasks.** Her spoken English is fine for her age: English is for reading and writing. Listening is for Chinese and Taiwanese.
+- **Full screen** starts at her first tap (main.js): browsers do not allow it sooner. If she leaves it, it stays off until the next visit.
+- **Puzzles** (puzzles.js): `act` (listen and do; with `read: true` she reads what to do), `morph` (word endings), `radicals` (a torn note as a jigsaw: drag each piece of the character into its place; jigsaw.js).
 - **Choices that come back:** `{ pick: 'key', ... }` lines save a name (the case, the fish, the snack, Ama's lunch);
   later lines use `{key}`.
 

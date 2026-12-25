@@ -17,6 +17,7 @@ const MY_LINES = {
    Butterfly's that has it at the start of a sentence uses her voice. No more than three new ones a chapter.
    She can add her own too (in the bag: Butterfly's voice). Butterfly says those when she is tapped. */
 const SAYINGS = {
+  huh:     { zh: '聽不懂！', en: 'I do not understand!' },   // asked for before the first line in Taiwanese (story.js)
   thanks:  { t: 'Thank you!' },
   go:      { t: 'Let\'s go!' },
   stop:    { t: 'Stop!' },

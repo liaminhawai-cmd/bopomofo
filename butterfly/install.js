@@ -8,7 +8,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b
 }
 // In Grown-ups.
 function installBox() {
-  if (matchMedia('(display-mode: standalone)').matches) return h('p', { class: 'small' }, 'This is the installed app.');
+  if (matchMedia('(display-mode: standalone), (display-mode: fullscreen) and (not (hover: hover))').matches) return h('p', { class: 'small' }, 'This is the installed app.');
   const msg = h('span', { class: 'small' });
   return h('div', { class: 'btns' }, h('button', { onclick: async () => {
     installAsk = installAsk || parent.installAsk || null;   // on a phone the outside page (phone.html) gets it

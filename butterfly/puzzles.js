@@ -4,7 +4,8 @@
    radicals: a torn-up note as a jigsaw (jigsaw.js).
              lay: 'lr' side by side, 'tb' one on top of the other, 'tri' three (one on top, two below). */
 
-/* act: listen only (no words on screen) and do what you hear.
+/* act with read: true: she reads each thing to do and does it (English: Zoe does not need listening practice in English).
+   act: listen only (no words on screen) and do what you hear.
    { kind:'act', title, intro, lang:'zh'|'en', who:'ama',
      things:[{ id:'fish', e:'🐟' }], spots:[{ id:'table', e:'🍽️' }],
      steps:[{ say:'把魚放在桌子上。', drag:'fish', to:'table' }, { say:'…', tap:'fish' }] }
@@ -12,15 +13,16 @@
 Object.assign(TASKS, {
   act(t, reward, done) {
     let i = 0, tries = 0, held = null, firstTry = 0;
-    const speakIt = () => { if (t.steps[i]) (t.lang === 'en' ? en : zh)(t.steps[i].say); };
+    let paper = null; const speakIt = () => { if (t.read) { if (paper) paper(); } else if (t.steps[i]) (t.lang === 'en' ? en : zh)(t.steps[i].say); };
     openPanel(t.title || '👂 Listen and do it', p => {
       talker = t.who;
       const who = CAST[t.who] || CAST.bf;
       if (t.intro) p.append(h('div', { class: 'q' }, t.intro));
+      const note = t.read ? h('div', { class: 'note' }) : null; if (note) p.append(note);
       const fb = h('div', { class: 'fb' });
       const said = h('div', { class: 'saidlog' });
       const replay = h('button', { class: 'go big' }, '🔊 ' + who.n + ' again');
-      replay.onclick = speakIt;
+      replay.onclick = speakIt; if (t.read) replay.classList.add('hidden');
       const board = h('div', { class: 'actboard noruby' });
       const spotEls = {}, thingEls = {};
       const spots = h('div', { class: 'actspots' }, ...t.spots.map(s => spotEls[s.id] = h('div', { class: 'actspot', 'data-id': s.id }, h('span', { class: 'ae' }, s.e))));
@@ -30,19 +32,19 @@ Object.assign(TASKS, {
       const right = () => {
         if (!tries) firstTry++;
         const st = step();
-        said.append(h('div', { class: t.lang === 'en' ? '' : 'cjk' }, '✓ ' + st.say));
-        track(t.lang === 'en' ? 'en:listen' : 'zh:listen', tries === 0, st.say);
+        if (!t.read) said.append(h('div', { class: t.lang === 'en' ? '' : 'cjk' }, '✓ ' + st.say));
+        track(t.read ? 'en:read' : t.lang === 'en' ? 'en:listen' : 'zh:listen', tries === 0, st.say);
         if (st.to) { const th = thingEls[st.drag]; spotEls[st.to].append(th); th.classList.add('placed'); }
         else thingEls[st.tap].classList.add('placed');
         tries = 0; i++;
-        if (i < t.steps.length) { fb.textContent = 'Yes! Listen for the next one...'; setTimeout(speakIt, 900); return; }
-        replay.remove();
-        fb.innerHTML = 'All done! +' + reward(true, firstTry === t.steps.length ? (t.coins || 8) : 4, 'Listening: ' + who.n) + ' 🪙';
+        if (i < t.steps.length) { fb.textContent = t.read ? 'Yes! Here is the next one.' : 'Yes! Listen for the next one...'; setTimeout(speakIt, 900); return; }
+        replay.remove(); if (note) note.remove();
+        fb.innerHTML = 'All done! +' + reward(true, firstTry === t.steps.length ? (t.coins || 8) : 4, (t.read ? 'Read and did it: ' : 'Listening: ') + who.n) + ' 🪙';
         contBtn(p, done, true);
       };
       const wrong = el => {
         tries++; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
-        fb.textContent = 'Not that. Listen again.';
+        fb.textContent = t.read ? 'Not that. Read it again.' : 'Not that. Listen again.';
         oops(board, tries, false, true); setTimeout(speakIt, 600);
       };
       const tryDo = (thingId, spotId) => {
@@ -73,7 +75,7 @@ Object.assign(TASKS, {
       });
       Object.values(spotEls).forEach(sp => sp.onclick = () => { if (held) tryDo(held, sp.dataset.id); else if (step().tap) {} });
       p.append(h('div', { class: 'btns' }, replay), board, fb, said);
-      setTimeout(speakIt, 400);
+      if (t.read) { paper = () => { if (t.steps[i]) note.textContent = t.steps[i].say; }; paper(); } else setTimeout(speakIt, 400);
     });
   },
 

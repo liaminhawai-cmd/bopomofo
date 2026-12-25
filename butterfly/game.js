@@ -185,7 +185,8 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     return true;
   }
   if (!window.speechSynthesis) return false;
-  speechSynthesis.cancel(); stopVox();
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();   // only if there is something to stop: in Chrome a needless cancel can swallow the next line
+  stopVox();
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     const u = new SpeechSynthesisUtterance(t);
@@ -496,7 +497,7 @@ function appleTask() {
         log('Apple: ' + w + ' — wrote "' + v + '"', 0, false);
         tb.fb.innerHTML += '<br>Type <b>' + esc(w) + '</b> to finish.';
         tb.inp.value = ''; tb.inp.onkeydown = null;
-        const again = () => { if (tb.inp.value.trim().toLowerCase() === w) { earn(1, 'Apple: copied ' + w); tb.fb.innerHTML = 'Got it. That one will come back another day.'; } };
+        const again = () => { if (tb.inp.value.trim().toLowerCase() === w) { earn(1, 'Apple: copied ' + w); tb.fb.innerHTML = 'That\'s it!'; } };
         tb.inp.addEventListener('keyup', again);
       }
       paintTop();
@@ -696,7 +697,12 @@ function stopVox() { voxJob++; VOX.pause(); }
 // true: it is playing (or something newer took over). false: the browser would not play it.
 async function playVox(url, onEnd) {
   stopVox(); const me = voxJob; VOX.src = url; VOX.onended = () => { if (me === voxJob && onEnd) onEnd(); };
-  try { await VOX.play(); return true; } catch (e) { return me !== voxJob; }
+  // If it will not start (a slow network, or the browser was still busy with the last voice), load it again and try once more.
+  for (let n = 0; n < 2; n++) {
+    try { await VOX.play(); return true; } catch (e) { if (me !== voxJob) return true; }
+    if (!n) { await new Promise(r => setTimeout(r, 250)); if (me !== voxJob) return true; VOX.load(); }
+  }
+  return false;
 }
 addEventListener('click', function wake() {
   removeEventListener('click', wake, true);
@@ -704,6 +710,7 @@ addEventListener('click', function wake() {
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
 }, true);
 const hasClip = async id => !!(VOICES[id] || await DB.get('hok:' + id).catch(() => null));
+const early = {}; function loadClip(id) { if (VOICES[id] && !early[id]) { early[id] = 1; fetch(VOICES[id]).catch(() => { early[id] = 0; }); } }   // so that it starts at once when it is wanted
 async function playClip(id, onEnd) {
   try {
     const b = await DB.get('hok:' + id).catch(() => null), url = b ? URL.createObjectURL(b) : VOICES[id]; if (!url) return false;

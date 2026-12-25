@@ -9,6 +9,7 @@ Object.assign(CAST, {
   guide: { n: '高小姐', zh: '高小姐', e: '👩🏻', c: '#e8e4d2', bio: 'She counts the clay soldiers. Every day. All of them.' }
 });
 Object.assign(BG, {
+  bjdrive:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: '馬阿姨\'s taxi, Beijing' },
   beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: 'Beijing, China' },
   doors:    { sky: '#f4ead8', ground: '#cfc3b0', props: [], where: 'Beijing, China' },
   wallview: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
@@ -48,7 +49,10 @@ EPISODES.push({
     ], task: { kind: 'reply', who: 'ma', line: { zh: '你們要去哪裡？' }, title: '💬 Tell the taxi driver',
       options: [{ zh: '我們要去長城！', ok: true, back: '好！上車！', why: '長城 is the Great Wall. 長 means long. She says, "OK! Get in!"' },
         { zh: '我們要吃長城！', back: '那個很硬喔！', why: '吃 means eat! She says, "That is very hard, you know!"' },
-        { zh: '我們要睡覺！', back: '在我的車上？', why: '睡覺 means sleep. She says, "In my taxi?" 外公 thinks it is a good idea.' }] }, then: 'doors' },
+        { zh: '我們要睡覺！', back: '在我的車上？', why: '睡覺 means sleep. She says, "In my taxi?" 外公 thinks it is a good idea.' }] }, then: 'taxi2' },
+    taxi2: { bg: 'bjdrive', cast: ['bf', 'bao', 'agong', 'ma'], ride: { car: 'mataxi', road: 'beijing_', seats: ['ma', 'agong', 'bao', 'bf'] }, lines: [
+      ['_', '馬阿姨 drives fast. 外公 waves at every single person in Beijing. It takes a long time. There are a lot of them.', { go: 'fast' }]
+    ], go: 'doors' },
 
     doors: { bg: 'doors', cast: ['bf', 'bao', 'agong'], lines: [
       ['_', 'It is a long drive. They stop so 外公 can go to the toilet. But there is a problem.'],

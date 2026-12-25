@@ -115,14 +115,15 @@ EPISODES.push({
       ['_', 'Drip, drip, drip! Captain Cocoa lands in the cheese shop as a puddle.', { look: { cocoa: 'puddle' } }],
       ['cocoa', 'I am fine! Put me in the fridge for a bit!']
     ], go: 'shop2' },
-    taxi: { bg: 'taxi', cast: ['bf', 'cocoa', 'gaz'], lines: [
+    taxi: { bg: 'taxi', cast: ['bf', 'cocoa', 'gaz'], ride: { car: 'taxi', road: 'town', seats: ['gaz', null, 'cocoa', 'bf'], parked: true }, lines: [
       ['gaz', 'G\'day! Where to?'],
       ['bf', 'The cheese shop, please! Quick!'],
-      ['gaz', 'No worries!'],
-      ['_', 'Gaz drives very fast. Gaz drives on the footpath. Gaz drives through a car wash.'],
-      ['gaz', 'No worries!'],
+      ['gaz', 'No worries!', { go: 'go' }],
+      ['_', 'Gaz drives very fast. Gaz drives on the footpath.', { go: 'fast' }],
+      ['cocoa', 'Is that a CAR WASH?', { mood: 'shocked' }],
+      ['gaz', 'No worries!', { go: 'wash' }],
       ['cocoa', 'MANY WORRIES!', { mood: 'scared' }],
-      ['_', 'They get there in one minute. They are very clean.']
+      ['_', 'They get there in one minute. They are very clean.', { go: 'stop' }]
     ], go: 'shop2' },
 
     shop2: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [

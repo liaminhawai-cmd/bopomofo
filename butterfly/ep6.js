@@ -22,7 +22,7 @@ EPISODES.push({
       ['grandad', 'It is a long drive. It takes more than four hours.'],
       ['_', 'Ama packs one bag of clothes. Then she packs six bags of food.']
     ], go: 'drive' },
-    drive: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    drive: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], ride: { car: 'ute', road: 'bush', seats: ['grandad', 'bmama', 'bao', 'bf'] }, lines: [
       ['grandad', 'Are we there yet?'],
       ['bmama', 'We are still in our street.'],
       ['_', 'They drive past a hill. They drive past a lot of sheep. They drive past more sheep.'],
@@ -35,7 +35,7 @@ EPISODES.push({
         { t: 'He said, "I like your ute."', back: 'Really? He did not look at the ute.' },
         { t: 'He said, "Can I drive?"', back: 'He cannot reach the pedals, mate.' }] },
       then: 'drive2' },
-    drive2: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    drive2: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], ride: { car: 'ute', road: 'bush', seats: ['grandad', 'bmama', 'bao', 'bf'] }, lines: [
       ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.'],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
       { give: 'sandwich' },

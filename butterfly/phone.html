@@ -30,7 +30,7 @@ function fit() {
 fit(); room.append(game); addEventListener('resize', fit); game.addEventListener('load', fit);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.installAsk = e; });
 // The installed app can turn the whole screen, clock and all.
-if (matchMedia('(display-mode: standalone)').matches) try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>

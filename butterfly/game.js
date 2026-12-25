@@ -191,6 +191,8 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
     const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
+    // A very high or very low computer voice bends the tones, and she has to hear them.
+    if (lg.startsWith('zh')) u.pitch = Math.max(.8, Math.min(1.35, u.pitch));
     if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
     if (onEnd && last) u.onend = u.onerror = onEnd;
     speechSynthesis.speak(u);

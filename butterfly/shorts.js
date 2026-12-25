@@ -163,23 +163,23 @@ EPISODES.push(...[
     scenes: {
       bonk: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
         ['goldie', 'HI! HI! I found a STICK!', { mood: 'laugh' }],
-        ['_', 'It is the longest stick in Melbourne. Goldie wants to take it home. He runs at the gate.'],
-        ['_', 'BONK.', { mood: { goldie: 'shocked' } }],
-        ['_', 'He goes back a bit. He runs at the gate much faster.'],
-        ['_', 'BONK!', { mood: { goldie: 'shocked' } }],
+        ['_', 'It is the longest stick in Melbourne. Goldie wants to take it home. He runs at the gate.', { act: 'goldready' }],
+        ['_', 'BONK.', { mood: { goldie: 'shocked' }, act: 'goldbonk' }],
+        ['_', 'He goes back a bit. He runs at the gate much faster.', { act: 'goldreadybig' }],
+        ['_', 'BONK!', { mood: { goldie: 'shocked' }, act: 'goldbigbonk' }],
         ['goldie', 'The gate is broken!'],
         ['tiny', 'The gate is fine. Turn your HEAD.', { mood: 'cross' }],
-        ['_', 'Goldie turns his head. He turns the rest of him, too. Now he is running into the park.']
+        ['_', 'Goldie turns his head. He turns the rest of him, too. Now he is running into the park.', { act: 'goldturn' }]
       ], ask: 'How will you help?', choose: [{ t: 'Push Goldie from behind', go: 'push' }, { t: 'Throw a ball over the gate', go: 'ball' }] },
       push: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
-        ['_', 'Butterfly pushes. Tiny pushes. Goldie thinks it is a hug.'],
-        ['goldie', 'I love you, too!', { mood: 'laugh' }],
-        ['_', 'BONK.']
+        ['_', 'Butterfly pushes. Tiny pushes. Goldie thinks it is a hug.', { act: 'goldpush' }],
+        ['goldie', 'I love you, too!', { mood: 'laugh', act: 'goldhug' }],
+        ['_', 'BONK.', { mood: { goldie: 'shocked' }, act: 'goldbonk' }]
       ], go: 'tag' },
       ball: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
-        ['_', 'Butterfly throws a ball over the gate. Goldie looks at the ball. He looks at his stick. It is the best day of his life.'],
-        ['_', 'He runs at the ball. He does not let go of the stick.'],
-        ['_', 'BONK.', { mood: { goldie: 'shocked' } }]
+        ['_', 'Butterfly throws a ball over the gate. Goldie looks at the ball. He looks at his stick. It is the best day of his life.', { act: 'goldball' }],
+        ['_', 'He runs at the ball. He does not let go of the stick.', { act: 'goldready' }],
+        ['_', 'BONK.', { mood: { goldie: 'shocked' }, act: 'goldbigbonk' }]
       ], go: 'tag' },
       tag: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
         ['bf', 'Wait. There is a tag on the end of your stick.']

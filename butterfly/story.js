@@ -434,6 +434,10 @@ function showLine(l, again) {
   const t = $('talk'); t.innerHTML = '';
   // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
   const real = typeof what === 'string' && realLine(who, what); let heardIt = !real || !!window.__fast;
+  const sayReal1 = async () => {
+    const av = document.querySelector('#stage .av[data-id="' + who + '"]'), els = [av, lineEl].filter(Boolean), off = () => els.forEach(e => e.classList.remove('aloud')); els.forEach(e => e.classList.add('aloud'));
+    const ok = await playClip(real.id, off); if (!ok) off(); return ok;
+  };
   const next = h('button', { class: 'go nextb', onclick: () => {
     if (heardIt) { if (real) stopVox(); return nextLine(); }
     heardIt = true; let gone = false; const go = () => { if (!gone && next.isConnected) { gone = true; nextLine(); } }, av = document.querySelector('#stage .av[data-id="' + who + '"]');
@@ -449,6 +453,11 @@ function showLine(l, again) {
     const key = EP.id + ':' + what.slice(0, 40);
     body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); heardIt = true; } } }));
     penLabel(speakBtn, paid[key] ? 0 : CFG.readCost);
+    // A real voice is never paid for: it plays by itself, and 🔊 plays it again. The pen only stays if the recording is not the whole line.
+    if (real) {
+      const again = h('button', { class: 'mini voiced', 'aria-label': 'Hear it again', onclick: () => { heardIt = true; if (penStop) penStop(); sayReal1(); } }, '🔊');
+      if (!real.from && real.rest >= what.length) { speakBtn.replaceWith(again); speakBtn = again; } else speakBtn.before(again);
+    }
   } else if (what.zh) {
     // Read it first. Hearing it (3 coins) or seeing the English (5 coins) is paid once per line.
     lineEl = h('span', {}, what.zh);
@@ -526,7 +535,7 @@ function showLine(l, again) {
     const s = who === 'bf' && sayingIn(what);   // Butterfly says this one in her voice
     if (s && (S.myVoice || {})[s.id]) playMine(s.id, false, 'bf', next, body, speakBtn, !s.whole);
   }
-  if (real && !heardIt) setTimeout(() => { if (!next.isConnected || heardIt) return; const av = document.querySelector('#stage .av[data-id="' + who + '"]'); if (av) av.classList.add('aloud'); playClip(real.id, () => av && av.classList.remove('aloud')).then(ok => { if (ok) heardIt = true; else if (av) av.classList.remove('aloud'); }); }, 350);
+  if (real && !heardIt) setTimeout(() => { if (next.isConnected && !heardIt) sayReal1().then(ok => { if (ok) heardIt = true; }); }, 350);
   next.focus({ preventScroll: true });
 }
 

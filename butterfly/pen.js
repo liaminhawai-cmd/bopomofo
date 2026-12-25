@@ -86,7 +86,7 @@ function wakeTAC() { try { TAC = TAC || new (window.AudioContext || window.webki
 // Say one bit. Gives back how long it takes, in ms.
 async function sayBit(b, isZh) {
   if (!b.say) return 0;
-  if (isZh) { if (b.tone) playTone(b.vowel, b.say[0]); else playSym(b.say[0]); return 750; }
+  if (isZh) return 1000 * await (b.tone ? playTone(b.vowel, b.say[0]) : playSym(b.say[0]));
   let at = 0;
   const say = b.say.join() === 'j,u:' ? ['ju:'] : b.say;   // you, cute: one recording
   try { for (const c of say) { const buf = await sndBuf(c), src = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(TAC.currentTime + at + .02); at += Math.max(.12, buf.duration - .04) * (say.length > 1 ? .8 : 1); } } catch (e) { return 400; }
@@ -117,7 +117,7 @@ function soundCard(w, bits, whole) {
   const cw = card.offsetWidth, ch = card.offsetHeight, up = r.top - ch - 14;
   card.style.left = Math.max(8, Math.min(innerWidth - cw - 8, r.left + r.width / 2 - cw / 2)) + 'px';
   card.style.top = (up > 8 ? up : Math.min(innerHeight - ch - 8, r.bottom + 14)) + 'px';
-  const out = e => { if (!card.contains(e.target)) off(); }, off = () => { run++; unmark(); card.remove(); clearInterval(watch); document.removeEventListener('pointerdown', out, true); removeEventListener('resize', off); cardOff = null; };
+  const out = e => { if (!card.contains(e.target)) off(); }, off = () => { run++; hushZy(); unmark(); card.remove(); clearInterval(watch); document.removeEventListener('pointerdown', out, true); removeEventListener('resize', off); cardOff = null; };
   const watch = setInterval(() => { if (!node.isConnected) off(); }, 150);
   document.addEventListener('pointerdown', out, true); addEventListener('resize', off); cardOff = off;
   setTimeout(() => { if (card.isConnected) all(); }, w.zh && zyAudioState !== 2 ? 500 : 60);

@@ -236,28 +236,37 @@ function loadZyAudio() {
   const s = document.createElement('script'); s.src = 'audio/zy-voice.js';
   s.onload = () => { zyAudioState = 2; }; document.head.appendChild(s);
 }
-function playSym(sym) {
-  if (zyAudioState === 2 && typeof ZHUYIN_AUDIO !== 'undefined' && ZHUYIN_AUDIO[sym]) { new Audio(ZHUYIN_AUDIO[sym]).play().catch(() => {}); }
+/* One ㄅㄆㄇ sound at a time: a new one stops the last one, so they never pile up. Both give back how long the sound is, in seconds (0: nothing to play). */
+const zyBufs = {}; let zySrc = null, zyJob = 0;
+async function zyBuf(sym) {
+  if (zyBufs[sym]) return zyBufs[sym];
+  loadZyAudio(); for (let i = 0; i < 80 && zyAudioState !== 2; i++) await new Promise(r => setTimeout(r, 50));   // the first time, the file may still be on its way
+  if (zyAudioState !== 2 || !ZHUYIN_AUDIO[sym]) return null;
+  const bin = atob(ZHUYIN_AUDIO[sym].split(',')[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return zyBufs[sym] = await TAC.decodeAudioData(u.buffer);
+}
+function hushZy() { zyJob++; if (zySrc) { try { zySrc.stop(); } catch (e) {} zySrc = null; } }
+async function playSym(sym) {
+  hushZy(); const me = zyJob; wakeTAC();
+  try { const buf = await zyBuf(sym); if (!buf || me !== zyJob) return 0; const src = zySrc = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(); return buf.duration; } catch (e) { console.warn(e); return 0; }
 }
 /* Tone keys: say the last vowel again, bent into that tone.
    The recordings are flat (tone 1), so the pitch is moved over the clip:
    1 flat, 2 up, 3 down then up, 4 down, ˙ short and light. */
 const ZY_VOWELS = 'ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ';
 const TONE_SHAPE = { 'ˉ': [1, 1, 1], 'ˊ': [0.86, 0.95, 1.16], 'ˇ': [0.9, 0.74, 0.96], 'ˋ': [1.2, 1.0, 0.76], '˙': [0.95, 0.9, 0.88] };
-let TAC = null; const toneBufs = {};
+let TAC = null;
 async function playTone(vowel, tone) {
-  if (zyAudioState !== 2 || typeof ZHUYIN_AUDIO === 'undefined' || !ZHUYIN_AUDIO[vowel]) return;
+  hushZy(); const me = zyJob; wakeTAC();
   try {
-    TAC = TAC || new (window.AudioContext || window.webkitAudioContext)();
-    if (TAC.state === 'suspended') TAC.resume();
-    if (!toneBufs[vowel]) { const bin = atob(ZHUYIN_AUDIO[vowel].split(',')[1]); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); toneBufs[vowel] = await TAC.decodeAudioData(u.buffer); }
-    const buf = toneBufs[vowel], src = TAC.createBufferSource(); src.buffer = buf;
+    const buf = await zyBuf(vowel); if (!buf || me !== zyJob) return 0;
+    const src = zySrc = TAC.createBufferSource(); src.buffer = buf;
     const sh = TONE_SHAPE[tone] || TONE_SHAPE['ˉ'], t0 = TAC.currentTime + 0.02;
     const len = tone === '˙' ? Math.min(buf.duration, 0.35) : buf.duration, r = src.playbackRate;
     r.setValueAtTime(sh[0], t0); r.linearRampToValueAtTime(sh[1], t0 + len * 0.5); r.linearRampToValueAtTime(sh[2], t0 + len);
     const g = TAC.createGain(); g.gain.setValueAtTime(tone === '˙' ? 0.7 : 1, t0); g.gain.setValueAtTime(tone === '˙' ? 0.7 : 1, t0 + len * 0.85); g.gain.linearRampToValueAtTime(0, t0 + len);
-    src.connect(g).connect(TAC.destination); src.start(t0); src.stop(t0 + len + 0.05);
-  } catch (e) { console.warn(e); }
+    src.connect(g).connect(TAC.destination); src.start(t0); src.stop(t0 + len + 0.05); return len;
+  } catch (e) { console.warn(e); return 0; }
 }
 /* A wrong ㄅㄆㄇ answer: show what she wrote (wrong parts in red) and sound it out,
    symbol by symbol, then the whole syllable if some character says it.
@@ -270,27 +279,33 @@ function charFor(zy) {
   if (typeof ZY_READ !== 'undefined') { const e = Object.entries(ZY_READ).find(([, v]) => zyKey(v) === k); if (e) return e[0]; }
   return null;
 }
-let soundT = [];
-function soundOut(zy, then) {
-  const syms = zySyms(zy); let at = 0;
-  syms.forEach((s, i) => { soundT.push(setTimeout(() => TONES[s] ? playTone(lastVowel(syms.slice(0, i)), s) : playSym(s), at)); at += 700; });
-  const c = charFor(zy);
-  if (c) { soundT.push(setTimeout(() => zh(c), at + 150)); at += 1100; }
-  if (then) soundT.push(setTimeout(then, at + 500));
+let soundJob = 0;
+// One sound, then a second of quiet (SOUND_GAP, the same as for English), then the next one. host: stop when it has left the page.
+async function soundOut(zy, then, host) {
+  const me = ++soundJob, syms = zySyms(zy), c = charFor(zy), rest = ms => new Promise(r => setTimeout(r, window.__fast ? 0 : ms));
+  const on = () => me === soundJob && (!host || host.isConnected);
+  await rest(30);   // host goes onto the page first
+  for (let i = 0; i < syms.length; i++) {
+    if (!on()) return;
+    const s = syms[i], len = await (TONES[s] ? playTone(lastVowel(syms.slice(0, i)), s) : playSym(s));
+    await rest(len * 1000 + SOUND_GAP);
+  }
+  if (c && on()) { zh(c); await rest(1100); }
+  if (then) { await rest(500); if (on()) then(); }
 }
-function stopSound() { soundT.forEach(clearTimeout); soundT = []; }
+function stopSound() { soundJob++; hushZy(); }
 function zyCompare(got, want, ch) {
   const g = zyParts(got), w = zyParts(want);
   const box = (s, bad) => h('b', { class: 'zb' + (bad ? ' bad' : '') }, s);
   const mine = h('span', { class: 'zbs cjk' });
   ['ini', 'med', 'fin'].forEach(k => { if (g[k]) mine.append(box(g[k], g[k] !== w[k])); else if (w[k]) mine.append(box('＿', true)); });
   mine.append(box(TONE_MARK[g.tone] || 'ˉ', g.tone !== w.tone));
-  const right = () => { stopSound(); soundOut(want, () => zh(ch)); };
-  const yours = () => { stopSound(); soundOut(got); };
-  stopSound(); soundOut(got, right);
-  return h('div', { class: 'cmp' },
+  const right = () => { stopSound(); soundOut(want, () => zh(ch), out); };
+  const yours = () => { stopSound(); soundOut(got, null, out); };
+  const out = h('div', { class: 'cmp' },
     h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: yours }, '🔊'), h('span', { class: 'small' }, 'You wrote'), mine),
     h('div', { class: 'cmprow' }, h('button', { class: 'mini', onclick: right }, '🔊'), h('span', { class: 'small' }, 'Listen to the right one, then fix the red parts.')));
+  stopSound(); soundOut(got, right, out); return out;
 }
 function lastVowel(arr) { for (let i = arr.length - 1; i >= 0; i--) if (ZY_VOWELS.includes(arr[i])) return arr[i]; return 'ㄚ'; }
 
@@ -518,7 +533,7 @@ function zyPad(p, onCheck) {
   let val = [];
   const show = h('div', { class: 'zyshow cjk' });
   const paint = () => { show.textContent = val.join('') || ' '; };
-  const add = s => { if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); else playTone(lastVowel(val), s); } };
+  const add = s => { stopSound(); if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); else playTone(lastVowel(val), s); } };
   const pad = h('div', { class: 'zypad cjk' });
   ZY_ROWS.forEach(r => pad.append(h('div', { class: 'zyrow' }, ...[...r].map(s => h('button', { class: 'zk', onclick: () => add(s) }, s)))));
   pad.lastChild.append(...['ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'].map(t => h('button', { class: 'zk tone', onclick: () => add(t) }, t)),

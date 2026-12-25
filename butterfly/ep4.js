@@ -84,7 +84,7 @@ EPISODES.push({
         { s: 'Now Gary is ___ for more chips.', base: 'look', end: 'ing' },
         { s: 'Every day, the Baron ___ green ice cream.', base: 'sell', end: 's' },
         { s: 'Last week, Ruby ___ a green ice cream. Yuck!', base: 'lick', end: 'ed' },
-        { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '' }] }, then: 'diary2' },
+        { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '', also: ['ed'] }] }, then: 'diary2' },
     diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Now I can read it! "Every day, the Baron sells green ice cream. The chocs are in the back of the van."'],
       ['gary', 'MINE!'],
@@ -97,7 +97,8 @@ EPISODES.push({
       ['cocoa', 'I do not have chips. I AM a choc.', { mood: 'scared' }],
       ['gary', 'MINE!'],
       ['bf', 'We need to send them away. I will write a sign.']
-    ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', decoys: ['no', 'here'] }, then: 'gulls2' },
+    ], task: { kind: 'build', title: '✏️ A sign for the seagulls', ask: 'Make a sign that sends the seagulls away.', answer: 'free chips at the far end', also: ['chips at the far end', 'chips free at the far end', 'free chips at far end', 'free chips the far end', 'free chips at the end', 'at the far end free chips'],
+      odd: { no: 'Seagulls do not know the word "no". They just see CHIPS.', here: 'Free chips HERE? Now there are ten more seagulls.' }, decoys: ['no', 'here'] }, then: 'gulls2' },
     gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary reads the sign. Then he reads the word "chips" again.'],
       ['gary', 'MINE!!!', { mood: 'laugh' }],

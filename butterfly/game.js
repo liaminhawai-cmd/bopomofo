@@ -803,12 +803,12 @@ function resetBox() {
     localStorage.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
   };
   const put = fields => { const f = freshState(); fields.forEach(k => { if (k in f) S[k] = f[k]; else delete S[k]; }); };
-  const story = () => put(['story', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
-  const eps = window.EPISODES;
+  const story = () => put(['story', 'free', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
+  const eps = window.EPISODES.filter(e => !e.short);
   return h('div', { class: 'resets' }, h('h3', {}, 'Start again'),
     h('div', { class: 'btns' },
       ...eps.slice(1).map((e, i) => epState(eps[i].id).done ? h('button', { onclick: go('Go back to the start of chapter ' + (i + 2) + '? Coins stay.', () => {
-        eps.forEach((x, k) => { if (k > i) delete S.story.eps[x.id]; }); S.story.cur = null; S.mode = 'story'; S.place = null; }) }, 'Chapter ' + (i + 2)) : null),
+        eps.forEach((x, k) => { if (k > i) delete S.story.eps[x.id]; }); S.story.cur = null; delete S.free; S.mode = 'story'; S.place = null; }) }, 'Chapter ' + (i + 2)) : null),
       h('button', { onclick: go('Start the story again from chapter 1? The bag is emptied. Coins and practice records stay.', story) }, 'Whole story'),
       h('button', { onclick: go('Clear the practice records (skills, words, characters, log)? Coins and the story stay.', () => put(['skills', 'trouble', 'en', 'owned', 'hz', 'newOn', 'log', 'days'])) }, 'Practice records'),
       h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = Object.assign(freshState(), { skipPw: S.skipPw }); }) }, 'Everything, coins too'),

@@ -64,6 +64,16 @@ Inside the story:
 
 `sh tools/stamp.sh`, so nobody's browser keeps an old copy.
 
+### Free time: the open map (`free.js`, `shorts.js`)
+Chapters 1-5 are the Baron story, in order, with a free afternoon before the night market (after chapter 2). From chapter 6 on, the map is open.
+A chapter with `at: { map, pin, who }` waits on the map with a "!" next to the short adventures. `needs` says what has to be done first.
+Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuck: three stops with no story in them, then only adventures are left; if nobody needs her here, the airport glows.
+A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
+
+### Tasks that take more than one answer
+`build` has `also` (other good sentences the tiles make) and `odd` (what somebody says to a funny one). Think of every sentence that makes sense. She can not fail: the good start stays, then the next word glows.
+`morph` has `also` on an item, too. The claw machine (`claw.js`) is worked by reading its sign.
+
 ### Adding a chapter
 
 Copy an `ep*.js` file, give it a new id, add its `<script>` line to

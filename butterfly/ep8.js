@@ -126,6 +126,6 @@ EPISODES.push({
       ['agong', { zh: '好痛！', en: 'Ouch!' }, { mood: 'shocked' }],
       ['_', 'The house is very quiet. 外婆 looks at all the food. There is nobody to eat it.'],
       ['ama', { zh: '我們去澳洲！那裡的人都太瘦了！', en: 'Let us go to Australia! They are all too thin there!' }]
-    ], end: { coins: 25, text: 'Next time: three dinners, four grandparents and one Butterfly in the middle.' } }
+    ], end: { coins: 25, text: '小龍 can read all the fish bones now.' } }
   }
 });

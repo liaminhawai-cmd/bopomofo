@@ -11,7 +11,7 @@ Object.assign(BG, {
 Object.assign(ZY_EXTRA, { '捷': 'ㄐㄧㄝˊ', '運': 'ㄩㄣˋ', '能': 'ㄋㄥˊ', '西': 'ㄒㄧ', '東': 'ㄉㄨㄥ', '要': 'ㄧㄠˋ', '起': 'ㄑㄧˇ' });
 
 EPISODES.push({
-  id: 'ep3', title: 'Night Market Showdown', zh: '夜市大對決', flag: '🇹🇼', cover: '🏮', color: '#d9d2f2',
+  id: 'ep3', at: { map: 'tw', pin: 'night' }, title: 'Night Market Showdown', zh: '夜市大對決', flag: '🇹🇼', cover: '🏮', color: '#d9d2f2',
   start: 'mrt',
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
@@ -92,14 +92,12 @@ EPISODES.push({
       ['bf', 'That is one of the Baron\'s ten socks! It is a clue!', { mood: 'shocked' }],
       ['bao', { zh: '我們來夾！', en: 'Let\'s grab it!' }],
       ['_', 'There is a sign on the machine.']
-    ], task: { kind: 'readpick', title: '🕹️ The claw machine sign',
-      text: 'Put in one coin. Then push the stick to the left. Then push the green button. Do NOT push the red button.', 
-      ask: 'Which button do you push?', options: [{ e: '🟢', ok: true, why: 'Yes! Coin, left, green. And NOT red!' },
-        { e: '🔴', why: 'It says do NOT push the red button! The last man who pushed it is still in there with the toys.' }, { e: '🔵', why: 'There is no blue button. You just pushed a man\'s nose.' }] },
+    ], task: { kind: 'claw', title: '🕹️ The claw machine',
+      text: 'Put in one coin. Push the stick. Stop when the claw is over the thing you want. Then push the green button. Do NOT push the red button.' },
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
-      ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.', { act: 'clawsock' }],
-      ['_', 'Then it grabs 包包!', { out: ['bao'], act: 'clawbao' }],
+      ['_', 'That claw drops the sock every time. So 包包 climbs in to help.', { out: ['bao'], act: 'clawin' }],
+      ['_', 'The claw goes down. It grabs 包包!', { act: 'clawbao' }],
       ['bao', { zh: '救命啊！', en: 'Help!' }, { act: 'clawbao' }],
       ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { in: ['bao'], look: { bao: 'squash' }, act: 'clawout' }],
       ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawout' }]
@@ -120,7 +118,7 @@ EPISODES.push({
     chou: { bg: 'stall', cast: ['bf', 'bao', 'chou'], lines: [
       ['bf', 'Shhh. The Baron must not hear us. Not one sound.', { mood: 'scared' }],
       ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
-      ['_', 'The noise comes from the bag! All over the night market, people sit up straight and hide their snacks.', { mood: { bf: 'shocked', bao: 'shocked' } }],
+      ['_', 'The noise comes from the bag! All over the night market, people look round for 外婆. They sit up straight and hide their snacks.', { mood: { bf: 'shocked', bao: 'shocked' } }],
       { use: 'phone', goal: 'Find the thing that is ringing.', hint: '外婆 gave it to you.', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up the library card. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
@@ -166,7 +164,8 @@ EPISODES.push({
     ], go: 'sorry' },
     sorry: { bg: 'stall', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
       ['bf', 'Now, Baron. You must say sorry.', { mood: 'cross' }]
-    ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', decoys: ['not', 'cheese'] }, then: 'escape' },
+    ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', also: ['sorry I took the chocs', 'I am sorry I took chocs', 'sorry I took chocs', 'I took the chocs I am sorry'],
+      odd: { not: '"I am NOT sorry!" says the Baron. That will not do.', cheese: 'He did not take any cheese. The cheese is cross with you.', 'I am sorry': '"Sorry for WHAT?" says Butterfly.', sorry: 'So far so good. Can he say a bit more?' }, decoys: ['not', 'cheese'] }, then: 'escape' },
     escape: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
       ['baron', 'I am sorry I took the chocs. There. I said it.', { mood: 'cross' }],
       ['_', 'Then he jumps out of the bucket and onto a scooter. A fish ball is stuck on his monocle.', { look: { baron: 'scooter fishball' } }],

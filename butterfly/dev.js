@@ -82,7 +82,7 @@ const DEV = {
         h('h3', {}, 'Go to a scene'));
       window.EPISODES.forEach((ep, i) => {
         const here = S.story.cur && S.story.cur.ep === ep.id;
-        const d = h('details', { class: 'devep' }, h('summary', {}, (i + 1) + '. ' + ep.title + (here ? '  ← here' : '')),
+        const d = h('details', { class: 'devep' }, h('summary', {}, (ep.short ? '⭐ ' : (i + 1) + '. ') + ep.title + (here ? '  ← here' : '')),
           h('div', { class: 'devscenes' }, ...Object.entries(ep.scenes).map(([id, sc]) =>
             h('button', { class: here && S.story.cur.scene === id ? 'here' : '', onclick: () => DEV.jump(ep.id, id) },
               h('b', {}, id), h('span', { class: 'small' }, [((BG[sc.bg] || {}).where || ''), sc.task && 'task: ' + sc.task.kind, sc.leads && 'leads', sc.travel && 'flight', sc.end && 'end'].filter(Boolean).join(' · '))))));

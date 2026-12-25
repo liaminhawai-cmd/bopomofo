@@ -57,7 +57,7 @@ EPISODES.push({
       ['pip', 'I found a footprint. It is big. It is green. It smells like... soup?'],
       ['bf', 'Green soup? Yuck.'],
       ['pip', 'Write it in my case book. Detectives must write it all down.']
-    ], task: { kind: 'build', ask: 'Write Pip\'s clue in his case book.', answer: 'the robber is green', decoys: ['red', 'a'], say: 'The robber is green.' }, then: 'pip2' },
+    ], task: { kind: 'build', ask: 'Write Pip\'s clue in his case book.', answer: 'the robber is green', also: ['a robber is green'], odd: { red: 'Red? Then who left all that green paint?' }, decoys: ['red', 'a'], say: 'The robber is green.' }, then: 'pip2' },
     pip2: { bg: 'street', cast: ['bf', 'pip'], lines: [
       ['pip', 'Good. The robber is green. That is clue one.'],
       ['pip', 'Keep the case book. A detective must write down new words.'],

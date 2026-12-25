@@ -397,8 +397,7 @@ body.penmode #talk .line, body.penmode .note, body.penmode .bookt { outline: 3px
 /* ─── Puzzles ─── */
 .morph .note.big { font-size: 28px; }
 .mgap { display: inline-flex; align-items: baseline; background: #fff3c4; border-radius: 8px; padding: 0 6px; margin: 0 4px; border-bottom: 3px dashed var(--pink); }
-.mgap .mend { color: var(--pink); min-width: 1.2em; }
-.mgap.ok { background: #e2f4e6; border-bottom-color: var(--go); } .mgap.ok .mend { color: var(--go); }
+.mgap.ok { background: #e2f4e6; border-bottom-color: var(--go); }
 .mgap.bad { background: #ffecec; animation: shake .4s; }
 .mtile { font-size: 28px; min-width: 110px; }
 /* listen and do it */
@@ -899,8 +898,22 @@ html:not(.phone) #app:has(#stage.storymap) #talk { min-height: 128px; }
 
 /* The claw machine with the sock (scene-art.js SOCK_GAME). Nothing moves: the sock lies on the toys. */
 .clawbaoin { visibility: hidden; } .clawsockin { transform: translateY(26px); }
-#stage[data-act=clawsock] .clawarmin { animation: clawarmin 5.6s ease-in-out both; } #stage[data-act=clawsock] .clawsockin { animation: clawsockin 5.6s ease-in-out both; }
-@keyframes clawarmin { 0%, 4% { transform: none; } 16%, 22% { transform: translateY(46px); } 36%, 46% { transform: none; } 58%, 64% { transform: translateY(46px); } 78%, 100% { transform: none; } }
-@keyframes clawsockin { 0%, 22% { transform: translateY(26px); } 36%, 40% { transform: translateY(-20px); } 46%, 64% { transform: translateY(26px); } 78%, 84% { transform: translateY(-20px); } 90%, 100% { transform: translateY(26px); } }
-#stage[data-act=clawbao] .clawbaoin { visibility: visible; } #stage[data-act=clawbao] :is(.clawbaoin, .clawarmin) { animation: clawbaoin 1.8s ease-in-out infinite alternate; } @keyframes clawbaoin { from { transform: translate(-14px, 14px); } to { transform: translate(14px, 0); } }
+#stage[data-act=clawin] .clawbaoin { visibility: visible; transform: translate(-46px, 40px); }
 #stage[data-act=clawbao] .clawsockin, #stage[data-act=clawout] .clawsockin { visibility: hidden; }
+
+/* Someone on the map has an adventure for her */
+.pin.wants .spot::before { display: none; } .pin.wants::after { content: '!'; position: absolute; left: 50%; bottom: calc(100% + min(13cqh, 84px)); translate: -50% 0; min-width: 1.5em; font: 700 min(5cqh, 30px)/1.5 Fredoka, sans-serif; text-align: center; color: #fff; background: #e5484d; border: 3px solid var(--ink); border-radius: 50%; z-index: 3; animation: wantbob 1.2s ease-in-out infinite alternate; } @keyframes wantbob { to { translate: -50% -6px; } }
+.bank .tile.hint { background: #ffe08a; box-shadow: 0 0 0 4px #ffb52e; }
+/* The claw machine she drives (claw.js) */
+.clawgame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 14px; align-items: center; }
+.clawgame .note { margin: 0; font-size: clamp(17px, 2.6vw, 25px); line-height: 1.45; }
+.clawbox { background: #6d5aa8; border: 4px solid var(--ink); border-radius: 18px; padding: 10px; }
+.clawbox svg { display: block; width: 100%; height: min(38vh, 300px); background: #e6f7fd; border: 3px solid var(--ink); border-radius: 10px; }
+.clawkeys { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.clawkeys button { width: clamp(44px, 7vw, 62px); height: clamp(44px, 7vw, 62px); min-width: 0; padding: 0; border-radius: 50%; border: 4px solid var(--ink); font-size: 24px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.clawkeys .slotk { border-radius: 10px; background: #33304a; } .clawkeys .slotk.in { opacity: .5; } .clawkeys .stick { display: flex; gap: 4px; align-items: center; } .clawkeys .stick i { width: 14px; height: 44px; border-radius: 8px; background: #33304a; position: relative; transition: rotate .15s; transform-origin: 50% 100%; } .clawkeys .stick i::before { content: ''; position: absolute; left: 50%; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: #ffd45e; border: 3px solid var(--ink); translate: -50% 0; }
+.clawkeys .gk { background: #3fae5a; } .clawkeys .rk { background: #e5484d; }
+@media (max-width: 620px) { .clawgame { grid-template-columns: 1fr; } }
+.castrow .av[data-look~=stick] { margin: 0 9cqw; }
+.mend { font-weight: 700; } .mend.e-s { color: #0b7a6b; } .mend.e-ed { color: #c2316b; } .mend.e-ing { color: #2b62c9; }
+#stage[data-act=clawbao] .clawbaoin { visibility: visible; } #stage[data-act=clawbao] :is(.clawbaoin, .clawarmin) { animation: clawbaoin 1.8s ease-in-out infinite alternate; } @keyframes clawbaoin { from { transform: translate(-14px, 14px); } to { transform: translate(14px, 0); } }

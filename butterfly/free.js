@@ -1,0 +1,33 @@
+/* Between the big chapters she can go where she likes. Everybody with an adventure for her is on the map with a "!".
+   She picks one, plays it, and is back on the map. New ones turn up as others are done (openStories in story.js).
+   She can not get stuck: at most three stops with no story in them, then those are shut and the adventures glow.
+   If nobody needs her in this country, the airport does. S.free = { map, at, n }: where she is, and how many stops so far. */
+const FREE = { id: 'free', noMap: true, scenes: { town: { bg: 'street', cast: [], lines: [] } }, get wear() { return isDone('ep4') ? { bao: 'sticker' } : {}; } };
+const FREE_AT = { mel: 'street', tw: 'mrt' };
+function endedAt(ep) {
+  const map = ep.ends || (ep.at && ep.at.map !== 'tw' ? ep.at.map : ep.flag === '🇹🇼' || ep.at ? 'tw' : 'mel');
+  S.free = { map, at: { [map]: ep.short ? ep.at.pin : FREE_AT[map] }, n: 0 }; save();
+}
+function freeTown() {
+  if (!S.free) endedAt((window.EPISODES || []).filter(e => isDone(e.id) && !e.short).pop() || { flag: '🇹🇼' });
+  const F = S.free, map = F.map, open = openStories(), other = map === 'tw' ? 'mel' : 'tw', away = open.some(e => e.at.map === other);
+  EP = FREE; S.mode = 'story'; cur = { ep: 'free', scene: 'town', line: 0, flags: {}, count: {}, leads: {}, at: F.at, map }; save();
+  const P = MAPS[map].pins, pins = {}, here = [];
+  open.filter(e => e.at.map === map).sort((a, b) => !!a.short - !!b.short).forEach(e => {
+    if (pins[e.at.pin]) return; here.push(e.at.pin);
+    pins[e.at.pin] = { who: e.at.who, wants: true, go: () => { setAt(map, e.at.pin); startEpisode(e.id, true); } };
+  });
+  if (away) pins.airport = { n: map === 'tw' ? '✈️ Australia' : '✈️ Taiwan', main: !here.length, go: () => flyTo(map === 'tw' ? 'au' : 'tw').then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
+  if (here.length && F.n < 3) Object.keys(P).forEach(id => {
+    if (pins[id] || !P[id].n || id === mapAt(map)) return;
+    const v = newVisit(map, id, { ep: 'free' }); if (v) pins[id] = { go: () => goVisit(map, id, v, () => { F.n++; save(); freeTown(); }) };
+  });
+  Object.keys(P).forEach(id => { if (!pins[id] && P[id].n) pins[id] = {}; });
+  paintTop();
+  const m = drawMap({ map, pins }), night = here.includes('night');
+  if (!here.length) mapTalk('bf', 'Nobody needs me here today. Up, up and away!');
+  else if (F.n > 1) mapTalk('bf', 'Somebody is waiting for me!');
+  else mapTalk('bf', night ? here.length > 1 ? 'The night market opens when it gets dark. Who can I help first?' : 'It is dark now. Time for the night market!' : 'Who needs me today?', 'Drag Butterfly to a place on the map.');
+  (here.length ? F.n > 1 || here.length === 1 ? here : [] : ['airport']).forEach(id => glow(m, map, id, 2));
+  window.__map = { solve: () => m.goTo(here[0] || 'airport'), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
+}

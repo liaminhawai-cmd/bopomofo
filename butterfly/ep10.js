@@ -11,7 +11,7 @@ Object.assign(BG, {
 SOUNDS.icecream = () => tune([81, 84, 0, 86, 88, 0, 89, 88, 86, 0, 83, 79, 0, 81, 83, 84, 0, 81, 81, 0, 80, 81, 83, 0, 80, 76], 0.2);
 
 EPISODES.push({
-  id: 'ep10', title: 'The Song in the Street', zh: '街上的歌', flag: '🎵', wear: { bao: 'sticker' }, cover: '🍦', color: '#fde3ee',
+  id: 'ep10', ends: 'tw', title: 'The Song in the Street', zh: '街上的歌', flag: '🎵', wear: { bao: 'sticker' }, cover: '🍦', color: '#fde3ee',
   noMap: true, start: 'bins',
   scenes: {
     bins: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [

@@ -13,10 +13,10 @@ Object.assign(BG, {
 });
 
 EPISODES.push({
-  id: 'ep9', title: 'Three Dinners', zh: '三頓晚餐', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍽️', color: '#f9dccb',
+  id: 'ep9', needs: ['ep6'], at: { map: 'mel', pin: 'marsh', who: ['bmama', 'grandad'] }, title: 'Three Dinners', zh: '三頓晚餐', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍽️', color: '#f9dccb',
   noMap: true, start: 'meet',
   scenes: {
-    meet: { travel: 'au', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
+    meet: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', '外婆 and 外公 come to Australia. Ama and Grandad give them a big wave.'],
       ['grandad', 'G\'day!'],
       ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],

@@ -40,7 +40,7 @@ function drawMap(o) {
   const els = {};
   Object.entries(M.pins).forEach(([id, p]) => {
     const x = o.pins[id]; if (!x) return;
-    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : ''), 'data-pin': id },
+    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : '') + (x.wants ? ' wants' : ''), 'data-pin': id },
       h('span', { class: 'spot' }), x.who ? h('span', { class: 'pinwho' }, ...[].concat(x.who).map(w => figure(w))) : null, h('span', { class: 'pinsign' }, (x.done ? '✓ ' : '') + (x.n || p.n))), p);
     els[id] = b; bx.append(b);
   });

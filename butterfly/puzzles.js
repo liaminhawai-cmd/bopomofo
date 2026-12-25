@@ -1,6 +1,6 @@
 /* Two puzzle tasks for the story.
    morph:    build the right form of a word for the sentence (jump → jumped / jumping / jumps).
-             { kind:'morph', title, intro, items:[{ s:'Yesterday the gulls ___ at the chips.', base:'peck', end:'ed' }], ends:['s','ed','ing'] }
+             { kind:'morph', title, intro, items:[{ s:'Yesterday the gulls ___ at the chips.', base:'peck', end:'ed' }], ends:['s','ed','ing'] }   also: ['ed'] on an item = other endings that make sense
    radicals: a torn-up note as a jigsaw (jigsaw.js).
              lay: 'lr' side by side, 'tb' one on top of the other, 'tri' three (one on top, two below). */
 
@@ -87,25 +87,24 @@ Object.assign(TASKS, {
       const show = () => {
         const it = t.items[i];
         box.innerHTML = '';
-        const gap = h('span', { class: 'mgap' }, h('b', {}, it.base), h('span', { class: 'mend' }, '＿'));
-        const [a, b] = it.s.split('___');
-        box.append(h('div', { class: 'note big' }, a, gap, b),
-          h('div', { class: 'small' }, (i + 1) + ' of ' + t.items.length + ' — add an ending to ', h('b', {}, it.base)));
+        // Whole words to pick from. The ending is in its own colour, the same colour every time.
+        const word = e => [it.base, e ? h('span', { class: 'mend e-' + e }, e) : null];
+        const gap = h('span', { class: 'mgap' }, '＿＿＿'), [a, b] = it.s.split('___');
+        box.append(h('div', { class: 'note big' }, a, gap, b), h('div', { class: 'small' }, (i + 1) + ' of ' + t.items.length));
         const row = h('div', { class: 'picks' });
-        shuffle(ends.concat(['']).filter((x, k, arr) => arr.indexOf(x) === k)).forEach(e => {
-          const btn = h('button', { class: 'pickbig mtile' }, e ? '+' + e : 'no ending');
+        ['', ...ends].filter((x, k, arr) => arr.indexOf(x) === k).forEach(e => {
+          const btn = h('button', { class: 'pickbig mtile', 'data-end': e }, h('span', {}, ...word(e)));
           btn.onclick = () => {
-            if (e === (it.end || '')) {
-              gap.querySelector('.mend').textContent = e; gap.classList.add('ok');
+            gap.replaceChildren(...word(e).filter(Boolean));
+            if (e === (it.end || '') || (it.also || []).includes(e)) {
+              gap.classList.remove('bad'); gap.classList.add('ok'); fb.textContent = '';
               row.querySelectorAll('button').forEach(x => x.disabled = true);
               track('en:morph', tries === 0, it.base + '+' + e);
               setTimeout(() => { i++; tries = 0; if (i < t.items.length) show(); else finish(); }, 1100);
             } else {
-              tries++; btn.classList.add('wrong'); btn.disabled = true;
-              gap.querySelector('.mend').textContent = e; gap.classList.add('bad');
-              setTimeout(() => { gap.classList.remove('bad'); gap.querySelector('.mend').textContent = '＿'; }, 1200);
+              tries++; btn.classList.add('wrong'); gap.classList.add('bad');
               fb.textContent = 'Read it with ' + it.base + e + '. Does it sound right?';
-              oops(row, tries, true, true);
+              oops(row, tries, false, true); btn.disabled = true;
             }
           };
           row.append(btn);
@@ -114,7 +113,7 @@ Object.assign(TASKS, {
       };
       const finish = () => {
         box.innerHTML = '';
-        box.append(h('div', { class: 'note' }, ...t.items.map(it => h('div', {}, it.s.replace('___', it.base + (it.end || ''))))));
+        box.append(h('div', { class: 'note' }, ...t.items.map(it => h('div', {}, it.s.split('___')[0], it.base, it.end ? h('span', { class: 'mend e-' + it.end }, it.end) : null, it.s.split('___')[1]))));
         fb.innerHTML = 'All fixed! +' + reward(true, t.coins || 8, 'Word builder') + ' 🪙';
         contBtn(p, done, true);
       };

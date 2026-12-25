@@ -82,6 +82,7 @@ const ART = (() => {
       + ln('M100 30 Q99 42 100 52 M74 38 Q64 50 62 66 M126 38 Q136 50 138 66', 3, '#dc8ea8') + cheeks(100, 112, 28, '#ff8fb0')
       + `<g class="ey" data-f="100 95 21 8">${el(79, 95, 11, 13, '#fff', 3)}${el(121, 95, 11, 13, '#fff', 3)}${oval(80, 97, 8, 10, '#7fb2ea')}${oval(120, 97, 8, 10, '#7fb2ea')}${dot(80, 98, 4)}${dot(120, 98, 4)}${dot(83, 92, 3, '#fff')}${dot(123, 92, 3, '#fff')}${ln('M66 86 Q78 76 91 86 M109 86 Q122 76 134 86', 4)}</g>` + mouth(100, 115, 8) },
     /* 包包 the soup dumpling */
+    chess: { v: '0 90 200 166', head: '20 110 160 130', art: p('M34 246 L48 176 H152 L166 246Z', '#b9b3a8') + el(100, 172, 96, 26, '#d6d0c4') + p('M44 172 L60 156 H140 L156 172 L146 186 H54Z', '#e8c48a', 3) + ln('M50 172 H150 M56 164 H144 M54 180 H148 M72 156 L62 186 M100 156 V186 M128 156 L138 186', 1.6) + [[66, 168, '#c0392b'], [90, 162, '#2f2a3a'], [112, 176, '#c0392b'], [134, 166, '#2f2a3a'], [84, 180, '#2f2a3a']].map(q => el(q[0], q[1], 9, 6, '#fff3dc', 2.5) + el(q[0], q[1] - 1, 4, 2.4, q[2], 0)).join('') },
     bao: { v: '0 40 200 216', head: '20 60 160 160', art:
       `<g class="steam">${ln('M76 66 q-8 -10 0 -18 M100 60 q-8 -10 0 -18 M124 66 q-8 -10 0 -18', 5, '#ffffffcc')}</g>` + el(72, 243, 18, 9, '#e8a15c') + el(128, 243, 18, 9, '#e8a15c')
       + ln('M24 172 Q8 164 10 146 M176 172 Q192 164 190 146', 9) + ln('M24 172 Q8 164 10 146 M176 172 Q192 164 190 146', 4, '#fff6e6')
@@ -177,6 +178,7 @@ const ART = (() => {
     + eyes(110, 158, 14, 5.5) + p('M88 176 Q110 164 132 176 Q134 222 110 232 Q86 222 88 176Z', '#eef0ea') + mouth(110, 184, 8) + p('M82 146 q12 -8 20 0 M118 146 q10 -8 20 0', 'none', 6) };
   return F;
 })();
+ART.chessbao = { v: '0 0 200 256', head: '30 20 140 140', art: ART.chess.art + '<g transform="translate(22 -14) scale(.78 .72)">' + ART.bao.art + '</g>' };   // 包包 sits on it
 function svgOf(box, art, cls) { const s = h('span', { class: cls + ' noruby', 'aria-hidden': 'true', html: `<svg viewBox="${box}" xmlns="http://www.w3.org/2000/svg">${art}</svg>` }); return s; }
 function figure(id) { const f = ART[id]; return f ? svgOf(f.v || '0 -10 200 266', f.art, 'fig') : null; }
 function portrait(id, cls) { const f = ART[id]; return f ? svgOf(f.head || '22 10 156 156', f.art, 'port ' + (cls || '')) : null; }
@@ -196,6 +198,8 @@ const LOOKS = (() => {
   const st = 'stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"', P = (d, f) => `<path d="${d}" fill="${f}" ${st}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${st}/>`;
   const L = (d, w, col) => `<path d="${d}" fill="none" stroke="${col || '#3b2a3d'}" stroke-width="${w}" stroke-linecap="round"/>`;
   return {
+    stick: L('M-120 152 L300 138', 15) + L('M-120 152 L300 138', 9, '#8a5a33') + L('M-70 150 L-96 120 M250 140 L276 108', 7, '#8a5a33') + P('M-96 120 Q-124 116 -126 94 Q-100 94 -96 120Z', '#6cb04e') + P('M276 108 Q300 104 304 82 Q278 84 276 108Z', '#6cb04e') + L('M210 142 V160', 4, '#fff') + P('M184 158 H238 V192 H184Z', '#fff8ea') + L('M192 168 H230 M192 176 H230 M192 184 H218', 3, '#8a8494'),
+    fishtail: P('M106 140 Q120 150 122 166 L140 176 L120 182 L108 196 L108 172 Q100 158 96 144Z', '#8fb6d4'),
     fishball: C(124, 120, 21, '#fff3dc') + '<ellipse cx="117" cy="112" rx="6" ry="4" fill="#fff"/>' + L('M124 141 Q126 150 121 156', 3, '#e0b13c'),
     bucket: P('M14 158 L186 158 L170 250 L30 250 Z', '#7fa6c9') + P('M8 150 H192 V168 H8 Z', '#a9c6e0') + C(40, 146, 14, '#fff3dc') + C(68, 142, 14, '#fff3dc') + C(134, 143, 14, '#fff3dc') + C(162, 147, 14, '#fff3dc'),
     scooter: C(34, 236, 21, '#4a4a58') + C(168, 236, 21, '#4a4a58') + C(34, 236, 8, '#d9e3ee') + C(168, 236, 8, '#d9e3ee') + P('M10 196 Q14 178 44 180 L92 182 Q100 214 126 214 L150 214 L160 150 L176 150 L184 214 Q186 226 172 226 L30 226 Q8 222 10 196Z', '#e5484d') + L('M150 150 L188 142', 9) + C(182, 172, 8, '#ffe27a'),

@@ -208,14 +208,20 @@ function openWallet() {
   });
 }
 
-/* ─────────── One long story ───────────
-   The episode files are chapters. They play in order, one after the next. */
-function nextChapter() { return (window.EPISODES || []).find(e => !epState(e.id).done); }
+/* ─────────── The story ───────────
+   The episode files are chapters. Most follow straight on. A chapter with at: { map, pin, who } waits on the map for her (free.js),
+   next to the short adventures (shorts.js). needs: what has to be done first (if not given: the chapter before). */
+const isDone = id => !!((S.story.eps || {})[id] || {}).done;
+function openStories() {
+  const all = window.EPISODES || [];
+  return all.filter((e, i) => !isDone(e.id) && (e.needs ? e.needs.every(isDone) : !i || isDone(all[i - 1].id)));
+}
 function continueStory() {
   S.story = S.story || { eps: {}, cur: null };
   if (S.story.cur && window.EPISODES.some(e => e.id === S.story.cur.ep)) return startEpisode(S.story.cur.ep, false);
-  const n = nextChapter();
-  if (n) return startEpisode(n.id, true);
+  const open = openStories(), next = open.find(e => !e.at);
+  if (next) return startEpisode(next.id, true);
+  if (open.length) return freeTown();
   showHome();
 }
 // Only seen when every chapter is read: Butterfly waits for the next one.
@@ -295,7 +301,8 @@ function bio(id) {
      ['mack', '...', { bare: true }]                         the things on the shelf are gone
    A scene can start with look, mood or dark too. Looks are in LOOKS (cast-art.js). */
 const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
-const comers = sc => lineFx(sc).flatMap(f => f.in || []);
+// Not there at the start: anyone who comes in before they have gone out.
+const comers = sc => { const seen = {}; lineFx(sc).forEach(f => { (f.in || []).forEach(x => { seen[x] = seen[x] || 'in'; }); (f.out || []).forEach(x => { seen[x] = seen[x] || 'out'; }); }); return Object.keys(seen).filter(x => seen[x] === 'in'); };
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
   let call = '', dark = !!sc.dark, bare = false;
@@ -529,7 +536,7 @@ function endEpisode(end) {
   es.done++; S.story.cur = null; save();
   const got = first ? earn(end.coins || 20, 'Finished episode: ' + EP.title) : 0;
   const t = $('talk'); t.innerHTML = '';
-  const more = nextChapter();
+  const more = openStories().length; endedAt(EP);
   t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
     h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, 'Next ▸')));
@@ -599,7 +606,8 @@ const TASKS = {
       });
     });
   },
-  /* Build a sentence from word tiles (writing). */
+  /* Build a sentence from word tiles (writing).
+     also: other good sentences these tiles can make. Think of them all! odd: { 'sentence' or 'word': what someone says to it }. */
   build(t, reward, done) {
     openPanel(t.title || '✏️ Make the sentence', p => {
       p.append(askBox(t));
@@ -607,26 +615,28 @@ const TASKS = {
       const tell = slow => { talker = t.hear; speak(t.say || t.answer, 'en-AU', slow ? 0.5 : 0.8); };
       if (t.hear && window.speechSynthesis) { p.append(h('div', { class: 'askline hearrow' }, h('button', { class: 'go', onclick: () => tell() }, '🔊 Hear it'), h('button', { onclick: () => tell(true) }, '🐢 Slowly'))); setTimeout(tell, window.__fast ? 0 : 600, false); }
       else if (t.hear) p.append(h('div', { class: 'note' }, t.say || t.answer));
-      const want = t.answer.split(' ');
+      const want = t.answer.split(' '), same = (a, b) => a.toLowerCase() === b.toLowerCase();
       const tiles = shuffle(want.concat(t.decoys || []));
       const line = h('div', { class: 'buildline' }), bank = h('div', { class: 'bank' }), fb = h('div', { class: 'fb' });
       let tries = 0;
       const put = [];
       const paint = () => { line.innerHTML = ''; put.forEach((w, i) => line.append(h('button', { class: 'tile in', onclick: () => { put.splice(i, 1); paint(); } }, w))); bank.querySelectorAll('.tile').forEach(b => b.disabled = put.filter(x => x === b.dataset.w).length >= tiles.filter(x => x === b.dataset.w).length); };
-      tiles.forEach(w => bank.append(h('button', { class: 'tile', 'data-w': w, onclick: () => { put.push(w); paint(); } }, w)));
+      tiles.forEach(w => bank.append(h('button', { class: 'tile', 'data-w': w, onclick: () => { put.push(w); bank.querySelectorAll('.hint').forEach(b => b.classList.remove('hint')); paint(); } }, w)));
       const check = h('button', { class: 'go', onclick: () => {
         if (!put.length) return;
         tries++;
         const got = put.join(' ');
-        if (got.toLowerCase() === t.answer.toLowerCase()) { track(t.hear ? 'en:hear' : 'en:write', tries === 1, t.answer); fb.innerHTML = 'Yes! “' + esc(t.say || t.answer) + '” +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer) + ' 🪙'; check.remove(); contBtn(p, done, true); return; }
-        const firstBad = put.findIndex((w, i) => w !== want[i]);
-        const extra = put.find(w => !want.includes(w));
+        if ([t.answer, ...(t.also || [])].some(x => same(got, x))) { track(t.hear ? 'en:hear' : 'en:write', tries === 1, t.answer); fb.innerHTML = 'Yes! “' + esc(same(got, t.answer) ? t.say || t.answer : got) + '” +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer) + ' 🪙'; check.remove(); contBtn(p, done, true); return; }
         if (t.hear && tries < 4) {   // read back what she wrote, then say the real one, so she can hear the difference
           fb.textContent = 'Listen. This is what you wrote...'; talker = null; speak(got, 'en-AU', 0.75); check.disabled = true;
           setTimeout(() => { if (!check.isConnected) return; check.disabled = false; fb.textContent = 'And this is what ' + CAST[t.hear].n + ' said.'; tell(); }, window.__fast ? 0 : 1200 + 420 * put.length); return;
         }
-        fb.innerHTML = extra ? 'The word <b>' + esc(extra) + '</b> does not go in this one.' : put.length < want.length && firstBad === -1 ? 'Good so far! It needs more words.' : 'Word ' + (firstBad + 1) + ' is not right. Read it out loud: does it make sense?';
-        if (tries >= 3) { track('en:write', false, t.answer); fb.innerHTML += '<br>It is: “' + esc(t.answer) + '”'; check.remove(); contBtn(p, done, false); }
+        // A sentence with its own answer in odd gets that. Then the good start stays and the rest goes back. After a few tries the next word glows. She can not fail.
+        const odd = Object.entries(t.odd || {}).find(([k]) => same(got, k) || !k.includes(' ') && put.includes(k)); let n = 0;
+        while (n < put.length && put[n] === want[n]) n++;
+        const short = n === put.length; put.length = n; paint();
+        fb.textContent = odd ? odd[1] : short ? 'Good so far! What comes next?' : n ? 'Good start! What comes next?' : 'Hmm. What is a good word to start with?';
+        if (tries > 1) bank.querySelectorAll('.tile').forEach(b => b.classList.toggle('hint', !b.disabled && b.dataset.w === want[n]));
       } }, 'Check');
       p.append(line, bank, h('div', { class: 'btns' }, check, h('button', { onclick: () => { put.length = 0; paint(); } }, 'Clear')), fb);
     });

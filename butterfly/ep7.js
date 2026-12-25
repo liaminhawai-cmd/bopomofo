@@ -25,11 +25,11 @@ Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
 Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
 
 EPISODES.push({
-  id: 'ep7', title: '外公 Goes to China', zh: '外公去中國', flag: '🇨🇳', wear: { bao: 'sticker' }, cover: '🏯', color: '#f6d9cf',
+  id: 'ep7', needs: ['ep6'], at: { map: 'tw', pin: 'house', who: ['ama'] }, title: '外公 Goes to China', zh: '外公去中國', flag: '🇨🇳', wear: { bao: 'sticker' }, cover: '🏯', color: '#f6d9cf',
   noMap: true, start: 'packing',
   scenes: {
-    packing: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'ama', 'agong'], lines: [
-      ['_', 'Butterfly and 包包 fly to Taiwan to get 外公. He has a very big bag. There is one thing in it.'],
+    packing: { bg: 'amahouse', cast: ['bf', 'bao', 'ama', 'agong'], lines: [
+      ['_', '外公 is going to China today. Butterfly and 包包 are going with him. He has a very big bag. There is one thing in it.'],
       ['agong', { zh: '這是我的枕頭。', en: 'This is my pillow.' }],
       ['ama', { zh: '中國很冷！多穿一點！', en: 'China is cold! Put more clothes on!' }],
       ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.'],

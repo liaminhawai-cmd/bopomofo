@@ -1,0 +1,232 @@
+/* Short adventures: a few minutes each, in any order, from the map (free.js). They change nothing in the big story.
+   needs: what has to be done first (people she has met, things she has seen). at: where on the map, and who is standing there. */
+Object.assign(BG, {
+  parkgate: { sky: '#d6f0ff', ground: '#bfe3a5', props: [], where: 'The park gate, Melbourne' },
+  sheep:    { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'Grandad\'s sheep, Bacchus Marsh' },
+  hotsocks: { sign: { t: 'HOT SOCKS' }, sky: '#fde9d9', ground: '#e8c9a8', props: [], where: 'The choc shop, Melbourne' },
+  hotchocs: { sign: { t: 'HOT CHOCS' }, sky: '#fde9d9', ground: '#e8c9a8', props: [], where: 'The choc shop, Melbourne' }
+});
+Object.assign(CAST, {
+  chess:    { n: '象棋', zh: '象棋', e: '♟️', c: '#dcefd2', bio: 'Chess, the way 外公 plays it. The pieces are round and have words on them.' },
+  chessbao: { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'He is NOT a chess piece.' }
+});
+const SHORT = o => Object.assign(o, { short: true, noMap: true });
+const shortWear = e => Object.defineProperty(e, 'wear', { get: () => FREE.wear });
+
+EPISODES.push(...[
+  /* 外公 and 王伯伯 play chess. It is a very slow game. */
+  SHORT({ id: 'chess', title: 'A Very Long Think', zh: '想很久', flag: '🇹🇼', cover: '♟️', color: '#dcefd2', needs: ['ep2'], at: { map: 'tw', pin: 'agong', who: ['wang'] }, start: 'board',
+    scenes: {
+      board: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
+        ['_', '外公 and 王伯伯 are playing chess in the park. It is 外公\'s turn.'],
+        ['wang', { zh: '他想了三個小時。', en: 'He has been thinking for three hours.' }],
+        ['_', 'Butterfly looks at 外公. His eyes are shut. His mouth is open.'],
+        ['bf', 'Shh. He is not thinking.'],
+        ['wang', { zh: '他一定在想很厲害的一步！', en: 'He must be thinking of a very good move!' }, { mood: 'scared' }]
+      ], ask: 'What will you do?', choose: [{ t: 'Wake 外公 up', go: 'wake' }, { t: 'Play for him', go: 'play' }] },
+      wake: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
+        ['bf', { zh: '外公，起床！', en: '外公, wake up!' }],
+        ['_', 'He does not wake up. Butterfly claps. A dog barks. A band goes past with a drum.'],
+        ['_', '外公 smiles in his sleep. He likes the drum.'],
+        ['_', '包包 climbs up on the table to yell in his ear. The table is wet.']
+      ], go: 'squelch' },
+      play: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
+        ['bf', 'I do not know how to play this kind of chess.'],
+        ['bao', { zh: '我會！我很厲害！', en: 'I do! I am very good!' }],
+        ['_', '包包 climbs up on the table to have a look. The table is wet.']
+      ], go: 'squelch' },
+      squelch: { bg: 'twpark', cast: ['bf', 'wang', 'chessbao', 'agong'], look: { agong: 'sleep' }, lines: [
+        ['_', 'SQUELCH! 包包 sits down on the chess board. Now all the chess is stuck to his bum.'],
+        ['wang', { zh: '這一步我沒看過。', en: 'I have never seen that move before.' }, { mood: 'shocked' }],
+        ['bf', 'Quick! Put it all back before 外公 wakes up!']
+      ], task: { kind: 'zhpick', c: '馬', title: '♟️ Put the chess back', ask: 'Each round piece has one word on it. Drag it to where it goes.', pics: { '馬': ['🐴', 'horse'], '象': ['🐘', 'elephant'], '車': ['🚗', 'car'], '兵': ['💂', 'soldier'] } }, then: 'turn' },
+      turn: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
+        ['_', '外公 opens one eye. He picks up the horse. He moves it one step.', { look: { agong: '' } }],
+        ['_', 'He looks very happy. Now it is 王伯伯\'s turn.'],
+        ['_', '王伯伯 looks at the board. He looks at it for a long time. He looks at it for a very, very long time.'],
+        ['bf', '王伯伯?'],
+        ['_', 'Zzzzz.', { look: { wang: 'sleep' } }]
+      ], end: { coins: 10, text: 'It will be a long game.' } }
+    } }),
+
+  /* Who ate 廟婆婆's fish? The cat knows. */
+  SHORT({ id: 'fishy', title: 'The Cat Knows', zh: '麻糬知道', flag: '🇹🇼', cover: '🐟', color: '#ffe3c2', needs: ['ep2'], at: { map: 'tw', pin: 'temple', who: ['mochi'] }, start: 'plate',
+    scenes: {
+      plate: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
+        ['_', '廟婆婆 looks after the temple. Today she had a big fish for lunch. She went to get her chopsticks.'],
+        ['_', 'Now there is just a plate.'],
+        ['keeper', { zh: '我的魚呢？', en: 'Where is my fish?' }, { mood: 'shocked' }],
+        ['bf', 'A crime! We must ask 麻糬. That cat knows everything.'],
+        ['bf', { zh: '麻糬，誰吃了魚？', en: '麻糬, who ate the fish?' }],
+        ['_', '麻糬 takes a long look at 包包.'],
+        ['bao', { zh: '不是我！', en: 'It was not me!' }, { mood: 'scared' }]
+      ], ask: 'Where will you look for clues?', choose: [{ t: 'Smell 包包', go: 'smell' }, { t: 'Look at the floor', go: 'floor' }] },
+      smell: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
+        ['_', 'Butterfly has a good long sniff. 包包 smells of pork.'],
+        ['bao', { zh: '我本來就是這個味道！', en: 'I always smell like this!' }, { mood: 'cross' }],
+        ['_', 'Then she sniffs the air. There is a fish smell, too. It is behind her. It is getting smaller.']
+      ], go: 'clues' },
+      floor: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
+        ['_', 'There are wet prints on the floor. They are small and round, with four little toes.'],
+        ['_', 'Butterfly looks at 包包\'s feet. He has shoes on.'],
+        ['bao', { zh: '看吧！', en: 'See!' }]
+      ], go: 'clues' },
+      clues: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
+        ['bf', 'I will write it all down.']
+      ], task: { kind: 'readpick', title: '📒 Who took the fish?', text: 'The robber has soft feet. The robber can jump up on a table. The robber has a long tail. The robber is not sorry.',
+        ask: 'Who is it?', options: [{ e: '🐈', ok: true, why: 'It was 麻糬 all along!' }, { e: '🐟', why: 'The fish did not eat the fish.' }, { e: '🥟', why: '包包 has no tail. He turns round to show you.' }] }, then: 'gulp' },
+      gulp: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
+        ['_', 'They all look at 麻糬. 麻糬 looks at the sky. There is a tail in the wrong place.', { look: { mochi: 'fishtail' } }],
+        ['keeper', { zh: '麻糬！', en: '麻糬!' }, { mood: 'cross' }],
+        ['_', 'Slurp. There is no tail now.', { look: { mochi: '' } }],
+        ['bf', 'Well, I did ask who ate the fish. And 麻糬 DID know.', { mood: 'laugh' }]
+      ], end: { coins: 10, text: 'Case closed. Burp.' } }
+    } }),
+
+  /* Kenji has had eleven bubble teas. */
+  SHORT({ id: 'eleven', title: 'Eleven Bubble Teas', zh: '十一杯珍珠奶茶', flag: '🇹🇼', cover: '🚽', color: '#e1eaf9', needs: ['ep3'], at: { map: 'tw', pin: 'mrt', who: ['kenji'] }, start: 'hop',
+    scenes: {
+      hop: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+        ['_', 'Yuki and Kenji are at the MRT. Kenji hops on one leg. Then he hops on the other leg.'],
+        ['bf', 'Is that a dance?'],
+        ['kenji', 'No. I had eleven bubble teas.', { mood: 'scared' }],
+        ['yuki', 'Wait! I need a photo of that.', { mood: 'laugh' }],
+        ['kenji', 'I need the TOILET!', { mood: 'scared' }]
+      ], task: { kind: 'zhpick', c: '所', title: '🚽 Quick! Read the signs', ask: 'There are signs all over the place. Which one does Kenji need? Match them all up!', pics: { '廁所': ['🚽', 'toilet'], '出口': ['🚪', 'way out'], '公車': ['🚌', 'bus'], '電話': ['☎️', 'phone'] } }, then: 'line' },
+      line: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+        ['_', '廁所 is up the stairs. There is a very long line of people. Kenji gets in it.'],
+        ['_', 'He waits for ten minutes. He tries to think of dry things.'],
+        ['kenji', 'Sand. Toast. Sand. Toast. Sand.', { mood: 'scared' }],
+        ['_', 'At last he gets to the front.'],
+        ['lin', { zh: '大杯還是小杯？', en: 'A big cup or a small cup?' }, { in: ['lin'], mood: { kenji: 'shocked' } }],
+        ['bf', 'Oh no. This is the line for bubble tea.', { mood: 'shocked' }]
+      ], ask: 'What will Kenji do?', choose: [{ t: 'Get a tea. He did wait for it.', go: 'twelve' }, { t: 'RUN!', go: 'run' }] },
+      twelve: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], lines: [
+        ['kenji', 'A big one, please.'],
+        ['_', 'That is number twelve. He does not even hop now. He just stands very, very still.', { mood: { kenji: 'scared' } }]
+      ], go: 'door' },
+      run: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+        ['_', 'Kenji runs. But he has to run with his legs crossed.', { mood: { kenji: 'scared' } }],
+        ['_', 'He looks like a crab that is late for work.'],
+        ['yuki', 'Wait! Do that again!', { mood: 'laugh' }]
+      ], go: 'door' },
+      door: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+        ['bf', 'Look! That little door says 廁所! There is no line at all!'],
+        ['_', 'ZOOM!', { out: ['kenji'] }],
+        ['_', 'One train goes past. Two trains go past. Three trains go past.'],
+        ['_', 'The door opens. Kenji comes out. He looks like a new man.', { in: ['kenji'], mood: { kenji: 'laugh' } }],
+        ['kenji', 'Ahhh! Now I am thirsty.']
+      ], end: { coins: 10, text: 'Oh no.' } }
+    } }),
+
+  /* Mr Mack got a man to paint him a sign. */
+  SHORT({ id: 'socks', title: 'Hot Socks', zh: '熱襪子', flag: '🇦🇺', cover: '🧦', color: '#fde9d9', needs: ['ep5'], at: { map: 'mel', pin: 'shop', who: ['mack'] }, start: 'cold',
+    scenes: {
+      cold: { bg: 'shop', cast: ['bf', 'mack'], lines: [
+        ['_', 'It is a cold day in Melbourne. Mr Mack has a new thing to sell. He got a man to paint him a big sign.'],
+        ['mack', 'That sign will bring them in.'],
+        ['_', 'It does bring them in. The line goes out of the door and round the block.'],
+        ['gaz', 'G\'day! One pair, please, mate.', { in: ['gaz'] }],
+        ['mack', 'One PAIR? A pair of what?', { mood: 'shocked' }],
+        ['_', 'Gaz takes off his shoes. All the people in the line take off their shoes.'],
+        ['bf', 'Mr Mack? Have you read your sign?']
+      ], go: 'sign' },
+      sign: { bg: 'hotsocks', cast: ['bf', 'mack', 'gaz'], lines: [
+        ['_', 'They go out and look up.'],
+        ['mack', 'CHOCS! I said CHOCS!', { mood: 'cross' }]
+      ], ask: 'The line is still there. They all have cold feet. What now?', choose: [{ t: 'Sell them hot socks', go: 'oven' }, { t: 'Send them home', go: 'nohome' }] },
+      oven: { bg: 'hotsocks', cast: ['bf', 'mack', 'gaz'], lines: [
+        ['_', 'Mr Mack has one pair of socks. He has them on. He puts them in the oven. Ding!'],
+        ['gaz', 'Ooh! Toasty!', { mood: 'laugh' }],
+        ['_', 'Now the shop smells of hot feet. No one wants to buy a choc.'],
+        ['mack', 'I need a new sign.', { mood: 'cross' }]
+      ], go: 'fix' },
+      nohome: { bg: 'hotsocks', cast: ['bf', 'mack', 'gaz'], lines: [
+        ['mack', 'No socks! Go home!', { mood: 'cross' }],
+        ['_', 'They do not go home. The sign says HOT SOCKS. It is a very big sign.'],
+        ['gaz', 'I can wait, mate. No worries.'],
+        ['mack', 'I need a new sign.']
+      ], go: 'fix' },
+      fix: { bg: 'hotsocks', cast: ['bf', 'mack', 'gaz'], lines: [
+        ['bf', 'I can paint one! I am a very good speller.']
+      ], task: { kind: 'build', title: '✏️ A new sign for Mr Mack', ask: 'Tell them what he has got. It is hot, and you drink it.', answer: 'hot chocs to drink on a cold day', also: ['hot chocs to drink', 'hot chocs on a cold day', 'hot chocs', 'drink hot chocs on a cold day', 'on a cold day drink hot chocs', 'drink hot chocs'],
+        odd: { socks: 'Drink SOCKS? Mr Mack puts his head in his hands.', shop: 'Mr Mack has one shop. He does not want to sell it.' }, decoys: ['socks', 'shop'] }, then: 'last' },
+      last: { bg: 'hotchocs', cast: ['bf', 'mack', 'gaz'], lines: [
+        ['_', 'Now the line is twice as long. They all want a hot choc.'],
+        ['mack', 'That is more like it.'],
+        ['gaz', 'Can I have mine in a sock?']
+      ], end: { coins: 10, text: 'Mr Mack is still thinking about it.' } }
+    } }),
+
+  /* Goldie found a stick. */
+  SHORT({ id: 'stick', title: 'The Best Stick', zh: '最棒的棍子', flag: '🇦🇺', cover: '🦮', color: '#f6e3b0', needs: ['ep5'], at: { map: 'mel', pin: 'park', who: ['goldie'] }, start: 'bonk',
+    scenes: {
+      bonk: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
+        ['goldie', 'HI! HI! I found a STICK!', { mood: 'laugh' }],
+        ['_', 'It is the longest stick in Melbourne. Goldie wants to take it home. He runs at the gate.'],
+        ['_', 'BONK.', { mood: { goldie: 'shocked' } }],
+        ['_', 'He goes back a bit. He runs at the gate much faster.'],
+        ['_', 'BONK!', { mood: { goldie: 'shocked' } }],
+        ['goldie', 'The gate is broken!'],
+        ['tiny', 'The gate is fine. Turn your HEAD.', { mood: 'cross' }],
+        ['_', 'Goldie turns his head. He turns the rest of him, too. Now he is running into the park.']
+      ], ask: 'How will you help?', choose: [{ t: 'Push Goldie from behind', go: 'push' }, { t: 'Throw a ball over the gate', go: 'ball' }] },
+      push: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
+        ['_', 'Butterfly pushes. Tiny pushes. Goldie thinks it is a hug.'],
+        ['goldie', 'I love you, too!', { mood: 'laugh' }],
+        ['_', 'BONK.']
+      ], go: 'tag' },
+      ball: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
+        ['_', 'Butterfly throws a ball over the gate. Goldie looks at the ball. He looks at his stick. It is the best day of his life.'],
+        ['_', 'He runs at the ball. He does not let go of the stick.'],
+        ['_', 'BONK.', { mood: { goldie: 'shocked' } }]
+      ], go: 'tag' },
+      tag: { bg: 'parkgate', cast: ['bf', 'goldie', 'tiny'], look: { goldie: 'stick' }, lines: [
+        ['bf', 'Wait. There is a tag on the end of your stick.']
+      ], task: { kind: 'readpick', title: '🏷️ The tag on the stick', text: 'This is not a stick. It is a very young tree. Please put it back in the hole. Then give it a drink.',
+        ask: 'What must Goldie do with it?', options: [{ e: '🕳️', ok: true, why: 'Back in the hole it goes!' }, { e: '🔥', why: 'You can not burn it! It is only a baby!' }, { e: '🍽️', why: 'Goldie has a little bite. It does not say that, Goldie.' }] }, then: 'hole' },
+      hole: { bg: 'park', cast: ['bf', 'goldie', 'tiny'], lines: [
+        ['_', 'Goldie puts the tree back in its hole. He pats the mud down with his bum.'],
+        ['bf', 'Now it needs a drink. I will go and get some water.'],
+        ['goldie', 'I gave it a drink!'],
+        ['tiny', 'With WHAT?'],
+        ['_', 'Goldie looks at the ducks.'],
+        ['goldie', 'HI! HI! I found a LEAF!', { mood: 'laugh' }]
+      ], end: { coins: 10, text: 'It is the best leaf in Melbourne.' } }
+    } }),
+
+  /* Grandad has to count his sheep. */
+  SHORT({ id: 'count', title: 'Ten Sheep', zh: '十隻羊', flag: '🇦🇺', cover: '🐑', color: '#e8eec4', needs: ['ep5'], at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, start: 'seven',
+    scenes: {
+      seven: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['grandad', 'I have to count the sheep. I start every day. I never get to the end.'],
+        ['bf', 'Why not?'],
+        ['grandad', 'I will show you. One. Two. Three. Four...'],
+        ['_', 'Zzzzz.', { look: { grandad: 'sleep' } }],
+        ['_', 'Butterfly picks up his sheep book.']
+      ], task: { kind: 'type', title: '🐑 Grandad\'s sheep book', text: 'I have ten sheep. Three are in the shed. Two are on the roof. Do not ask. The rest are on the grass.', ask: 'How many must be on the grass?', a: ['five', '5'] }, then: 'who' },
+      who: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep' }, lines: [
+        ['bf', 'So I just have to count to five. Easy! One. Two...'],
+        ['_', 'The sun is warm. The grass is soft. One of the sheep is humming.'],
+        ['bf', 'Oh no. I need some help.', { mood: 'scared' }]
+      ], ask: 'Who can count sheep and stay awake?', choose: [{ t: 'Ask 包包', go: 'askbao' }, { t: 'Ring 外公', go: 'ring' }] },
+      askbao: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep' }, lines: [
+        ['bao', { zh: '一、二、三……', en: 'One, two, three...' }],
+        ['_', 'Zzzzz.', { look: { bao: 'sleep' } }],
+        ['bf', '包包! You got to THREE!']
+      ], go: 'baa' },
+      ring: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep' }, lines: [
+        ['_', 'Butterfly rings 外公. She tells him it is about sheep.', { call: 'agong' }],
+        ['_', 'He is asleep before she can say how many.'],
+        ['_', 'She turns round to tell 包包. Zzzzz.', { call: '', look: { bao: 'sleep' } }]
+      ], go: 'baa' },
+      baa: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep', bao: 'sleep' }, lines: [
+        ['bf', 'I will do it on my own! One. Two. Thr...'],
+        ['_', 'Zzzzz.', { look: { bf: 'sleep' } }],
+        ['_', 'It goes very quiet. The sheep all stop eating. They come over to have a look.'],
+        ['_', 'The biggest sheep looks at Grandad. It looks at 包包. It looks at Butterfly.'],
+        ['_', 'Baa. Baa. Baa.'],
+        ['_', 'Three. They are all here.']
+      ], end: { coins: 10, text: 'The sheep can go to bed now.' } }
+    } })
+].map(shortWear));

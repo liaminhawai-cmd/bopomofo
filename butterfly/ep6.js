@@ -12,11 +12,11 @@ Object.assign(BG, {
 });
 
 EPISODES.push({
-  id: 'ep6', title: 'The Note in the Bottle', zh: '瓶子裡的信', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍾', color: '#d3eef0',
+  id: 'ep6', at: { map: 'mel', pin: 'marsh', who: ['bmama', 'grandad'] }, title: 'The Note in the Bottle', zh: '瓶子裡的信', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍾', color: '#d3eef0',
   noMap: true, start: 'pack',
   scenes: {
-    pack: { travel: 'au', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
-      ['_', 'Butterfly and 包包 fly back to Melbourne. It is hot. Ama and Grandad are packing the old ute.'],
+    pack: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'It is a hot day. Ama and Grandad are packing the old ute.'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bmama', 'Quick, get in! We are going to the beach at Lakes Entrance!'],
       ['grandad', 'It is a long drive. It takes more than four hours.'],
@@ -118,7 +118,8 @@ EPISODES.push({
     bottle3: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
       ['grandad', 'A long wall? I have a long fence. It goes all the way to the shed.'],
       ['bmama', 'And what is the last bit? I cannot read Chinese, darling.']
-    ], task: { kind: 'build', title: '✏️ Tell Ama in English', ask: 'The last bit says 過年來我家玩！ Write it for Ama.', answer: 'come and play at my house for New Year', say: 'Come and play at my house for New Year!', decoys: ['wall', 'eat'] }, then: 'call' },
+    ], task: { kind: 'build', title: '✏️ Tell Ama in English', ask: 'The last bit says 過年來我家玩！ Write it for Ama.', answer: 'come and play at my house for New Year', say: 'Come and play at my house for New Year!', also: ['come play at my house for New Year', 'come and play at my house New Year', 'for New Year come and play at my house', 'come for New Year and play at my house'],
+      odd: { wall: 'A wall can not come and play. It is very busy being a wall.', eat: '"Eat? YES!" says Ama. But 玩 is not eat. 玩 is what you do with toys.' }, decoys: ['wall', 'eat'] }, then: 'call' },
     call: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], lines: [
       ['bmama', 'New Year? But we just had New Year!'],
       ['bf', 'Not that one. Chinese New Year! It has dumplings and red packets and LOTS of bangs.'],
@@ -132,6 +133,6 @@ EPISODES.push({
       ['bmama', 'China! That is a long way. Take some sandwiches.'],
       ['_', 'Ama gives them five bags of sandwiches. Kev looks at the bags. Then he looks at Butterfly.'],
       ['kev', 'I could come too.']
-    ], end: { coins: 20, text: 'Next time: 外公 goes to China, and nobody understands him.' } }
+    ], end: { coins: 20, text: '外公 is packing for China. He is at 外婆\'s house in Taiwan.' } }
   }
 });

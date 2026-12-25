@@ -233,7 +233,7 @@ function listen(lang, done) {
 let zyAudioState = 0;
 function loadZyAudio() {
   if (zyAudioState) return; zyAudioState = 1;
-  const s = document.createElement('script'); s.src = '../data/zhuyin-audio.js';
+  const s = document.createElement('script'); s.src = 'audio/zy-voice.js';
   s.onload = () => { zyAudioState = 2; }; document.head.appendChild(s);
 }
 function playSym(sym) {

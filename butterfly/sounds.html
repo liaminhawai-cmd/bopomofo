@@ -22,24 +22,30 @@
   .mark { flex: none; width: 48px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; font-size: 20px; color: var(--soft); }
   .mark[aria-pressed=true].y { background: var(--yes); border-color: var(--yes); color: var(--bg); }
   .mark[aria-pressed=true].n { background: var(--no); border-color: var(--no); color: var(--bg); }
-  h2 { font-size: 20px; margin: 32px 0 4px; } #snd { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
-  #snd button { padding: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; } #snd b { font-size: 21px; } #snd span { color: var(--soft); font-size: 14px; display: block; }
+  h2 { font-size: 20px; margin: 32px 0 4px; } .snd { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .snd button { padding: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; } .snd button.on { border-color: var(--go); } .snd b { font-size: 21px; } .snd span { color: var(--soft); font-size: 14px; display: block; }
   #sum { margin-top: 18px; font-weight: 600; color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
   <h1>Sound check</h1>
+  <h2>ㄅㄆㄇ: all 37 sounds</h2>
+  <p>What she hears when a ㄅㄆㄇ sound is played on its own. Tap one to hear it, or play them all in order.</p>
+  <div class="row"><button class="play" id="zyall"><span class="ico">▶</span><span class="hok">Play all 37</span></button></div>
+  <div id="zy" class="snd"></div>
+  <h2>What people say</h2>
   <p>Press a phrase to hear it. Tap ✓ if it matches or ✗ if it doesn't.</p>
   <div id="list"></div>
   <p id="sum" aria-live="polite"></p>
   <h2>The talking pen: English sounds</h2>
   <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
-  <div id="snd"></div>
+  <div id="snd" class="snd"></div>
 </main>
-<script src="ch1.js?v=2612250154"></script>
-<script src="phonics-audio.js?v=2612250154"></script>
-<script src="voices.js?v=2612250154"></script>
+<script src="ch1.js?v=2612250238"></script>
+<script src="phonics-audio.js?v=2612250238"></script>
+<script src="voices.js?v=2612250238"></script>
+<script src="audio/zy-voice.js?v=2612250238"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -69,6 +75,17 @@ Object.keys(SOUND_AUDIO).forEach(k => {
   const [t, w] = (WORDS[k] || k + ' ').split(' '), b = el('button', ''); b.append(el('b', '', t), el('span', '', w));
   b.onclick = () => { stop(); new Audio('data:audio/mpeg;base64,' + SOUND_AUDIO[k]).play().catch(() => {}); }; document.getElementById('snd').append(b);
 });
+// The 37 ㄅㄆㄇ sounds, in order. The pinyin is there for grown-ups who read that.
+const ORDER = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ', PIN = 'b p m f d t n l g k h j q x zh ch sh r z c s i u ü a o e ê ai ei ao ou an en ang eng er'.split(' ');
+const zyBtn = [...ORDER].map((s, i) => { const b = el('button', ''); b.append(el('b', '', s), el('span', '', PIN[i])); b.onclick = () => { stop(); zySay(i, false); }; document.getElementById('zy').append(b); return b; });
+let zyOn = false, zyNext = 0;
+function zySay(i, on) {
+  zyOn = on; clearTimeout(zyNext);
+  const a = new Audio(ZHUYIN_AUDIO[ORDER[i]]), b = zyBtn[i], i0 = document.querySelector('#zyall .ico'); now = { a, b, i: on ? i0 : el('i', '') }; b.classList.add('on'); if (on) i0.textContent = '■';
+  a.onended = () => { if (!now || now.a !== a) return; stop(); if (on && i < 36) zyNext = setTimeout(() => { zyNext = 0; if (!now) zySay(i + 1, true); }, 250); else if (on) zyOn = false; };
+  a.play().catch(() => { if (now && now.a === a) stop(); });
+}
+document.getElementById('zyall').onclick = () => { const was = zyOn && (zyNext || (now && zyBtn.includes(now.b))); clearTimeout(zyNext); zyNext = 0; stop(); zyOn = false; if (!was) zySay(0, true); };
 rows.forEach((r, n) => {
   const row = el('div', 'row'), b = el('button', 'play'), i = el('span', 'ico', '▶'), t = el('span', '');
   const line = (c, s) => { const d = el('div', c, s); t.append(d); };

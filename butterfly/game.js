@@ -754,17 +754,26 @@ async function hokSay(ph) { if (!ph) return false; const had = await playClip(ph
 /* ─────────── Home: the bookshelf and the piggy bank ─────────── */
 
 /* ─────────── Notebook ─────────── */
-function notebook() {
+// Pages with pictures. A page shows up when there is something on it.
+const CASE_PAGES = [['who', '🕵️', 'Who is he?'], ['what', '🍫', 'What did he take?'], ['where', '🗺️', 'Where did he go?']];
+let casePage = '';
+function notebook(page) {
   openPanel('📒 Pip\'s case book', p => {
-    const cl = clueList(); p.append(h('h3', {}, 'The clues'), ...cl.map(c => h('div', { class: 'clue' }, '🔍 ' + c[2])));
-    const known = Object.entries(S.hz).filter(([, x]) => x.box >= 3).map(([c]) => c);
-    const learning = Object.entries(S.en).filter(([w]) => !S.owned.includes(w));
-    p.append(h('h3', {}, 'English words'),
-      S.owned.length ? h('div', { class: 'nb' }, ...S.owned.map(w => h('button', { class: 'chip', onclick: () => en(w) }, w))) : h('p', { class: 'small' }, 'Spell a word right ' + CFG.ownAfter + ' times and it goes in here.'),
-      learning.length ? h('p', { class: 'small' }, 'Nearly: ' + learning.map(([w, n]) => w + ' ' + '●'.repeat(n) + '○'.repeat(CFG.ownAfter - n)).join('   ')) : null,
-      h('h3', {}, '中文'),
-      known.length ? h('div', { class: 'nb cjk' }, ...known.map(c => h('button', { class: 'chip big', onclick: () => zh(c + '，' + CHAR[c].w) }, c))) : h('p', { class: 'small' }, 'Characters you know well go in here.'),
-      Object.keys(S.hz).length > known.length ? h('p', { class: 'small cjk' }, 'Learning: ' + Object.keys(S.hz).filter(c => !known.includes(c)).join(' ')) : null);
+    const cl = clueList(), row = h('div', { class: 'btns casetabs' }), spot = h('div', { class: 'casespot' }), pages = {};
+    const pic = e => e[0] === '@' ? portrait(e.slice(1)) : h('span', { class: 'cpic' }, e);
+    CASE_PAGES.forEach(([id, e, t]) => { const mine = cl.filter(c => c[4] === id); if (mine.length) pages[id] = [e, t, () => h('div', { class: 'cluegrid' }, ...mine.map(c => h('div', { class: 'cluecard' }, h('div', { class: 'cluepic noruby' }, pic(c[5])), h('div', {}, c[2]))))]; });
+    // Her words: three stars and a word is hers. Tap one to hear it.
+    const star = (n, of) => h('span', { class: 'cstars' }, '⭐'.repeat(Math.min(n, of)), h('i', {}, '⭐'.repeat(Math.max(0, of - n))));
+    const ens = [...new Set([...S.owned, ...Object.keys(S.en)])], hz = Object.entries(S.hz).filter(([c]) => CHAR[c]);
+    const all = [...hz.map(([c, x]) => h('button', { class: 'cluecard wordcard', onclick: () => zh(c + '，' + CHAR[c].w) }, h('b', { class: 'cjk' }, c), star(x.box, 3))),
+      ...ens.map(w => h('button', { class: 'cluecard wordcard', onclick: () => en(w) }, h('b', {}, w), star(S.owned.includes(w) ? 3 : S.en[w] || 0, 3)))];
+    const some = (from, n = 15) => h('div', {}, h('div', { class: 'cluegrid words3' }, ...all.slice(from, from + n)), all.length > n ? h('div', { class: 'btns onward' }, h('button', { onclick: () => spot.replaceChildren(some(from + n < all.length ? from + n : 0)) }, 'More ▸')) : null);
+    if (all.length) pages.words = ['⭐', 'My words', () => some(0)];
+    const show = id => { casePage = id; [...row.children].forEach(b => b.classList.toggle('go', b.dataset.id === id)); spot.replaceChildren(pages[id][2]()); };
+    Object.entries(pages).forEach(([id, [e, t]]) => row.append(h('button', { 'data-id': id, onclick: () => show(id) }, e + ' ' + t)));
+    p.append(row, spot);
+    const first = pages[page] ? page : pages[casePage] ? casePage : Object.keys(pages)[0];
+    if (first) show(first); else spot.append(h('div', { class: 'cluecard' }, h('div', { class: 'cluepic' }, '🔍'), h('div', {}, 'No clues yet!')));
   });
 }
 

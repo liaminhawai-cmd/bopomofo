@@ -16,19 +16,18 @@ function rustle() {
 }
 function chime() { if (typeof tune === 'function') tune([79, 84, 88, 91], 0.09); }
 
-function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && id !== 'trans' && hasItem(id)); }
+function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && id !== 'trans' && id !== 'pen' && hasItem(id)); }
 function isNew(id) { return !(S.itemSeen || {})[id]; }
-function itemNote(id) { return S.mode !== 'home' ? '' : id === 'library' ? booksLeft() : id === 'seed' ? todayHz() : ''; }
 
 function itemCard(id, i, onPick) {
   const it = ITEMS[id];
-  return h('button', { class: 'icard', style: '--i:' + i + ';--r:' + ((i * 37) % 24 - 12) + 'deg', onclick: () => onPick(id) },
-    isNew(id) ? h('span', { class: 'newtag' }, 'NEW') : null,
-    h('span', { class: 'ie' }, it.e), h('b', {}, it.n), h('span', { class: 'small' }, itemNote(id)));
+  return h('button', { class: 'icard' + (bagWant && bagWant.glow && bagWant.id === id ? ' glow' : ''), style: '--i:' + i + ';--r:' + ((i * 37) % 24 - 12) + 'deg', onclick: () => onPick(id) },
+    isNew(id) && !bagWant ? h('span', { class: 'newtag' }, 'NEW') : null,
+    h('span', { class: 'ie' }, it.e), h('b', {}, it.n));
 }
-// Used on the "all chapters read" screen too.
-function bagItems() { return bagThings().map((id, i) => itemCard(id, i, inspectItem)); }
 
+// The story wants something: one tap uses it. Any other time: have a look at it.
+function pickItem(id) { if (!bagWant) return inspectItem(id); S.itemSeen = S.itemSeen || {}; S.itemSeen[id] = 1; save(); return bagWant.id === id ? bagWant.run() : bagWant.flop(id); }
 function closeBag() { const o = $('bagview'); if (o) o.remove(); }
 function openBag() {
   closeBag(); closePanel();
@@ -36,11 +35,11 @@ function openBag() {
   const btn = $('bagBtn'); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
   const ids = bagThings();
   const big = h('div', { class: 'bigbag' }, '🎒');
-  const grid = h('div', { class: 'igrid' }, ...ids.map((id, i) => itemCard(id, i, inspectItem)));
+  const grid = h('div', { class: 'igrid' }, ...ids.map((id, i) => itemCard(id, i, pickItem)));
   const view = h('div', { id: 'bagview', class: 'opening' },
     h('div', { class: 'bagcard' },
       h('button', { class: 'bagx', onclick: closeBag, 'aria-label': 'Close' }, '✕'),
-      h('div', { class: 'baghead' }, big, h('div', {}, h('h2', {}, 'Butterfly\'s bag'), dailyBars())),
+      h('div', { class: 'baghead' }, ...(bagWant ? [h('div', { class: 'bagface' }, portrait('bf')), h('h2', { class: 'bagaim' }, bagWant.aim)] : [big, h('div', {}, h('h2', {}, 'Butterfly\'s bag'), dailyBars())])),
       ids.length ? grid : h('p', { class: 'empty' }, 'Just a choc wrapper and some fluff.')));
   view.addEventListener('click', e => { if (e.target === view) closeBag(); });
   document.body.append(view);
@@ -58,10 +57,9 @@ function inspectItem(id) {
       h('div', { class: 'spin' }, it.e),
       h('h2', {}, it.n),
       h('p', {}, it.d),
-      h('div', { class: 'small' }, itemNote(id)),
       h('div', { class: 'btns' },
         h('button', { onclick: openBag }, '◂ Bag'),
-        bagWant ? h('button', { class: 'go big', onclick: () => bagWant.id === id ? bagWant.run() : bagWant.flop(id) }, 'Use it ▸') : it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
+        it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
 }
 
 // A new thing from the story: it spins in over a sunburst, then flies into the bag.

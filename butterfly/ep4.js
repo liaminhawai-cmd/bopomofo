@@ -238,7 +238,7 @@ EPISODES.push({
       { map: 'mel', to: 'airport', ask: 'It is the next day. Grandad will drive us in his old ute. To the airport!' },
       ['_', 'The next day, Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
       ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
-      { use: 'riddles', ask: 'He has said it ninety times! He needs something else to think about.', no: { map: '"We are HERE," says Butterfly. "Is here there?" says Captain Cocoa.', phone: 'She rings 外婆. Captain Cocoa asks 外婆 if we are there yet.', torch: 'Click! Now he can SEE that we are not there yet.', library: 'He reads a book. It takes him one minute. "Are we there yet?"', tea: 'A hot tea, next to a choc? No. NO.', seed: 'He looks at the seed. "Is IT there yet?"', casebook: 'He writes in the case book. He writes, "Are we there yet?"' } },
+      { use: 'riddles', goal: 'Find something that will make him think.', hint: 'Granny Smith gave it to you.', ask: 'He has said it ninety times! He needs something else to think about.', no: { map: '"We are HERE," says Butterfly. "Is here there?" says Captain Cocoa.', phone: 'She rings 外婆. Captain Cocoa asks 外婆 if we are there yet.', torch: 'Click! Now he can SEE that we are not there yet.', library: 'He reads a book. It takes him one minute. "Are we there yet?"', tea: 'A hot tea, next to a choc? No. NO.', seed: 'He looks at the seed. "Is IT there yet?"', casebook: 'He writes in the case book. He writes, "Are we there yet?"' } },
       ['cocoa', 'That was fun! ... Are we there yet?']
     ], go: 'depart' },
     depart: { bg: 'airport', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [

@@ -114,7 +114,7 @@ EPISODES.push({
 
     look: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Where IS the Baron? We have found out so many things!'],
-      { use: 'casebook', ask: 'Oh no! I cannot remember them all!', no: { map: 'The map has every place in town on it. That is the problem.', library: 'She looks for a book called "Where Is the Baron?" Nobody has written it.', torch: 'She shines it in her ear. No clues fall out.', phone: 'She rings 外公. He cannot remember why he picked up the phone.', riddles: '"What is green and hides?" says the card. YES. We KNOW.', seed: 'The seed remembers nothing. It is a seed.' } },
+      { use: 'casebook', goal: 'Find the book with all the clues in it.', hint: 'Pip gave it to you.', ask: 'Oh no! I cannot remember them all!', no: { map: 'The map has every place in town on it. That is the problem.', library: 'She looks for a book called "Where Is the Baron?" Nobody has written it.', torch: 'She shines it in her ear. No clues fall out.', phone: 'She rings 外公. He cannot remember why he picked up the phone.', riddles: '"What is green and hides?" says the card. YES. We KNOW.', seed: 'The seed remembers nothing. It is a seed.' } },
       // She works out where from the clues. Nobody says it.
       { map: 'tw', rain: true, to: 'hill', ask: 'Seeds. A big storm. Something green, up high. Where IS he?', again: 'Where does the wind blow the most? Think of the cat!', wrong: {
         temple: '麻糬 looks at you. Then 麻糬 goes back to sleep.',
@@ -133,7 +133,7 @@ EPISODES.push({
       ['_', 'The wind is so loud! Captain Cocoa has to shout.'],
       { catch: 'I see a duck!', who: 'cocoa', ask: 'What did he shout?', yes: 'Yes! A duck flies past. It is going backwards.', not: [['I see a truck!', '"A truck?" shouts Butterfly. "NO! Not a TRUCK!"'], ['My feet are stuck!', 'Butterfly pulls his feet. "NO! I am not STUCK!"']] },
       ['cocoa', 'And it is so dark! I cannot see my own nose! Do I have a nose?', { mood: 'scared' }],
-      { use: 'torch', ask: 'Hang on, Captain Cocoa. I will find your nose!', no: { phone: 'The phone lights up one little thing. It is Captain Cocoa\'s nose! But that is all.', map: 'The map blows onto her face. Now it is even darker.', riddles: 'The wind takes the card. The duck brings it back.', casebook: 'She writes in the dark. She writes on 包包.', library: 'She cannot read in the dark. She cannot even find the book.', tea: 'She feels in the dark for his nose. That was his ear.' } },
+      { use: 'torch', goal: 'Find something that makes light.', hint: 'Grandad gave it to you.', ask: 'Hang on, Captain Cocoa. I will find your nose!', no: { phone: 'The phone lights up one little thing. It is Captain Cocoa\'s nose! But that is all.', map: 'The map blows onto her face. Now it is even darker.', riddles: 'The wind takes the card. The duck brings it back.', casebook: 'She writes in the dark. She writes on 包包.', library: 'She cannot read in the dark. She cannot even find the book.', tea: 'She feels in the dark for his nose. That was his ear.' } },
       ['_', 'Click! Now she can see. Captain Cocoa has a nose. He is very happy.', { look: { bf: 'torch' }, dark: false }],
       ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.', { in: ['baron'], look: { baron: 'kite' } }],
       ['_', 'The kite has a long tail. The tail is made of socks. Nine socks.'],

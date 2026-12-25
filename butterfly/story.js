@@ -99,8 +99,8 @@ const G = {
    d: what it is. use(): start its activity. It counts once it has earned something. */
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
-  pen:      { e: '🖊️', n: 'The talking pen 點讀筆', d: 'It lives at the top. Feed it a coin and it reads a word or a line.' },
-  trans:    { e: '📟', n: '外公\'s old translator 翻譯機', d: 'It lives at the top. Feed it coins and it flips a word into the other language.' },
+  pen:      { e: '🖊️', n: 'The talking pen', d: 'It lives at the top. Feed it a coin and it reads a word or a line.' },
+  trans:    { e: '📟', n: '外公\'s old translator', d: 'It lives at the top. Feed it coins and it flips a word into the other language.' },
   wallet:   { e: '🐷', n: 'A piggy bank', d: 'Mr Mack pays you for clues. The coins go in the slot.' },
   map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'It shows where to go.', look: () => lookMap() },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'All the clues so far, and the words she knows.', look: () => notebook(), use: () => clueRecap() },
@@ -132,19 +132,22 @@ const FLOP = {
    now: true = it does its job in the story straight away, with no game of its own. */
 function useStep(l, then) {
   const at = S.story.cur, sceneId = cur.scene, t = $('talk'); t.innerHTML = '';
-  const text = fillNames(l.ask), line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
-  t.append(faceOf('bf'), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Open the bag')));
+  const text = fillNames(l.ask), goal = fillNames(l.goal || 'Find something that can help.');
+  const reader = (line, w) => { const b = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, w, false, 1); } }); penLabel(b, CFG.readCost); return b; };
+  // What is wrong, and under it what to look for. The goal says what the thing must do, never what it is.
+  const line = h('div', { class: 'line' }, text), aim = w => h('div', { class: 'line goalline' }, w);
+  t.append(faceOf('bf'), h('div', { class: 'words' }, line, aim(goal), reader(line, text + ' ' + goal)), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Look in the bag')));
   $('bagBtn').classList.add('askbag');
   let miss = 0;
-  // The wrong thing: it falls out over the picture and something silly happens. Then she can look in the bag again.
+  // The wrong thing: it falls out over the picture and something silly happens. Then she gets a hint, and after two the right thing glows.
   const flop = id => {
     miss++; closeBag(); const st = $('stage'), old = st.querySelector('.flop'); if (old) old.remove();
     const f = h('div', { class: 'flop noruby', 'aria-hidden': 'true' }, ITEMS[id].e); st.append(f); setTimeout(() => f.remove(), 2600); pop(300);
-    const joke = fillNames((l.no || {})[id] || FLOP[id] || FLOP.map), said = h('div', { class: 'line caption' }, joke), again = h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Try again');
-    const read = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(said, joke, false, 1); } }); penLabel(read, CFG.readCost);
-    t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line small' }, text), said, read), h('div', { class: 'btns' }, again)); readWait(again, joke);
+    const joke = fillNames((l.no || {})[id] || FLOP[id] || FLOP.map), said = h('div', { class: 'line caption' }, joke), again = h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Look again');
+    bagWant.aim = goal + (l.hint ? ' ' + fillNames(l.hint) : ''); bagWant.glow = miss > 1;
+    t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, said, aim(bagWant.aim), reader(said, joke + ' ' + bagWant.aim)), h('div', { class: 'btns' }, again)); readWait(again, joke);
   };
-  bagWant = { id: l.use, flop, run: () => {
+  bagWant = { id: l.use, flop, aim: goal, run: () => {
     const it = ITEMS[l.use], end = () => { mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
     closeBag(); track('en:bag', !miss, l.use);
     if (l.now || it.use === 'now') {
@@ -167,18 +170,18 @@ function useStep(l, then) {
   } };
 }
 let bagWant = null;
-/* The clues, in the order she finds them: [episode, scene, clue, picture words]. */
-const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.'], ['ep1', 'pip2', 'The robber is green.'], ['ep1', 'granny2', 'He is like peas, but bossy.'], ['ep1', 'tag', 'He is Baron von Broccoli.'], ['ep1', 'tag2', 'He packed ten socks.'],
-  ['ep2', 'truck', 'He went to the night market.'], ['ep3', 'tea2', 'He got ten green teas.'], ['ep3', 'claw2', 'His sock smells of stinky tofu.'], ['ep4', 'diary2', 'The chocs are in the back of the van.'],
-  ['ep4', 'end', 'He will fly back when the big storm comes.', { storm: '🌀' }], ['ep4', 'marsh3', 'Seeds fell out of his bag.', { seeds: '🌱', bag: '🎒' }], ['ep5', 'note2', 'His note is about trees.', { trees: '🌳' }], ['ep5', 'temple2', 'The cat saw a green thing on the hill.', { cat: '🐈', hill: '⛰️' }]];
+/* The clues, in the order she finds them: [episode, scene, clue, picture words, section of the case book, its picture ('@baron' = that person)]. */
+const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.', null, 'what', '🍫🧀'], ['ep1', 'pip2', 'The robber is green.', null, 'who', '🟢'], ['ep1', 'granny2', 'He is like peas, but bossy.', null, 'who', '🫛'], ['ep1', 'tag', 'He is Baron von Broccoli.', null, 'who', '@baron'], ['ep1', 'tag2', 'He packed ten socks.', null, 'who', '🧦'],
+  ['ep2', 'truck', 'He went to the night market.', null, 'where', '🏮'], ['ep3', 'tea2', 'He got ten green teas.', null, 'what', '🍵'], ['ep3', 'claw2', 'His sock smells of stinky tofu.', null, 'who', '🧦🤢'], ['ep4', 'diary2', 'The chocs are in the back of the van.', null, 'what', '🚐🍫'],
+  ['ep4', 'end', 'He will fly back when the big storm comes.', { storm: '🌀' }, 'where', '🌀'], ['ep4', 'marsh3', 'Seeds fell out of his bag.', { seeds: '🌱', bag: '🎒' }, 'where', '🌱'], ['ep5', 'note2', 'His note is about trees.', { trees: '🌳' }, 'where', '🌳'], ['ep5', 'temple2', 'The cat saw a green thing on the hill.', { cat: '🐈', hill: '⛰️' }, 'where', '🐈⛰️']];
 const clueList = () => CLUES.filter(([e, sc]) => epState(e).done || (S.seen && S.seen[e + ':' + sc]));
 function clueRecap() {
   const last = clueList().slice(-4), pics = Object.assign({}, ...last.map(c => c[3] || {}));
   TASKS.readpick({ title: '📒 The clues', text: last.map(c => c[2]).join(' '), pics, why: 'That is all the clues!' }, (ok, n, what) => earn(n, what), closePanel);
 }
 // 外婆 or 外公 rings. They say something in Taiwanese; drag what it means into the box.
-function phoneTask() {
-  const who = Math.random() < .5 ? 'ama' : 'agong', all = C.hokkien.filter(p => p.who === who), ph = all[Math.floor(Math.random() * all.length)];
+function phoneTask(ring) {
+  const who = ring ? ring : Math.random() < .5 ? 'ama' : 'agong', all = C.hokkien.filter(p => p.who === who), ph = all[Math.floor(Math.random() * all.length)];
   TASKS.listen({ title: '📱 ' + CAST[who].n + ' is on the phone', lang: 'hok', say: ph.id, options: [ph, ...shuffle(all.filter(x => x !== ph)).slice(0, 2)].map(x => ({ ok: x === ph, e: x.pick, label: x.en })) }, (ok, n, what) => earn(n, what), closePanel);
 }
 function hasItem(id) { return !!(S.items && S.items[id]); }
@@ -194,14 +197,12 @@ function catchUpItems() {
   save();
 }
 function openWallet() {
-  const started = S.items && S.items.wallet;
   openPanel('🐷 Your piggy bank', body => {
     body.append(
       h('div', { class: 'idcard' },
         h('img', { src: 'butterfly.jpg' }),
-        h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID 偵探證'), h('b', {}, 'Butterfly'),
-          h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'),
-          h('div', { class: 'small' }, 'Since: ' + (started || today())))),
+        h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID'), h('b', {}, 'Butterfly'),
+          h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'))),
       h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')),
       ticketBox());
   });
@@ -222,11 +223,11 @@ function showHome() {
   S.place = null; S.mode = 'home'; save(); paintTop();
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
-  st.append(h('div', { class: 'restgrid' }, h('div', { class: 'baggrid' }, ...bagItems())));
-  say(BF, 'I need a nap. What is in the bag?', { zh: '我要睡覺了！' });
+  // Things to do, not things to look for: one tap starts each one.
+  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Grow the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  say(BF, 'I need a nap! What will YOU do?');
 }
-function booksLeft() { const n = (window.BOOKS || []).filter(b => !(S.books || {})[b.id]).length; return n ? n + ' new books' : 'read them again'; }
-function todayHz() { const t = today(); const due = Object.values(S.hz).filter(x => x.due <= t).length; const fresh = Math.max(0, CFG.newHanziPerDay - (S.newOn[t] || 0)); return due + fresh ? (due + fresh) + ' to do' : 'all done'; }
 
 /* ─────────── Playing ─────────── */
 // Scenes that are gone, for a save that stopped in one.

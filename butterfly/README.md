@@ -80,8 +80,9 @@ There is no separate town and there are no side jobs. Everything is the story.
   The 🗺️ button shows the same map, just to look. Maps: `mel`, `tw`, `stalls`, `night`, `beach`.
 - **Looking around (`visits.js`):** on the two town maps every place with something new lights up. A visit is a few lines, then back to
   the map. Each stop makes the push stronger (a nag, a glow, a trail of dots), and after four the rest of the town is shut. No clues in there.
-- **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...', no: { map: '...' } }`. The ask says only
-  the problem, never the thing. Everything in the bag can be tried: a wrong thing gets its joke from `no` (or a plain one from
+- **Bag things are used when the story needs them.** `{ use: 'torch', ask: '...', no: { map: '...' } }`. The ask says the
+  problem. `goal` says what the thing must do ("Find something that makes light."), never its name. After one wrong thing `hint` is added, after two the right thing glows.
+  One tap in the bag uses it. Everything in the bag can be tried: a wrong thing gets its joke from `no` (or a plain one from
   `FLOP` in `story.js`), costs nothing, and she tries again. `now: true` = the right thing just works, with no page of its own.
   After the last chapter they can be used freely.
 - **Wrong places on the map** are jokes too: `{ map: 'tw', to: 'hill', ask: clues only, again: 'a hint', wrong: { temple: '...' } }`.

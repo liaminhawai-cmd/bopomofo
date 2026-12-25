@@ -25,7 +25,7 @@ EPISODES.push({
       ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }, { mood: 'laugh' }],
       ['_', 'He reads every sign in the airport. It takes two hours. He reads one that says "Do not stand here" while he stands there.'],
       ['_', 'Then there are no signs left. So he starts again from the first one.'],
-      { use: 'library', ask: 'We will be here all NIGHT! He just wants to read, and read, and read.', no: { map: 'He reads the map. It says PARK. It says POND. No fish bones at all!', casebook: 'He reads all the clues. Then he looks under a seat for the Baron.', riddles: 'He looks at the card. It is an apple with a frown. No fish bones.', torch: 'He reads the torch. It says ON.', phone: 'He reads the phone. One, two, three. Then he runs out of numbers.', sandwich: 'He reads the sandwich. It says cheese.', tea: 'He reads the tea card nine times. It is a very small card.' } },
+      { use: 'library', goal: 'Find him something with lots and lots of words.', hint: 'You can get books with it.', ask: 'We will be here all NIGHT! He just wants to read, and read, and read.', no: { map: 'He reads the map. It says PARK. It says POND. No fish bones at all!', casebook: 'He reads all the clues. Then he looks under a seat for the Baron.', riddles: 'He looks at the card. It is an apple with a frown. No fish bones.', torch: 'He reads the torch. It says ON.', phone: 'He reads the phone. One, two, three. Then he runs out of numbers.', sandwich: 'He reads the sandwich. It says cheese.', tea: 'He reads the tea card nine times. It is a very small card.' } },
       ['_', 'He likes the book so much that he walks into a door.']
     ], go: 'name' },
     name: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [

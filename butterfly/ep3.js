@@ -121,7 +121,7 @@ EPISODES.push({
       ['bf', 'Shhh. The Baron must not hear us. Not one sound.', { mood: 'scared' }],
       ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
       ['_', 'The noise comes from the bag! All over the night market, people sit up straight and hide their snacks.', { mood: { bf: 'shocked', bao: 'shocked' } }],
-      { use: 'phone', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up the library card. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
+      { use: 'phone', goal: 'Find the thing that is ringing.', hint: '外婆 gave it to you.', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up the library card. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]
@@ -144,7 +144,7 @@ EPISODES.push({
         { t: '🧋 Give him a bubble tea', go: 'teaPlan' },
         { t: '🪶 Tickle him', go: 'tickle' }] },
     teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
-      { use: 'tea', ask: 'I need a tea for the Baron. But I am NOT going to pay for it!', no: { phone: 'She rings 外婆. 外婆 can make him soup. It will take three hours.', seed: 'A mango tea! It will be ready when the tree is big. That is five years.', library: 'You can borrow a book. You cannot borrow a tea.', casebook: 'She writes, "Buy the Baron a tea." Then she rubs it out.' } },
+      { use: 'tea', goal: 'Find something that gets you a free tea.', hint: '林阿姨 gave it to you.', ask: 'I need a tea for the Baron. But I am NOT going to pay for it!', no: { phone: 'She rings 外婆. 外婆 can make him soup. It will take three hours.', seed: 'A mango tea! It will be ready when the tree is big. That is five years.', library: 'You can borrow a book. You cannot borrow a tea.', casebook: 'She writes, "Buy the Baron a tea." Then she rubs it out.' } },
       ['_', 'Butterfly gives the Baron a bubble tea.', { look: { baron: 'drink' } }],
       ['baron', 'Oh. Thank you. That is very kind.'],
       ['_', 'He had ten green teas before. This is number eleven. His tummy goes slosh.'],

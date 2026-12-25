@@ -90,7 +90,7 @@ EPISODES.push({
       ['bf', 'Ha! Who would mix up THOSE two?', { mood: 'laugh' }],
       ['_', '外婆 does not laugh. She gives him a pat on the arm.'],
       ['ama', { zh: '我懂。', en: 'I understand.' }],
-      { use: 'casebook', now: true, ask: 'Poor Grandad! He says he will never know one truck from another.', no: {
+      { use: 'casebook', now: true, goal: 'Find a book you can draw the trucks in.', hint: 'Pip gave it to you.', ask: 'Poor Grandad! He says he will never know one truck from another.', no: {
         torch: 'She lights up the back of the truck. Grandad did not want to see that again.',
         phone: 'She rings 外婆. 外婆 is right there. The song is on the phone AND in the street.',
         map: 'The map shows the street. It does not show what is in the truck.',

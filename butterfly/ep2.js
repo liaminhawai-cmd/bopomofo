@@ -24,7 +24,7 @@ EPISODES.push({
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
-      { use: 'library', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was peas. It is always peas.', stickers: 'She counts all the stickers. That took four seconds.' } },
+      { use: 'library', goal: 'Find something to read.', hint: 'You can get books with it.', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was peas. It is always peas.', stickers: 'She counts all the stickers. That took four seconds.' } },
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.', { mood: 'laugh' }],
       ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'] }]
@@ -208,7 +208,7 @@ EPISODES.push({
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['ama', { zh: '我有一個空的花盆。', en: 'I have an empty pot.' }],
-      { use: 'seed', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the apple card. "Hmph," says the pot.', library: 'She plants the library card. No books come up.' } },
+      { use: 'seed', goal: 'Find something to plant in the pot.', hint: 'It is small. One day it will be a tree.', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the apple card. "Hmph," says the pot.', library: 'She plants the library card. No books come up.' } },
       ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
       ['bf', '外婆, the Baron is going to the night market. We must go too!', { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],

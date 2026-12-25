@@ -1,0 +1,166 @@
+/* Episode 11 — Everybody Speaks English. Dusty comes from Texas to stay with Ama and Grandad. Dusty and Grandad both speak English, and still get it wrong:
+   restroom, bathroom, jelly, thongs, torch, bin. Nobody says what a word means before it goes wrong.
+   Dusty is one real person's voice (REAL in voices.js, once it is recorded). Never "he" or "she": just Dusty. */
+Object.assign(CAST, {
+  dusty: { n: 'Dusty', e: '🤠', c: '#f7e0c4', bio: 'From Texas. The hat is not big. You should see the one at home.' }
+});
+Object.assign(BG, {
+  marshroom:    { sky: '#f3e3c8', ground: '#b98a5e', props: [], where: 'Ama and Grandad\'s house' },
+  marshbath:    { sky: '#dff1f1', ground: '#e8eef0', props: [], where: 'The bathroom' },
+  marshkitchen: { sky: '#fbeccb', ground: '#c99d74', props: [], where: 'Ama\'s kitchen' },
+  sockday:      { sky: '#d6f0ff', ground: '#cdd382', props: [], where: 'Ama and Grandad\'s house' },
+  bintruck:     { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'Bacchus Marsh' }
+});
+SOUNDS.beep = () => tune([84, 0, 0, 84, 0, 0, 84], 0.2);
+
+EPISODES.push({
+  id: 'ep11', needs: ['ep10'], at: { map: 'mel', pin: 'marsh', who: ['bmama', 'grandad'] }, title: 'Dusty\'s Big Hat', zh: '大帽子', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🤠', color: '#f7e0c4',
+  noMap: true, start: 'gate',
+  scenes: {
+    gate: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['_', 'A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
+      ['dusty', 'Howdy! I am Dusty. I am from Texas!'],
+      ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
+      ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],
+      ['dusty', 'That was a long trip. May I please use the restroom?'],
+      ['grandad', 'A rest room? Righto. Come with me, mate.']
+    ], go: 'rest' },
+
+    rest: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], lines: [
+      ['_', 'Grandad shows Dusty his best chair. He tucks a rug round Dusty\'s legs.', { look: { dusty: 'rug' } }],
+      ['grandad', 'There. Have a good rest.'],
+      ['dusty', 'This is a very nice chair. But I need the BATHROOM.', { mood: 'scared' }],
+      ['grandad', 'The BATH room! Why did you not say so?']
+    ], go: 'bath' },
+    bath: { bg: 'marshbath', cast: ['bf', 'grandad', 'dusty'], lines: [
+      ['_', 'Grandad runs a hot bath. He puts in lots of bubbles. He puts in a duck.'],
+      ['dusty', 'I do not want a bath! I have to GO!', { mood: 'scared' }],
+      ['grandad', 'Go? But you just got here!', { mood: 'shocked' }],
+      ['_', 'Dusty hops on one leg. Then Dusty hops on the other leg.', { mood: { dusty: 'scared' } }]
+    ], task: { kind: 'reply', who: 'grandad', line: 'What is all the hopping for?', title: '💬 Help Dusty! Quick!',
+      options: [{ t: 'Dusty needs the toilet.', ok: true, back: 'The TOILET! It is out the back, mate. RUN!' },
+        { t: 'Dusty wants a bigger duck.', back: 'That is the biggest duck I have.' },
+        { t: 'Dusty likes to dance.', back: 'Me too! But not next to the bath.' }] }, then: 'loo' },
+    loo: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+      ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'] }],
+      ['dusty', 'Phew! But there is a spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
+      ['grandad', 'That is just Bruce.'],
+      ['_', '包包 makes signs for the whole house. Now nobody will get it wrong.']
+    ], task: { kind: 'zhpick', c: '所', title: '🪧 Signs for the house', ask: 'Drag each word onto the right picture.',
+      pics: { '廁所': ['🚽', 'toilet'], '浴缸': ['🛁', 'bath'], '椅子': ['🪑', 'chair'], '廚房': ['🍳', 'kitchen'] } }, then: 'signs' },
+    signs: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['dusty', 'Those are very nice signs. What do they say?'],
+      ['_', '包包 did not think of that.', { mood: { bao: 'shocked' } }],
+      ['bmama', { es: '¡A comer!', en: 'Time to eat!' }]
+    ], go: 'lunch' },
+
+    lunch: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['bmama', 'What do you like for lunch, darling?'],
+      ['dusty', 'I would love a peanut butter and jelly sandwich!'],
+      ['_', 'Ama looks at Grandad. Grandad looks at Ama. Then Ama gets the jelly out of the fridge.'],
+      ['_', 'It is green. It wobbles. She puts it on the bread and shuts the lid.', { look: { dusty: 'jellysand' } }],
+      ['bao', { zh: '它在動！', en: 'It is moving!' }, { mood: 'scared' }],
+      ['grandad', 'Tuck in!'],
+      ['_', 'Dusty takes one bite. The jelly shoots out of the back. It lands on Grandad.', { look: { dusty: '', grandad: 'jellyhead' }, mood: { grandad: 'shocked', dusty: 'shocked' } }],
+      ['dusty', 'That is not jelly! That is JELL-O!'],
+      ['grandad', 'Jell-WHO?', { mood: 'cross' }]
+    ], ask: 'Dusty is still hungry. What will you give Dusty?', choose: [
+      { t: '🍓 The jam', go: 'jam' },
+      { t: '🥄 A spoon for the jelly', go: 'spoon' }] },
+    jam: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['_', 'Butterfly gets the red jam and spreads it on the bread.'],
+      ['dusty', 'JELLY! Now THAT is jelly!', { mood: 'laugh' }],
+      ['bmama', 'That is jam, darling.'],
+      ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.']
+    ], go: 'thongs' },
+    spoon: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], look: { grandad: 'jellyhead' }, lines: [
+      ['_', 'Dusty gets the spoon. There is no jelly left on the plate.'],
+      ['_', 'So Dusty eats it off Grandad.', { look: { grandad: '' }, mood: { grandad: 'shocked' } }],
+      ['dusty', 'It is not bad! It just needs salt.'],
+      ['grandad', 'That is my hat you can taste.']
+    ], go: 'thongs' },
+
+    thongs: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['grandad', 'We are off to the beach tomorrow. You will need your thongs, mate.'],
+      ['dusty', 'My... my THONGS? At the BEACH?', { mood: 'shocked' }],
+      ['grandad', 'Too right. The sand gets hot. I wear mine to the shops!'],
+      ['_', 'Dusty goes red. Dusty goes inside. Dusty comes back out.', { out: ['dusty'] }],
+      ['_', 'Dusty has undies on. They are on top of the jeans.', { in: ['dusty'], look: { dusty: 'undies' }, mood: { grandad: 'shocked', bf: 'laugh' } }],
+      ['grandad', 'On your FEET, mate!', { mood: 'shocked' }],
+      ['_', 'Dusty looks at the undies. Dusty looks at both feet.'],
+      ['dusty', 'I do not think they will fit.', { mood: 'scared' }],
+      ['_', 'Butterfly runs and gets Grandad\'s old thongs. Flip! Flop!', { look: { bf: 'flipflops' } }],
+      ['dusty', 'Oh! Those are FLIP-FLOPS!', { mood: 'laugh' }]
+    ], go: 'bin' },
+
+    bin: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], look: { dusty: 'clothes' }, lines: [
+      ['_', 'That night, Dusty unpacks. Dusty has a LOT of socks.', { dark: 'dusk' }],
+      ['dusty', 'Where can I put all this stuff?'],
+      ['_', 'Grandad is reading his paper. He does not look up.'],
+      ['grandad', 'Any old stuff goes in the bin, mate. The big one by the gate.'],
+      ['dusty', 'A big bin, just for me? How kind!', { mood: 'laugh' }],
+      ['_', 'Dusty is very neat. The socks go in. The shirts go in. The jeans go in, all folded up.', { look: { dusty: '' } }],
+      ['dusty', 'It has a lid. It even has WHEELS!']
+    ], go: 'dark' },
+
+    dark: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], lines: [
+      ['_', 'Dusty gets up very early. It is still dark. Grandad puts the light on. Pop! It goes out.', { dark: true }],
+      ['grandad', 'Bother. Has anybody got a torch?'],
+      ['dusty', 'A TORCH? In the HOUSE?', { mood: 'scared' }],
+      ['_', 'Dusty runs out. Dusty runs back in with a bucket. SPLASH!', { look: { grandad: 'wet' }, mood: { grandad: 'shocked' } }],
+      ['dusty', 'Is the fire out?'],
+      ['grandad', 'What fire?', { mood: 'cross' }],
+      { use: 'torch', goal: 'Find something that makes light.', hint: 'It was Grandad\'s.', ask: 'I cannot see a thing. I can just hear Grandad drip.', no: {
+        phone: 'The phone lights up one wet eyebrow. It is not a happy eyebrow.',
+        map: 'She holds up the map in the dark. It could be a map. It could be a sock.',
+        casebook: 'She writes, "It is dark." She thinks she writes it. She cannot see.',
+        riddles: '"What gets wetter and wetter?" says the card. "ME," says Grandad.',
+        library: 'She has a book about the sun. It does not help.',
+        tea: 'Grandad has had enough things to drink today.',
+        sandwich: 'It is too dark to eat it. She bites the bag.',
+        seed: 'Grandad is so wet that the seed starts to grow.',
+        voice: 'She yells, "LIGHT!" The light does not come on.' } },
+      ['_', 'Click! Now they can see. Grandad is standing in a very small lake.', { dark: false, look: { bf: 'torch', grandad: 'wet' } }],
+      ['dusty', 'That is not a torch! That is a FLASHLIGHT!', { mood: 'laugh' }],
+      ['bf', 'Dusty, where are all your clothes?'],
+      ['dusty', 'In my bin! By the gate!'],
+      ['bf', 'In the BIN?', { mood: 'shocked' }],
+      ['_', 'Outside, something goes BEEP. BEEP. BEEP.', { mood: { bf: 'scared', grandad: 'scared' } }]
+    ], go: 'truck' },
+
+    truck: { bg: 'bintruck', cast: ['bf', 'bao', 'grandad', 'dusty'], sound: 'beep', lines: [
+      ['_', 'It is the bin truck. A long arm comes out. It grabs the bin. Up, up, up!'],
+      ['dusty', 'STOP! That truck has my PANTS!', { mood: 'shocked' }]
+    ], ask: 'Quick! The bin is going up! What will you do?', choose: [
+      { t: '🏃 Run and grab the bin', go: 'grab' },
+      { t: '📱 Ring the number on Nev\'s card', go: 'nevstop' }] },
+    grab: { bg: 'bintruck', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+      ['_', 'Dusty grabs the bin. Grandad grabs Dusty. 包包 grabs Grandad.'],
+      ['_', 'Up go all three of them. The driver looks out of his window.', { mood: { dusty: 'scared', grandad: 'scared', bao: 'scared' } }],
+      ['_', 'He has seen a lot of rubbish. He has not seen any that waves.'],
+      ['_', 'He stops the arm. The bin tips over.']
+    ], go: 'socks' },
+    nevstop: { bg: 'icestreet', cast: ['bf', 'bao', 'grandad', 'dusty', 'nev'], sound: 'icecream', lines: [
+      ['_', 'Ding-a-ling-a-ling! Nev\'s van comes round the corner. It stops in front of the bin truck.'],
+      ['nev', 'Is it the lady with the fish heads? I have shut the window!', { mood: 'scared' }],
+      ['bf', 'No! We just need to stop that truck!'],
+      ['_', 'The driver of the bin truck gets out. He wants a cone with nuts. The bin tips over.']
+    ], go: 'socks' },
+    socks: { bg: 'sockday', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['bao', { zh: '下襪子了！', en: 'It is raining socks!' }, { mood: 'laugh' }],
+      ['_', 'There are socks in the apple tree. There is a sock on Grandad. A shirt lands on a sheep.', { look: { grandad: 'sockhead' } }],
+      ['_', 'The shirt looks good on the sheep. Dusty lets the sheep keep it.', { look: { grandad: '' } }],
+      ['bmama', 'Put the rest in this, darling.'],
+      ['_', 'Ama gives Dusty a big black bag. Then Dusty sits down and writes a list.', { look: { dusty: 'blackbag' } }]
+    ], task: { kind: 'readpick', title: '📝 Dusty\'s list', text: 'Toilet. It is not a chair. Jam. It does not wobble. Thongs. They go on your FEET. Torch. You do not need a bucket. Bin. It is NOT for socks.',
+      pics: { toilet: '🚽', jam: '🍓', thongs: '🩴', torch: '🔦', bin: '🗑️' }, pull: true, why: 'Now Dusty can speak English in two ways!' }, then: 'last' },
+    last: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+      ['_', 'Then it is time for the beach. Dusty has thongs on. They are on Dusty\'s feet.', { look: { dusty: 'flipflops' } }],
+      ['dusty', 'G\'day, mate! I have been to the toilet, and I have a torch!'],
+      ['grandad', 'Good on ya! And where are your clothes?'],
+      ['dusty', 'Do not worry. They are not in the bin. They are in a BAG.'],
+      ['dusty', 'I put it by the gate.'],
+      ['_', 'BEEP. BEEP. BEEP.', { mood: { bf: 'shocked', bao: 'shocked', grandad: 'shocked', dusty: 'shocked' } }]
+    ], end: { coins: 30, text: 'What would YOU call it: a torch or a flashlight? Jam or jelly?' } }
+  }
+});

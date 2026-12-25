@@ -205,6 +205,7 @@ the tablet have separate wallets unless you copy the save across.
   外公's own pitch (about 115 Hz) and tone. Not a copy of his voice. The engine puts a stray vowel before s, sh, x and h at the start of a line: cut it off. Real recordings can take their place, one file at a time.
 - **After a voice, wait for its end** (`sayLine` in story.js), not for a clock: some computers start talking late, or say too soon that they have stopped. Two people in one line: Butterfly gets a speech bubble, then a gap, then the other one talks.
 - **The 37 ㄅㄆㄇ sounds:** `audio/zy-voice.js`, one person's recording cut into clips. One at a time, each to its end, then a second of quiet (`SOUND_GAP`), the same as the English sounds. Only for the sounds: no one in the story has this voice.
+- **Dusty (chapter 11)** is one real person's voice, American. Until it is recorded the computer reads those lines (`lg: 'en-US'` in `TALK`). To add it: clips in `audio/dusty/`, words in `REAL.dusty`. The story never says he or she.
 - **Real voices:** `REAL` in voices.js: lines said by the real person. They play by themselves and are never paid for; 🔊 plays them again. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see

@@ -9,6 +9,8 @@ Object.assign(BG, {
   marshbath:    { sky: '#dff1f1', ground: '#e8eef0', props: [], where: 'The bathroom' },
   marshkitchen: { sky: '#fbeccb', ground: '#c99d74', props: [], where: 'Ama\'s kitchen' },
   sockday:      { sky: '#d6f0ff', ground: '#cdd382', props: [], where: 'Ama and Grandad\'s house' },
+  bingate:      { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'The front gate' },
+  binbanana:    { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'The front gate' },
   bintruck:     { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'Bacchus Marsh' }
 });
 SOUNDS.beep = () => tune([84, 0, 0, 84, 0, 0, 84], 0.2);
@@ -93,14 +95,21 @@ EPISODES.push({
       ['dusty', 'Oh! Those are FLIP-FLOPS!', { mood: 'laugh' }]
     ], go: 'bin' },
 
-    bin: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], look: { dusty: 'clothes' }, lines: [
-      ['_', 'That night, Dusty unpacks. Dusty has a LOT of socks.', { dark: 'dusk' }],
-      ['dusty', 'Where can I put all this stuff?'],
-      ['_', 'Grandad is reading his paper. He does not look up.'],
-      ['grandad', 'Any old stuff goes in the bin, mate. The big one by the gate.'],
-      ['dusty', 'A big bin, just for me? How kind!', { mood: 'laugh' }],
-      ['_', 'Dusty is very neat. The socks go in. The shirts go in. The jeans go in, all folded up.', { look: { dusty: '' } }],
-      ['dusty', 'It has a lid. It even has WHEELS!']
+    bin: { bg: 'marshroom', cast: ['grandad', 'dusty'], look: { dusty: 'clothes' }, dark: 'dusk', lines: [
+      ['_', 'That night, Butterfly is in bed. Dusty is still up. Dusty has a LOT of clothes.'],
+      ['dusty', 'Do you have a bin for my clothes?'],
+      ['grandad', 'A BIN? For your CLOTHES?', { mood: 'shocked' }],
+      ['dusty', 'Yep! At home, all my clothes are in a bin.', { mood: 'laugh' }],
+      ['_', 'Grandad looks at Dusty. He thinks for a bit.'],
+      ['grandad', 'I guess that is why you are Dusty.']
+    ], go: 'binout' },
+    binout: { bg: 'bingate', cast: ['grandad', 'dusty'], dark: 'dusk', lines: [
+      ['_', 'They go out to the big bin by the gate. In go the socks. In go the shirts. In go the jeans.'],
+      ['_', 'Grandad wants to help. So in goes his old banana skin.']
+    ], go: 'banana' },
+    banana: { bg: 'binbanana', cast: ['grandad', 'dusty'], dark: 'dusk', lines: [
+      ['dusty', 'Why is there a banana on my pants?', { mood: 'shocked' }],
+      ['grandad', 'Where else would I put it?']
     ], go: 'dark' },
 
     dark: { bg: 'marshroom', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
@@ -124,14 +133,17 @@ EPISODES.push({
       ['_', 'Click! Now they can see. Grandad is standing in a very small lake.', { dark: false, look: { bf: 'torch', grandad: 'wet' } }],
       ['dusty', 'That is not a torch! That is a FLASHLIGHT!', { mood: 'laugh' }],
       ['bf', 'Dusty, where are all your clothes?'],
-      ['dusty', 'In my bin! By the gate!'],
+      ['dusty', 'In the bin! Grandad helped me!'],
       ['bf', 'In the BIN?', { mood: 'shocked' }],
-      ['_', 'Outside, something goes BEEP. BEEP. BEEP.', { mood: { bf: 'scared', grandad: 'scared' } }]
+      ['grandad', 'Yep. It is bin day.'],
+      ['_', 'Outside, something goes BEEP. BEEP. BEEP.', { mood: { bf: 'scared' } }]
     ], go: 'truck' },
 
     truck: { bg: 'bintruck', cast: ['bf', 'bao', 'grandad', 'dusty'], sound: 'beep', lines: [
       ['_', 'It is the bin truck. A long arm comes out. It grabs the bin. Up, up, up!'],
-      ['dusty', 'STOP! That truck has my PANTS!', { mood: 'shocked' }]
+      ['dusty', 'STOP! That truck has my PANTS!', { mood: 'shocked' }],
+      ['grandad', 'But you put them in the bin!'],
+      ['dusty', 'That is not a bin! That is a TRASH CAN!', { mood: 'shocked' }]
     ], ask: 'Quick! The bin is going up! What will you do?', choose: [
       { t: '🏃 Run and grab the bin', go: 'grab' },
       { t: '📱 Ring the number on Nev\'s card', go: 'nevstop' }] },

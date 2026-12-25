@@ -306,7 +306,7 @@ const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 const comers = sc => { const seen = {}; lineFx(sc).forEach(f => { (f.in || []).forEach(x => { seen[x] = seen[x] || 'in'; }); (f.out || []).forEach(x => { seen[x] = seen[x] || 'out'; }); }); return Object.keys(seen).filter(x => seen[x] === 'in'); };
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
-  let call = '', dark = !!sc.dark, bare = false, go = sc.ride && (sc.ride.parked ? 'stop' : 'go');
+  let call = '', dark = sc.dark || false, bare = false, go = sc.ride && (sc.ride.parked ? 'stop' : 'go');
   lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; if (f.dark !== undefined) dark = f.dark; if (f.bare) bare = true; if (f.go) go = f.go; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
   // The face for the line on screen now.
   const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;

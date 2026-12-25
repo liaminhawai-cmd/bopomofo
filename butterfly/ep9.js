@@ -18,7 +18,7 @@ EPISODES.push({
   scenes: {
     meet: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', '外婆 and 外公 come to Australia. Ama and Grandad give them a big wave.'],
-      ['grandad', 'G\'day!'],
+      ['grandad', 'G\'day, Butterfly!'],
       ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
       ['bmama', { es: '¡Hola! ¡Qué alegría!', en: 'Hello! What joy!' }],
       ['ama', { hok: 'jiapa', to: 'bmama', en: 'Have you eaten yet?' }],

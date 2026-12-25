@@ -1,8 +1,8 @@
-/* Remembering: the 💭 button. Butterfly thinks back, and what happened is inside her thought bubble.
+/* Remembering: the back button (an arrow). Butterfly thinks back, and what happened is inside her thought bubble.
    The story itself never goes back: this only shows lines she has already had. The last MEM_MAX lines are kept in the save,
    so it also works the next day, or in a new chapter. Pages: up to MEM_PAGE lines from one scene. */
 const MEM_MAX = 60, MEM_PAGE = 3;
-const MEM_ART = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff" stroke="#3b2a3d" stroke-width="3.500" stroke-linejoin="round"><path d="M17 40 a11 11 0 0 1 -1 -21 a13 13 0 0 1 24 -7 a11 11 0 0 1 15 12 a9 9 0 0 1 -5 16 z"/><circle cx="19" cy="49" r="5"/><circle cx="10" cy="58" r="3"/></g><path d="M38 20 a9 9 0 1 0 2 8 M39 14 v8 h-8" fill="none" stroke="#7a5bb0" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MEM_ART = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M29 11 L8 32 L29 53 V41 H54 V23 H29 Z" fill="#8f6ad8" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/></svg>';   // a plain back arrow
 // w: who. t: English, z: Chinese, h: a Taiwanese phrase, es: Spanish (en: what it means). 'did' = something she chose.
 function memOf(who, what) {
   if (typeof what === 'string') return { w: who, t: what };

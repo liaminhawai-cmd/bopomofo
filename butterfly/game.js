@@ -282,7 +282,7 @@ function charFor(zy) {
 let soundJob = 0;
 // One sound, then a second of quiet (SOUND_GAP, the same as for English), then the next one. host: stop when it has left the page.
 async function soundOut(zy, then, host) {
-  const me = ++soundJob, syms = zySyms(zy), c = charFor(zy), rest = ms => new Promise(r => setTimeout(r, window.__fast ? 0 : ms));
+  const me = ++soundJob, syms = zySyms(zy), c = charFor(zy), rest = ms => new Promise(r => setTimeout(r, ms));
   const on = () => me === soundJob && (!host || host.isConnected);
   await rest(30);   // host goes onto the page first
   for (let i = 0; i < syms.length; i++) {

@@ -433,7 +433,7 @@ function showLine(l, again) {
   stageNow(sceneOf(cur.scene));
   const t = $('talk'); t.innerHTML = '';
   // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
-  const real = typeof what === 'string' && realLine(who, what); let heardIt = !real || !!window.__fast, saying = false, goAfter = null;
+  const real = typeof what === 'string' && realLine(who, what); let heardIt = !real, saying = false, goAfter = null;
   const sayReal1 = async () => {
     const av = document.querySelector('#stage .av[data-id="' + who + '"]'), els = [av, lineEl].filter(Boolean), off = () => { els.forEach(e => e.classList.remove('aloud')); saying = false; if (goAfter) goAfter(); }; els.forEach(e => e.classList.add('aloud'));
     saying = true; const ok = await playClip(real.id, off); if (!ok) off(); return ok;
@@ -441,7 +441,7 @@ function showLine(l, again) {
   const next = h('button', { class: 'go nextb', onclick: () => {
     // ▸ while they are still talking: they finish first. A second tap goes on at once.
     if (saying && !VOX.paused && !goAfter && !window.__fast) { heardIt = true; const f = () => { if (next.isConnected) nextLine(); }; goAfter = () => setTimeout(f, 200); setTimeout(f, 4000); return; }
-    if (heardIt) { if (real) { goAfter = null; stopVox(); } return nextLine(); }
+    if (heardIt || window.__fast) { heardIt = true; if (real) { goAfter = null; stopVox(); } return nextLine(); }
     heardIt = true; let gone = false; const go = () => { if (!gone && next.isConnected) { gone = true; nextLine(); } }, av = document.querySelector('#stage .av[data-id="' + who + '"]');
     if (penStop) penStop(); if (av) av.classList.add('aloud'); lineEl.classList.add('aloud');
     playClip(real.id, () => setTimeout(go, 250)).then(ok => { if (!ok) go(); }); setTimeout(go, 6000);

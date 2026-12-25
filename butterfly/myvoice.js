@@ -114,9 +114,8 @@ async function tidyVoice(blob) {
 }
 
 const MIC_ART = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7" fill="#fff"/><path d="M11 22 q0 14 13 14 q13 0 13 -14 M24 36 v7 M16 43 h16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
-/* Getting past a line she cannot record. It has its own password (S.skipPw, kept as a hash), so she never sees the one that
-   opens Grown-ups. It does one thing: it leaves this one line and puts it on the "Still to record" list in Grown-ups.
-   Nobody has made one yet? Then a grown-up makes one here, with the grown-up password, just that once. */
+/* Getting past a line she cannot record. It has its own password (CFG.skipHash, or S.skipPw if a grown-up changed it on this device; both are hashes), so she never sees the one that
+   opens Grown-ups. It does one thing: it leaves this one line and puts it on the "Still to record" list in Grown-ups. */
 const skipHash = t => hash('butterfly-skip:' + t.trim().toLowerCase());
 function setSkipPw(t) {
   if (t.trim().length < 3) return 'Make it 3 letters or more.';
@@ -124,19 +123,11 @@ function setSkipPw(t) {
   S.skipPw = skipHash(t); save(); return '';
 }
 function skipPassword(ok) {
-  const box = h('div', { class: 'typerow skiprow' }), msg = h('span', { class: 'small' });
+  const box = h('div', { class: 'typerow skiprow' });
   const field = p => h('input', { type: 'password', class: 'type', placeholder: p, 'aria-label': p, autocomplete: 'off' });
-  if (S.skipPw) {
-    const inp = field('skip password'), go = () => { if (skipHash(inp.value) === S.skipPw) ok(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); setTimeout(() => inp.focus(), 50);
-    box.append(inp, h('button', { class: 'go', onclick: go }, 'Skip this line'));
-  } else {
-    const old = field('grown-up password'), neu = field('new skip password');
-    box.append(h('div', { class: 'small' }, 'Grown-up: make a password just for skipping. It opens nothing else.'), old, neu, h('button', { class: 'go', onclick: () => {
-      if (hash('butterfly-salt:' + old.value.trim().toLowerCase()) !== CFG.pwHash) { old.value = ''; old.placeholder = 'not that one'; return; }
-      const no = setSkipPw(neu.value); if (no) { msg.textContent = no; return; } ok();
-    } }, 'Save and skip'), msg);
-  }
+  const inp = field('skip password'), go = () => { if (skipHash(inp.value) === (S.skipPw || CFG.skipHash)) ok(); else { inp.value = ''; inp.placeholder = 'not that one'; } };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); setTimeout(() => inp.focus(), 50);
+  box.append(inp, h('button', { class: 'go', onclick: go }, 'Skip this line'));
   return box;
 }
 // Kept: it is not on the list any more. Skipped: it is.
@@ -220,7 +211,7 @@ async function playMine(id, twice, who, next, body, speakBtn, part) {
 function myVoiceBox() {
   const box = h('div', { class: 'rec' }, h('h3', {}, 'Her voice'), h('p', { class: 'small' }, 'She records these in the story and hears them again later. They stay in this browser on this device.'));
   // The skip password: only for a line the microphone could not hear.
-  const pw = h('input', { type: 'password', class: 'type', placeholder: 'new skip password', 'aria-label': 'New skip password', autocomplete: 'off' }), said = h('span', { class: 'small' }, S.skipPw ? '✓ set' : 'not set yet');
+  const pw = h('input', { type: 'password', class: 'type', placeholder: 'new skip password', 'aria-label': 'New skip password', autocomplete: 'off' }), said = h('span', { class: 'small' }, S.skipPw ? '✓ changed on this device' : '✓ set');
   box.append(h('p', { class: 'small' }, 'If the microphone fails, or hears nothing twice, a "Grown-up: skip" button shows up. It has its own password. It skips that one line and opens nothing else.'),
     h('div', { class: 'recrow noruby skipset' }, h('span', {}, '🔒 Skip password'), pw, h('button', { onclick: () => { const no = setSkipPw(pw.value); said.textContent = no || '✓ saved'; if (!no) pw.value = ''; } }, 'Save'), said));
   const todo = id => (S.toRecord || {})[id] && !(S.myVoice || {})[id], all = Object.entries(Object.assign({}, MY_LINES, mySayings())), n = all.filter(([id]) => todo(id)).length;

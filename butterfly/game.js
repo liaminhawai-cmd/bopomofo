@@ -21,7 +21,8 @@ const CFG = {
   hintCost: 2,          // coins for a bopomofo hint
   newHanziPerDay: 2,
   ownAfter: 3,          // correct typings before a word goes in the notebook
-  pwHash: 'e3cd7b20'    // grown-up password (hashed; see README)
+  pwHash: 'e3cd7b20',   // grown-up password (hashed; see README)
+  skipHash: 'ff96c38a'  // skips one recording (hashed)
 };
 
 /* ─────────── Merge all chapters into one town ─────────── */

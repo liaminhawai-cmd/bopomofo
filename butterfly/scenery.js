@@ -33,8 +33,6 @@ function marketSteam(at) {
 
 /* ---------- Something moves in the picture, for one line: { act: 'clawsock' } ---------- */
 const ACTS = {
-  // The claw goes down, grabs the sock, drops it, and does it again.
-  clawsock: () => h('div', { class: 'clawact', html: '<svg viewBox="0 0 200 420"><g class="clawarm"><path d="M100 -400 V60" stroke="#7a8496" stroke-width="9"/><path d="M76 56 H124 V84 H76Z" fill="#c3ccd8" stroke="#3b2a3d" stroke-width="5"/><path class="cl" d="M80 82 Q36 104 44 156 L62 170" fill="none" stroke="#7a8496" stroke-width="12" stroke-linecap="round"/><path class="cr" d="M120 82 Q164 104 156 156 L138 170" fill="none" stroke="#7a8496" stroke-width="12" stroke-linecap="round"/></g><g class="clawthing"><path d="M80 330 H112 V376 Q112 386 124 390 L142 396 Q154 414 128 416 L94 408 Q78 402 80 384Z" fill="#6cb04e" stroke="#3b2a3d" stroke-width="5" stroke-linejoin="round"/><path d="M78 326 H114 V342 H78Z" fill="#fff" stroke="#3b2a3d" stroke-width="5"/></g></svg>' }),
   // 包包 and the flowers.
   sneeze: st => {
     const el = st.querySelector('.av[data-id=bao]'); if (!el) return null; el.classList.remove('did-sneeze'); void el.offsetWidth; el.classList.add('did-sneeze'); setTimeout(() => el.classList.remove('did-sneeze'), 1900);
@@ -43,7 +41,7 @@ const ACTS = {
   }
 };
 function stageAct(name) {
-  const st = $('stage'), was = st.querySelector('.actnow'); if (was) { if (was.dataset.act === name) return; was.remove(); }
+  const st = $('stage'), was = st.querySelector('.actnow'); st.dataset.act = name || '';   // some acts are part of the picture (the claw machine): game.css if (was) { if (was.dataset.act === name) return; was.remove(); }
   const el = name && ACTS[name] && ACTS[name](st); if (!el) return;
   el.classList.add('actnow'); el.dataset.act = name; el.setAttribute('aria-hidden', 'true'); st.append(el);
 }

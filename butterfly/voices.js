@@ -60,4 +60,7 @@ const AGONG_ZH = {
 };
 const AGONG_CLIP = Object.fromEntries(Object.entries(AGONG_ZH).map(([k, t]) => ['agongzh-' + k, t]));
 Object.keys(AGONG_ZH).forEach(k => { VOICES['agongzh-' + k] = 'audio/waigong/zh/' + k + '.m4a'; });
+// Yuki's Japanese: built in, because many tablets have no Japanese voice. (Kokoro v1.0, a stock voice: speaker 40, speed 0.85.)
+const YUKI_JA = { 'おいしい！': 'oishii', 'さようなら！': 'sayonara' };
+Object.values(YUKI_JA).forEach(k => { VOICES['yuki-' + k] = 'audio/yuki/' + k + '.m4a'; });
 const agongClip = t => (Object.entries(AGONG_CLIP).find(([, x]) => x === t) || [])[0];

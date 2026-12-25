@@ -858,9 +858,6 @@ button.flip:not(.cjk) { font-family: 'Story Emoji', 'Andika', sans-serif; }
 .castrow .did-sneeze .fig { animation: sneeze 1.9s ease-in-out; transform-origin: 50% 100%; } @keyframes sneeze { 12% { rotate: -5deg; } 24% { rotate: -3deg; } 44% { rotate: -14deg; scale: 1.06 1.1; } 50% { rotate: 20deg; scale: 1.15 .82; } 70% { rotate: -4deg; } }
 .sneezeact { position: absolute; z-index: 5; width: 0; height: 0; } .sneezeact i { position: absolute; width: 13px; height: 13px; margin: -6px; border-radius: 50% 0 50% 50%; background: var(--c); border: 2px solid var(--ink); opacity: 0; animation: petal 1.3s .92s ease-out both; }
 @keyframes petal { 0% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(400deg); } }
-.clawact { position: absolute; left: 50%; bottom: 7%; height: 92cqh; translate: -50% 0; z-index: 3; } .clawact svg { height: 100%; overflow: visible; }
-.clawarm { animation: clawarm 4.4s ease-in-out infinite; } @keyframes clawarm { 0%, 100% { transform: translateY(-70px); } 26%, 36% { transform: translateY(176px); } 58%, 72% { transform: translateY(20px); } }
-.clawthing { animation: clawthing 4.4s ease-in infinite; } @keyframes clawthing { 0%, 36% { transform: none; animation-timing-function: ease-in-out; } 58% { transform: translateY(-156px); } 62% { transform: translateY(-156px) rotate(4deg); } 74%, 100% { transform: none; } }
 /* The map keeps its shape on any screen. What is left over shows a soft copy of it. */
 .mapbox { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100cqw, 100cqh * 12 / 7 * 1.12); height: min(100cqh, 100cqw * 7 / 12 * 1.12); container-type: size; }
 .storymap > .world.mapback { filter: blur(16px) saturate(.9); scale: 1.12; } .storymap.dark > .mapback { filter: blur(16px) brightness(.8); }
@@ -899,3 +896,11 @@ html:not(.phone) #app:has(#stage.storymap) #talk { min-height: 128px; }
 #panel .cluepic svg { width: 84px !important; height: 84px !important; min-width: 0; min-height: 0; flex: none; margin: 0; }
 .phone #app:has(#stage.home) #talk .words { padding-left: 24px; }
 @media (min-width: 900px) { html:not(.phone) .igrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* The claw machine with the sock (scene-art.js SOCK_GAME). Nothing moves: the sock lies on the toys. */
+.clawbaoin { visibility: hidden; } .clawsockin { transform: translateY(26px); }
+#stage[data-act=clawsock] .clawarmin { animation: clawarmin 5.6s ease-in-out both; } #stage[data-act=clawsock] .clawsockin { animation: clawsockin 5.6s ease-in-out both; }
+@keyframes clawarmin { 0%, 4% { transform: none; } 16%, 22% { transform: translateY(46px); } 36%, 46% { transform: none; } 58%, 64% { transform: translateY(46px); } 78%, 100% { transform: none; } }
+@keyframes clawsockin { 0%, 22% { transform: translateY(26px); } 36%, 40% { transform: translateY(-20px); } 46%, 64% { transform: translateY(26px); } 78%, 84% { transform: translateY(-20px); } 90%, 100% { transform: translateY(26px); } }
+#stage[data-act=clawbao] .clawbaoin { visibility: visible; } #stage[data-act=clawbao] :is(.clawbaoin, .clawarmin) { animation: clawbaoin 1.8s ease-in-out infinite alternate; } @keyframes clawbaoin { from { transform: translate(-14px, 14px); } to { transform: translate(14px, 0); } }
+#stage[data-act=clawbao] .clawsockin, #stage[data-act=clawout] .clawsockin { visibility: hidden; }

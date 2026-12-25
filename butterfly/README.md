@@ -211,3 +211,5 @@ the tablet have separate wallets unless you copy the save across.
 (朋友 ㄆㄥˊ ㄧㄡˇ, 垃圾 ㄌㄜˋ ㄙㄜˋ). Fixed words are in `WORDS` in tools/readings.js.
 
 **The truck that sings:** in Australia it has ice cream (Greensleeves), in Taiwan it has rubbish (The Maiden's Prayer). That mix-up belongs to chapter 10, both ways round. Chapter 8 only has 小龍 clapping for the truck.
+
+**Yuki's Japanese** is two built-in clips (`YUKI_JA` in voices.js). A new Japanese line needs a clip, or the tablet says it.

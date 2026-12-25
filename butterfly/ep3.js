@@ -99,10 +99,10 @@ EPISODES.push({
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'The claw goes down. It grabs the sock. It drops it. It grabs it. It drops it.', { act: 'clawsock' }],
-      ['_', 'Then it grabs 包包!', { look: { bao: 'claw' } }],
-      ['bao', { zh: '救命啊！', en: 'Help!' }, { mood: 'scared' }],
-      ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { look: { bao: 'squash' } }],
-      ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' } }]
+      ['_', 'Then it grabs 包包!', { out: ['bao'], act: 'clawbao' }],
+      ['bao', { zh: '救命啊！', en: 'Help!' }, { act: 'clawbao' }],
+      ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { in: ['bao'], look: { bao: 'squash' }, act: 'clawout' }],
+      ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawout' }]
     ], back: true },
 
     poster: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [

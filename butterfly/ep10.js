@@ -58,11 +58,21 @@ EPISODES.push({
       ['bf', 'No, 外婆! It is STILL not a rubbish truck!'],
       ['_', 'Nev gives Butterfly a card with his number on it.'],
       ['nev', 'Next time, ring me first. I will shut the window.'],
-      ['ama', { zh: '換你們來台灣！', en: 'Now it is your turn to come to Taiwan!' }]
+    ], go: 'left' },
+    // Why they all go to Taiwan: somebody was left behind.
+    left: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'The next day, 外婆 flies home. She has six bags and a pie. When she lands, she counts them. Six bags. One pie.'],
+      ['_', 'Ring, ring! It is 外婆.', { call: 'ama' }],
+      ['ama', { zh: '我少了一個東西。', en: 'One of my things is missing.' }],
+      ['ama', { zh: '外公呢？', en: 'Where is 外公?' }, { mood: 'shocked' }],
+      ['_', 'They all look at the apple tree. 外公 is under it. He is fast asleep.', { call: '', in: ['agong'], look: { agong: 'sleep' } }],
+      ['grandad', 'We had better take him back.']
     ], go: 'hot' },
 
     hot: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
-      ['_', 'So they all fly to Taiwan. It is very, very hot. Grandad has to wring out his beard.'],
+      ['_', 'They take 外公 home to Taiwan. He sleeps in the car. He sleeps on the plane. He sleeps in the lift.'],
+      ['ama', { zh: '才兩天，你就變瘦了！', en: 'Only two days, and you got thinner!' }],
+      ['_', 'It is very, very hot in Taiwan. Grandad has to wring out his beard.'],
       ['bmama', { es: '¡Qué calor!', en: 'It is so hot!' }],
       ['grandad', 'I could eat ten ice creams. I could SIT on ten ice creams.']
     ], go: 'song' },

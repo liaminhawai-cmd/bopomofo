@@ -139,7 +139,7 @@ const MAN = /pablo|[aá]lvaro|jorge|juan|diego|enrique|ra[uú]l|carlos|zhiwei|yu
 const TALK = {
   baron: { p: .45, r: .85, man: 1 }, cocoa: { p: 1.75, r: 1.12 }, pip: { p: .65, r: .85, man: 1 }, goldie: { p: 1.35, r: 1.25 }, granny: { p: .75, r: .82 }, mack: { p: .9, r: 1, man: 1 }, gaz: { p: .8, r: 1.15, man: 1 },
   bf: { p: 1.3, r: 1 }, bao: { p: 1.9, r: 1.05 }, ama: { p: .85, r: .95 }, agong: { p: .6, r: .8, man: 1 }, bmama: { p: .9, r: 1 }, grandad: { p: .6, r: .9, man: 1 }, pa: { p: 1.05, r: .85 }, biscuit: { p: .8, r: 1.2, man: 1 },
-  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, ma: { p: 1.15, r: 1.05 }, long: { p: 1.7, r: 1 }, liu: { p: .85, r: 1.05, man: 1 }, guide: { p: 1.1, r: .95 }, shane: { p: 1, r: 1.1, man: 1 }, nev: { p: .9, r: 1, man: 1 }, huang: { p: .8, r: 1, man: 1 }, zhang: { p: 1.25, r: 1.05 }, carmen: { p: 1.1, r: 1.1 }, kev: { p: .5, r: .95, man: 1 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.6, r: 1 }, kenji: { p: 1.3, r: 1 }
+  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, ma: { p: 1.15, r: 1.05 }, long: { p: 1.7, r: 1 }, liu: { p: .85, r: 1.05, man: 1 }, guide: { p: 1.1, r: .95 }, shane: { p: 1, r: 1.1, man: 1 }, nev: { p: .9, r: 1, man: 1 }, huang: { p: .8, r: 1, man: 1 }, zhang: { p: 1.25, r: 1.05 }, carmen: { p: 1.1, r: 1.1 }, kev: { p: .5, r: .95, man: 1 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.25, r: 1 }, kenji: { p: 1.3, r: 1 }
 };
 let talker = null;
 function pickVoice(vs, lg, man) {
@@ -192,7 +192,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
     const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
     // A very high or very low computer voice bends the tones, and she has to hear them.
-    if (lg.startsWith('zh')) u.pitch = Math.max(.8, Math.min(1.35, u.pitch));
+    if (/^(zh|ja|es)/.test(lg)) u.pitch = Math.max(.8, Math.min(1.35, u.pitch));
     if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
     if (onEnd && last) u.onend = u.onerror = onEnd;
     speechSynthesis.speak(u);
@@ -216,7 +216,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
   return true;
 }
 if (window.speechSynthesis) speechSynthesis.getVoices();
-const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => speak(t, 'ja-JP', 0.85), es = t => speak(t, 'es-ES', 0.85);
+const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => { const id = YUKI_JA[t]; if (!id) return speak(t, 'ja-JP', 0.85); playClip('yuki-' + id).then(ok => { if (!ok) speak(t, 'ja-JP', 0.85); }); return true; }, es = t => speak(t, 'es-ES', 0.85);
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function listen(lang, done) {

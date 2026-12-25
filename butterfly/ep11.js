@@ -103,13 +103,14 @@ EPISODES.push({
       ['dusty', 'It has a lid. It even has WHEELS!']
     ], go: 'dark' },
 
-    dark: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], lines: [
+    dark: { bg: 'marshroom', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Dusty gets up very early. It is still dark. Grandad puts the light on. Pop! It goes out.', { dark: true }],
-      ['grandad', 'Bother. Has anybody got a torch?'],
-      ['dusty', 'A TORCH? In the HOUSE?', { mood: 'scared' }],
-      ['_', 'Dusty runs out. Dusty runs back in with a bucket. SPLASH!', { look: { grandad: 'wet' }, mood: { grandad: 'shocked' } }],
-      ['dusty', 'Is the fire out?'],
-      ['grandad', 'What fire?', { mood: 'cross' }],
+      ['grandad', 'Bother. Can you get me a torch, mate?'],
+      ['dusty', 'A torch? Yes, sir! I will go and make one!'],
+      ['_', 'Dusty is gone for a long time. Then there is a lot of light.', { out: ['dusty'] }],
+      ['dusty', 'Here is your torch!', { in: ['dusty'], look: { dusty: 'firestick' }, dark: 'dusk', mood: { dusty: 'laugh', grandad: 'shocked', bf: 'shocked' } }],
+      ['grandad', 'That is a STICK! It is on FIRE!', { mood: 'scared' }],
+      ['_', 'Ama runs in with a bucket. SPLASH! She gets the fire. She gets Grandad, too.', { in: ['bmama'], look: { dusty: '', grandad: 'wet' }, dark: true, mood: { grandad: 'shocked' } }],
       { use: 'torch', goal: 'Find something that makes light.', hint: 'It was Grandad\'s.', ask: 'I cannot see a thing. I can just hear Grandad drip.', no: {
         phone: 'The phone lights up one wet eyebrow. It is not a happy eyebrow.',
         map: 'She holds up the map in the dark. It could be a map. It could be a sock.',
@@ -152,7 +153,7 @@ EPISODES.push({
       ['_', 'The shirt looks good on the sheep. Dusty lets the sheep keep it.', { look: { grandad: '' } }],
       ['bmama', 'Put the rest in this, darling.'],
       ['_', 'Ama gives Dusty a big black bag. Then Dusty sits down and writes a list.', { look: { dusty: 'blackbag' } }]
-    ], task: { kind: 'readpick', title: '📝 Dusty\'s list', text: 'Toilet. It is not a chair. Jam. It does not wobble. Thongs. They go on your FEET. Torch. You do not need a bucket. Bin. It is NOT for socks.',
+    ], task: { kind: 'readpick', title: '📝 Dusty\'s list', text: 'Toilet. It is not a chair. Jam. It does not wobble. Thongs. They go on your FEET. Torch. It is NOT on fire. Bin. It is NOT for socks.',
       pics: { toilet: '🚽', jam: '🍓', thongs: '🩴', torch: '🔦', bin: '🗑️' }, pull: true, why: 'Now Dusty can speak English in two ways!' }, then: 'last' },
     last: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Then it is time for the beach. Dusty has thongs on. They are on Dusty\'s feet.', { look: { dusty: 'flipflops' } }],

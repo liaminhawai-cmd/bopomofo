@@ -151,6 +151,8 @@ the tablet have separate wallets unless you copy the save across.
 - **Waipo 外婆 and Waigong 外公** live in Taiwan and speak Taiwanese first (see HOKKIEN.md for the
   phrases to record, and the messages to send them). Zoe can tap 🤷 聽不懂 on any Taiwanese line for free.
   外公 just says it in Mandarin. 外婆 teases her first about half the time.
+- **One real voice, one part.** A family member's voice is only ever one character. Mum and dad are either one character each or
+  only the sounds (dad's are the English letter sounds already), never several people in the story.
 - **Ama and Grandad** live in Bacchus Marsh (chapter 4). Ama drops in a little Spanish (spoken, with the
   meaning shown). Grandad gives Butterfly his old torch 🔦 for the typhoon.
 

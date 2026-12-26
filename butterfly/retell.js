@@ -87,7 +87,7 @@ const TALES = {
     ['socks', 2, 'The truck came. It rained {socks}! A sheep got a new {shirt}.']] }
 };
 const LISTENERS = {
-  ama: { at: ['tw', 'house', 'amahouse'], zh: true, stuck: '聽不懂！', clip: 'tease', hi: [['ama', { zh: '說故事給外婆聽！', en: 'Tell 外婆 a story!' }]],
+  ama: { at: ['tw', 'house', 'amahouse'], zh: true, stuck: '聽不懂！', hi: [['ama', { zh: '說故事給外婆聽！', en: 'Tell 外婆 a story!' }]],
     short: [['ama', { zh: '這麼短？', en: 'That short?' }]],
     end: { any: [['ama', { hok: 'jiapa' }]], ep4: [['ama', { zh: '綠色的冰淇淋？好吃！', en: 'Green ice cream? Yum!' }]], ep6: [['ama', { zh: '那隻鳥太瘦了！', en: 'That bird is too thin!' }]],
       ep7: [['ama', { zh: '外套呢？', en: 'Where was his coat?' }]] } },

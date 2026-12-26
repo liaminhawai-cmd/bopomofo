@@ -86,13 +86,28 @@ Object.assign(CAST, {
   ringer: { n: 'The phone', e: '📱', c: '#e3def5' },
   button: { n: 'The cape button', e: '🔘', c: '#ffe9b8' }
 });
-// The test copy keeps its own recordings, so testing can't replace hers.
+// The test copy keeps its own recordings, so testing can't replace hers. If it has none for a line, it plays hers.
 const myKey = id => 'me' + (DEV.on ? '-test' : '') + ':' + id;
 const myDB = {
-  get: id => DB.get(myKey(id)).catch(() => null),
+  get: async id => { try { return await DB.get(myKey(id)) || (DEV.on ? await DB.get('me:' + id) : null); } catch (e) { return null; } },
   put: (id, b) => DB.put(myKey(id), b),
   async del(id) { const d = await DB.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').delete(myKey(id)); t.oncomplete = res; }); }
 };
+/* What is really recorded is what counts, not the list in the save: a save can be older than the recordings (pasted in, or started again), or the
+   browser can have thrown a recording away. A lost one is asked for again the next time Butterfly says it. */
+async function findVoices() {
+  let keys; try { const d = await DB.open(); keys = await new Promise((res, rej) => { const q = d.transaction('clips').objectStore('clips').getAllKeys(); q.onsuccess = () => res(q.result.map(String)); q.onerror = rej; }); } catch (e) { return; }
+  const has = id => keys.includes(myKey(id)) || DEV.on && keys.includes('me:' + id), mine = S.myVoice = S.myVoice || {};
+  Object.keys(Object.assign({}, MY_LINES, mySayings(), mine)).forEach(id => { if (!has(id)) delete mine[id]; else { mine[id] = mine[id] || today(); if (S.toRecord) delete S.toRecord[id]; } });
+  if (Object.keys(mine).some(k => SAYINGS[k])) S.items.voice = S.items.voice || today();
+  save(); paintTop();
+}
+/* Butterfly talks (speak in game.js): is this line, or the start of it, something she has recorded? → { id, rest: where the computer goes on } */
+function hersIn(text, isZh) {
+  const s = sayingIn(isZh ? { zh: text } : text); if (!s || s.at || !(S.myVoice || {})[s.id]) return null;
+  const m = /^[^.!?,;:。！？，…]*[.!?,;:。！？，…\s]*/.exec(text)[0], say = myLine(s.id);
+  return bareSay(m) === bareSay(say.zh || say.t) ? { id: s.id, rest: m.length } : null;
+}
 const myStop = () => stopVox();
 function myPlay(blob, times, onEnd) {
   if (window.speechSynthesis) speechSynthesis.cancel();

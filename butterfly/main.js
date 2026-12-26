@@ -4,6 +4,7 @@ $('wallet').onclick = openWallet;
 $('grownBtn').onclick = grownUps;
 $('panelX').onclick = closePanel;
 catchUpItems();
+findVoices();
 paintTop();
 continueStory();
 if (sessionStorage.getItem('butterfly-dev') === 'open') { sessionStorage.setItem('butterfly-dev', 'on'); DEV.open(); }

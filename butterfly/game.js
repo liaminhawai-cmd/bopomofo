@@ -180,6 +180,12 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });
     return true;
   }
+  const hers = !noReal && who === 'bf' && /^(en|zh)/.test(lang) && hersIn(String(text), lang.startsWith('zh'));
+  if (hers) {
+    const rest = String(text).slice(hers.rest), robot = () => { talker = who; speak(text, lang, rate, onAt, onEnd, true); }, slow = !!rate && rate <= .5;
+    myDB.get(hers.id).then(b => { if (!b) return robot(); if (onAt) onAt(0); voxSlow = slow; myPlay(b, 1, () => { if (!/[A-Za-z\u3400-\u9fff]/.test(rest)) return onEnd && onEnd(); talker = who; speak(rest, lang, rate, onAt && (i => onAt(hers.rest + i)), onEnd, true); }); });
+    return true;
+  }
   const his = !noReal && lang.startsWith('zh') && (who === 'agong' ? agongClip(String(text)) : who === 'bao' && baoClip(String(text)));
   if (his) {
     playClip(his, onEnd).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) followClip(String(text), onAt); });

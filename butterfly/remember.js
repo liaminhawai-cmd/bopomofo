@@ -31,6 +31,7 @@ function memLine(m) {
   if (m.w !== '_') box.append(h('div', { class: 'who' }, c.n));
   if (m.t) { const real = realLine(m.w, m.t); box.append(h('div', { class: 'line' }, m.t, real ? hear(() => playClip(real.id)) : null)); }
   if (m.z) { box.append(h('div', { class: 'line cjk', html: rubyHTML(m.z) })); if (m.w === 'bao' && baoClip(m.z)) box.append(hear(() => playClip(baoClip(m.z)))); if (m.en && (S.story.heard || {})['en:' + m.e + ':' + m.z]) box.append(h('div', { class: 'small' }, m.en)); }   // the English only if she has paid for it
+  const own = m.w === 'bf' && sayingIn(m.z ? { zh: m.z } : m.t); if (own && own.whole && (S.myVoice || {})[own.id]) box.lastChild.append(hear(() => myDB.get(own.id).then(b => b && myPlay(b))));   // she said it herself
   if (m.h) { const ph = C.hokkien.find(p => p.id === m.h) || {}; box.append(h('div', { class: 'line' }, h('i', {}, (ph.say || '').replace(/\s*\(.*\)\s*$/, '') + ' '), hear(() => hokSay(ph))), h('div', { class: 'line cjk small', html: rubyHTML(ph.zh || '') })); }
   if (m.es) box.append(h('div', { class: 'line' }, h('i', {}, m.es + ' '), hear(() => es(m.es))), h('div', { class: 'small' }, m.en || ''));
   return h('div', { class: 'memline' + (m.w === '_' ? ' told' : '') }, m.w === '_' ? null : faceOf(m.w), box);

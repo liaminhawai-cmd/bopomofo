@@ -274,9 +274,9 @@ function faceOf(id) { const c = CAST[id] || {}; return portrait(id, 'face') || h
 // Only something from this scene that she has already heard. A line from somewhere else makes no sense.
 async function sayReal(id, el) {
   if (!cur || !EP || !REAL[id]) return false;
-  const said = (sceneOf(cur.scene).lines || []).slice(0, cur.line).filter(l => Array.isArray(l) && l[0] === id).map(l => realLine(id, typeof l[1] === 'string' ? fillNames(l[1]) : l[1] && l[1].es || '')).filter(Boolean).pop();
+  const said = (sceneOf(cur.scene).lines || []).slice(0, cur.line).filter(l => Array.isArray(l) && l[0] === id).map(l => id === 'bao' && l[1] && l[1].zh ? { id: baoClip(l[1].zh), t: l[1].zh } : realLine(id, typeof l[1] === 'string' ? fillNames(l[1]) : l[1] && l[1].es || '')).filter(x => x && x.id).pop();
   if (!said || !document.querySelector('.biocard[data-id="' + id + '"]')) return false;
-  const k = said.id.slice(id.length + 1), old = document.querySelector('.saybub'), bub = h('div', { class: 'saybub' }, REAL[id][k]); if (old) old.remove();
+  const k = said.id.slice(id.length + 1), old = document.querySelector('.saybub'), bub = h('div', { class: 'saybub' }, said.t || REAL[id][k]); if (old) old.remove();
   const card = document.querySelector('.biocard'); if (card) card.remove();
   el.append(bub); const gone = () => setTimeout(() => bub.remove(), 500);
   if (await playClip(id + '-' + k, gone)) return true;
@@ -438,7 +438,7 @@ function showLine(l, again) {
   const goOn = () => { if (!hot) return nextLine(); if (gone1) return; gone1 = true; next.disabled = true; doHot(hot, () => { if (next.isConnected) nextLine(); }); };
   const t = $('talk'); t.innerHTML = '';
   // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
-  const real = typeof what === 'string' && realLine(who, what); let heardIt = !real, saying = false, goAfter = null;
+  const bao = who === 'bao' && what.zh && baoClip(what.zh), real = bao ? { id: bao } : typeof what === 'string' && realLine(who, what); let heardIt = !real, saying = false, goAfter = null;
   const sayReal1 = async () => {
     const av = document.querySelector('#stage .av[data-id="' + who + '"]'), els = [av, lineEl].filter(Boolean), off = () => { els.forEach(e => e.classList.remove('aloud')); saying = false; if (goAfter) goAfter(); }; els.forEach(e => e.classList.add('aloud'));
     saying = true; const ok = await playClip(real.id, off); if (!ok) off(); return ok;
@@ -477,6 +477,7 @@ function showLine(l, again) {
     if (paid['en:' + key]) { meaning.classList.remove('hidden'); }
     body.append(h('div', { class: 'line zhbig cjk' }, lineEl), h('div', { class: 'linebtns' }, hear, paid['en:' + key] ? null : hint), meaning);
     speakBtn = hear;
+    if (real) { speakBtn = h('button', { class: 'mini voiced', 'aria-label': 'Hear it again', onclick: () => { heardIt = true; if (penStop) penStop(); sayReal1(); } }, '🔊'); hear.replaceWith(speakBtn); }
   } else if (what.hok) {
     // Taiwanese: the grandparents' recording. No skipping: she says 聽不懂 or she
     // answers. After 聽不懂, 外公 just says it in Mandarin. 外婆 gives a long look, teases about half the time

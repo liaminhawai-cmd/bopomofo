@@ -12,7 +12,8 @@ const VOICES = Object.fromEntries([
 const REAL = {
   bf: { postcard: 'I am in Taiwan with 外婆. Do not melt!' },
   grandad: { gday: 'G\'day, Butterfly', thereyet: 'Are we there yet?', keys: 'Those are the keys to my UTE!', drysoup: 'This is very dry soup.', eleven: 'Help. I have had eleven.', pay: 'No, no, mate. I will pay!', tuckin: 'Tuck in!' },
-  bmama: { hola: '¡Hola, cariño!', comer: '¡A comer!', muybien: '¡Muy bien!', calor: '¡Qué calor!', fria: '¡Qué fría!', cuidado: '¡Cuidado, cariño!', comemas: '¡Come más!', sisisi: '¡Sí, sí, sí!', driving: 'YOU are driving!', sandwiches: 'Take some sandwiches.' }
+  bmama: { hola: '¡Hola, cariño!', comer: '¡A comer!', muybien: '¡Muy bien!', calor: '¡Qué calor!', fria: '¡Qué fría!', cuidado: '¡Cuidado, cariño!', comemas: '¡Come más!', sisisi: '¡Sí, sí, sí!', driving: 'YOU are driving!', sandwiches: 'Take some sandwiches.' },
+  bao: { poster: 'He is clean and neat. He has lots of socks. If you see him, shout!' }
 };
 Object.entries(REAL).forEach(([who, l]) => Object.keys(l).forEach(k => { VOICES[who + '-' + k] = 'audio/' + who + '/' + k + '.m4a'; }));
 /* 外公's Mandarin. Most tablets only have a woman's Taiwan voice, so his lines are built in: a computer man, chosen to be close to
@@ -65,3 +66,33 @@ Object.keys(AGONG_ZH).forEach(k => { VOICES['agongzh-' + k] = 'audio/waigong/zh/
 const YUKI_JA = { 'おいしい！': 'oishii', 'さようなら！': 'sayonara' };
 Object.values(YUKI_JA).forEach(k => { VOICES['yuki-' + k] = 'audio/yuki/' + k + '.m4a'; });
 const agongClip = t => (Object.entries(AGONG_CLIP).find(([, x]) => x === t) || [])[0];
+/* 包包 is a real voice actor in these lines. They play by themselves when the line comes up, and are never paid for.
+   His other lines are read by the computer, when she pays for it. The words must be exactly the ones in the story. */
+const BAO_ZH = {
+  noeat: '不要吃我！',
+  notbun: '我不是包子。我是包包！',
+  friend: '他是我的朋友。不要吃他！',
+  truck: '垃圾車來了！',
+  loud: '好大聲！',
+  hungry: '我餓了。',
+  iamfood: '不好意思……可是，我是吃的東西！',
+  smells: '哇！好香喔！',
+  dizzy: '我好暈！',
+  help: '救命啊！',
+  chicken: '好！可是我要先吃一塊雞排。',
+  hello: '你好！我是包包！',
+  cold: '海水好冰！',
+  watch: '看我的！',
+  holiday: '颱風假！耶！',
+  there: '我們到了嗎？',
+  king: '我是國王！',
+  pinch: '不要夾我！',
+  sled: '我不是雪橇！',
+  customer: '我是客人！',
+  tissue: '我不是衛生紙！',
+  burger: '這不是包子！我也不是包子！',
+  moving: '它在動！',
+  socks: '下襪子了！'
+};
+Object.keys(BAO_ZH).forEach(k => { VOICES['bao-' + k] = 'audio/bao/' + k + '.m4a'; });
+const baoClip = t => { const k = Object.keys(BAO_ZH).find(k => BAO_ZH[k] === t); return k ? 'bao-' + k : null; };

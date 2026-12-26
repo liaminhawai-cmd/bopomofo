@@ -180,7 +180,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });
     return true;
   }
-  const his = !noReal && who === 'agong' && lang.startsWith('zh') && agongClip(String(text));
+  const his = !noReal && lang.startsWith('zh') && (who === 'agong' ? agongClip(String(text)) : who === 'bao' && baoClip(String(text)));
   if (his) {
     playClip(his, onEnd).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) followClip(String(text), onAt); });
     return true;

@@ -42,10 +42,10 @@
   <p>What the pen says when it sounds out a word. Tap one to hear it.</p>
   <div id="snd" class="snd"></div>
 </main>
-<script src="ch1.js?v=2612260313"></script>
-<script src="phonics-audio.js?v=2612260313"></script>
-<script src="voices.js?v=2612260313"></script>
-<script src="audio/zy-voice.js?v=2612260313"></script>
+<script src="ch1.js?v=2612260853"></script>
+<script src="phonics-audio.js?v=2612260853"></script>
+<script src="voices.js?v=2612260853"></script>
+<script src="audio/zy-voice.js?v=2612260853"></script>
 <script>
 // The words come from the game's own phrase list, so this shows what the game will show.
 const rows = CHAPTERS.flatMap(c => c.hokkien || []).filter(p => VOICES[p.id]).map(p => {
@@ -57,6 +57,7 @@ rows[0].head = '外婆 and 外公';
 // 包包, first in the list: the voice actor.
 const BAO_EN = {"noeat": "Do not eat me!", "notbun": "I am not a bun. I am 包包!", "friend": "He is my friend. Do not eat him!", "truck": "The rubbish truck is coming!", "loud": "So loud!", "hungry": "I am hungry.", "iamfood": "Sorry... but I AM something to eat!", "smells": "Wow! It smells so good!", "dizzy": "I am so dizzy!", "help": "Help!", "poster": "(He reads it wrong on purpose.)", "chicken": "Yes! But first I want a fried chicken.", "hello": "Hello! I am 包包!", "cold": "The sea is so cold!", "watch": "Watch me!", "holiday": "Typhoon holiday! Yay!", "there": "Are we there yet?", "king": "I am the king!", "pinch": "Do not pinch me!", "sled": "I am not a sled!", "customer": "I am a customer!", "tissue": "I am not a tissue!", "burger": "It is not a bun! And I am not a bun!", "moving": "It is moving!", "socks": "It is raining socks!"};
 rows.unshift(...Object.keys(BAO_EN).map((k, i) => ({ id: 'bao-' + k, hok: BAO_ZH[k] || REAL.bao[k], mean: BAO_EN[k], head: i ? '' : '包包 (the voice actor)' })));
+rows.unshift(...Object.keys(REAL.dusty).map((k, i) => ({ id: 'dusty-' + k, hok: REAL.dusty[k], mean: '', head: i ? '' : 'Dusty' })));
 // Grandad's and Ama's lines, straight from the game's list.
 const EN = { hola: 'Hello, darling!', comer: 'Time to eat!', muybien: 'Very good!', calor: 'It is so hot!', fria: 'It is so cold!', cuidado: 'Be careful, darling!', comemas: 'Eat some more!', sisisi: 'Yes, yes, yes!' };
 [['bf', 'Butterfly'], ['grandad', 'Grandad'], ['bmama', 'Ama']].forEach(([who, name]) => Object.entries(REAL[who]).forEach(([k, t], i) => rows.push({ id: who + '-' + k, hok: t, mean: name + (EN[k] ? ': ' + EN[k] : ''), head: i ? '' : name })));

@@ -21,7 +21,7 @@ EPISODES.push({
   scenes: {
     gate: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
-      ['dusty', 'Howdy! I am Dusty. I am from Texas!'],
+      ['dusty', 'Howdy! I am Dusty. I\'m from Texas!'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],
       ['dusty', 'That was a long trip. May I please use the restroom?'],
@@ -45,7 +45,7 @@ EPISODES.push({
         { t: 'Dusty likes to dance.', back: 'Me too! But not next to the bath.' }] }, then: 'loo' },
     loo: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
       ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'], hot: [220, 415], snd: 'bang', by: '' }],
-      ['dusty', 'Phew! But there is a spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
+      ['dusty', 'Phew! But there is a big spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
       ['grandad', 'That is just Bruce.'],
       ['_', '包包 makes signs for the whole house. Now nobody will get it wrong.']
     ], task: { kind: 'zhpick', c: '所', title: '🪧 Signs for the house', ask: 'Drag each word onto the right picture.',
@@ -64,7 +64,7 @@ EPISODES.push({
       ['bao', { zh: '它在動！', en: 'It is moving!' }, { mood: 'scared' }],
       ['grandad', 'Tuck in!'],
       ['_', 'Dusty takes one bite. The jelly shoots out of the back. It lands on Grandad.', { look: { dusty: '', grandad: 'jellyhead' }, mood: { grandad: 'shocked', dusty: 'shocked' } }],
-      ['dusty', 'That is not jelly! That is JELL-O!'],
+      ['dusty', 'That is not jelly! That\'s JELL-O!'],
       ['grandad', 'Jell-WHO?', { mood: 'cross' }]
     ], ask: 'Dusty is still hungry. What will you give Dusty?', choose: [
       { t: '🍓 The jam', go: 'jam' },
@@ -171,7 +171,7 @@ EPISODES.push({
       ['_', 'Then it is time for the beach. Dusty has thongs on. They are on Dusty\'s feet.', { look: { dusty: 'flipflops' } }],
       ['dusty', 'G\'day, mate! I have been to the toilet, and I have a torch!'],
       ['grandad', 'Good on ya! And where are your clothes?'],
-      ['dusty', 'Do not worry. They are not in the bin. They are in a BAG.'],
+      ['dusty', 'Do not worry. They are not in a bin. They are in a BAG.'],
       ['dusty', 'I put it by the gate.'],
       ['_', 'BEEP. BEEP. BEEP.', { mood: { bf: 'shocked', bao: 'shocked', grandad: 'shocked', dusty: 'shocked' } }]
     ], end: { coins: 30, text: 'What would YOU call it: a torch or a flashlight? Jam or jelly?' } }

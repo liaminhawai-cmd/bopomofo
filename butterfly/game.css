@@ -967,3 +967,31 @@ html.phone .phonecall .phonego { width: 38px; height: 38px; font-size: 20px; }
 .tellpick { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; } .tellpick button { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; } .tellpick svg, .tellpick .face { width: 90px; height: 90px; }
 html.phone .tellwho .face, html.phone .tellwho > svg { width: 56px; height: 56px; } html.phone .tellsay { font-size: 21px; padding: 2px 10px; }
 html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
+
+/* ─────────── Phones: big enough for a finger ───────────
+   The frame is 600 high and a phone is about 375, so 70 here is 44 on the glass. */
+.phone #top { padding: 6px 14px; gap: 12px; }
+.phone #top .penbtn, .phone #top .bagbtn, .phone #top .avatar { width: 72px; height: 72px; flex: none; }
+.phone #top .penbtn { padding: 11px; } .phone #top .bagbtn { font-size: 44px; }
+.phone #top .pill { min-height: 70px; font-size: 26px; padding-left: 20px; padding-right: 20px; } .phone #top #wallet { padding-left: 12px; } .phone #pig { width: 62px; height: 53px; }
+.phone #talk .btns { gap: 14px; } .phone #talk .btns > button { min-height: 70px; font-size: 25px; padding: 8px 22px; border-radius: 22px; }
+.phone #talk > .choices { flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: center; width: 100%; gap: 16px; }
+.phone #talk > .choices .choice { min-height: 80px; font-size: 28px; line-height: 1.2; text-align: left; }
+.phone #app:has(#stage.story) #talk:has(> .choices) { grid-template: none; align-content: center; gap: 24px; }
+.phone #talk button.mini.penread, .phone #talk .linebtns button.mini, .phone #talk .myrec button.mini { min-height: 66px; font-size: 23px; padding: 4px 18px; border-radius: 20px; }
+.phone #talk .linebtns { gap: 8px; margin-top: 10px; } .phone #talk .linebtns button.mini { padding: 4px 11px; }
+.phone #talk .nextb { min-width: 128px; min-height: 96px; font-size: 40px; }
+.phone #talk button.mini:not(.penread) { min-width: 66px; min-height: 60px; font-size: 22px; }
+.phone #panel { padding: 8px; }
+.phone #panel .card { width: min(1120px, 100%); padding: 16px 24px; }
+.phone #panelX, .phone .bagx { width: 72px; height: 70px; min-height: 70px; font-size: 30px; right: 10px; top: 10px; z-index: 3; }
+.phone #panel h2, .phone #panel .ptitle { font-size: 28px; }
+.phone #panel .btns > button:not(.wig):not(.mini), .phone #panel .penread { min-height: 66px; font-size: 24px; padding: 6px 20px; }
+.phone #panel .reply { min-height: 72px; } .phone #panel .wig.word { font-size: 38px; min-height: 66px; padding: 4px 18px; } .phone #panel .slot { min-width: 124px; min-height: 108px; }
+.phone #panel button.mini { min-height: 56px; min-width: 60px; font-size: 21px; }
+.phone .dragsay, .phone .small { font-size: 21px; }
+.phone .membtns button { min-height: 70px; font-size: 24px; padding: 6px 20px; } .phone .memline .line { font-size: 32px; }
+.phone #panel .card button.go { min-height: 68px; font-size: 25px; padding: 6px 24px; } .phone #panel .card button:not([class]) { min-height: 64px; min-width: 64px; font-size: 24px; }
+.phone #panel .tile { min-width: 60px; min-height: 66px; }
+.phone #panel .zypad { width: 100%; max-width: none; } .phone #panel .zk { width: auto; min-width: 0; font-size: 34px; }
+.phone #panel .zypad .zk.tone { font-size: 48px; }

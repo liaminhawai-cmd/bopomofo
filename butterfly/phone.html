@@ -10,6 +10,11 @@
 <style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #ffedcf; overscroll-behavior: none; }
 #room { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* Held upright: a little phone that turns, for two seconds. It never gets in the way of a tap. */
+#turn { position: fixed; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px; border-radius: 50%; background: rgba(59,42,61,.86); pointer-events: none; display: none; animation: gone .4s 2.8s forwards; }
+#turn i { position: absolute; left: 53px; top: 34px; width: 38px; height: 76px; border: 5px solid #fff; border-radius: 10px; animation: turn 1.3s ease-in-out 2; }
+@media (orientation: portrait) { #turn { display: block; } }
+@keyframes turn { 0%, 15% { rotate: 0deg; } 60%, 100% { rotate: -90deg; } } @keyframes gone { to { opacity: 0; } }
 iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
 </style>
 </head>
@@ -17,6 +22,7 @@ iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; 
 <!-- The game on a phone. The game is laid out 600 high and always lies along the long side of the phone, whichever way the phone is held
      and even if the phone's own turning is switched off. It is one frame, turned and shrunk as a whole, so taps and drags land in the right place. -->
 <div id="room"></div>
+<div id="turn" aria-hidden="true"><i></i></div>
 <script>
 const HIGH = 600, room = document.getElementById('room'), game = document.createElement('iframe');
 game.title = "Butterfly's Town"; game.allow = 'microphone; autoplay; fullscreen'; game.src = './' + location.search + location.hash;

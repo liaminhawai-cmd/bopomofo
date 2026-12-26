@@ -52,4 +52,4 @@ const TRANS_ZH = [
 ];
 // Everybody keeps their own name.
 const NAMES = 'Butterfly Baron Cocoa Mack Pip Goldie Gaz Kylie Kev Gary Ruby Rose Roy Seth Shane Carmen Smith Broccoli Von Kay Jay Jean Jack Baron Bao Biscuit Amafood Bacchus Marsh Ama Grandad Doom Kenji Tienen Hambre Lakes'.split(' ');
-const NAMES_ZH = '外婆 外公 包包 小龍 小黑 小白 林阿姨 花阿姨 馬阿姨 王伯伯 周老闆 陳先生 蔡太太 黃大哥 劉先生 廟婆婆 婆婆 張小姐 高小姐 眨眨 胖胖 泡泡'.split(' ');
+const NAMES_ZH = '外婆 外公 包包 小龍 小黑 小白 林阿姨 花阿姨 馬阿姨 王伯伯 周老闆 陳先生 蔡太太 黃大哥 劉先生 廟婆婆 婆婆 張小姐 高小姐 嘟嘟 胖胖 泡泡'.split(' ');

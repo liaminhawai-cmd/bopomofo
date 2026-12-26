@@ -187,6 +187,7 @@ function phoneTask(ring) {
 function hasItem(id) { return !!(S.items && S.items[id]); }
 // Saves from before items existed: hand over what earlier chapters gave.
 function catchUpItems() {
+  if (S.names && S.names.fish === '眨眨') S.names.fish = '嘟嘟';   // the fish's old name
   S.items = S.items || {};
   S.items.bag = S.items.bag || today();   // her own bag: always there
   (window.EPISODES || []).forEach(e => {
@@ -593,9 +594,9 @@ function endEpisode(end) {
 }
 
 /* ─────────── Little choices that come back later ───────────
-   { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }] } in a scene's lines.
+   { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '嘟嘟' }, { zh: '泡泡' }] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { longnote: 'Come back soon!', sockspot: 'at the night market', lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '眨眨', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { longnote: 'Come back soon!', sockspot: 'at the night market', lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '嘟嘟', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);

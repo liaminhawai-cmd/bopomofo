@@ -129,7 +129,7 @@ EPISODES.push({
       ['_', 'He wraps it up. The fish winks again. 包包 winks back.'],
       ['bao', { zh: '他是我的朋友。不要吃他！', en: 'He is my friend. Don\'t eat him!' }, { mood: 'cross' }],
       ['_', 'So Butterfly puts the fish in a bucket of water. Now he is a pet, not a dinner.', { look: { bf: 'fishbucket' } }],
-      { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ zh: '眨眨' }, { zh: '泡泡' }, { zh: '胖胖' }] },
+      { pick: 'fish', e: '🐟', ask: 'The fish needs a name!', opts: [{ zh: '嘟嘟' }, { zh: '泡泡' }, { zh: '胖胖' }] },
       ['bao', { zh: '{fish}，你好！', en: 'Hello, {fish}!' }],
       ['_', '{fish} winks. 包包 winks back.']
     ], back: true },

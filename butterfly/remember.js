@@ -13,7 +13,7 @@ function memOf(who, what) {
 }
 function keepMemory(who, what) {
   const m = memOf(who, what), past = S.story.past = S.story.past || []; if (!m || !cur) return;
-  m.e = EP.id; m.s = cur.scene;
+  m.e = EP.id; m.s = cur.scene; if (m.s[0] === '~') m.b = sceneOf(m.s).bg;   // a visit or a chat is not in a chapter: keep where it was
   const last = past[past.length - 1]; if (last && JSON.stringify(last) === JSON.stringify(m)) return;   // the same line again after a reload
   past.push(m); if (past.length > MEM_MAX) past.splice(0, past.length - MEM_MAX);
   save(); paintTop();
@@ -21,8 +21,8 @@ function keepMemory(who, what) {
 function memPages() {
   // Cut from the newest end, so the first page she sees is a full one. The line that is on the screen now is left out.
   const pages = [], past = (S.story.past || []).slice(), up = $('talk').querySelector('.nextb') && !/^Your turn/.test(($('talk').querySelector('.line') || {}).textContent || '');
-  if (up && past.length > 1) past.pop();
-  let p = null; past.reverse().forEach(m => { if (!p || p[0].e !== m.e || p[0].s !== m.s || p.length === MEM_PAGE) pages.unshift(p = []); p.unshift(m); });
+  if (up && past.length > 1 && !document.querySelector('.tellcloud')) past.pop();   // telling a story again (retell.js) is not a memory: nothing to leave out
+  let p = null; past.reverse().forEach(m => { if (!p || p[0].e !== m.e || p[0].s !== m.s || p[0].b !== m.b || p.length === MEM_PAGE) pages.unshift(p = []); p.unshift(m); });
   return pages;
 }
 function memLine(m) {
@@ -57,7 +57,7 @@ function rememberNow() {
   const box = h('div', { id: 'memory', role: 'dialog', 'aria-label': 'What happened before' }, cloud, h('i', { class: 'dot one' }), h('i', { class: 'dot two' }), h('div', { class: 'memface' }, faceOf('bf')));
   const fit = () => { box.style.top = $('top').getBoundingClientRect().bottom + 'px'; const w = cloud.clientWidth, d = cloud.clientHeight; edge.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + d + '"><path d="' + cloudPath(w, d, 46) + '"/></svg>'; fitTo(text, [inner], .4); };
   const turn = d => {
-    at = Math.max(0, Math.min(pages.length - 1, at + d)); const pg = pages[at], ep = window.EPISODES.find(x => x.id === pg[0].e), sc = ep && ep.scenes[pg[0].s], bg = sc ? sc.bg : 'street';
+    at = Math.max(0, Math.min(pages.length - 1, at + d)); const pg = pages[at], ep = window.EPISODES.find(x => x.id === pg[0].e), sc = ep && !pg[0].b && ep.scenes[pg[0].s], bg = pg[0].b || (sc ? sc.bg : 'street');
     pic.innerHTML = ''; pic.append(world(bg), h('span', { class: 'memwhere' }, (sc && sc.where) || (BG[bg] || BG.street).where || ''));
     inner.innerHTML = ''; inner.append(...pg.map(memLine)); back.disabled = at === 0; on.disabled = at === pages.length - 1;
     fit(); setTimeout(() => { if (box.isConnected) fit(); }, 60);   // again when the names have their ㄅㄆㄇ

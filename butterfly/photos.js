@@ -7,9 +7,13 @@ const PHOTOS = {
   wallview: { src: 'photos/wall.jpg', by: 'Severin.stalder', lic: 'CC BY-SA 3.0', page: 'File:The Great Wall of China at Jinshanling-edit.jpg' },
   soldiers: { src: 'photos/soldiers.jpg', by: 'xiquinhosilva', lic: 'CC BY 2.0', page: 'File:51714-Terracota-Army.jpg' }
 };
+// The tram at the shops (chapter 11) is cut out of a photo and stands in the drawing: only the credit is needed here.
+const TRAM = { cut: true, by: 'S5A-0043', lic: 'CC BY 4.0', page: 'File:(AUS-Victoria) Yarra Trams No.959 City Circle 35 2025-12-07.jpg' };
+PHOTOS.tramstop = PHOTOS.trammilk = PHOTOS.tramfull = TRAM;
+{ const i = new Image(); i.onerror = () => { window.noTram = true; }; i.src = 'photos/tram.webp'; }
 const drawnWorld = world;
 world = function (bg) {
-  const w = drawnWorld(bg), f = PHOTOS[bg]; if (!f) return w;
+  const w = drawnWorld(bg), f = PHOTOS[bg]; if (!f || f.cut) return w;
   const pic = h('img', { class: 'photo', src: f.src, alt: '' });
   if (f.y !== undefined) pic.style.objectPosition = '50% ' + f.y * 100 + '%';
   pic.onerror = () => { pic.remove(); const by = document.querySelector('.photoby'); if (by) by.remove(); };
@@ -18,6 +22,6 @@ world = function (bg) {
 const drawnScenery = scenery;
 scenery = function (bg) {
   const s = drawnScenery(bg), f = PHOTOS[bg];
-  if (f) s.append(h('span', { class: 'photoby noruby' }, '📷 ' + f.by + ', ' + f.lic));
+  if (f && !(f.cut && window.noTram)) s.append(h('span', { class: 'photoby noruby' }, '📷 ' + f.by + ', ' + f.lic));
   return s;
 };

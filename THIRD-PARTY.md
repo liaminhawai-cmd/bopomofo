@@ -75,6 +75,7 @@ The two CC BY-SA photos stay under that licence.
 | `lakes.jpg` | [Ninety-Mile Beach at Lakes Entrance](https://commons.wikimedia.org/wiki/File:Ninety-Mile_Beach_at_Lakes_Entrance.JPG) | Roni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `wall.jpg` | [The Great Wall of China at Jinshanling](https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg) | Severin.stalder | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | `soldiers.jpg` | [51714-Terracota-Army](https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg) | xiquinhosilva | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `tram.webp` | [Yarra Trams No.959 City Circle 35](https://commons.wikimedia.org/wiki/File:(AUS-Victoria)_Yarra_Trams_No.959_City_Circle_35_2025-12-07.jpg) (cut out; the people in it blurred or taken out) | S5A-0043 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 
 ## Icons
 

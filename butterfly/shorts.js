@@ -1,10 +1,10 @@
 /* Short adventures: a few minutes each, in any order, from the map (free.js). They change nothing in the big story.
    needs: what has to be done first (people she has met, things she has seen). at: where on the map, and who is standing there. */
 Object.assign(BG, {
-  parkgate: { sky: '#d6f0ff', ground: '#bfe3a5', props: [], where: 'The park gate, Melbourne' },
-  sheep:    { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'Grandad\'s sheep, Bacchus Marsh' },
-  hotsocks: { sign: { t: 'HOT SOCKS' }, sky: '#fde9d9', ground: '#e8c9a8', props: [], where: 'The choc shop, Melbourne' },
-  hotchocs: { sign: { t: 'HOT CHOCS' }, sky: '#fde9d9', ground: '#e8c9a8', props: [], where: 'The choc shop, Melbourne' }
+  parkgate: { sky: '#d6f0ff', ground: '#bfe3a5', where: 'The park gate, Melbourne' },
+  sheep:    { sky: '#cfe8ff', ground: '#c9d98f', where: 'Grandad\'s sheep, Bacchus Marsh' },
+  hotsocks: { sign: { t: 'HOT SOCKS' }, sky: '#fde9d9', ground: '#e8c9a8', where: 'The choc shop, Melbourne' },
+  hotchocs: { sign: { t: 'HOT CHOCS' }, sky: '#fde9d9', ground: '#e8c9a8', where: 'The choc shop, Melbourne' }
 });
 Object.assign(CAST, {
   chess:    { n: '象棋', zh: '象棋', e: '♟️', c: '#dcefd2', bio: 'Chess, the way 外公 plays it. The pieces are round and have words on them.' },
@@ -62,13 +62,13 @@ EPISODES.push(...[
         ['bao', { zh: '不是我！', en: 'It was not me!' }, { mood: 'scared' }]
       ], ask: 'Where will you look for clues?', choose: [{ t: 'Smell 包包', go: 'smell' }, { t: 'Look at the floor', go: 'floor' }] },
       smell: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
-        ['_', 'Butterfly has a good long sniff. 包包 smells of pork.'],
+        ['_', 'Butterfly has a good long sniff. 包包 smells of pork.', { hot: [180, 430], snd: 'sniff' }],
         ['bao', { zh: '我本來就是這個味道！', en: 'I always smell like this!' }, { mood: 'cross' }],
         ['_', 'Then she sniffs the air. There is a fish smell, too. It is behind her. It is getting smaller.']
       ], go: 'clues' },
       floor: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
         ['_', 'There are wet prints on the floor. They are small and round, with four little toes.'],
-        ['_', 'Butterfly looks at 包包\'s feet. He has shoes on.'],
+        ['_', 'Butterfly looks at 包包\'s feet. He has shoes on.', { hot: 'bao', how: 'poke' }],
         ['bao', { zh: '看吧！', en: 'See!' }]
       ], go: 'clues' },
       clues: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
@@ -216,7 +216,7 @@ EPISODES.push(...[
         ['bf', '包包! You got to THREE!']
       ], go: 'baa' },
       ring: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep' }, lines: [
-        ['_', 'Butterfly rings 外公. She tells him it is about sheep.', { call: 'agong' }],
+        ['_', 'Butterfly rings 外公. She tells him it is about sheep.', { call: 'agong', dial: true }],
         ['_', 'He is asleep before she can say how many.'],
         ['_', 'She turns round to tell 包包. Zzzzz.', { call: '', look: { bao: 'sleep' } }]
       ], go: 'baa' },

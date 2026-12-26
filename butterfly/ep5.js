@@ -4,10 +4,10 @@ Object.assign(CAST, {
   keeper: { n: '廟婆婆', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'She looks after the temple. This is her hundredth typhoon.' }
 });
 Object.assign(BG, {
-  storm: { sky: '#7c8ea3', ground: '#5d6f61', props: ['🌧️', '🌀', '🌧️', '💨', '🌧️'], where: 'A hill in the typhoon', dark: true },
-  cabin: { sky: '#e8eef4', ground: '#7f93b3', props: [], where: 'On the plane' },
-  cabinstorm: { sky: '#cfd6e0', ground: '#6b7c99', props: [], where: 'On the plane' },
-  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', props: ['🌧️', '☂️', '🛵', '🌧️'], where: '外婆\'s street, Taiwan' }
+  storm: { sky: '#7c8ea3', ground: '#5d6f61', where: 'A hill in the typhoon', dark: true },
+  cabin: { sky: '#e8eef4', ground: '#7f93b3', where: 'On the plane' },
+  cabinstorm: { sky: '#cfd6e0', ground: '#6b7c99', where: 'On the plane' },
+  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', where: '外婆\'s street, Taiwan' }
 });
 Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ', '朋': 'ㄆㄥˊ' });
 
@@ -47,14 +47,14 @@ EPISODES.push({
     ], leads: { map: 'tw', rain: true, ask: 'There is lots to do before the typhoon. Where first?', need: 3, then: 'look', thenT: 'What do we know?', thenPin: 'house',
       list: [{ id: 'seven', pin: 'seven', t: 'The 7-Eleven', go: 'seven' }, { id: 'temple', must: true, pin: 'temple', t: 'The temple', go: 'temple' }, { id: 'agong', pin: 'agong', who: 'agong', t: 'Help 外公', go: 'agong' }, { id: 'cocoa', pin: 'lesson', who: 'cocoa', t: 'Captain Cocoa wants a lesson', go: 'lesson' }, { id: 'note', pin: 'window', t: 'Something hits the window', go: 'note' }] } },
 
-    note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], look: { cocoa: 'hat' }, lines: [
+    note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
       ['cocoa', 'Get it off! Get it off!', { mood: 'shocked' }],
       ['_', 'The rain has broken it into little bits.', { look: { cocoa: 'hat' } }]
     ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Drag each piece to its place.',
       chars: [{ c: '我', parts: [['我-left', 0, 3], ['戈', 4, 6]] }, { c: '在', parts: [['在-top', 0, 2], ['土', 3, 5]] }, { c: '森', parts: [['木', 0, 3], ['木', 4, 7], ['木', 8, 11]] }, { c: '林', parts: [['木', 0, 3], ['木', 4, 7]] }],
       extra: ['口', '人'], meaning: 'I am in the forest.' }, then: 'note2' },
-    note2: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], props: ['📜', '💨', '🌧️', '💨'], lines: [
+    note2: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], lines: [
       ['bao', { zh: '森林？這裡沒有森林！', en: 'A forest? There is no forest here!' }],
       ['bf', 'There are lots of trees on the hill. Maybe that is his forest.']
     ], back: true },
@@ -191,7 +191,7 @@ EPISODES.push({
       ['ama', { zh: '還有呢？', en: 'And what else?' }],
       ['baron', 'And I will grow food for 外婆. A LOT of food. Please do not feed me again today.']
     ], go: 'garden' },
-    garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], props: ['🥦', '🥬', '🥕', '🌽', '🥦'], look: { agong: 'sleep' }, lines: [
+    garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], look: { agong: 'sleep' }, lines: [
       ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
@@ -204,7 +204,7 @@ EPISODES.push({
       ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
       ['_', 'Butterfly gets out her diary. Case closed: {caseName}! It just needs a last line.']
     ], task: { kind: 'ownline', name: 'lastline', title: '📔 Butterfly\'s diary', ask: 'What will the last line say? You are the writer. Write what you like!' }, then: 'fin' },
-    fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], props: ['🥦', '🌈', '🥕', '🌈', '🥦'], lines: [
+    fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], lines: [
       ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. 包包 has a sticker. And 外婆 has broccoli.'],
       ['_', 'And the last line of the diary says: “{lastline}”'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],

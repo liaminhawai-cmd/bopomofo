@@ -176,6 +176,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
   if (real && real.from) return speak(String(text).slice(0, real.from), lang, rate, onAt, () => { talker = who; speak(String(text).slice(real.from), lang, rate, onAt && (i => onAt(real.from + i)), onEnd); }, true);
   if (real) {
     const rest = String(text).slice(real.rest), end = () => { if (!rest) return onEnd && onEnd(); talker = who; speak(rest, lang, rate, onAt && (i => onAt(real.rest + i)), onEnd, true); };
+    voxSlow = !!rate && rate <= .5;
     playClip(real.id, end).then(ok => { if (!ok) { talker = who; speak(text, lang, rate, onAt, onEnd, true); } else if (onAt) onAt(0); });
     return true;
   }
@@ -713,8 +714,9 @@ const DB = { open() { return new Promise((res, rej) => { const r = indexedDB.ope
 const VOX = new Audio(); let voxJob = 0;
 function stopVox() { voxJob++; VOX.pause(); }
 // true: it is playing (or something newer took over). false: the browser would not play it.
+let voxSlow = false;   // the next recording is for a 🐢 button
 async function playVox(url, onEnd) {
-  stopVox(); const me = voxJob; VOX.src = url; VOX.onended = () => { if (me === voxJob && onEnd) onEnd(); };
+  stopVox(); const me = voxJob; VOX.defaultPlaybackRate = voxSlow ? .7 : 1; voxSlow = false; VOX.src = url; VOX.onended = () => { if (me === voxJob && onEnd) onEnd(); };
   // If it will not start (a slow network, or the browser was still busy with the last voice), load it again and try once more.
   for (let n = 0; n < 2; n++) {
     try { await VOX.play(); return true; } catch (e) { if (me !== voxJob) return true; }

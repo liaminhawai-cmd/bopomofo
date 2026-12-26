@@ -5,7 +5,7 @@ EPISODES.push({
   id: 'ep1', title: 'The Choc Shop Robber', zh: '巧克力小偷', flag: '🇦🇺', cover: '🍫', color: '#f3d9c4',
   start: 'open',
   scenes: {
-    open: { bg: 'shop', props: ['🍫', '🍬', '🍫', '🍭', '🍫'], cast: ['mack'], lines: [
+    open: { bg: 'shop', stock: true, cast: ['mack'], lines: [
       ['_', 'Mr Mack has a shop at the top of a hill.'],
       ['_', 'It is a choc shop. It has lots and lots of chocs.'],
       ['mack', 'Help! HELP! My chocs! They are all gone!', { bare: true, mood: 'shocked' }],
@@ -14,7 +14,7 @@ EPISODES.push({
       ['_', 'Then a little voice yells from under the shelf.']
     ], go: 'cocoa' },
 
-    cocoa: { bg: 'shop', props: [], cast: ['mack', 'cocoa'], lines: [
+    cocoa: { bg: 'shop', cast: ['mack', 'cocoa'], lines: [
       ['cocoa', 'Do not panic! I am CAPTAIN COCOA!', { mood: 'scared' }],
       ['_', 'Captain Cocoa is a choc bar. He has a cape. He thinks he is a hero.'],
       ['cocoa', 'I will catch the robber! I will... um...'],
@@ -35,7 +35,7 @@ EPISODES.push({
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 
-    note1: { bg: 'shop', props: [], cast: ['mack', 'cocoa', 'bf'], lines: [],
+    note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
       task: { kind: 'readpick', title: '📜 The robber\'s note',
         text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', 
         ask: 'What will he get NEXT?', options: [{ e: '🧀', ok: true, why: 'Yes! The chocs are gone. The cheese is NEXT!' },
@@ -126,7 +126,7 @@ EPISODES.push({
       ['_', 'They get there in one minute. They are very clean.', { go: 'stop' }]
     ], go: 'shop2' },
 
-    shop2: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
+    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
       ['_', 'They get to the cheese shop. A man is in the shop with a big sack of cheese.'],
       ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
@@ -138,10 +138,10 @@ EPISODES.push({
       ['_', 'The Baron runs. He drops a bag tag on the floor.', { out: ['baron'], look: { cocoa: '' } }]
     ], go: 'tag' },
 
-    tag: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [],
+    tag: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [],
       task: { kind: 'readpick', title: '🏷️ The bag tag', text: 'Baron von Broccoli. Fly to Taipei, Taiwan. Seat 7B. Pack: a net, green paint, and ten socks.', pics: { fly: '✈️', seat: '💺', net: '🥅', paint: '🎨', socks: '🧦' }, pull: true, why: 'So that is what is in his bag!' },
       then: 'tag2' },
-    tag2: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [
+    tag2: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
       ['bf', 'A net, green paint and ten socks. Why ten socks?'],
       ['cocoa', '(waking up) Maybe he has ten feet.'],
       ['bf', 'And look! There is Chinese on the back of the tag.'],
@@ -150,9 +150,9 @@ EPISODES.push({
       ['cocoa', 'It has a coin slot, too! Does nothing work for free?']
     ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
 
-    call: { bg: 'cheese', props: ['🥛', '🧀'], cast: ['bf', 'cocoa'], lines: [
+    call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
       ['bf', 'He is going to Taipei. In Taiwan! That is where my 外婆 lives!', { mood: 'shocked' }],
-      ['_', 'Butterfly rings 外婆.', { call: 'ama' }],
+      ['_', 'Butterfly rings 外婆.', { call: 'ama', dial: true }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', '外婆 always says that first.'],
       ['ama', { zh: '你什麼時候要來？', en: 'When are you coming?' }]

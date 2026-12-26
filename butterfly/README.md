@@ -99,7 +99,15 @@ There is no separate town and there are no side jobs. Everything is the story.
 - **Tap steps:** `{ tap: 'agong', how: 'poke' or 'shake', ask }`. One tap, no score.
 - **Faces:** `mood: 'shocked' | 'cross' | 'laugh' | 'scared'` on a line (the speaker), or `mood: { bf: 'scared' }`. It lasts for that line.
 - **Stage beats on a line:** `act: 'sneeze' | 'clawsock'`, `dark: true | 'dusk' | false`, `bare: true` (the shelf is empty from here on).
-  `props: [...]` on a scene changes what is on the shelf. It must match the words.
+  `goods: 'fish' | 'flowers' | 'veg' | 'pine'` on a market scene: what the stalls sell. `stock: true`: Mr Mack's shelf is full of chocs.
+- **Nothing floats in the picture.** No emoji pasted over it: draw the thing (scene-art.js), standing on something, inside `toy(...)` so that it
+  jumps when she taps it. Hidden animals sit on a `PERCH` (play.js). Food is on a plate or in the hand.
+- **Behind means behind.** The people stand at the front. Whatever drives, rides or walks past goes behind them (`behind`, `sendRider` in play.js),
+  and is as big as it would be next to them.
+- `bag: 'rubbish'` on a scene: the picture for the word "bag" is a tied-up rubbish bag, not the backpack. On a choice: `pic: 'rubbish'`.
+- `audio/bf/`: one line of Butterfly's in a real voice (`REAL.bf`).
+- **Things to touch (touch.js):** `hot: [x, y]` or `hot: 'baron'` on a line about something somebody does: tapping it and ▸ do the same.
+  `feed: ['dusty', '🥪🥪', bites]`: she puts the food in the mouth. Phones ring until she answers. In a car she drives. Butterfly flies to where she taps.
 - **A joke for a wrong answer costs no coins** (`gentle`). Only the wait.
 - **Never talk about the game itself:** no "the story", "chapter" or "season" in anything she reads. An empty bag has fluff in it, not a promise from the story.
 - **What someone holds or wears** is a `look` (`LOOKS` in cast-art.js). `wear` on an episode lasts the whole episode.

@@ -10,9 +10,9 @@ Object.assign(CAST, {
   ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'She is six and a half. She wanted CHOC.' }
 });
 Object.assign(BG, {
-  beach: { sky: '#bde6ff', ground: '#f3dfa2', props: ['☀️', '🌊', '⛱️', '🐦', '🌊'], where: 'The beach, Melbourne' },
-  marsh: { sky: '#cfe8ff', ground: '#c9d98f', props: ['🍎', '🌳', '🍏', '🦘', '🌳', '🍎'], where: 'Ama and Grandad\'s house, Bacchus Marsh' },
-  van:   { sky: '#bde6ff', ground: '#f3dfa2', props: ['🚐', '🥦', '🍦', '🥦'], where: 'The ice cream van' }
+  beach: { sky: '#bde6ff', ground: '#f3dfa2', where: 'The beach, Melbourne' },
+  marsh: { sky: '#cfe8ff', ground: '#c9d98f', where: 'Ama and Grandad\'s house, Bacchus Marsh' },
+  van:   { sky: '#bde6ff', ground: '#f3dfa2', where: 'The ice cream van' }
 });
 
 EPISODES.push({
@@ -74,7 +74,7 @@ EPISODES.push({
     ], leads: { map: 'beach', ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van!', thenPin: 'van',
       list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls' }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags' }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby' }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary' }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower' }] } },
 
-    diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
+    diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary is a seagull. He writes about chips in a little book.'],
       ['gary', 'Mine!'],
       ['bf', 'Oh no! His chip diary has the ends of the words missing.'],
@@ -85,13 +85,13 @@ EPISODES.push({
         { s: 'Every day, the Baron ___ green ice cream.', base: 'sell', end: 's' },
         { s: 'Last week, Ruby ___ a green ice cream. Yuck!', base: 'lick', end: 'ed' },
         { s: 'The gulls ___ chips, not ice cream.', base: 'want', end: '', also: ['ed'] }] }, then: 'diary2' },
-    diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['📓', '🍟', '🐦', '🍟'], look: { cocoa: 'hat' }, lines: [
+    diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Now I can read it! "Every day, the Baron sells green ice cream. The chocs are in the back of the van."'],
       ['gary', 'MINE!'],
       ['cocoa', 'In the BACK of the van? My friends are in there!', { mood: 'shocked' }]
     ], back: true },
 
-    gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], props: ['🐦', '🍟', '🐦', '🐦'], look: { cocoa: 'hat' }, lines: [
+    gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary the seagull lands. Then ten more seagulls land. This is the Chip Gang.'],
       ['gary', 'Mine!'],
       ['cocoa', 'I do not have chips. I AM a choc.', { mood: 'scared' }],
@@ -105,13 +105,13 @@ EPISODES.push({
       ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
     ], back: true },
 
-    flags: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], props: ['🚩', '🌊', '🏊', '🌊', '🚩'], lines: [
+    flags: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], lines: [
       ['kylie', 'Hey! You! Dumpling! Do not swim there!', { mood: 'cross' }],
       ['bao', { zh: '為什麼？', en: 'Why?' }],
       ['kylie', 'Read the sign, mate.']
     ], task: { kind: 'readpick', title: '🚩 The beach sign', text: 'Swim between the red and yellow flags. Do not swim on your own. If you need help, put your hand up.', pics: { swim: '🏊', red: '🔴', yellow: '🟡', hand: '✋' }, pull: true, why: 'So 包包 must swim between the flags.' },
       then: 'flags2' },
-    tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], props: ['📣', '🌊', '🏖️', '🌊'], look: { cocoa: 'hat' }, lines: [
+    tower: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Kylie is up in her tall chair. She shouts into her big megaphone. It just goes QUACK.'],
       ['kylie', 'Oh, not again. Oi! Beach helpers! Can you read?']
     ], task: { kind: 'act', who: 'kylie', lang: 'en', read: true, title: '🪧 Kylie\'s signs', intro: 'Kylie holds up a sign. Do what it says.',
@@ -139,12 +139,12 @@ EPISODES.push({
       ['bf', 'Butterfly promise.']
     ], back: true },
 
-    sea: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
+    sea: { bg: 'beach', cast: ['bf', 'bao'], lines: [
       ['bao', { zh: '哇！是海耶！', en: 'Wow! The sea!' }],
       ['_', '包包 has never seen the sea. He puts one foot in. Hiss! Steam goes up.'],
       ['bao', { zh: '海水好冰！', en: 'The sea is so cold!' }, { mood: 'shocked' }]
     ], task: { kind: 'zy', c: '海', ask: '包包 wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
-    sea2: { bg: 'beach', cast: ['bf', 'bao'], props: ['🌊', '🐚', '🦀', '🌊'], lines: [
+    sea2: { bg: 'beach', cast: ['bf', 'bao'], lines: [
       ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.', { mood: { bao: 'cross' } }]
     ], back: true },
 
@@ -180,7 +180,7 @@ EPISODES.push({
       ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.']
     ], go: 'freezer' },
     freezer: { bg: 'van', cast: ['bf', 'bao', 'baron'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'Butterfly flies into the back of the van. She opens the freezer and looks in.'],
+      ['_', 'Butterfly flies into the back of the van. She opens the freezer and looks in.', { hot: [800, 370], snd: 'door' }],
       ['bf', 'All of Mr Mack\'s chocs! And they are COLD! They did not melt!', { mood: 'shocked' }],
       ['cocoa', 'My friends! You are safe!', { in: ['cocoa'], mood: 'laugh' }],
       ['_', 'Butterfly reads the Baron\'s plan on the wall of the van.']
@@ -188,10 +188,10 @@ EPISODES.push({
       ask: 'What will he do when the big storm comes?', options: [{ e: '✈️', ok: true, why: 'Yes! He will fly back to Taiwan.' },
         { e: '🍦', why: 'That was step three. He did that one. You could smell it.' }, { e: '🚐', why: 'That was step two. The van is stuck in the sand now.' }] },
       then: 'end' },
-    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat', ruby: 'choccone' }, lines: [
-      ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.'],
+    end: { bg: 'beach', cast: ['bf', 'bao', 'cocoa', 'ruby'], look: { cocoa: 'hat' }, lines: [
+      ['_', 'Ruby gets the first choc ice cream. She eats it in four bites.', { feed: ['ruby', '🍦', 4] }],
       ['ruby', 'This is the BEST day of my life!', { mood: 'laugh' }],
-      ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.', { look: { ruby: '', bao: 'sticker monocle' } }],
+      ['_', 'Then they look back at the van. The Baron is gone! His monocle is left in the sand.', { look: { bao: 'sticker monocle' } }],
       ['bao', { zh: '他要回台灣了！', en: 'He wants to go back to Taiwan!' }],
       ['bf', 'A big storm in Taiwan... a typhoon! He wants to fly in the typhoon. But why?'],
       ['cocoa', 'I am coming this time! I will wear my hat!'],
@@ -219,7 +219,7 @@ EPISODES.push({
       spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao', e: '🥟' }, { id: 'box', e: '📦' }, { id: 'cocoa', e: '🍫' }],
       steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to 包包!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is about to melt!', drag: 'water', to: 'cocoa' }] },
       then: 'marsh2' },
-    marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], props: ['🍎', '🪣', '🍏', '📦', '🍎'], look: { cocoa: 'hat' }, lines: [
+    marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [
       ['grandad', 'Good on ya. That is a lot of apples.'],
       ['bmama', 'Now, lunch. Sit down, sit down. Not on the apples, dumpling.'],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],

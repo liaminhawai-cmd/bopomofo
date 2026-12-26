@@ -45,13 +45,16 @@ const localXY = (st, e) => { const r = st.getBoundingClientRect(); return [e.cli
 /* ---------- Sticker book ---------- */
 const STICKERS_AU = ['🐨', '🦘', '🐞', '🦎', '🐛', '🐌', '🦜', '🐝', '🦔', '🐜'];
 const STICKERS_TW = ['🐸', '🐢', '🦗', '🐞', '🦎', '🐛', '🐌', '🐿️', '🐦', '🦋'];
+/* Where an animal can sit: on a branch, a roof, a bush, a fence. x, y of its feet in the picture (scene-art.js). Never in mid-air. */
+const PERCH = { park: [[300, 262], [480, 392], [930, 392]], twpark: [[565, 392], [958, 262], [340, 262]], marsh: [[700, 452], [556, 300], [480, 474]], beach: [[330, 520], [860, 545], [600, 600]], van: [[760, 305], [330, 520], [560, 600]],
+  street: [[385, 316], [850, 306], [500, 206]], twstreet: [[500, 256], [700, 256], [300, 256]], temple: [[480, 160], [700, 160], [600, 208]], market: [[500, 200], [690, 200], [1000, 200]], rainy: [[500, 256], [700, 256], [300, 256]] };
 function hashKey(s) { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x; }
 function stickerFor(epId, scId) {
   const ep = (window.EPISODES || []).find(e => e.id === epId); if (!ep) return null;
   const k = hashKey(epId + ':' + scId), bg = ep.scenes[scId] && ep.scenes[scId].bg;
   if (k % 2 || !['park', 'twpark', 'marsh', 'beach', 'van', 'street', 'twstreet', 'temple', 'market', 'rainy'].includes(bg)) return null;
   const set = ep.flag === '🇹🇼' ? STICKERS_TW : STICKERS_AU;
-  return { key: epId + ':' + scId, e: set[(k >>> 3) % set.length], x: 8 + (k >>> 5) % 80, y: 16 + (k >>> 9) % 50 };
+  return { key: epId + ':' + scId, e: set[(k >>> 3) % set.length], at: PERCH[bg], n: k >>> 5 };
 }
 function allStickers() {
   const out = [];
@@ -70,7 +73,7 @@ function placeSticker(st, sc) {
   if (!EP || !cur) return;
   const s = stickerFor(EP.id, cur.scene);
   if (!s || (S.stickers || {})[s.key]) return;
-  const el = h('button', { class: 'sticker', style: `left:${s.x}%;top:${s.y}%`, 'aria-label': 'Something is hiding' }, s.e);
+  const el = h('button', { class: 'sticker', 'aria-label': 'Something is hiding' }, s.e);
   el.onclick = e => {
     e.stopPropagation();
     S.stickers = S.stickers || {}; S.stickers[s.key] = today();
@@ -78,29 +81,42 @@ function placeSticker(st, sc) {
     if (first) S.items.stickers = today();
     save();
     const [x, y] = localXY(st, e); burst(st, x, y, '⭐', 10); chime && chime();
-    el.classList.add('caught');
     const bag = $('bagBtn').getBoundingClientRect(), r = el.getBoundingClientRect();
     el.style.setProperty('--fx', (bag.left - r.left) + 'px'); el.style.setProperty('--fy', (bag.top - r.top) + 'px');
-    setTimeout(() => el.remove(), 900);
+    el.classList.add('caught'); setTimeout(() => el.remove(), 900);
     earn(2, 'Found a hidden ' + s.e);
     toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📒 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
     paintTop();
   };
-  st.append(el);
+  st.append(el); const seen = q => { const p = artPoint(q); return p && p[0] > 5 && p[0] < 95 && p[1] > 9; }, i = s.n % s.at.length; pinTo(el, [...s.at.slice(i), ...s.at.slice(0, i)].find(seen) || s.at[i]);
 }
 
 /* ---------- Visitors who wander across ---------- */
-const VISITORS = { flying: ['🕊️', '🦅', '🎈'], beach: ['🦀', '🐦'], city: ['🐈', '🐕', '🛵'], hills: ['🦋', '🐦', '🐇'], night: ['🦇', '🐈‍⬛'],
-  indoor: ['🐭', '🪰'], tunnel: ['🐭'], temple: ['🐈', '🕊️'], storm: ['🍃', '☂️', '🦆'], rain: ['🐸', '🐌'] };
+const VISITORS = { flying: ['🕊️', '🦅', '🎈'], beach: ['🦀', '🐦'], city: ['🐈', '🐕'], hills: ['🦋', '🐦', '🐇'], night: ['🦇', '🐈‍⬛'],
+  indoor: ['🐭'], tunnel: ['🐭'], temple: ['🐈', '🕊️'], storm: ['🍃', '☂️', '🦆'], rain: ['🐸', '🐌'] };
 let visitT = null;
+// Where something on the ground goes past: a step behind the people, never in front of them.
+function behind(st) {
+  const s = st.getBoundingClientRect(), f = [...st.querySelectorAll('.castrow .av:not(.away):not(.aloft) .fig')].map(a => a.getBoundingClientRect()).filter(r => r.height);
+  return f.length ? (Math.min(...f.map(r => r.bottom)) - f[0].height * .1 - s.top) / s.height * 100 : 80;
+}
+// In Taiwan scooters ride past, on the road behind the people. Tap one: beep!
+function sendRider(st, ltr = Math.random() < .5) {
+  const w = st.querySelector('.world svg'), at = w && artPoint([600, 508]); if (!at) return false;
+  const c = [['#e5575d', '#f2d06b'], ['#4f8fe0', '#f7a8b8'], ['#f2b84b', '#7fc6a4'], ['#8a6bc0', '#fff3d6']][Math.floor(Math.random() * 4)], f = st.querySelector('.castrow .av:not(.away) .fig'), k = Math.min(w.getBoundingClientRect().height / 700 * 1.35 * 150, f ? f.getBoundingClientRect().height * 1.12 : 999);
+  const v = h('button', { class: 'visitor rider ' + (ltr ? 'ltr' : 'rtl'), 'aria-label': 'scooter', style: `top:${at[1]}%;width:${k}px;height:${k}px;animation-duration:${5 + Math.random() * 2}s`, html: `<svg viewBox="0 0 150 150">${PLACE_KIT.rider(...c)}</svg>` });
+  v.onclick = e => { e.stopPropagation(); hotSound('beep'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); const [x, y] = localXY(st, e); wordTag(st, x, y - 40, '🛵'); };
+  v.addEventListener('animationend', e => { if (e.target === v) v.remove(); }); st.append(v); return true;
+}
 function sendVisitor(st, kind) {
   if (!st.isConnected || !st.classList.contains('story') || document.hidden) return;
   if (st.querySelector('.car')) return;   // nobody can keep up with a car
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // it could not walk, so it would sit at the edge
+  if (/^(twstreet|rainy)$/.test(cur && EP && (EP.scenes[cur.scene] || {}).bg) && Math.random() < .65 && sendRider(st)) return;
   const list = VISITORS[kind] || VISITORS.city, e = list[Math.floor(Math.random() * list.length)];
   const sky = ['🕊️', '🦅', '🎈', '🦋', '🐦', '🦇', '🍃', '☂️', '🦆', '🪰'].includes(e);
   const ltr = Math.random() < .5;
-  const v = h('button', { class: 'visitor' + (sky ? ' sky' : ' walk') + (ltr ? ' ltr' : ' rtl'), style: `top:${sky ? 10 + Math.random() * 30 : 66 + Math.random() * 14}%;animation-duration:${9 + Math.random() * 5}s` }, h('span', {}, e));
+  const v = h('button', { class: 'visitor' + (sky ? ' sky' : ' walk') + (ltr ? ' ltr' : ' rtl'), style: `${sky ? 'top:' + (10 + Math.random() * 30) + '%' : 'top:' + behind(st) + '%'};animation-duration:${9 + Math.random() * 5}s` }, h('span', {}, e));
   v.onclick = ev => {
     ev.stopPropagation(); if (v.classList.contains('hit')) return;
     const [x, y] = localXY(st, ev); pop(700 + Math.random() * 300); burst(st, x, y, '💫', 6); wordTag(st, x, y - 40, e);

@@ -6,9 +6,9 @@ Object.assign(CAST, {
   kev: { n: 'Kev', e: '🦤', c: '#e6eff5', bio: 'A pelican. Yes, he can fit that in his beak.' }
 });
 Object.assign(BG, {
-  drive: { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'On the road, Victoria' },
-  lookout: { sky: '#bde6ff', ground: '#8fae9a', props: [], where: 'Lakes Entrance, Victoria' },
-  lakes: { sky: '#bde6ff', ground: '#f3dfa2', props: [], where: 'Lakes Entrance, Victoria' }
+  drive: { sky: '#cfe8ff', ground: '#c9d98f', where: 'On the road, Victoria' },
+  lookout: { sky: '#bde6ff', ground: '#8fae9a', where: 'Lakes Entrance, Victoria' },
+  lakes: { sky: '#bde6ff', ground: '#f3dfa2', where: 'Lakes Entrance, Victoria' }
 });
 
 EPISODES.push({
@@ -36,7 +36,7 @@ EPISODES.push({
         { t: 'He said, "Can I drive?"', back: 'He cannot reach the pedals, mate.' }] },
       then: 'drive2' },
     drive2: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], ride: { car: 'ute', road: 'bush', seats: ['grandad', 'bmama', 'bao', 'bf'] }, lines: [
-      ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.'],
+      ['_', 'Ama hands out sandwiches. Nobody asked for one. Everybody gets two.', { feed: ['bao', '🥪🥪'] }],
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }],
       { give: 'sandwich' },
       ['_', 'That is one bag of food gone. There are five to go.']
@@ -84,7 +84,7 @@ EPISODES.push({
     ], go: 'swap' },
     // What he says he wants is the clue. The other shell is the funny one.
     swap: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad', 'kev'], look: { grandad: 'sleep' }, lines: [
-      ['_', 'Butterfly picks up the green bottle. Kev holds on to the other end.'],
+      ['_', 'Butterfly picks up the green bottle. Kev holds on to the other end.', { hot: 'kev', how: 'shake' }],
       ['kev', 'That is my best bottle! I will swap it for a shell.'],
       ['kev', 'I want a pink one. And NO LEGS. Legs tickle.']
     ], ask: 'Which shell will you give him?', choose: [

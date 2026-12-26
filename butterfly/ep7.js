@@ -9,18 +9,18 @@ Object.assign(CAST, {
   guide: { n: '高小姐', zh: '高小姐', e: '👩🏻', c: '#e8e4d2', bio: 'She counts the clay soldiers. Every day. All of them.' }
 });
 Object.assign(BG, {
-  bjdrive:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: '馬阿姨\'s taxi, Beijing' },
-  beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', props: [], where: 'Beijing, China' },
-  doors:    { sky: '#f4ead8', ground: '#cfc3b0', props: [], where: 'Beijing, China' },
-  wallview: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
-  wallpiles: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
-  wallsnow: { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
-  wall:     { sky: '#cfe6f5', ground: '#b9b59a', props: [], where: 'The Great Wall, China' },
-  noodles:  { sign: { t: '牛肉面', cls: 'red' }, sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A restaurant in Beijing' },
-  soldiers: { sky: '#d9cbb0', ground: '#b89a72', props: [], where: 'The clay army, Xi\'an' },
-  newyear:  { sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true },
-  noheart:  { sign: { t: '爱', cls: 'card', by: 'long' }, sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true },
-  heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', props: [], where: '小龍\'s street, Beijing', dark: true }
+  bjdrive:  { sky: '#dfeaf2', ground: '#c9c2b8', where: '馬阿姨\'s taxi, Beijing' },
+  beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', where: 'Beijing, China' },
+  doors:    { sky: '#f4ead8', ground: '#cfc3b0', where: 'Beijing, China' },
+  wallview: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
+  wallpiles: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
+  wallsnow: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
+  wall:     { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
+  noodles:  { sign: { t: '牛肉面', cls: 'red' }, sky: '#f7dfc8', ground: '#b98b62', where: 'A restaurant in Beijing' },
+  soldiers: { sky: '#d9cbb0', ground: '#b89a72', where: 'The clay army, Xi\'an' },
+  newyear:  { sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true },
+  noheart:  { sign: { t: '爱', cls: 'card', by: 'long' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true },
+  heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true }
 });
 Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
 Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
@@ -77,7 +77,7 @@ EPISODES.push({
       ['long', { zh: '你看到我的信了！', en: 'You got my note!' }],
       ['bf', 'It went all the way to Australia! Did you put it in the sea?'],
       ['long', { zh: '沒有，我把它沖進馬桶！', en: 'No, I flushed it down the toilet!' }],
-      ['_', 'Butterfly looks at her hands. Then she wipes them on 包包.', { mood: { bf: 'shocked', long: 'laugh' } }],
+      ['_', 'Butterfly looks at her hands. Then she wipes them on 包包.', { mood: { bf: 'shocked', long: 'laugh' }, hot: 'bao', how: 'shake', snd: 'swish' }],
       ['long', { zh: '你看！這是我家後面的牆！', en: 'Look! This is the wall behind my house!' }],
       ['_', 'It goes up a hill and down a hill. It goes on and on until it is too small to see.'],
       ['bf', 'That is not a wall! That is the GREAT WALL!', { mood: 'shocked' }],
@@ -136,7 +136,7 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '麵', title: '🍜 The menu', ask: '外公 cannot read the menu. Drag the word he knows onto each one.',
       pics: { '麵': ['面', 'noodles'], '雞': ['鸡', 'chicken'], '魚': ['鱼', 'fish'], '飯': ['饭', 'rice'] } }, then: 'food' },
     food: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
-      ['_', '外公 eats all his noodles. He says sorry to the cow.'],
+      ['_', '外公 eats all his noodles. He says sorry to the cow.', { feed: ['agong', '🍜', 3] }],
       ['liu', { zh: '您要什麼？', en: 'What would you like?' }],
       // No English on the next lines, and nobody says what 土豆 is until he has nine plates: that is the joke.
       ['_', 'But 外公 is still hungry. He knows what HE wants.'],

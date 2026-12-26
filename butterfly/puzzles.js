@@ -3,11 +3,12 @@
              { kind:'morph', title, intro, items:[{ s:'Yesterday the gulls ___ at the chips.', base:'peck', end:'ed' }], ends:['s','ed','ing'] }   also: ['ed'] on an item = other endings that make sense
    radicals: a torn-up note as a jigsaw (jigsaw.js).
              lay: 'lr' side by side, 'tb' one on top of the other, 'tri' three (one on top, two below). */
+const TABLE_PIC = '<svg viewBox="0 0 120 80" width="104" height="69"><g stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"><path d="M30 30 h9 v32 h-9Z M81 30 h9 v32 h-9Z" fill="#8a5a33"/><path d="M12 32 h10 v44 h-10Z M98 32 h10 v44 h-10Z" fill="#a9713f"/><path d="M22 8 H98 L116 28 H4Z" fill="#d79a5b"/><path d="M4 28 H116 V38 H4Z" fill="#b97c45"/></g></svg>';
 
 /* act with read: true: she reads each thing to do and does it (English: Zoe does not need listening practice in English).
    act: listen only (no words on screen) and do what you hear.
    { kind:'act', title, intro, lang:'zh'|'en', who:'ama',
-     things:[{ id:'fish', e:'🐟' }], spots:[{ id:'table', e:'🍽️' }],
+     things:[{ id:'fish', e:'🐟' }], spots:[{ id:'table', e:'table' }]   (there is no emoji of a table, so 'table' is drawn),
      steps:[{ say:'把魚放在桌子上。', drag:'fish', to:'table' }, { say:'…', tap:'fish' }] }
    Drag a thing onto a spot (or tap the thing, then the spot). The words show only after. */
 Object.assign(TASKS, {
@@ -25,7 +26,7 @@ Object.assign(TASKS, {
       replay.onclick = speakIt; if (t.read) replay.classList.add('hidden');
       const board = h('div', { class: 'actboard noruby' });
       const spotEls = {}, thingEls = {};
-      const spots = h('div', { class: 'actspots' }, ...t.spots.map(s => spotEls[s.id] = h('div', { class: 'actspot', 'data-id': s.id }, h('span', { class: 'ae' }, s.e))));
+      const spots = h('div', { class: 'actspots' }, ...t.spots.map(s => spotEls[s.id] = h('div', { class: 'actspot', 'data-id': s.id }, s.e === 'table' ? h('span', { class: 'ae tablepic', html: TABLE_PIC }) : h('span', { class: 'ae' }, s.e))));
       const things = h('div', { class: 'actthings' }, ...shuffle(t.things).map(x => thingEls[x.id] = h('button', { class: 'actthing', 'data-id': x.id }, x.e)));
       board.append(things, spots);
       const step = () => t.steps[i];

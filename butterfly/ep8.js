@@ -1,8 +1,8 @@
 /* Episode 8 — 小龍 Goes to Taiwan. The mix-ups go the other way: he can talk to everybody, but
    ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and he claps for the rubbish truck. (The ice cream mix-up is chapter 10.) */
 Object.assign(BG, {
-  truck: { sky: '#ffd9a8', ground: '#c9d2bf', props: [], where: '外婆\'s street, Taiwan' },
-  namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', props: [], where: 'The airport, Taiwan' }
+  truck: { sky: '#ffd9a8', ground: '#c9d2bf', where: '外婆\'s street, Taiwan' },
+  namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport, Taiwan' }
 });
 
 EPISODES.push({
@@ -42,7 +42,7 @@ EPISODES.push({
       ['_', '小龍 writes his name the Taiwan way. He starts before lunch. He ends after lunch.']
     ], go: 'fruit' },
 
-    fruit: { bg: 'market', props: ['🍍', '🥬', '🍍', '🥭', '🍉'], cast: ['bf', 'bao', 'long', 'cai'], lines: [
+    fruit: { bg: 'market', goods: 'pine', cast: ['bf', 'bao', 'long', 'cai'], lines: [
       ['_', 'They go to the market. 小龍 wants some pineapple.'],
       ['long', { zh: '我要菠蘿！', en: 'I want pineapple!' }],
       ['cai', { zh: '菠蘿？去麵包店買！', en: 'Pineapple? Go to the bread shop!' }, { mood: 'shocked' }],
@@ -55,7 +55,7 @@ EPISODES.push({
       options: [{ zh: '我要買鳳梨！', ok: true, back: '鳳梨！很甜喔！', why: 'In Taiwan the fruit is 鳳梨. She says, "Pineapple! It is very sweet!"' },
         { zh: '我要買菠蘿！', back: '麵包店在那邊！', why: 'She says, "The bread shop is over there!" Now 小龍 has two buns.' },
         { zh: '我要買魚骨頭！', back: '魚骨頭？給貓吃嗎？', why: 'You asked for fish bones! She says, "Is it for a cat?"' }] }, then: 'fruit2' },
-    fruit2: { bg: 'market', props: ['🥬', '🍍', '🥭', '🍉'], cast: ['bf', 'bao', 'long', 'cai'], lines: [
+    fruit2: { bg: 'market', goods: 'pine', cast: ['bf', 'bao', 'long', 'cai'], lines: [
       ['cai', { zh: '告訴你一個祕密……鳳梨很刺！', en: 'I will tell you a secret... pineapples are prickly!' }],
       ['long', { zh: '我知道。我抱著它了。', en: 'I know. I am hugging it.' }]
     ], go: 'dinner' },
@@ -67,13 +67,13 @@ EPISODES.push({
       ['_', '外公 puts a hand on his arm.'],
       ['agong', { zh: '我知道你的感覺。', en: 'I know how you feel.' }],
       ['ama', { zh: '太瘦了！多吃一點！', en: 'Too thin! Eat a bit more!' }],
-      ['_', '小龍 eats one bowl. He eats two bowls. He eats five bowls. Then he holds up his bowl.'],
+      ['_', '小龍 eats one bowl. He eats two bowls. He eats five bowls. Then he holds up his bowl.', { feed: ['long', '🍚🍚🍚🍚🍚'] }],
       ['long', { zh: '還有嗎？', en: 'Is there any more?' }],
       ['_', 'Nobody has ever asked 外婆 that. She has to sit down.', { mood: { ama: 'shocked' } }],
       ['ama', { zh: '好孩子！', en: 'What a good boy!' }]
     ], go: 'truck' },
 
-    truck: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], sound: 'maiden', lines: [
+    truck: { bg: 'truck', bag: 'rubbish', cast: ['bf', 'bao', 'long', 'ama'], sound: 'maiden', lines: [
       ['_', 'After dinner they hear a song in the street. Da-da-da-da-da! Butterfly knows that song. 小龍 does not.'],
       ['long', { zh: '有人在開演唱會！', en: 'Somebody is having a concert!' }, { mood: 'laugh' }],
       ['_', 'He puts on his good shirt and runs out. A big yellow truck comes. All the neighbours are there in a line.'],
@@ -106,8 +106,8 @@ EPISODES.push({
       ['long', { zh: '裡面真的有鳳梨！', en: 'There really is pineapple in it!' }, { mood: 'laugh' }],
       ['_', 'The bun had no pineapple in it. This is the best ice cream in the world.']
     ], go: 'post' },
-    dance: { bg: 'truck', cast: ['bf', 'bao', 'long', 'ama'], lines: [
-      ['_', 'Butterfly holds up a bag. She spins. She throws it. She misses.'],
+    dance: { bg: 'truck', bag: 'rubbish', cast: ['bf', 'bao', 'long', 'ama'], lines: [
+      ['_', 'Butterfly holds up a bag. She spins. She throws it. She misses.', { hot: 'bf', how: 'spin', snd: 'swish' }],
       ['long', { zh: '我也要跳！', en: 'I want to dance, too!' }],
       ['_', 'The next night, all the neighbours do it. The rubbish man says it is the best street in Taiwan.']
     ], go: 'post' },

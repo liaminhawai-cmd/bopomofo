@@ -7,9 +7,9 @@ Object.assign(CAST, {
   carmen: { n: 'Carmen', e: '💃🏽', c: '#fbd7cf', bio: 'She has a very small restaurant with very small plates.' }
 });
 Object.assign(BG, {
-  burger:  { sky: '#fdebd0', ground: '#d9c7a8', props: [], where: 'The burger shop, Melbourne' },
-  yumcha:  { sky: '#f7dfc8', ground: '#b98b62', props: [], where: 'A Chinese restaurant, Melbourne' },
-  tapas:   { sky: '#f6d3a8', ground: '#b5764e', props: [], where: 'A Spanish restaurant, Melbourne' }
+  burger:  { sky: '#fdebd0', ground: '#d9c7a8', where: 'The burger shop, Melbourne' },
+  yumcha:  { sky: '#f7dfc8', ground: '#b98b62', where: 'A Chinese restaurant, Melbourne' },
+  tapas:   { sky: '#f6d3a8', ground: '#b5764e', where: 'A Spanish restaurant, Melbourne' }
 });
 
 EPISODES.push({
@@ -41,7 +41,7 @@ EPISODES.push({
       ['bf', { zh: '外婆，全部都要嗎？', en: '外婆, do you want all of it?' }],
       ['ama', { zh: '全部都要！', en: 'I want ALL of it!' }],
       ['_', 'So Shane puts in all of it. Egg, cheese, bacon, onion, pineapple, beetroot. Then the fish. Then the chips. Then the menu.'],
-      ['_', 'The burger is as tall as 外婆. She takes one bite. Something red runs down her arm.', { mood: { bf: 'shocked', shane: 'laugh' } }],
+      ['_', 'The burger is as tall as 外婆. She takes one bite. Something red runs down her arm.', { mood: { bf: 'shocked', shane: 'laugh' }, feed: ['ama', '🍔'] }],
       ['ama', { zh: '流血了！', en: 'It is bleeding!' }, { mood: 'scared' }],
       ['bf', 'It is just beetroot, 外婆! It is a vegetable!']
     ], ask: '外婆 does not trust this burger. What now?', choose: [
@@ -76,7 +76,7 @@ EPISODES.push({
       { record: 'soup', who: 'grandad', ask: 'Show me how. I will say it just like you!' },
       ['grandad', { zh: '我要湯！', en: 'I want soup!' }, { play: 'soup' }],
       ['zhang', { zh: '湯！馬上來！', en: 'Soup! Coming right up!' }],
-      ['_', 'Grandad drinks all his soup. He was told to always finish his dinner. An empty bowl says "Thank you".'],
+      ['_', 'Grandad drinks all his soup. He was told to always finish his dinner. An empty bowl says "Thank you".', { feed: ['grandad', '🍲', 3] }],
       ['_', 'But 外婆 sees an empty bowl. To her, an empty bowl says "I am still hungry!" So she fills it up.'],
       ['_', 'Grandad finishes it. 外婆 fills it. Grandad finishes it. 外婆 fills it.'],
       ['grandad', 'Help. I have had eleven.', { mood: 'scared' }],

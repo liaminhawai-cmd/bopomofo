@@ -3,6 +3,8 @@
    in the sentence. Always the same game, in English and Chinese. One to three
    pictures, or none; never two lines in a row, and never on a punchline.
    Every line also needs a moment before the arrow works. */
+// A tied-up bag of rubbish. In a scene with bag: 'rubbish', the word "bag" gets this, not the bag for your back.
+const rubbishBag = () => h('span', { class: 'rubpic', html: '<svg viewBox="0 0 100 100"><g stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M42 30 L26 8 L46 15 L52 5 L58 15 L76 8 L60 30Z" fill="#6b7286"/><path d="M42 32 Q6 52 9 78 Q12 96 50 95 Q88 96 91 78 Q94 52 60 32Z" fill="#565c6e"/><path d="M40 32 H62" stroke="#e5575d" stroke-width="8"/><path d="M27 58 Q19 68 22 80 M74 60 Q79 70 77 78 M46 46 Q44 54 48 62" fill="none" stroke="#a9b1c4"/></g></svg>' });
 const PICS = {
   choc: '🍫', chocs: '🍫', shop: '🏪', cheese: '🧀', dog: '🐕', dogs: '🐕', sock: '🧦', socks: '🧦', fish: '🐟', ship: '🚢', bag: '🎒',
   sun: '☀️', hat: '🎩', van: '🚐', car: '🚗', taxi: '🚕', plane: '✈️', tree: '🌳', moon: '🌙', cat: '🐈', duck: '🦆', ducks: '🦆',
@@ -14,7 +16,7 @@ const PICS = {
   nose: '👃', spoon: '🥄', bowl: '🥣', box: '📦', key: '🔑', cup: '☕', pig: '🐷', frog: '🐸', chick: '🐥', bird: '🐦', seagulls: '🐦',
   kid: '🧒', kids: '🧒', man: '👨', robber: '🦹', hero: '🦸', clue: '🔍', clues: '🔍', coin: '🪙', coins: '🪙', pen: '🖊️', wallet: '👛', monocle: '🧐',
   nap: '😴', asleep: '😴', hot: '🥵', cold: '🥶', photo: '📸', seat: '💺', typhoon: '🌀', storm: '🌀', wind: '💨', torch: '🔦', candles: '🕯️', ladder: '🪜',
-  truck: '🚛', slippers: '🩴', chopsticks: '🥢', foot: '🦶', hand: '✋', trees: '🌳', beach: '🏖️', water: '💧', night: '🌃', smoke: '💨', roof: '🏠', chess: '♟️',
+  truck: '🚛', slippers: '🩴', thongs: '🩴', chopsticks: '🥢', foot: '🦶', hand: '✋', trees: '🌳', beach: '🏖️', water: '💧', night: '🌃', smoke: '💨', roof: '🏠', chess: '♟️',
   red: '🔴', green: '🟢', yellow: '🟡',
   scooter: '🛵', scooters: '🛵', temple: '⛩️', card: '💌', ball: '⚽', sticker: '🏷️', puddle: '💧'
 };
@@ -70,6 +72,7 @@ function pickCheck(who, what) {
   if (cur && cur.lastCheck === cur.scene + ':' + (cur.line - 2)) return null;
   const isZh = typeof what !== 'string', bank = isZh ? ZH_PICS : PICS, seen = new Set(), items = [];
   (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && okPic(w, key) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
+  if (cur && EP && (EP.scenes[cur.scene] || {}).bag === 'rubbish') items.forEach(x => { if (x.w === 'bag') x.e = rubbishBag(); });
   items.sort((a, b) => COLOURS.has(a.w) - COLOURS.has(b.w));
   if (!items.length || (items.length === 1 && hashStr(key) % 4)) return null;   // mostly two or more
   const some = items.slice(0, 4), spare = some.length > 1 && decoyFor(some.map(x => x.w), key, isZh);

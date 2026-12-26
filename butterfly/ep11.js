@@ -5,13 +5,13 @@ Object.assign(CAST, {
   dusty: { n: 'Dusty', e: '🤠', c: '#f7e0c4', bio: 'From Texas. The hat is not big. You should see the one at home.' }
 });
 Object.assign(BG, {
-  marshroom:    { sky: '#f3e3c8', ground: '#b98a5e', props: [], where: 'Ama and Grandad\'s house' },
-  marshbath:    { sky: '#dff1f1', ground: '#e8eef0', props: [], where: 'The bathroom' },
-  marshkitchen: { sky: '#fbeccb', ground: '#c99d74', props: [], where: 'Ama\'s kitchen' },
-  sockday:      { sky: '#d6f0ff', ground: '#cdd382', props: [], where: 'Ama and Grandad\'s house' },
-  bingate:      { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'The front gate' },
-  binbanana:    { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'The front gate' },
-  bintruck:     { sky: '#cfe8ff', ground: '#c9d98f', props: [], where: 'Bacchus Marsh' }
+  marshroom:    { sky: '#f3e3c8', ground: '#b98a5e', where: 'Ama and Grandad\'s house' },
+  marshbath:    { sky: '#dff1f1', ground: '#e8eef0', where: 'The bathroom' },
+  marshkitchen: { sky: '#fbeccb', ground: '#c99d74', where: 'Ama\'s kitchen' },
+  sockday:      { sky: '#d6f0ff', ground: '#cdd382', where: 'Ama and Grandad\'s house' },
+  bingate:      { sky: '#cfe8ff', ground: '#c9d98f', where: 'The front gate' },
+  binbanana:    { sky: '#cfe8ff', ground: '#c9d98f', where: 'The front gate' },
+  bintruck:     { sky: '#cfe8ff', ground: '#c9d98f', where: 'Bacchus Marsh' }
 });
 SOUNDS.beep = () => tune([84, 0, 0, 84, 0, 0, 84], 0.2);
 
@@ -35,7 +35,7 @@ EPISODES.push({
       ['grandad', 'The BATH room! Why did you not say so?']
     ], go: 'bath' },
     bath: { bg: 'marshbath', cast: ['bf', 'grandad', 'dusty'], lines: [
-      ['_', 'Grandad runs a hot bath. He puts in lots of bubbles. He puts in a duck.'],
+      ['_', 'Grandad runs a hot bath. He puts in lots of bubbles. He puts in a duck.', { hot: [890, 300], snd: 'duck' }],
       ['dusty', 'I do not want a bath! I have to GO!', { mood: 'scared' }],
       ['grandad', 'Go? But you just got here!', { mood: 'shocked' }],
       ['_', 'Dusty hops on one leg. Then Dusty hops on the other leg.', { mood: { dusty: 'scared' } }]
@@ -44,7 +44,7 @@ EPISODES.push({
         { t: 'Dusty wants a bigger duck.', back: 'That is the biggest duck I have.' },
         { t: 'Dusty likes to dance.', back: 'Me too! But not next to the bath.' }] }, then: 'loo' },
     loo: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
-      ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'] }],
+      ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'], hot: [220, 415], snd: 'bang', by: '' }],
       ['dusty', 'Phew! But there is a spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
       ['grandad', 'That is just Bruce.'],
       ['_', '包包 makes signs for the whole house. Now nobody will get it wrong.']
@@ -59,7 +59,7 @@ EPISODES.push({
     lunch: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bmama', 'What do you like for lunch, darling?'],
       ['dusty', 'I would love a peanut butter and jelly sandwich!'],
-      ['_', 'Ama looks at Grandad. Grandad looks at Ama. Then Ama gets the jelly out of the fridge.'],
+      ['_', 'Ama looks at Grandad. Grandad looks at Ama. Then Ama gets the jelly out of the fridge.', { hot: [885, 220], snd: 'door', by: 'bmama' }],
       ['_', 'It is green. It wobbles. She puts it on the bread and shuts the lid.', { look: { dusty: 'jellysand' } }],
       ['bao', { zh: '它在動！', en: 'It is moving!' }, { mood: 'scared' }],
       ['grandad', 'Tuck in!'],
@@ -70,10 +70,10 @@ EPISODES.push({
       { t: '🍓 The jam', go: 'jam' },
       { t: '🥄 A spoon for the jelly', go: 'spoon' }] },
     jam: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
-      ['_', 'Butterfly gets the red jam and spreads it on the bread.'],
+      ['_', 'Butterfly gets the red jam and spreads it on the bread.', { hot: [632, 215], snd: 'pop' }],
       ['dusty', 'JELLY! Now THAT is jelly!', { mood: 'laugh' }],
       ['bmama', 'That is jam, darling.'],
-      ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.']
+      ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.', { feed: ['dusty', '🥪🥪🥪🥪'] }]
     ], go: 'thongs' },
     spoon: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], look: { grandad: 'jellyhead' }, lines: [
       ['_', 'Dusty gets the spoon. There is no jelly left on the plate.'],
@@ -113,8 +113,8 @@ EPISODES.push({
     ], go: 'dark' },
 
     dark: { bg: 'marshroom', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
-      ['_', 'Dusty gets up very early. It is still dark. Grandad puts the light on. Pop! It goes out.', { dark: true }],
-      ['grandad', 'Bother. Can you get me a torch, mate?'],
+      ['_', 'Dusty gets up very early. It is still dark. Grandad puts the light on. Pop! It goes out.', { hot: [150, 285], by: '', dim: true, snd: 'pop' }],
+      ['grandad', 'Bother. Can you get me a torch, mate?', { dark: true }],
       ['dusty', 'A torch? Yes, sir! I will go and make one!'],
       ['_', 'Dusty is gone for a long time. Then there is a lot of light.', { out: ['dusty'] }],
       ['dusty', 'Here is your torch!', { in: ['dusty'], look: { dusty: 'firestick' }, dark: 'dusk', mood: { dusty: 'laugh', grandad: 'shocked', bf: 'shocked' } }],

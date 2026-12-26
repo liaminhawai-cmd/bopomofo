@@ -5,8 +5,8 @@ Object.assign(CAST, {
   lady: { n: '捷運阿姨', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'She rides the MRT every day. She knows ALL the rules.' }
 });
 Object.assign(BG, {
-  claw: { sky: '#ffe3f1', ground: '#e6c7dc', props: ['🧸', '🕹️', '🧸', '🎀', '🕹️'], where: 'A claw machine shop, Taipei' },
-  stall: { sky: '#3a2f5c', ground: '#5a4a66', props: ['🏮', '🍢', '🏮', '💨', '🏮'], where: 'The stinky tofu stall', dark: true }
+  claw: { sky: '#ffe3f1', ground: '#e6c7dc', where: 'A claw machine shop, Taipei' },
+  stall: { sky: '#3a2f5c', ground: '#5a4a66', where: 'The stinky tofu stall', dark: true }
 });
 Object.assign(ZY_EXTRA, { '捷': 'ㄐㄧㄝˊ', '運': 'ㄩㄣˋ', '能': 'ㄋㄥˊ', '西': 'ㄒㄧ', '東': 'ㄉㄨㄥ', '要': 'ㄧㄠˋ', '起': 'ㄑㄧˇ' });
 
@@ -44,23 +44,23 @@ EPISODES.push({
     ], leads: { map: 'night', ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell', thenPin: 'tofu', thenWho: 'chou',
       list: [{ id: 'tea', must: true, pin: 'tea', who: 'lin', t: '林阿姨\'s bubble tea', go: 'tea' }, { id: 'yuki', pin: 'yuki', who: ['yuki', 'kenji'], t: 'The two tourists', go: 'yuki' }, { id: 'claw', pin: 'claw', t: 'The claw machines', go: 'claw' }, { id: 'poster', pin: 'crowd', t: 'Read the poster to the crowd', go: 'poster' }, { id: 'note', pin: 'note', t: 'A torn-up note', go: 'note' }] } },
 
-    note: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
+    note: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', '包包 finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
       ['bao', { zh: '是綠色的人的！', en: 'It is the green man\'s!' }]
     ], task: { kind: 'radicals', title: '🧩 The Baron\'s torn note', intro: 'Drag each piece to its place.',
       chars: [{ c: '好', parts: [['女', 0, 2], ['子', 3, 5]] }, { c: '吃', parts: [['口', 0, 2], ['乞', 3, 5]] }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
-    note2: { bg: 'night', cast: ['bf', 'bao'], props: ['📜', '🏮', '🍢', '🏮'], lines: [
+    note2: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['bao', { zh: '好吃？什麼好吃？', en: 'Yummy? What is yummy?' }],
       ['bf', 'The Baron only likes green things... and smelly things. Hmm.']
     ], back: true },
 
-    tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
+    tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], lines: [
       ['lin', { zh: '歡迎！要喝什麼呢？', en: 'Welcome! What would you like to drink?' }],
       ['_', '林阿姨 can keep every order in her head. She remembers what 外婆 ordered when 外婆 was six.'],
       ['bao', { zh: '我要大杯的！', en: 'I want a big one!' }],
       ['lin', { zh: '麻煩寫一下喔。', en: 'Please write it down.' }]
     ], task: { kind: 'zy', c: '大', ask: '包包 wants a BIG one. Write 大 in ㄅㄆㄇ on 林阿姨\'s order slip.' }, then: 'tea2' },
-    tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], props: ['🧋', '🧋', '🏮', '🧋'], lines: [
+    tea2: { bg: 'night', cast: ['bf', 'bao', 'lin'], lines: [
       ['_', '林阿姨 makes a bubble tea as big as 包包. 包包 climbs in.', { look: { bao: 'cup' } }],
       { tap: 'bao', how: 'shake', ask: 'A bubble tea needs a good shake. Tap 包包!' },
       ['bao', { zh: '我好暈！', en: 'I am so dizzy!' }, { mood: 'shocked' }],
@@ -73,7 +73,7 @@ EPISODES.push({
     ], back: true },
 
     yuki: { bg: 'night', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
-      ['_', 'Two kids from Japan are on holiday. Yuki takes a photo of every snack. Kenji eats every snack.'],
+      ['_', 'Two kids from Japan are on holiday. Yuki takes a photo of every snack. Kenji eats every snack.', { feed: ['kenji', '🍡🍢🍙🍤'] }],
       ['yuki', { ja: 'おいしい！', en: '' }],
       ['bf', 'I think she likes the food.']
     ], task: { kind: 'listen', lang: 'ja', say: 'おいしい！', title: '👂 What did Yuki say?',
@@ -84,7 +84,7 @@ EPISODES.push({
       ['yuki', 'He had a big net. And green paint. He said "Mwa ha ha" a lot.'],
       ['kenji', 'He went to the stinky tofu. I think he likes bad smells.'],
       ['yuki', { ja: 'さようなら！', en: 'Goodbye!' }],
-      ['_', 'Kenji eats his twelfth bubble tea and waves.']
+      ['_', 'Kenji eats his twelfth bubble tea and waves.', { feed: ['kenji', '🧋'] }]
     ], back: true },
 
     claw: { bg: 'claw', cast: ['bf', 'bao'], lines: [
@@ -103,14 +103,14 @@ EPISODES.push({
       ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawout' }]
     ], back: true },
 
-    poster: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
+    poster: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', 'Butterfly makes a WANTED poster. 包包 wants to read it to the crowd. He is still learning to read English. You read it first!']
     ], task: { kind: 'fixread', who: 'bao', face: 'baron', title: '📢 包包 reads the poster',
       text: 'He is green and mean. He has lots of chocs. If you see him, shout!',
       said: 'He is clean and neat. He has lots of socks. If you see him, shout!',
       fix: [['clean', 'green'], ['neat', 'mean'], ['socks', 'chocs']],
       ask: '"He sounds lovely!" says the crowd. Oh no! What did the poster say? Drag the right words onto the wrong ones.' }, then: 'poster2' },
-    poster2: { bg: 'night', cast: ['bf', 'bao'], props: ['🪧', '🏮', '👥', '🏮'], lines: [
+    poster2: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', '"Oh! THAT man!" says the crowd. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
       ['bao', { zh: '謝謝！', en: 'Thank you!' }]
     ], back: true },
@@ -129,14 +129,14 @@ EPISODES.push({
         { zh: '我要一個包子。', back: '沒有包子喔，只有豆腐。', why: '我要一個包子 means "I want a bun." He has no buns. And 包包 is looking at you.' }] },
       then: 'baron' },
 
-    baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [
+    baron: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
       ['_', 'Then they see him. The Baron is on top of the bubble tea stall with a paint gun.'],
       ['baron', 'Mwa ha ha! I will paint the WHOLE night market green! Then it will all be broccoli!', { mood: 'laugh' }],
       ['_', 'Splat! A stall goes green. Splat! A dog goes green. The dog is fine with it.'],
       ['bao', { zh: '怎麼辦？', en: 'What do we do?' }, { mood: 'scared' }],
       ['bf', 'Oh no! But I have a plan. I think.', { mood: 'scared' }]
     ], go: 'plan' },
-    plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], props: ['🏮', '🟩', '🏮', '🟩', '🏮'], look: { baron: 'paintgun' }, lines: [],
+    plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [],
       ask: 'What is the plan?', choose: [
         { t: '🍢 Throw the stinky tofu at him', go: 'tofu' },
         { t: '🧋 Give him a bubble tea', go: 'teaPlan' },
@@ -150,7 +150,7 @@ EPISODES.push({
       ['_', 'He runs. He does not look where he runs. Plop! He falls into a bucket of fish balls.', { look: { baron: 'bucket' } }]
     ], go: 'sorry' },
     tickle: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
-      ['_', 'Butterfly flies up and tickles the Baron with her wing.'],
+      ['_', 'Butterfly flies up and tickles the Baron with her wing.', { hot: 'baron', how: 'shake' }],
       ['baron', 'Hee! Hee hee! Stop! Broccoli are not TICKLISH! Hee hee!', { mood: 'laugh' }],
       ['_', 'He laughs so much that he paints his own face green. But he is already green. So nothing happens.', { mood: { baron: 'laugh' } }],
       ['baron', 'Hee hee! Not the TUMMY!', { mood: 'laugh' }],

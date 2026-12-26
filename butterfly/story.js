@@ -46,19 +46,19 @@ const CAST = {
 
 /* ─────────── Backdrops ─────────── */
 const BG = {
-  shop:    { sky: '#fde9d9', ground: '#e8c9a8', props: ['🍬', '🧃', '🍭', '🥤'], where: 'Melbourne' },
-  street:  { sky: '#d9ecfb', ground: '#c9d2bf', props: ['🌳', '🏘️', '🚋', '🌳'], where: 'Melbourne' },
-  park:    { sky: '#d6f0ff', ground: '#bfe3a5', props: ['🌳', '🦆', '🌳', '🪑', '🌿'], where: 'Melbourne' },
-  cheese:  { sky: '#fff3c8', ground: '#e9d79b', props: ['🧀', '🧀', '🥛', '🧀'], where: 'Melbourne' },
-  taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', props: [], where: 'Gaz\'s taxi, Melbourne' },
-  airport: { sky: '#cfe6ff', ground: '#d9d9d9', props: ['✈️', '🧳', '🛄', '🧳'], where: 'Melbourne Airport' },
-  sky:     { sky: '#9fd0ff', ground: '#6fb3e8', props: ['☁️', '✈️', '☁️', '🐟', '☁️'], where: 'Over the sea' },
-  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', props: ['🍚', '🫖', '🏮', '🪴'], where: '外婆\'s house, Taiwan' },
-  market:  { sky: '#fff4dc', ground: '#cfb79a', props: ['🐟', '🥬', '🌸', '🥭', '🍉'], where: 'The morning market, Taiwan' },
-  temple:  { sky: '#ffe7c7', ground: '#c8a27a', props: ['🏮', '⛩️', '🏮', '🐈'], where: 'The temple, Taiwan' },
-  mrt:     { sky: '#e6eef5', ground: '#9aa7b3', props: ['🚇', '🚇', '🪧'], where: 'The MRT, Taipei' },
-  night:   { sky: '#2e2a55', ground: '#4b3f62', props: ['🏮', '🧋', '🍢', '🏮', '🎈'], where: 'The night market, Taipei', dark: true },
-  seven:   { sky: '#eaf6ea', ground: '#d7dfd7', props: ['🍙', '🧃', '🍜', '🥤'], where: '7-Eleven, Taiwan' }
+  shop:    { sky: '#fde9d9', ground: '#e8c9a8', where: 'Melbourne' },
+  street:  { sky: '#d9ecfb', ground: '#c9d2bf', where: 'Melbourne' },
+  park:    { sky: '#d6f0ff', ground: '#bfe3a5', where: 'Melbourne' },
+  cheese:  { sky: '#fff3c8', ground: '#e9d79b', where: 'Melbourne' },
+  taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', where: 'Gaz\'s taxi, Melbourne' },
+  airport: { sky: '#cfe6ff', ground: '#d9d9d9', where: 'Melbourne Airport' },
+  sky:     { sky: '#9fd0ff', ground: '#6fb3e8', where: 'Over the sea' },
+  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', where: '外婆\'s house, Taiwan' },
+  market:  { sky: '#fff4dc', ground: '#cfb79a', where: 'The morning market, Taiwan' },
+  temple:  { sky: '#ffe7c7', ground: '#c8a27a', where: 'The temple, Taiwan' },
+  mrt:     { sky: '#e6eef5', ground: '#9aa7b3', where: 'The MRT, Taipei' },
+  night:   { sky: '#2e2a55', ground: '#4b3f62', where: 'The night market, Taipei', dark: true },
+  seven:   { sky: '#eaf6ea', ground: '#d7dfd7', where: '7-Eleven, Taiwan' }
 };
 
 /* ─────────── Little sounds ─────────── */
@@ -254,12 +254,11 @@ function paintBackdrop(sc) {
   const bg = BG[sc.bg] || BG.street;
   const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  const loose = PROP_SPOT[sc.bg] ? (sc.props || bg.props).filter(p => !DRAWN.has(p)).slice(0, 5) : [], spots = propSpots(sc.bg, loose.length);
-  const props = h('div', { class: 'props' }, ...loose.map((p, i) => h('span', { style: `left:${spots[i][0]}%;--y:${700 - spots[i][1]};animation-delay:-${i * 0.7}s` }, p)));
+  GOODS = sc.goods || ''; st.classList.toggle('stocked', !!sc.stock);
   const cast = h('div', { class: 'castrow' });
   [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
   if (sc.ride) rideCar(sc.ride, cast);
-  st.append(sc.ride ? rideRoad(sc.ride.road) : scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), props, cast);
+  st.append(sc.ride ? rideRoad(sc.ride.road) : scenery(sc.bg, bg), h('div', { class: 'where' }, bg.where), cast);
   // A sign the joke is about. It hangs in the corner, or somebody holds it up, so it shows on any shape of screen.
   if (bg.sign) { const who = bg.sign.by && cast.querySelector('[data-id=' + bg.sign.by + ']'), el = h('span', { class: 'stagesign noruby ' + (bg.sign.cls || '') + (who ? ' held' : ''), 'aria-hidden': 'true' }, bg.sign.t); (who || st).append(el); }
 }
@@ -293,7 +292,8 @@ function bio(id) {
    A line can end with what changes in the scene:
      ['_', 'Zoom! He is gone.', { out: ['baron'] }]        he leaves (up: true: he flies off)
      ['bf', 'Hi!', { in: ['bf'] }]                          someone comes in (not there before)
-     ['_', 'She rings 外婆.', { call: 'ama' }]              a phone with her on it, until { call: '' }
+     ['_', 'She rings 外婆.', { call: 'ama' }]              a phone with her on it, until { call: '' }. It rings until she taps it, or ▸
+     ['_', 'Knock, knock!', { hot: [547, 250], snd: 'knock' }]   a thing in the picture she can tap instead of ▸ (touch.js)
      ['_', '...', { look: { baron: 'scooter fishball' } }]  how someone looks now ('' = as normal)
      ['mack', 'My chocs!', { mood: 'shocked' }]              a face, for this line only: shocked, cross, laugh or scared.
                                                             mood: { baron: 'cross', bf: 'laugh' } for other people
@@ -317,19 +317,19 @@ function stageAt(sc) {
 function onPhone(id, quiet) {
   const st = $('stage'), was = st.querySelector('.phonecall'); $('talk').dataset.call = id || '';
   if (was && was.dataset.id === id) return; if (was) was.remove(); if (!id) return;
-  st.append(h('div', { class: 'phonecall noruby' + (quiet ? '' : ' ringing'), 'data-id': id },
+  st.append(h('div', { class: 'phonecall noruby', role: 'button', 'data-id': id },
     h('div', { class: 'phonetop' }, '📞 On the phone'), faceOf(id), h('b', { class: 'cjk', html: rubyHTML(CAST[id].n) })));
   if (!quiet && !window.__fast) tune([76, 79, 76, 79, 76, 79, 0, 0, 76, 79, 76, 79, 76, 79], .07);
 }
 function stageNow(sc, quiet) {
-  const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); stageAct(now.act); if (sc.ride) rideAt(now.go, quiet);
+  const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); if (now.act) document.querySelectorAll('#stage .av.aloft, #stage .av[style*="left"]').forEach(flitHome); stageAct(now.act); if (sc.ride) rideAt(now.go, quiet);
   document.querySelectorAll('#stage .castrow .av').forEach(a => {
     const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
     if (was !== is && !quiet && !window.__fast) {
       if (is) { const g = a.cloneNode(true); a.classList.add('away'); const b = a.parentNode; a.after(g); g.animate(now.up ? [{}, { transform: 'translate(40cqw, -90cqh) rotate(200deg)' }] : [{}, { transform: 'translateX(-3cqw)', offset: .25 }, { transform: 'translateX(110cqw)' }], { duration: now.up ? 1700 : 900, easing: 'ease-in' }).onfinish = () => g.remove(); }
       else { a.classList.remove('away'); a.animate([{ transform: 'translateX(60cqw)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,1.2,.5,1)' }); }
     } else a.classList.toggle('away', is);
-    wear(a, now.look[id]);
+    wear(a, now.look[id]); if (is || !canFlit(a)) flitHome(a);
     a.querySelector('.an').textContent = /^sack\b/.test(now.look[id] || '') ? '???' : CAST[id].n;
   });
 }
@@ -388,7 +388,8 @@ function tapStep(l, then) {
   const t = $('talk'), el = document.querySelector('#stage .castrow .av[data-id="' + l.tap + '"]'); if (!el) return then();
   document.querySelectorAll('.av').forEach(a => a.classList.remove('talking')); stageNow(sceneOf(cur.scene));
   const text = fillNames(l.ask), line = h('div', { class: 'line caption' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, text, false, 1); } }); penLabel(pen, CFG.readCost);
-  t.innerHTML = ''; t.append(h('div', { class: 'face' }, ''), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' })); placeTail('_');
+  const next = h('button', { class: 'go nextb', onclick: () => { next.disabled = true; go(); } }, '▸');
+  t.innerHTML = ''; t.append(h('div', { class: 'face' }, ''), h('div', { class: 'words' }, line, pen), h('div', { class: 'btns' }, next)); placeTail('_'); clearHot(); flitHome(el); readWait(next, text);
   el.classList.add('tapme'); let done = false;
   const go = e => {
     if (e) { e.stopImmediatePropagation(); e.preventDefault(); } if (done) return; done = true;
@@ -430,7 +431,10 @@ function showLine(l, again) {
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   if (!again) keepMemory(who, what);   // again: the same line in English, already in what she remembers
-  stageNow(sceneOf(cur.scene));
+  stageNow(sceneOf(cur.scene)); clearHot();
+  // Something to do in the picture (touch.js): ▸ does it, and so does tapping it.
+  const hot = again ? null : hotOf(l); let gone1 = false; if (hot && hot.phone) ringing(hot.el, hot.f.dial);
+  const goOn = () => { if (!hot) return nextLine(); if (gone1) return; gone1 = true; next.disabled = true; doHot(hot, () => { if (next.isConnected) nextLine(); }); };
   const t = $('talk'); t.innerHTML = '';
   // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
   const real = typeof what === 'string' && realLine(who, what); let heardIt = !real, saying = false, goAfter = null;
@@ -440,9 +444,9 @@ function showLine(l, again) {
   };
   const next = h('button', { class: 'go nextb', onclick: () => {
     // ▸ while they are still talking: they finish first. A second tap goes on at once.
-    if (saying && !VOX.paused && !goAfter && !window.__fast) { heardIt = true; const f = () => { if (next.isConnected) nextLine(); }; goAfter = () => setTimeout(f, 200); setTimeout(f, 4000); return; }
-    if (heardIt || window.__fast) { heardIt = true; if (real) { goAfter = null; stopVox(); } return nextLine(); }
-    heardIt = true; let gone = false; const go = () => { if (!gone && next.isConnected) { gone = true; nextLine(); } }, av = document.querySelector('#stage .av[data-id="' + who + '"]');
+    if (saying && !VOX.paused && !goAfter && !window.__fast) { heardIt = true; const f = () => { if (next.isConnected) goOn(); }; goAfter = () => setTimeout(f, 200); setTimeout(f, 4000); return; }
+    if (heardIt || window.__fast) { heardIt = true; if (real) { goAfter = null; stopVox(); } return goOn(); }
+    heardIt = true; let gone = false; const go = () => { if (!gone && next.isConnected) { gone = true; goOn(); } }, av = document.querySelector('#stage .av[data-id="' + who + '"]');
     if (penStop) penStop(); if (av) av.classList.add('aloud'); lineEl.classList.add('aloud');
     playClip(real.id, () => setTimeout(go, 250)).then(ok => { if (!ok) go(); }); setTimeout(go, 6000);
   } }, '▸');
@@ -542,6 +546,7 @@ function showLine(l, again) {
     // The browser wants a tap first (the page was just opened on this line): the next tap anywhere starts it.
     const tap = e => { document.removeEventListener('click', tap, true); if (next.isConnected && !heardIt && !next.contains(e.target) && !e.target.closest('.voiced')) { heardIt = true; sayReal1(); } }; document.addEventListener('click', tap, true);
   }); }, 350);
+  armHot(hot, next);
   next.focus({ preventScroll: true });
 }
 
@@ -554,7 +559,7 @@ function afterScene(sc) {
   if (sc.choose) {
     t.innerHTML = '';
     t.append(h('div', { class: 'face' }, '🤔'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')),
-      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.t))));
+      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.pic === 'rubbish' ? rubbishBag() : '', o.pic ? ' ' + o.t : o.t))));
     return;
   }
   if (sc.leads) {

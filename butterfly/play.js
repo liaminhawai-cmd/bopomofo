@@ -128,7 +128,8 @@ function sendVisitor(st, kind) {
 
 /* ---------- Put it all together after each backdrop ---------- */
 const _paintBackdrop = paintBackdrop;
-paintBackdrop = function (sc) {
+paintBackdrop = function (sc, other) {
+  if (other) return _paintBackdrop(sc, other);   // the flashback picture (remember.js): only a picture
   _paintBackdrop(sc);
   const st = $('stage');
   st.querySelectorAll('.castrow .av').forEach(a => {

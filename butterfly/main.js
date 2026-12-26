@@ -12,10 +12,12 @@ if (!GUEST && sessionStorage.getItem('butterfly-dev') === 'open') { sessionStora
 /* …/butterfly/#ep11 (see LINK in game.js). A reload goes on from where they were; a different link starts at its own place. */
 function openLink() {
   if (!GUEST) return false;
-  const ep = window.EPISODES.find(e => e.id === LINK[1].toLowerCase()); if (!ep) { history.replaceState(null, '', location.pathname + location.search); location.reload(); return true; }
+  const tell = /^tell$/i.test(LINK[1]);   // #tell: Butterfly tells her stories (retell.js), as if every chapter is read
+  const ep = tell ? window.EPISODES[0] : window.EPISODES.find(e => e.id === LINK[1].toLowerCase()); if (!ep) { history.replaceState(null, '', location.pathname + location.search); location.reload(); return true; }
   if (sessionStorage.getItem('butterfly-link') === location.hash) return false;
   sessionStorage.setItem('butterfly-link', location.hash);
   S = Object.assign(freshState(), { coins: 50, story: { eps: {}, cur: null } });   // some coins, so "Read it" works
+  if (tell) { window.EPISODES.forEach(e => { epState(e.id).done = 1; }); catchUpItems(); showHome(); tellHome(); findVoices(); return true; }
   DEV.jump(ep.id, ep.scenes[LINK[2]] ? LINK[2] : ep.start); findVoices(); return true;
 }
 addEventListener('hashchange', () => location.reload());

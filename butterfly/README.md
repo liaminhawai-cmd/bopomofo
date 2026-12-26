@@ -215,7 +215,7 @@ the tablet have separate wallets unless you copy the save across.
 - **Recording is not optional**, Chinese too. If the mic fails, or hears nothing twice, a skip button shows. It needs the **skip password** (hash in `CFG.skipHash`; Grown-ups → Her voice changes it on that device), which is not the parent password. It skips that line only and puts it on the "Still to record" list. It never opens parent mode.
 - **Phone calls:** `{ call: 'ama' }` on a line puts a ringing phone with her face on the picture; `{ call: '' }` hangs up. Use it whenever someone talks who is not there.
 - **Jokes:** never explain one before it happens. If an English hint would give it away, leave `en` off that line.
-- **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. The story itself never goes back.
+- **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. One line is one page, and the picture is the page as it was (`memShot`, `memPicture`): the same people, looks, faces, dark and phone calls. The story itself never goes back.
 - **外公's Mandarin:** `AGONG_ZH` in voices.js, clips in `audio/waigong/zh/`. Made with Kokoro v1.1-zh (sherpa-onnx, speaker 58, speed 0.82), the stock man closest to
   外公's own pitch (about 115 Hz) and tone. Not a copy of his voice. The engine puts a stray vowel before s, sh, x and h at the start of a line: cut it off. Real recordings can take their place, one file at a time.
 - **After a voice, wait for its end** (`sayLine` in story.js), not for a clock: some computers start talking late, or say too soon that they have stopped. Two people in one line: Butterfly gets a speech bubble, then a gap, then the other one talks.
@@ -247,6 +247,6 @@ the tablet have separate wallets unless you copy the save across.
 
 ## Links to one chapter
 
-`…/butterfly/#ep11` opens chapter 11 for anybody, with no password. `…/butterfly/#ep11/tram` opens one scene in it. It works for every `id` in `EPISODES`.
+`…/butterfly/#ep11` opens chapter 11 for anybody, with no password. `…/butterfly/#ep11/tram` opens one scene in it. It works for every `id` in `EPISODES`. `…/butterfly/#tell` opens Butterfly telling her stories.
 It is a game of its own (`LINK`, `GUEST` in game.js, `openLink` in main.js), kept in sessionStorage, so it is gone when the tab closes. The real save on that device is not touched.
 Lines to record can be left out there.

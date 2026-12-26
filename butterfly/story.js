@@ -251,9 +251,9 @@ function startEpisode(id, fresh) {
 }
 function sceneOf(id) { const s = EP.scenes[id]; if (!s) throw new Error('No scene ' + id); return s; }
 
-function paintBackdrop(sc) {
+function paintBackdrop(sc, st = $('stage')) {   // st: or the flashback picture (remember.js)
   const bg = BG[sc.bg] || BG.street;
-  const st = $('stage'); st.innerHTML = ''; st.className = 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
+  st.innerHTML = ''; st.className = (st.id ? '' : 'memstage ') + 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
   GOODS = sc.goods || ''; st.classList.toggle('stocked', !!sc.stock);
   const cast = h('div', { class: 'castrow' });

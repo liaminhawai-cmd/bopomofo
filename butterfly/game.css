@@ -108,11 +108,10 @@ input.type { font: inherit; font-size: 30px; padding: 4px 12px; border: 2px soli
 .order { display: flex; gap: 10px; align-items: center; }
 .zyline { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
 .zyshow { flex: 1; font-size: 40px; min-height: 64px; line-height: 60px; padding: 0 16px; background: #fff; border: 2px solid var(--line); border-radius: 14px; letter-spacing: .1em; }
-.zypad { display: flex; flex-direction: column; gap: 6px; }
-.zyrow { display: flex; gap: 6px; flex-wrap: wrap; }
-.zk { width: 56px; height: 52px; min-height: 0; padding: 0; font-size: 26px; }
-.zk.tone { background: #f2eafc; }
-.zk.del { width: 72px; background: #fde7ee; }
+.zypad { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; max-width: 700px; margin: 0 auto; }
+.zk { width: 100%; height: 52px; min-height: 0; padding: 0; font-size: 26px; }
+.zypad .zk.tone { background: #f2eafc; font-size: 40px; line-height: 1; padding-top: 18px; overflow: hidden; }
+.zk.del { grid-area: 3 / 11 / 5 / 12; height: auto; background: #fde7ee; }
 
 /* Characters */
 .answer { text-align: center; }
@@ -142,7 +141,7 @@ table.days td { padding: 0 10px 0 0; font-size: 16px; }
 .savebox { width: 100%; height: 60px; font-size: 12px; }
 
 @media (max-height: 700px) { .thing { width: 88px; height: 88px; font-size: 50px; } .place .pe { font-size: 34px; } .answer .big { font-size: 80px; } }
-@media (max-width: 700px) { .writewrap { grid-template-columns: 1fr; } .gu { grid-template-columns: 1fr; } .zk { width: 44px; height: 46px; font-size: 22px; } }
+@media (max-width: 700px) { .writewrap { grid-template-columns: 1fr; } .gu { grid-template-columns: 1fr; } .zypad { gap: 4px; } .zk { height: 46px; font-size: 22px; border-radius: 10px; } }
 
 /* ─── Home: the story shelf ─── */
 #stage.home { background: #fff6fa; padding: 14px 18px; overflow: auto; }

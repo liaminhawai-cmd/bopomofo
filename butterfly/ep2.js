@@ -24,7 +24,7 @@ EPISODES.push({
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
-      { use: 'library', goal: 'Find something to read.', hint: 'You can get books with it.', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was peas. It is always peas.', stickers: 'She counts all the stickers. That took four seconds.' } },
+      { use: 'library', goal: 'Find something to read.', hint: 'You can get books with it.', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was green. It is always green.', stickers: 'She counts all the stickers. That took four seconds.' } },
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.', { mood: 'laugh' }],
       ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'] }]

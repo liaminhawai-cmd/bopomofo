@@ -462,7 +462,7 @@ function typeBox(p, accept, onDone) {
     if (!v) { fb.innerHTML = 'Type a word first.'; inp.focus(); return; }
     tries++;
     if (accept.includes(v)) { onDone(true, tries, v); return; }
-    const want = accept[0];
+    const want = accept.find(a => a[0] === v[0] && Math.abs(a.length - v.length) < 2) || accept[0];   // the answer she was trying to write
     if (tries >= 2) {
       fb.innerHTML = 'You wrote <b class="w">' + unitHTML(v, want) + '</b>. It is <b class="w">' + unitHTML(want, v) + '</b>.';
       en(v); setTimeout(() => speak(want, 'en-AU', 0.6), 1700);
@@ -509,7 +509,7 @@ function appleTask() {
         track('en:spell', tries === 1, w); trackUnits(w, tries === 1);
         const got = earn(tries === 1 ? 8 : 4, 'Apple: ' + w + (tries > 1 ? ' (2nd try)' : ''));
         const own = (v === w) && countWord(w);
-        tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(w) + '</b> +' + got + ' 🪙' + (own ? '<br>📒 <b>' + esc(w) + '</b> is in your notebook now. Tap it next time.' : '');
+        tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(v) + '</b> +' + got + ' 🪙' + (own ? '<br>📒 <b>' + esc(w) + '</b> is in your notebook now. Tap it next time.' : '');
       } else {
         track('en:spell', false, w); trackUnits(w, false);
         log('Apple: ' + w + ' — wrote "' + v + '"', 0, false);
@@ -527,7 +527,8 @@ function appleTask() {
 /* ─────────── Butterfly's diary (home bookshelf) ─────────── */
 
 /* ─────────── Bopomofo pad ─────────── */
-const ZY_ROWS = ['ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏ', 'ㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ', 'ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡ', 'ㄢㄣㄤㄥㄦ'];
+// Like a real keyboard in Taiwan: ㄅㄆㄇㄈ goes DOWN, then the next column. The tones are where they are on a real one too (1 to 0, q to p...).
+const ZY_ROWS = ['ㄅㄉˇˋㄓˊ˙ㄚㄞㄢㄦ', 'ㄆㄊㄍㄐㄔㄗㄧㄛㄟㄣˉ', 'ㄇㄋㄎㄑㄕㄘㄨㄜㄠㄤ', 'ㄈㄌㄏㄒㄖㄙㄩㄝㄡㄥ'];
 const DACHEN = { '1': 'ㄅ', q: 'ㄆ', a: 'ㄇ', z: 'ㄈ', '2': 'ㄉ', w: 'ㄊ', s: 'ㄋ', x: 'ㄌ', e: 'ㄍ', d: 'ㄎ', c: 'ㄏ', r: 'ㄐ', f: 'ㄑ', v: 'ㄒ',
   '5': 'ㄓ', t: 'ㄔ', g: 'ㄕ', b: 'ㄖ', y: 'ㄗ', h: 'ㄘ', n: 'ㄙ', u: 'ㄧ', j: 'ㄨ', m: 'ㄩ', '8': 'ㄚ', i: 'ㄛ', k: 'ㄜ', ',': 'ㄝ',
   '9': 'ㄞ', o: 'ㄟ', l: 'ㄠ', '.': 'ㄡ', '0': 'ㄢ', p: 'ㄣ', ';': 'ㄤ', '/': 'ㄥ', '-': 'ㄦ', '6': 'ˊ', '3': 'ˇ', '4': 'ˋ', '7': '˙', ' ': 'ˉ' };
@@ -538,9 +539,8 @@ function zyPad(p, onCheck) {
   const paint = () => { show.textContent = val.join('') || ' '; };
   const add = s => { stopSound(); if (val.length < 5) { val.push(s); paint(); if (!TONES[s]) playSym(s); else playTone(lastVowel(val), s); } };
   const pad = h('div', { class: 'zypad cjk' });
-  ZY_ROWS.forEach(r => pad.append(h('div', { class: 'zyrow' }, ...[...r].map(s => h('button', { class: 'zk', onclick: () => add(s) }, s)))));
-  pad.lastChild.append(...['ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'].map(t => h('button', { class: 'zk tone', onclick: () => add(t) }, t)),
-    h('button', { class: 'zk del', onclick: () => { val.pop(); paint(); } }, '⌫'));
+  ZY_ROWS.forEach((r, y) => [...r].forEach((s, x) => pad.append(h('button', { class: 'zk' + (TONES[s] ? ' tone' : ''), style: `grid-area: ${y + 1} / ${x + 1}`, onclick: () => add(s) }, s))));
+  pad.append(h('button', { class: 'zk del', onclick: () => { val.pop(); paint(); } }, '⌫'));
   const checkBtn = h('button', { class: 'go', onclick: () => onCheck(val.join('')) }, 'Check');
   p.append(h('div', { class: 'zyline' }, show, checkBtn), pad);
   keyHandler = e => {

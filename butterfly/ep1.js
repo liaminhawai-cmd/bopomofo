@@ -74,10 +74,10 @@ EPISODES.push({
       ['granny', 'Hmph. A butterfly. What do you want?', { mood: 'cross' }],
       ['bf', 'Do you know the Big Green Boss?'],
       ['granny', 'I might. But first you must answer my riddle. Then I will tell you.']
-    ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I live in a pod. I roll off your plate. What am I?', ask: 'Type the answer.', a: ['peas', 'pea'] }, then: 'granny2' },
+    ], task: { kind: 'type', title: '🍏 Granny Smith\'s riddle', text: 'I am green. I am little and round. I live in a pod. I roll off your plate. What am I?', ask: 'Type the answer.', a: ['peas', 'pea', 'a pea', 'green peas', 'beans', 'bean', 'a bean', 'green beans', 'green bean', 'broad beans', 'broad bean', 'edamame'] }, then: 'granny2' },
     granny2: { bg: 'park', cast: ['bf', 'granny'], lines: [
-      ['granny', 'Peas. Hmph. Not bad.'],
-      ['granny', 'Something green has been in town. Something like peas, but bossy. With a stalk.'],
+      ['granny', 'Hmph. Not bad.'],
+      ['granny', 'Something green has been in town. Something a bit like that, but bossy. With a stalk.'],
       ['granny', 'It went past me this morning with a big sack. It said "Mwa ha ha" a lot.'],
       ['bf', 'Thank you, Granny Smith!'],
       ['granny', 'Take this riddle card. It gets a new riddle each day. Hmph.'],

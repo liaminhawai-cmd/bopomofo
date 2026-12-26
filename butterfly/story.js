@@ -171,7 +171,7 @@ function useStep(l, then) {
 }
 let bagWant = null;
 /* The clues, in the order she finds them: [episode, scene, clue, picture words, section of the case book, its picture ('@baron' = that person)]. */
-const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.', null, 'what', '🍫🧀'], ['ep1', 'pip2', 'The robber is green.', null, 'who', '🟢'], ['ep1', 'granny2', 'He is like peas, but bossy.', null, 'who', '🫛'], ['ep1', 'tag', 'He is Baron von Broccoli.', null, 'who', '@baron'], ['ep1', 'tag2', 'He packed ten socks.', null, 'who', '🧦'],
+const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.', null, 'what', '🍫🧀'], ['ep1', 'pip2', 'The robber is green.', null, 'who', '🟢'], ['ep1', 'granny2', 'He is bossy. He has a stalk.', null, 'who', '🫛'], ['ep1', 'tag', 'He is Baron von Broccoli.', null, 'who', '@baron'], ['ep1', 'tag2', 'He packed ten socks.', null, 'who', '🧦'],
   ['ep2', 'truck', 'He went to the night market.', null, 'where', '🏮'], ['ep3', 'tea2', 'He got ten green teas.', null, 'what', '🍵'], ['ep3', 'claw2', 'His sock smells of stinky tofu.', null, 'who', '🧦🤢'], ['ep4', 'diary2', 'The chocs are in the back of the van.', null, 'what', '🚐🍫'],
   ['ep4', 'end', 'He will fly back when the big storm comes.', { storm: '🌀' }, 'where', '🌀'], ['ep4', 'marsh3', 'Seeds fell out of his bag.', { seeds: '🌱', bag: '🎒' }, 'where', '🌱'], ['ep5', 'note2', 'His note is about trees.', { trees: '🌳' }, 'where', '🌳'], ['ep5', 'temple2', 'The cat saw a green thing on the hill.', { cat: '🐈', hill: '⛰️' }, 'where', '🐈⛰️']];
 const clueList = () => CLUES.filter(([e, sc]) => epState(e).done || (S.seen && S.seen[e + ':' + sc]));
@@ -645,7 +645,7 @@ const TASKS = {
       p.append(askBox(t));
       const tb = typeBox(p, t.a, (ok, tries, v) => {
         track('en:spell', ok && tries === 1, t.a[0]); trackUnits(t.a[0], ok && tries === 1);
-        if (ok) { const own = v === t.a[0] && countWord(t.a[0]); tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(t.a[0]) + '</b> +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Spelled ' + t.a[0]) + ' 🪙' + (own ? '<br>📒 <b>' + esc(t.a[0]) + '</b> is in your notebook now.' : ''); }
+        if (ok) { const own = v === t.a[0] && countWord(t.a[0]); tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(v) + '</b> +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Spelled ' + v) + ' 🪙' + (own ? '<br>📒 <b>' + esc(t.a[0]) + '</b> is in your notebook now.' : ''); }
         else log('Spelling: ' + t.a[0] + ' — wrote "' + v + '"', 0, false);
         contBtn(p, done, ok);
       });

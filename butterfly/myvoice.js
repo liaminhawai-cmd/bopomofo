@@ -86,10 +86,10 @@ Object.assign(CAST, {
   ringer: { n: 'The phone', e: '📱', c: '#e3def5' },
   button: { n: 'The cape button', e: '🔘', c: '#ffe9b8' }
 });
-// The test copy keeps its own recordings, so testing can't replace hers. If it has none for a line, it plays hers.
-const myKey = id => 'me' + (DEV.on ? '-test' : '') + ':' + id;
+// The test copy (and a chapter opened from a link) keeps its own recordings, so testing can't replace hers. If it has none for a line, it plays hers.
+const onCopy = () => GUEST || DEV.on, myKey = id => 'me' + (GUEST ? '-link' : DEV.on ? '-test' : '') + ':' + id;
 const myDB = {
-  get: async id => { try { return await DB.get(myKey(id)) || (DEV.on ? await DB.get('me:' + id) : null); } catch (e) { return null; } },
+  get: async id => { try { return await DB.get(myKey(id)) || (onCopy() ? await DB.get('me:' + id) : null); } catch (e) { return null; } },
   put: (id, b) => DB.put(myKey(id), b),
   async del(id) { const d = await DB.open(); return new Promise(res => { const t = d.transaction('clips', 'readwrite'); t.objectStore('clips').delete(myKey(id)); t.oncomplete = res; }); }
 };
@@ -97,7 +97,7 @@ const myDB = {
    browser can have thrown a recording away. A lost one is asked for again the next time Butterfly says it. */
 async function findVoices() {
   let keys; try { const d = await DB.open(); keys = await new Promise((res, rej) => { const q = d.transaction('clips').objectStore('clips').getAllKeys(); q.onsuccess = () => res(q.result.map(String)); q.onerror = rej; }); } catch (e) { return; }
-  const has = id => keys.includes(myKey(id)) || DEV.on && keys.includes('me:' + id), mine = S.myVoice = S.myVoice || {};
+  const has = id => keys.includes(myKey(id)) || onCopy() && keys.includes('me:' + id), mine = S.myVoice = S.myVoice || {};
   Object.keys(Object.assign({}, MY_LINES, mySayings(), mine)).forEach(id => { if (!has(id)) delete mine[id]; else { mine[id] = mine[id] || today(); if (S.toRecord) delete S.toRecord[id]; } });
   if (Object.keys(mine).some(k => SAYINGS[k])) S.items.voice = S.items.voice || today();
   save(); paintTop();
@@ -158,7 +158,7 @@ function recorder(id, keep, later, must) {
   const show = (say, ...kids) => { box.innerHTML = ''; box.append(h('div', { class: 'myrecrow' }, ...kids)); msg.textContent = say; };
   const skip = () => { myStop(); later(); };
   const locked = () => { if (bad < 2 && !DEV.on) return null; const b = h('button', { class: 'mini recskip', onclick: () => DEV.on ? skip() : b.replaceWith(skipPassword(skip)) }, '🔒 Grown-up: skip'); return b; };
-  const not = t => later && must ? locked() : later ? h('button', { class: 'mini', onclick: () => { myStop(); later(); } }, t) : null;
+  const not = t => later && must && !GUEST ? locked() : later ? h('button', { class: 'mini', onclick: () => { myStop(); later(); } }, t) : null;
   const mic = (cls, f, label) => h('button', { class: 'micbtn ' + cls, onclick: f, 'aria-label': label, html: MIC_ART });
   const idle = say => show(say || 'Tap, then read it out loud.', mic('', start, 'Record'), not('Not now ▸'));
   const hear = () => { const b = box.querySelector('.hearme'); if (b) b.classList.add('on'); myPlay(clip, 1, () => { if (b) b.classList.remove('on'); }); };

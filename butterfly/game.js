@@ -37,7 +37,11 @@ const C = { places: {}, people: {}, wanderers: [], jobs: [], apples: [], readAlo
 const CHAR = {}; CHARACTERS.forEach(c => { CHAR[c.c] = c; });
 
 /* ─────────── Saved state ─────────── */
-const KEY = 'butterfly-town-v1' + (sessionStorage.getItem('butterfly-dev') ? '-test' : '');   // test mode (dev.js) plays on a copy
+/* A link to show somebody one chapter:  …/butterfly/#ep11   or one scene in it:  …/butterfly/#ep11/tram
+   It starts there, for anybody, with no password. It is a game of its own that lasts until the tab is closed: the real save on this device is not read or
+   written. See openLink in main.js. */
+const LINK = /^#([a-z]+\d*)(?:\/(\w+))?$/i.exec(location.hash), GUEST = !!LINK, STORE = GUEST ? sessionStorage : localStorage;
+const KEY = 'butterfly-town-v1' + (GUEST ? '-link' : sessionStorage.getItem('butterfly-dev') ? '-test' : '');   // test mode (dev.js) plays on a copy
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -47,8 +51,8 @@ function freshState() {
            plots: [null, null, null, null], inv: {}, heard: {}, log: [], place: null, metButterfly: false };
 }
 let S;
-try { S = Object.assign(freshState(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = freshState(); }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+try { S = Object.assign(freshState(), JSON.parse(STORE.getItem(KEY) || '{}')); } catch (e) { S = freshState(); }
+function save() { try { STORE.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function day() { const t = today(); if (!S.days[t]) S.days[t] = { min: 0, coins: 0 }; return S.days[t]; }
 function log(what, coins, ok) { if (ok === false) misses++;
   S.log.push({ t: new Date().toISOString().slice(0, 16).replace('T', ' '), what, coins: coins || 0, ok: ok !== false });
@@ -139,7 +143,7 @@ const MAN = /pablo|[aá]lvaro|jorge|juan|diego|enrique|ra[uú]l|carlos|zhiwei|yu
 const TALK = {
   baron: { p: .45, r: .85, man: 1 }, cocoa: { p: 1.75, r: 1.12 }, pip: { p: .65, r: .85, man: 1 }, goldie: { p: 1.35, r: 1.25 }, granny: { p: .75, r: .82 }, mack: { p: .55, r: .95, man: 1 }, gaz: { p: .8, r: 1.15, man: 1 },
   bf: { p: 1.3, r: 1 }, bao: { p: 1.9, r: 1.05 }, ama: { p: .85, r: .95 }, agong: { p: .6, r: .8, man: 1 }, bmama: { p: .9, r: 1 }, grandad: { p: .6, r: .9, man: 1 }, dusty: { p: 1, r: 1, lg: 'en-US' }, pa: { p: 1.05, r: .85 }, biscuit: { p: .8, r: 1.2, man: 1 },
-  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, ma: { p: 1.15, r: 1.05 }, long: { p: 1.7, r: 1 }, liu: { p: .85, r: 1.05, man: 1 }, guide: { p: 1.1, r: .95 }, shane: { p: 1, r: 1.1, man: 1 }, nev: { p: .9, r: 1, man: 1 }, huang: { p: .8, r: 1, man: 1 }, zhang: { p: 1.25, r: 1.05 }, carmen: { p: 1.1, r: 1.1 }, kev: { p: .5, r: .95, man: 1 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.25, r: 1 }, kenji: { p: 1.3, r: 1 }
+  ruby: { p: 1.8, r: 1 }, gary: { p: 2, r: 1.2 }, ma: { p: 1.15, r: 1.05 }, long: { p: 1.7, r: 1 }, liu: { p: .85, r: 1.05, man: 1 }, guide: { p: 1.1, r: .95 }, shane: { p: 1, r: 1.1, man: 1 }, nev: { p: .9, r: 1, man: 1 }, trish: { p: 1.2, r: 1.05 }, huang: { p: .8, r: 1, man: 1 }, zhang: { p: 1.25, r: 1.05 }, carmen: { p: 1.1, r: 1.1 }, kev: { p: .5, r: .95, man: 1 }, kylie: { p: 1.15, r: 1.1 }, wang: { p: .7, r: 1.1, man: 1 }, chou: { p: .75, r: .9, man: 1 }, chen: { p: 1.1, r: .8, man: 1 }, keeper: { p: .7, r: .8 }, alarm: { p: 1.5, r: 1.1 }, yuki: { p: 1.25, r: 1 }, kenji: { p: 1.3, r: 1 }
 };
 let talker = null;
 function pickVoice(vs, lg, man) {
@@ -833,7 +837,7 @@ function resetBox() {
   const BK = KEY + '-backup';
   const go = (ask, change) => () => {
     if (!confirm(ask)) return;
-    localStorage.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
+    STORE.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
   };
   const put = fields => { const f = freshState(); fields.forEach(k => { if (k in f) S[k] = f[k]; else delete S[k]; }); };
   const story = () => put(['story', 'free', 'told', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
@@ -845,7 +849,7 @@ function resetBox() {
       h('button', { onclick: go('Start the story again from chapter 1? The bag is emptied. Coins and practice records stay.', story) }, 'Whole story'),
       h('button', { onclick: go('Clear the practice records (skills, words, characters, log)? Coins and the story stay.', () => put(['skills', 'trouble', 'en', 'owned', 'hz', 'newOn', 'log', 'days'])) }, 'Practice records'),
       h('button', { onclick: go('Reset EVERYTHING, coins too (' + cents(S.coins) + ' in the wallet)?', () => { S = Object.assign(freshState(), { skipPw: S.skipPw }); }) }, 'Everything, coins too'),
-      localStorage.getItem(BK) ? h('button', { onclick: () => { if (!confirm('Put the game back to just before the last reset? Anything since then is lost.')) return; S = Object.assign(freshState(), JSON.parse(localStorage.getItem(BK))); save(); localStorage.removeItem(BK); location.reload(); } }, '↩ Undo the last reset') : null));
+      STORE.getItem(BK) ? h('button', { onclick: () => { if (!confirm('Put the game back to just before the last reset? Anything since then is lost.')) return; S = Object.assign(freshState(), JSON.parse(STORE.getItem(BK))); save(); STORE.removeItem(BK); location.reload(); } }, '↩ Undo the last reset') : null));
 }
 function askPassword(ok) {
   const inp = h('input', { type: 'password', class: 'type', placeholder: 'password' });

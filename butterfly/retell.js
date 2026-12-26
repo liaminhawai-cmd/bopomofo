@@ -8,6 +8,7 @@
      A bit from a scene she did not play is left out, so it is the story as SHE played it.
    LISTENERS[who]: hi (what they say first), end (at the end: one for each chapter, or any), short (if she stops early). Ordinary lines, see story.js. */
 const TELL_WORDS = {
+  trolley: ['購物車', '🛒'], tram: ['電車', '🚋'],
   robber: ['小偷', '🦹'], chocs: ['巧克力', '🍫'], choc: ['巧克力', '🍫'], dog: ['狗', '🐕'], green: ['綠色', '🟢'], sun: ['太陽', '☀️'], hot: ['熱', '🥵'], taxi: ['計程車', '🚕'],
   man: ['人', '🧍'], broccoli: ['花椰菜', '🥦'], plane: ['飛機', '✈️'], socks: ['襪子', '🧦'], sock: ['襪子', '🧦'], granny: ['婆婆', '👵'], celery: ['芹菜', '🥬'],
   food: ['食物', '🍱'], chopsticks: ['筷子', '🥢'], fish: ['魚', '🐟'], bucket: ['水桶', '🪣'], rubbish: ['垃圾', '🗑️'], song: ['歌', '🎵'], train: ['捷運', '🚇'],
@@ -82,6 +83,7 @@ const TALES = {
   ep11: { t: 'Dusty\'s pants', e: '🤠', to: ['ama', 'agong', 'mack'], bits: [
     ['bath', 2, 'Dusty had to go to the {toilet}. Grandad ran a hot {bath}!'],
     ['lunch', 7, 'Then Dusty had a {jelly} {sandwich}. The jelly landed on Grandad.'],
+    ['tram', 1, 'Dusty went to get a {trolley}. Dusty came back with a {tram}!'],
     ['thongs', 6, 'Dusty put {undies} on top of the {jeans}!'],
     ['binout', 1, 'Then Dusty put all the {clothes} in the {bin}.'],
     ['socks', 2, 'The truck came. It rained {socks}! A sheep got a new {shirt}.']] }

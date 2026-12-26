@@ -10,7 +10,7 @@
    4. In a car (ride.js) she drives: she drags the car about on the road. A tap on it: beep beep, and a hop.
    5. A phone call rings until she taps the phone or ▸. Nothing to write: { call: 'ama' } does it. dial: true if Butterfly is the one who rings. */
 const HOT_SOUND = {
-  knock: [[150, 0], [150, 170], [150, 340]], door: [[95, 0], [130, 120], [80, 300]], pop: [[420, 0]], duck: [[330, 0], [300, 150]],
+  knock: [[150, 0], [150, 170], [150, 340]], door: [[95, 0], [130, 120], [80, 300]], pop: [[420, 0]], ding: [[1050, 0], [1050, 260]], duck: [[330, 0], [300, 150]],
   beep: [[620, 0], [620, 170]], boing: [[240, 0], [480, 110]], swish: [[900, 0], [1100, 90], [1300, 180]], bang: [[60, 0], [50, 60]], sniff: [[700, 0], [760, 200], [820, 400]]
 };
 const hotSound = k => (HOT_SOUND[k] || HOT_SOUND.pop).forEach(([f, t]) => setTimeout(() => pop(f), t));

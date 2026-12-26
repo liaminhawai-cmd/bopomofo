@@ -1,13 +1,18 @@
 /* Episode 11 — Everybody Speaks English. Dusty comes from Texas to stay with Ama and Grandad. Dusty and Grandad both speak English, and still get it wrong:
-   restroom, bathroom, jelly, thongs, torch, bin. Nobody says what a word means before it goes wrong.
-   Dusty is one real person's voice (REAL in voices.js, once it is recorded). Never "he" or "she": just Dusty. */
+   restroom, bathroom, jelly, trolley, thongs, torch, bin. Nobody says what a word means before it goes wrong.
+   Dusty is one real person's voice (REAL in voices.js). The trolley scenes have no recordings: they are just for reading. Never "he" or "she": just Dusty. */
 Object.assign(CAST, {
-  dusty: { n: 'Dusty', e: '🤠', c: '#f7e0c4', bio: 'From Texas. The hat is not big. You should see the one at home.' }
+  dusty: { n: 'Dusty', e: '🤠', c: '#f7e0c4', bio: 'From Texas. The hat is not big. You should see the one at home.' },
+  trish: { n: 'Trish', e: '👩🏽‍✈️', c: '#d6ecdc', bio: 'She drives the tram. She rings the bell a lot. She does not need to.' }
 });
 Object.assign(BG, {
   marshroom:    { sky: '#f3e3c8', ground: '#b98a5e', where: 'Ama and Grandad\'s house' },
   marshbath:    { sky: '#dff1f1', ground: '#e8eef0', where: 'The bathroom' },
   marshkitchen: { sky: '#fbeccb', ground: '#c99d74', where: 'Ama\'s kitchen' },
+  tramshops:    { sky: '#bfe4fa', ground: '#77757f', where: 'The big shops, Melbourne' },
+  tramstop:     { sky: '#bfe4fa', ground: '#77757f', where: 'The big shops, Melbourne' },
+  trammilk:     { sky: '#bfe4fa', ground: '#77757f', where: 'The big shops, Melbourne' },
+  tramfull:     { sky: '#bfe4fa', ground: '#77757f', where: 'The big shops, Melbourne' },
   sockday:      { sky: '#d6f0ff', ground: '#cdd382', where: 'Ama and Grandad\'s house' },
   bingate:      { sky: '#cfe8ff', ground: '#c9d98f', where: 'The front gate' },
   binbanana:    { sky: '#cfe8ff', ground: '#c9d98f', where: 'The front gate' },
@@ -74,12 +79,40 @@ EPISODES.push({
       ['dusty', 'JELLY! Now THAT is jelly!', { mood: 'laugh' }],
       ['bmama', 'That is jam, darling.'],
       ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.', { feed: ['dusty', '🥪🥪🥪🥪'] }]
-    ], go: 'thongs' },
+    ], go: 'shops' },
     spoon: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], look: { grandad: 'jellyhead' }, lines: [
       ['_', 'Dusty gets the spoon. There is no jelly left on the plate.'],
       ['_', 'So Dusty eats it off Grandad.', { look: { grandad: '' }, mood: { grandad: 'shocked' } }],
       ['dusty', 'It is not bad! It just needs salt.'],
       ['grandad', 'That is my hat you can taste.']
+    ], go: 'shops' },
+
+    shops: { bg: 'tramshops', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+      ['_', 'After lunch, Dusty drinks all the milk in the house. Then Dusty drinks all the milk in the shop.'],
+      ['_', 'So Grandad drives them to the BIG shops, in Melbourne.'],
+      ['grandad', 'We need a lot of milk. Can you get me a trolley, mate?'],
+      ['dusty', 'A trolley? To get milk? Yes, sir!'],
+      ['_', 'Dusty runs off. Dusty is gone for a long time.', { out: ['dusty'] }]
+    ], go: 'tram' },
+    tram: { bg: 'tramstop', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], lines: [
+      ['_', 'Ding ding! A tram stops at the shops. Dusty hops off.', { hot: [240, 330], snd: 'ding', by: '', mood: { grandad: 'shocked', bao: 'shocked' } }],
+      ['dusty', 'I got you a trolley! It is a BIG one!', { mood: 'laugh' }],
+      ['grandad', 'That is a TRAM!', { mood: 'shocked' }],
+      ['trish', 'Are you the man with no milk?'],
+      ['_', 'Grandad goes to get a trolley. One of the wheels squeaks.', { look: { grandad: 'trolley' }, mood: { grandad: 'cross' } }],
+      ['dusty', 'That is not a trolley! That is a SHOPPING CART!', { mood: 'laugh' }]
+    ], ask: 'Now they have a trolley and a tram. What will you do?', choose: [
+      { t: '🥛 Fill the tram with milk', go: 'milktram' },
+      { t: '🔔 Ring the bell on the tram', go: 'belltram' }] },
+    milktram: { bg: 'trammilk', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolleypeas' }, lines: [
+      ['_', 'They get all the milk in the shop. It all fits in the tram.'],
+      ['trish', 'Who is going to pay for the milk\'s tickets?'],
+      ['_', 'Grandad looks at his trolley. There is one bag of peas in it.', { mood: { grandad: 'shocked' } }]
+    ], go: 'thongs' },
+    belltram: { bg: 'tramfull', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolley' }, lines: [
+      ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { hot: [240, 330], snd: 'ding' }],
+      ['trish', 'But I am not going yet!', { mood: 'shocked' }],
+      ['_', 'Now there is nobody in the shop. Grandad gets all the milk. He is very happy.', { mood: { grandad: 'laugh' } }]
     ], go: 'thongs' },
 
     thongs: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
@@ -165,8 +198,8 @@ EPISODES.push({
       ['_', 'The shirt looks good on the sheep. Dusty lets the sheep keep it.', { look: { grandad: '' } }],
       ['bmama', 'Put the rest in this, darling.'],
       ['_', 'Ama gives Dusty a big black bag. Then Dusty sits down and writes a list.', { look: { dusty: 'blackbag' } }]
-    ], task: { kind: 'readpick', title: '📝 Dusty\'s list', text: 'Toilet. It is not a chair. Jam. It does not wobble. Thongs. They go on your FEET. Torch. It is NOT on fire. Bin. It is NOT for socks.',
-      pics: { toilet: '🚽', jam: '🍓', thongs: '🩴', torch: '🔦', bin: '🗑️' }, pull: true, why: 'Now Dusty can speak English in two ways!' }, then: 'last' },
+    ], task: { kind: 'readpick', title: '📝 Dusty\'s list', text: 'Toilet. It is not a chair. Jam. It does not wobble. Trolley. It is not a TRAM. Thongs. They go on your FEET. Torch. It is NOT on fire. Bin. It is NOT for socks.',
+      pics: { toilet: '🚽', jam: '🍓', trolley: '🛒', thongs: '🩴', torch: '🔦', bin: '🗑️' }, pull: true, why: 'Now Dusty can speak English in two ways!' }, then: 'last' },
     last: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Then it is time for the beach. Dusty has thongs on. They are on Dusty\'s feet.', { look: { dusty: 'flipflops' } }],
       ['dusty', 'G\'day, mate! I have been to the toilet, and I have a torch!'],

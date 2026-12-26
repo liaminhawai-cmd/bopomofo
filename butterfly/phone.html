@@ -28,6 +28,7 @@ function fit() {
   game.style.transform = up ? `translate(${w}px, 0) rotate(90deg) scale(${s})` : `scale(${s})`;
 }
 fit(); room.append(game); addEventListener('resize', fit); game.addEventListener('load', fit);
+addEventListener('hashchange', () => location.reload());   // a link to another chapter (main.js)
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.installAsk = e; });
 // The installed app can turn the whole screen, clock and all.
 if (matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}

@@ -16,8 +16,9 @@ const DEV = {
       ? [h('button', { onclick: () => DEV.open() }, '🛠 TEST'), h('button', { onclick: () => DEV.skip() }, 'Skip scene ⏭')]
       : [h('button', { onclick: grownPanel }, '👨 Parent'), h('button', { 'aria-label': 'Turn parent mode off', onclick: DEV.parentOff }, '✕')])));
   },
-  on: !!sessionStorage.getItem('butterfly-dev'),
+  on: !GUEST && !!sessionStorage.getItem('butterfly-dev'),
   start() {
+    if (GUEST) return toast('This is a link to one chapter. Open the game without the # part first.');
     save();
     localStorage.setItem(KEY + '-test', JSON.stringify(S));
     sessionStorage.setItem('butterfly-dev', 'open');

@@ -6,8 +6,19 @@ $('panelX').onclick = closePanel;
 catchUpItems();
 findVoices();
 paintTop();
-continueStory();
-if (sessionStorage.getItem('butterfly-dev') === 'open') { sessionStorage.setItem('butterfly-dev', 'on'); DEV.open(); }
+if (!openLink()) continueStory();
+if (!GUEST && sessionStorage.getItem('butterfly-dev') === 'open') { sessionStorage.setItem('butterfly-dev', 'on'); DEV.open(); }
+
+/* …/butterfly/#ep11 (see LINK in game.js). A reload goes on from where they were; a different link starts at its own place. */
+function openLink() {
+  if (!GUEST) return false;
+  const ep = window.EPISODES.find(e => e.id === LINK[1].toLowerCase()); if (!ep) { history.replaceState(null, '', location.pathname + location.search); location.reload(); return true; }
+  if (sessionStorage.getItem('butterfly-link') === location.hash) return false;
+  sessionStorage.setItem('butterfly-link', location.hash);
+  S = Object.assign(freshState(), { coins: 50, story: { eps: {}, cur: null } });   // some coins, so "Read it" works
+  DEV.jump(ep.id, ep.scenes[LINK[2]] ? LINK[2] : ep.start); findVoices(); return true;
+}
+addEventListener('hashchange', () => location.reload());
 
 /* A tab left open keeps the old game. When she comes back to it, look for a newer one and load it (her place is saved). */
 async function checkNew() {

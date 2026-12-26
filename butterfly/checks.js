@@ -161,9 +161,10 @@ function matchUp(spots, items, row, o) {
 }
 // Lay a sentence out as separate words.
 function wordSpots(el, text) {
-  const spots = []; el.textContent = '';
+  const spots = []; let last = null; el.textContent = '';
   text.split(/([A-Za-z']+)/).forEach((part, i) => {
-    if (i % 2) { const sp = h('span', { class: 'tw' }, part); el.append(sp); spots.push({ el: sp, w: part.toLowerCase() }); } else el.append(part);
+    if (i % 2) { const sp = h('span', { class: 'tw' }, part); last = h('span', { style: 'white-space:nowrap' }, sp); el.append(last); spots.push({ el: sp, w: part.toLowerCase() }); }
+    else { const dot = last ? /^[^\s]*/.exec(part)[0] : ''; if (dot) last.append(dot); el.append(part.slice(dot.length)); }   // a full stop stays with its word
   });
   return spots;
 }

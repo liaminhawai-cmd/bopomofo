@@ -40,7 +40,7 @@ function drawMap(o) {
   const els = {};
   Object.entries(M.pins).forEach(([id, p]) => {
     const x = o.pins[id]; if (!x) return;
-    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : '') + (x.wants ? ' wants' : ''), 'data-pin': id },
+    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : '') + (x.wants ? ' wants' : '') + (x.tells ? ' wants tells' : ''), 'data-pin': id },
       h('span', { class: 'spot' }), x.who ? h('span', { class: 'pinwho' }, ...[].concat(x.who).map(w => figure(w))) : null, h('span', { class: 'pinsign' }, (x.done ? '✓ ' : '') + (x.n || p.n))), p);
     els[id] = b; bx.append(b);
   });
@@ -110,7 +110,7 @@ const placeName = (map, pin) => MAPS[map].pins[pin].n;
 function nudge(map, pin, push, text) {
   const n = placeName(map, pin).replace(/^The /, 'the '), N = n[0].toUpperCase() + n.slice(1), tw = map === 'tw', bao = tw && epState('ep2').done;
   if (push === 1) return mapTalk('bf', 'That was fun! Now, where was I? ' + text);
-  if (push === 2) return bao ? mapTalk('bao', '快一點！去' + n + '！') : mapTalk('bf', 'I must not forget! ' + N + '!');
+  if (push === 2) return bao ? mapTalk('bao', '快一點！去' + ({ mrt: '捷運站', hill: '山上' }[pin] || n) + '！') : mapTalk('bf', 'I must not forget! ' + N + '!');
   if (push === 3) return mapTalk(tw ? 'bf' : EP.id === 'ep1' || cur.scene !== 'shop' ? 'cocoa' : 'bf', N + '! ' + N + '! ' + N + '! Follow the dots!');
   mapTalk('bf', 'No more stops. ' + N + '!');
 }

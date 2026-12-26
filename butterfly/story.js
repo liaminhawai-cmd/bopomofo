@@ -230,8 +230,8 @@ function showHome() {
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
   // Things to do, not things to look for: one tap starts each one.
-  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Grow the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Grow the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book'], ['tell', '💭', 'Tell a story']].filter(x => x[0] === 'tell' || hasItem(x[0]));
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'tell' ? tellHome() : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
 

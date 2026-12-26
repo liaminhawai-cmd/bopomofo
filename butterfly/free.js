@@ -20,7 +20,9 @@ function freeTown() {
   if (away) pins.airport = { n: map === 'tw' ? '✈️ Australia' : '✈️ Taiwan', main: !here.length, go: () => flyTo(map === 'tw' ? 'au' : 'tw').then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
   if (here.length && F.n < 3) Object.keys(P).forEach(id => {
     if (pins[id] || !P[id].n || id === mapAt(map)) return;
-    const v = newVisit(map, id, { ep: 'free' }); if (v) pins[id] = { go: () => goVisit(map, id, v, () => { F.n++; save(); freeTown(); }) };
+    const who = tellerAt(map, id), v = newVisit(map, id, { ep: 'free' });   // somebody who wants a story (retell.js), or something to see
+    if (who && !(v && F.told === id)) pins[id] = { who, tells: true, go: () => { setAt(map, id); F.told = id; tellTo(who, () => { F.n++; save(); freeTown(); }); } };
+    else if (v) pins[id] = { go: () => goVisit(map, id, v, () => { F.n++; F.told = ''; save(); freeTown(); }) };
   });
   Object.keys(P).forEach(id => { if (!pins[id] && P[id].n) pins[id] = {}; });
   paintTop();

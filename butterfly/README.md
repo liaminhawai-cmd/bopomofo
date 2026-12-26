@@ -70,6 +70,13 @@ A chapter with `at: { map, pin, who }` waits on the map with a "!" next to the s
 Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuck: three stops with no story in them, then only adventures are left; if nobody needs her here, the airport glows.
 A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
 
+### Telling the story again (`retell.js`)
+Between chapters, 外婆, 外公, Ama, Grandad or Mr Mack may have a 💭 on the map: they want to hear about an adventure they were not in. (On the last page: "Tell a story".)
+Butterfly tells it in four or five short bits, and the old picture comes back in a thought cloud. The listener gets stuck on a word (外婆 and 外公 on an English one,
+the others on a Chinese one), and she drags the right word onto it. A wrong word costs nothing: the listener says it back with a picture. "The end!" is always there, and next time it goes on from that bit.
+Only scenes she played are told. It is never needed for the story. Everything is in `TALES`, `TELL_WORDS` and `LISTENERS`; the picture must match the words (`line` = how many lines of the scene have been said).
+A new chapter needs a tale here, and any new Chinese word goes in `trans-words.js` too.
+
 ### Tasks that take more than one answer
 `build` has `also` (other good sentences the tiles make) and `odd` (what somebody says to a funny one). Think of every sentence that makes sense. She can not fail: the good start stays, then the next word glows.
 `morph` has `also` on an item, too. The claw machine (`claw.js`) is worked by reading its sign.

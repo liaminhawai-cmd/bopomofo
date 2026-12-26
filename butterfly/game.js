@@ -830,7 +830,7 @@ function resetBox() {
     localStorage.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
   };
   const put = fields => { const f = freshState(); fields.forEach(k => { if (k in f) S[k] = f[k]; else delete S[k]; }); };
-  const story = () => put(['story', 'free', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
+  const story = () => put(['story', 'free', 'told', 'items', 'itemSeen', 'names', 'stickers', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
   const eps = window.EPISODES.filter(e => !e.short);
   return h('div', { class: 'resets' }, h('h3', {}, 'Start again'),
     h('div', { class: 'btns' },

@@ -37,7 +37,7 @@ EPISODES.push({
       ['_', '包包 gets a big sticker that says CHECKED. He is very proud of it.', { look: { bao: 'sticker' } }]
     ], go: 'shop' },
 
-    shop: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
+    shop: { bg: 'shop', bare: true, cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       { map: 'mel', from: 'airport', to: 'shop', ask: 'Back in Melbourne! Captain Cocoa is at the choc shop. I bet he is under the shelf.' },
       ['_', 'Butterfly opens the shop door.'],
       ['alarm', 'Stop! Put the chocs back!', { play: 'alarm' }],
@@ -52,7 +52,7 @@ EPISODES.push({
       ['cocoa', 'Nice to meet you. Please stand over there. Far over there.', { mood: 'scared' }],
       ['bao', { zh: '我教你講中文！', en: 'I will teach you Chinese!' }]
     ], task: { kind: 'zhpick', c: '日', pics: { '日': ['☀️'], '月': ['🌙'], '目': ['👁️'] }, ask: '包包 made some cards for Captain Cocoa. They all look the same to him! Drag each one to its picture.' }, then: 'shop2' },
-    shop2: { bg: 'shop', cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
+    shop2: { bg: 'shop', bare: true, cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
       ['cocoa', 'Sun! 日! That is my enemy! I will learn ALL the Chinese!', { mood: 'cross' }],
       ['cocoa', 'What is the Chinese for "Do not eat me"? I need that one a lot.'],
       ['bao', { zh: '不要吃我！', en: 'Do not eat me!' }],

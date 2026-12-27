@@ -39,6 +39,7 @@ const SPOTS = {
 // Where she tapped, in the picture's own numbers → the thing there.
 function spotAt(ev, bg) {
   const w = $('stage').querySelector('.world svg'), r = w && w.getBoundingClientRect(); if (!r || !r.width) return null;
+  if (bg === 'shop' && $('stage').classList.contains('bare')) return null;   // the robber took them all
   const x = (ev.clientX - r.left) / r.width * 1200, y = (ev.clientY - r.top) / r.height * 700, s = (SPOTS[bg] || []).find(q => x >= q[1] && x <= q[3] && y >= q[2] && y <= q[4]); return s && s[0];
 }
 let gotHere = new Set();   // one of each thing for each scene, or she could tap the sun all day

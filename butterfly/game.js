@@ -403,7 +403,7 @@ function paintTop() {
   $('bagBtn').classList.toggle('hidden', !it.bag);
   $('penBtn').classList.toggle('hidden', !it.pen); $('transBtn').classList.toggle('hidden', !it.trans);
   $('memBtn').classList.toggle('hidden', S.mode !== 'story' || !((S.story || {}).past || []).length);
-  $('mapBtn').classList.toggle('hidden', S.mode !== 'story' || !it.map || !!(typeof EP !== 'undefined' && EP && EP.noMap));
+  $('mapBtn').classList.toggle('hidden', S.mode !== 'story' || !it.map || !!S.book || !!(typeof EP !== 'undefined' && EP && EP.noMap));
 }
 function paintSun() {
   if (!$('sun')) return;
@@ -439,6 +439,7 @@ function openPanel(title, build, onClose) {
   build(p);
   $('panel').classList.remove('hidden');
   panelClose = onClose || null;
+  if (S.book && mustDo === 'task') p.append(h('div', { class: 'pageon' }, h('button', { onclick: () => { panelClose = null; closePanel(); turnPage(true); } }, 'Turn the page ▸')));
 }
 function closePanel() {
   $('panel').classList.add('hidden'); $('panelBody').innerHTML = '';

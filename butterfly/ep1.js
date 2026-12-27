@@ -14,7 +14,7 @@ EPISODES.push({
       ['_', 'Then a little voice yells from under the shelf.']
     ], go: 'cocoa' },
 
-    cocoa: { bg: 'shop', cast: ['mack', 'cocoa'], lines: [
+    cocoa: { bg: 'shop', bare: true, cast: ['mack', 'cocoa'], lines: [
       ['cocoa', 'Do not panic! I am CAPTAIN COCOA!', { mood: 'scared' }],
       ['_', 'Captain Cocoa is a choc bar. He has a cape. He thinks he is a hero.'],
       ['cocoa', 'I will catch the robber! I will... um...'],
@@ -35,7 +35,7 @@ EPISODES.push({
       ['mack', 'Now look at this! The robber left a note.']
     ], go: 'note1' },
 
-    note1: { bg: 'shop', cast: ['mack', 'cocoa', 'bf'], lines: [],
+    note1: { bg: 'shop', bare: true, cast: ['mack', 'cocoa', 'bf'], lines: [],
       task: { kind: 'readpick', title: '📜 The robber\'s note',
         text: 'Ha ha! I got the chocs. Next I will get the cheese. Then I will get the dog. From, the Big Green Boss.', 
         ask: 'What will he get NEXT?', options: [{ e: '🧀', ok: true, why: 'Yes! The chocs are gone. The cheese is NEXT!' },

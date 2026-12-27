@@ -104,6 +104,7 @@ const ITEMS = {
   wallet:   { e: '🐷', n: 'A piggy bank', d: 'Mr Mack pays you for clues. The coins go in the slot.' },
   map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'It shows where to go.', look: () => lookMap() },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'All the clues so far, and the words she knows.', look: () => notebook(), use: () => clueRecap() },
+  journal:  { e: '📔', n: 'Butterfly\'s journal', d: 'She writes down all her adventures. Open it and you are in one again!', look: () => openJournal() },
   riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'A new riddle each day. Hmph.', use: () => appleTask() },
   library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', use: () => openLibrary() },
   seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed. It grows when it hears a new word.', use: () => treeTask(null) },
@@ -117,6 +118,7 @@ const ITEMS = {
 const FLOP = {
   map: 'The map says, "You are here." She knew that.',
   casebook: 'She writes it all down. Now it is a problem in a book.',
+  journal: 'She writes, "Dear journal, I have a problem." The journal does not write back.',
   riddles: '"What is green and round?" says the card. "Not NOW!" says Butterfly.',
   library: 'She reads page one. It is very good. But the problem is still there.',
   seed: 'She waits for the seed to help. It is a seed. It just sits there.',
@@ -192,6 +194,7 @@ function catchUpItems() {
   S.items.bag = S.items.bag || today();   // her own bag: always there
   (window.EPISODES || []).forEach(e => {
     if (!epState(e.id).done) return;
+    S.items.journal = S.items.journal || today();
     Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
   });
   const at = S.story && S.story.cur; if (at && at.ep === 'ep1' && ['call', 'pack'].includes(at.scene)) S.items.trans = S.items.trans || today();   // saves from before the translator
@@ -218,6 +221,7 @@ function openStories() {
   return all.filter((e, i) => !isDone(e.id) && (e.needs ? e.needs.every(isDone) : !i || isDone(all[i - 1].id)));
 }
 function continueStory() {
+  inBook();
   S.story = S.story || { eps: {}, cur: null };
   if (S.story.cur && window.EPISODES.some(e => e.id === S.story.cur.ep)) return startEpisode(S.story.cur.ep, false);
   const open = openStories(), next = open.find(e => !e.at);
@@ -300,14 +304,14 @@ function bio(id) {
                                                             mood: { baron: 'cross', bf: 'laugh' } for other people
      ['_', '...', { act: 'clawsock' }]                       something moves in the picture, for this line only (ACTS in scenery.js)
      ['_', '...', { dark: true }]                            the picture goes dark, until { dark: false }. 'dusk' is not so dark
-     ['mack', '...', { bare: true }]                         the things on the shelf are gone
+     ['mack', '...', { bare: true }]                         the things on the shelf are gone (a scene can start so: bare: true)
    A scene can start with look, mood or dark too. Looks are in LOOKS (cast-art.js). */
 const lineFx = sc => (sc.lines || []).map(l => Array.isArray(l) && l[2] || {});
 // Not there at the start: anyone who comes in before they have gone out.
 const comers = sc => { const seen = {}; lineFx(sc).forEach(f => { (f.in || []).forEach(x => { seen[x] = seen[x] || 'in'; }); (f.out || []).forEach(x => { seen[x] = seen[x] || 'out'; }); }); return Object.keys(seen).filter(x => seen[x] === 'in'); };
 function stageAt(sc) {
   const away = new Set(comers(sc)), look = Object.assign({}, EP.wear, sc.look); let up = false;
-  let call = '', dark = sc.dark || false, bare = false, go = sc.ride && (sc.ride.parked ? 'stop' : 'go');
+  let call = '', dark = sc.dark || false, bare = !!sc.bare, go = sc.ride && (sc.ride.parked ? 'stop' : 'go');
   lineFx(sc).slice(0, cur.line).forEach(f => { if (f.call !== undefined) call = f.call; if (f.dark !== undefined) dark = f.dark; if (f.bare) bare = true; if (f.go) go = f.go; (f.in || []).forEach(x => away.delete(x)); (f.out || []).forEach(x => { away.add(x); up = !!f.up; }); Object.assign(look, f.look); });
   // The face for the line on screen now.
   const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;
@@ -354,7 +358,7 @@ function playScene(id, from) {
   paintBackdrop(sc);
   stageNow(sc, true);
   // A flight: the world map first (only when the scene starts, not on a reload mid-scene).
-  if (sc.travel && !from) { $('talk').innerHTML = ''; return flyTo(sc.travel).then(nextLine); }
+  if (sc.travel && !from) { $('talk').innerHTML = ''; const me = cur; return flyTo(sc.travel).then(() => { if (cur === me) nextLine(); }); }   // unless she shut the book in the air
   nextLine();
 }
 function nextLine() {
@@ -364,7 +368,7 @@ function nextLine() {
     let l = lines[cur.line];
     if (typeof l === 'function') l = l(G);
     if (l && l.flag) { G.flag(l.flag); cur.line++; continue; }
-    if (l && l.pick) { cur.line++; save(); return pickLine(l); }
+    if (l && l.pick) { cur.line++; save(); if (S.book && S.names && S.names[l.pick]) continue; return pickLine(l); }   // in the journal it has its name already
     if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); paintBackdrop(sc); stageNow(sc, true); nextLine(); });
     if (l && l.use) { if (!hasItem(l.use)) { cur.line++; continue; } return useStep(l, () => { cur.line++; save(); nextLine(); }); }
     if (l && l[2] && l[2].ifMine && !(S.myVoice || {})[l[2].ifMine]) { cur.line++; continue; }   // only makes sense if she recorded it
@@ -372,6 +376,7 @@ function nextLine() {
     if (l && l.catch) { if (!window.speechSynthesis) { cur.line++; showLine([l.who, HAN.test(l.catch) ? { zh: l.catch } : l.catch]); return; } return catchStep(l, () => { cur.line++; save(); nextLine(); }); }
     // Before the first line in Taiwanese: what Butterfly says when she does not understand, in Zoe's voice.
     if (l && l[1] && l[1].hok && !(S.myVoice || {}).huh && !(S.toRecord || {}).huh) return recordStep({ record: 'huh', who: 'bf', ask: 'Sometimes 外婆 and 外公 speak Taiwanese. I do not get it! Then I say this. Will you say it for me?' }, () => { save(); nextLine(); });
+    if (l && l.record && S.book) { cur.line++; continue; }
     if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
@@ -572,7 +577,7 @@ function afterScene(sc) {
     return;
   }
   if (sc.task) {
-    const on = ok => { mustDo = ''; playScene(ok && sc.win || !ok && sc.lose || sc.then); };
+    const on = turnPage = ok => { mustDo = ''; playScene(ok && sc.win || !ok && sc.lose || sc.then); };
     if (cur.did && cur.did[0] === cur.scene) return on(cur.did[1]);
     t.innerHTML = '';
     t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, 'Your turn!')), h('div', { class: 'btns' }, h('button', { class: 'go nextb', onclick: () => afterScene(sc) }, '▸')));
@@ -583,15 +588,16 @@ function afterScene(sc) {
   if (sc.end) return endEpisode(sc.end);
 }
 function endEpisode(end) {
+  if (S.book) return bookEnd(end);
   const es = epState(EP.id);
   const first = !es.done;
   es.done++; S.story.cur = null; save();
   const got = first ? earn(end.coins || 20, 'Finished episode: ' + EP.title) : 0;
-  const t = $('talk'); t.innerHTML = '';
-  const more = openStories().length; endedAt(EP);
-  t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
-      more ? h('div', { class: 'small' }, 'Have a rest, or keep going.') : null),
-    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, 'Next ▸')));
+  const t = $('talk'); t.innerHTML = ''; endedAt(EP);
+  const page = () => { t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
+      h('div', { class: 'small wrote' }, h('span', { class: 'noruby' }, '📔🖊️ '), 'Butterfly writes it all in her journal.')),
+    h('div', { class: 'btns' }, h('button', { onclick: () => tellHome(continueStory) }, '💭 Tell a story'), h('button', { class: 'go', onclick: continueStory }, 'Next ▸'))); };
+  giveItem('journal', page);   // after the first chapter
 }
 
 /* ─────────── Little choices that come back later ───────────
@@ -629,6 +635,7 @@ function pay(key, base, what) {
   es.paid[k] = 1; save();
   return earn(n, what);
 }
+let turnPage = null;   // in the journal: past this job (openPanel)
 function runTask(task, done, key) {
   const K = TASKS[task.kind];
   if (!K) { console.warn('no task kind', task.kind); return done(true); }

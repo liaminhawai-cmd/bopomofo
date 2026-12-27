@@ -92,9 +92,13 @@ async function soundOn() {
 // Say one bit. Gives back how long it takes, in ms.
 async function sayBit(b, isZh) {
   if (!b.say) return 0;
+  // The same player as the family's voices: it still works when a tablet has shut the other kind of sound (out of screen time, or just woken up). If it will not play: the other kind.
+  const url = c => isZh ? (!b.tone && zyAudioState === 2 && ZHUYIN_AUDIO[c]) : SOUND_AUDIO[c] && 'data:audio/mpeg;base64,' + SOUND_AUDIO[c], list = !isZh && b.say.join() === 'j,u:' ? ['ju:'] : b.say;
+  if (list.every(url)) { let ok = true; for (const c of list) { if (!await new Promise(f => { playVox(url(c), () => f(true)).then(p => { if (!p) f(false); }); setTimeout(() => f(true), 2500); })) { ok = false; break; } } if (ok) return 150; }
+  await soundOn();
   if (isZh) return 1000 * await (b.tone ? playTone(b.vowel, b.say[0]) : playSym(b.say[0]));
   let at = 0;
-  const say = b.say.join() === 'j,u:' ? ['ju:'] : b.say;   // you, cute: one recording
+  const say = list;   // you, cute: one recording
   try { for (const c of say) { const buf = await sndBuf(c), src = TAC.createBufferSource(); src.buffer = buf; src.connect(TAC.destination); src.start(TAC.currentTime + at + .02); at += Math.max(.12, buf.duration - .04) * (say.length > 1 ? .8 : 1); } } catch (e) { return 400; }
   return at * 1000 + 190;
 }
@@ -110,9 +114,9 @@ function soundCard(w, bits, whole) {
     b.ranges.forEach(g => { const q = g.getBoundingClientRect(), m = h('div', { class: 'penmark' }); Object.assign(m.style, { left: q.left - 1 + 'px', top: q.top + 'px', width: q.width + 2 + 'px', height: q.height + 'px' }); document.body.append(m); marks.push(m); });
   };
   const wait = ms => new Promise(f => setTimeout(f, ms));   // "No waiting" (dev.js) does not touch voices: sounds must never pile up
-  const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; await soundOn(); if (me !== run) return; light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
+  const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; wakeTAC(); light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
   const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, ...bits.flatMap((b, i) => [b.ch ? h('span', { class: 'bitchar' }, b.ch) : null, els[i]]));
-  const all = async () => { const me = ++run; await soundOn(); if (me !== run) return; for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh) + SOUND_GAP); if (me !== run) return; } light(null); };
+  const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh) + SOUND_GAP); if (me !== run) return; } light(null); };
   const big = h('button', { class: 'go wholebtn', onclick: () => {
     if (!paid && !spend(WORD_COST, 'Talking pen: ' + w.text)) return;
     const first = !paid; paid = true; if (first) whole(); run++; light(null);

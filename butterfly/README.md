@@ -139,7 +139,7 @@ She records four short lines and the story plays them back later. `{ record: 'al
 **Butterfly's sayings** (`SAYINGS` in the same file) are things Butterfly says a lot: Thank you! Let's go! Oh no! 謝謝！
 The first time one comes up in the story, Butterfly asks her to say it (once a scene, three a chapter at most). After that
 every Butterfly line with it at the start of a sentence plays her voice. To add one, add a line to `SAYINGS`; the game finds
-where Butterfly says it. She can add her own in the bag (🎤 Butterfly's voice), and tapping Butterfly plays any of them.
+where Butterfly says it. She can add her own in the bag (🎤 Butterfly's voice), and tapping Butterfly plays the last one she said in this scene (never just any phrase).
 
 Notes and signs: use `ask` + `options` when the meaning matters (next, NOT, big), `pics` when it is a list of things.
 Wrong options get a joke, a short wait and no lost coin. Matching adds one picture that does not belong (`decoyFor`).

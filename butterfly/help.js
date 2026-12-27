@@ -1,0 +1,161 @@
+/* Helping in three more places, on the same page as the garden (garden.js): Mr Mack's shop, 外婆's kitchen and Ama's kitchen.
+   Each is one bed in BEDS with its own jobs. k says what sort of job it is:
+     till   drag each thing over the till. It shows the prices. How much is that?
+     coins  put money in the hand: just right, or the change. ways: find every way to do it with coins that are all the same
+     box    how many full boxes (or pots)? She can pack them to find out
+     mix    a recipe card. Put the right things in the bowl. serves/eats: the card is for 2, but 4 are here. scoop: the cup only holds a half
+     share  put the food on the plates so that it is fair. Somebody sees to what is left
+   The shop is all in cents, so 300 is $3. */
+Object.assign(BEDS, {
+  shop: { n: 'Mr Mack\'s shop', who: 'mack', bye: 'Bye, Mr Mack!', play: J => ({ till: gTill, coins: gCoins, box: gBox })[J.k](J), jobs: [
+    { k: 'coins', to: 'gaz', give: [200, 100], need: 400, thing: ['🍫', 400], say: 'Gaz wants a choc bar. It is 4 dollars. He has a lot of coins. Take just 4 dollars.', win: 'Just right! He ate it before he got to the door.' },
+    { k: 'till', to: 'gaz', things: [['🍫', 300], ['🧢', 400]], say: 'Gaz wants a choc bar and a cap. Put them over the till. How much is that?', win: 'He has the cap on. It is on the wrong way. I will not say it.' },
+    { k: 'coins', to: 'fifi', give: [100, 200], paid: 500, need: 200, thing: ['🎀', 300], say: 'Dogs can not have choc, so I sell bows. It is 3 dollars. Fifi gave me a 5. What does she get back?', win: 'Now she has nine bows on. You can not see the dog.' },
+    { k: 'till', to: 'cocoa', things: [['🐸', 200], ['🐸', 200], ['🐸', 200]], say: 'Captain Cocoa wants 3 choc frogs. He says he will set them free. They are 2 dollars each.', win: 'He put them in the park. He said, "Hop!" They did not hop.' },
+    { k: 'coins', to: 'pip', give: [100, 200, 500], paid: 1000, need: 400, thing: ['🔍', 600], say: 'Pip gave me 10 dollars. It is 6. He says he can solve the change. He can not.', win: 'Case closed! He looks at the coins with his new glass. They are very big.' },
+    { k: 'coins', to: 'tiny', give: [5, 10, 20, 50], ways: 100, need: 100, thing: ['⚽', 100], say: 'The ball is 1 dollar. Tiny is the boss. He says the coins must all be the same.', win: 'Tiny says that will do. He wants to see it done another way.', all: 'That is every way there is! Tiny gives you a nod. It is very small.' },
+    { k: 'box', n: 13, per: 5, art: '🍫', say: 'I have 13 chocs. 5 go in a box. How many full boxes will I get?', win: '2 boxes, and 3 left over. I will look after those 3. In my tummy.' },
+    { k: 'till', to: 'goldie', things: [['⚽', 300], ['⚽', 300], ['⚽', 300]], two: '⚽⚽', say: 'It is 2 balls for 3 dollars. Goldie wants 6! She says HI to each one.', win: 'HI, ball! HI, ball! We may be here for some time.' },
+    { k: 'coins', to: 'gaz', give: [100, 200, 500, 1000], paid: 2000, need: 700, thing: ['🧢', 800, '🍫', 500], say: 'Gaz is back. He sat on his cap. It is 8 dollars now, and a choc bar is 5. He gave me a 20.', win: 'No worries! He sat on the new one, too.' },
+    { k: 'box', n: 30, per: 4, art: '🐸', say: '30 choc frogs! 4 go in a box. How many full boxes?', win: '7 boxes, and 2 frogs left. Captain Cocoa has a plan for them.' }] },
+  wok: { n: '外婆的廚房', who: 'ama', bye: 'Bye, 外婆!', zh: true, play: J => ({ mix: gMix, share: gShare, box: gBox })[J.k](J), jobs: [
+    { k: 'mix', card: { egg: 2, water: 3, salt: 1 }, say: '來煮湯！看這張紙。', win: '好香！再來一碗！' },
+    { k: 'share', n: 12, art: '🥭', to: ['agong', 'ama', 'bao', 'bf'], say: '十二個芒果，四個人吃。要一樣多！', win: '一樣多！外公先吃完了。' },
+    { k: 'mix', card: { egg: 2, water: 3 }, serves: 2, eats: 4, say: '今天有四個人！要煮多一點。', win: '四個人都吃飽了！不行，再吃一碗！' },
+    { k: 'mix', card: { rice: 2, water: 2 }, serves: 2, eats: 6, say: '今天有六個人！', win: '好多飯！太好了！' },
+    { k: 'share', n: 15, art: '🥟', to: ['agong', 'ama', 'wang', 'bf', 'bao'], say: '十五個水餃，五個人吃。', win: '包包說：「你們不是我的朋友！」' },
+    { k: 'mix', card: { egg: 4, water: 6 }, serves: 4, eats: 2, say: '今天只有兩個人。煮一半就好。', win: '剛剛好！可是外公要吃四碗。' },
+    { k: 'mix', card: { flour: 2, water: 1 }, scoop: { flour: .5, water: .5 }, say: '大杯子不見了！小杯子只有半杯。', win: '很好！大杯子在外公的頭上。' },
+    { k: 'box', n: 18, per: 6, art: '🥟', pot: true, say: '一鍋煮六個水餃。十八個要煮幾鍋？', win: '三鍋！外婆最會煮！' }] },
+  pan: { n: 'Ama\'s kitchen', who: 'bmama', bye: 'Bye, Ama!', play: J => ({ mix: gMix, share: gShare, box: gBox })[J.k](J), jobs: [
+    { k: 'mix', card: { egg: 4, potato: 2, onion: 1 }, say: 'We will make a tortilla, darling. Put it all in the bowl. Just what it says!', win: 'Now I flip it. Stand back! The dog next door got the last one.' },
+    { k: 'share', n: 12, art: '🍓', to: ['grandad', 'bmama', 'bf'], say: '12 strawberries for the three of us. Make it fair, or Grandad will cry.', win: 'It is fair! Grandad looks in my bowl to check.' },
+    { k: 'mix', card: { egg: 3, potato: 2, onion: 1 }, serves: 3, eats: 6, say: 'This is for 3. But 6 of us are here! Grandad told all his mates.', win: 'They ate it all, and then they had a nap in the yard. All of them.' },
+    { k: 'mix', card: { flour: 2, milk: 1 }, scoop: { flour: .5, milk: .5 }, say: 'Grandad put a plant in my big cup. This cup only holds a half.', win: 'It is good! The plant has had more milk than we did.' },
+    { k: 'share', n: 14, art: '🍪', to: ['grandad', 'bmama', 'bf', 'bao'], left: true, say: '14 cookies and 4 of us. All the same, please. The cook looks after what is left.', win: '3 each, and 2 for the cook. I am the cook.' },
+    { k: 'mix', card: { egg: 6, potato: 4, onion: 2 }, serves: 6, eats: 3, say: 'This is for 6, but the mates have gone home. It is just the 3 of us.', win: 'Half of it, and it is still too big for the pan. ¡Muy bien!' },
+    { k: 'mix', card: { flour: 1.5, milk: 1 }, scoop: { flour: .5, milk: .25 }, say: 'Now I have two small cups. One holds a half. One holds a quarter. I did not plan this.', win: 'Look at that! You can cook, and you can wash up.' },
+    { k: 'mix', card: { egg: 2, flour: 3, milk: 1 }, serves: 2, eats: 6, say: 'This is for 2. And now they are ALL back. It is 6 again!', win: 'I will lock the gate next time.' }] }
+});
+const PLACES = [['garden', 'grandad', 'Grandad\'s garden', 'ep4'], ['shop', 'mack', 'Mr Mack\'s shop', 'ep1'], ['wok', 'ama', '外婆\'s kitchen', 'ep2'], ['pan', 'bmama', 'Ama\'s kitchen', 'ep4']];
+// Who needs a hand? Only people she has met.
+function helpWhere() {
+  gSave(); closeBag(); openPanel('Who can I help?', p => p.append(h('div', { class: 'helpgo' }, ...PLACES.filter(x => isDone(x[3])).map(([id, who, n]) => h('button', { 'data-help': id, onclick: () => openGarden(id) }, faceOf(who), h('span', {}, n))))));
+}
+
+const gEm = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${o}>${t}</text>`;
+const gWho = (id, x, y, H) => { const f = ART[id], v = f.v || '0 -10 200 266', [, , w, hh] = v.split(' ').map(Number); return `<svg x="${x - H * w / hh / 2}" y="${y - H}" width="${H * w / hh}" height="${H}" viewBox="${v}" overflow="visible">${f.art}</svg>`; };
+const gSpot = (i, x, y, w, per) => [x + (i % per + .5) * w, y + (Math.floor(i / per) + .5) * w];
+const money = c => c < 100 ? c + 'c' : '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100);
+
+/* ---------- The shop ---------- */
+// Real ones: gold for dollars (the 2 is smaller than the 1), silver for cents, and a pink 5, a blue 10 and an orange 20.
+function cashArt(c, x, y, s = 1) {
+  if (c >= 500) return `<g transform="translate(${x} ${y}) scale(${s})">${gR(-46, -26, 92, 52, { 500: '#e9a3c4', 1000: '#7fb3e6', 2000: '#f0935f' }[c], 5, `stroke="${G_INK}" stroke-width="3"`)}${gC(22, 0, 15, '#fff', 'opacity=".45"')}${gT(-14, 11, '$' + c / 100, 30)}</g>`;
+  const r = { 5: 21, 10: 25, 20: 30, 50: 34, 100: 31, 200: 26 }[c], gold = c >= 100;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${gC(0, 0, r, gold ? '#f2c14a' : '#cfd4da', `stroke="${G_INK}" stroke-width="3"`)}${gC(0, 0, r - 5, 'none', `stroke="${gold ? '#c08a1e' : '#949ba5'}" stroke-width="2"`)}${gT(0, r * .3, money(c), r * (c < 100 ? .72 : .95))}</g>`;
+}
+const tagArt = (x, y, t) => gR(x - 34, y - 20, 68, 36, '#fff', 8, `stroke="${G_INK}" stroke-width="3"`) + gT(x, y + 8, t, 26);
+const SHOP_BG = WIDE(-900, '#fde9d9') + [70, 150].map(y => gR(560, y, 400, 12, '#a86f45')).join('') + [590, 650, 710, 770, 830, 890].map((x, i) => gEm(x + 10, 66, 44, '🍫') + gEm(x + 10, 146, 44, ['🍬', '🍭', '🍬', '🍭', '🍬', '🍭'][i])).join('') + WIDE(262, '#c98d52') + gR(-900, 262, 2800, 16, '#e0ab72');
+function gCoins(J) {
+  const all = J.ways ? J.give.length : 0, W = J.ways ? S.garden.ways['c' + J.ways] = S.garden.ways['c' + J.ways] || [] : null; let hand = [], n = 0; if (W && W.length === all) W.length = 0;
+  const total = () => hand.reduce((a, c) => a + c, 0), step = 810 / J.give.length;
+  const draw = () => {
+    let s = SHOP_BG + gWho(J.to, 190, 268, 236); for (let i = 0; i < J.thing.length; i += 2) s += gEm(360 + i * 65, 240, 78, J.thing[i]) + tagArt(360 + i * 65, 298, money(J.thing[i + 1])); if (J.paid) s += cashArt(J.paid, 80, 312, 1.25);
+    s += gR(150, 340, 700, 146, '#fff3c4', 40, `stroke="${G_INK}" stroke-width="4" stroke-dasharray="14 10"`); hand.forEach((c, i) => { const per = hand.length > 14 ? 10 : 7, w = 680 / per, [x, y] = gSpot(i, 160, hand.length > per ? 342 : 378, w, per); s += `<g data-m="out${i}" class="gtap">${cashArt(c, x, hand.length > per ? 376 + Math.floor(i / per) * 72 : y - w / 2 + 34, 1)}</g>`; });
+    s += gR(40, 508, 920, 124, '#8a5d38', 18, `stroke="${G_INK}" stroke-width="4"`); J.give.forEach((c, i) => { const x = 125 + step * (i + .5); s += cashArt(c, x + 9, 562, 1.25) + cashArt(c, x + 4, 566, 1.25) + `<g data-m="in${c}" class="gtap">${cashArt(c, x, 570, 1.25)}</g>`; });
+    gDraw(s, '');
+  };
+  GD.drop = (id, p) => {
+    if (id.startsWith('out')) { if (p && p.y < 490 && p.y > 330) return; hand.splice(+id.slice(3), 1); pop(280); return draw(); }
+    if (p && p.y > 505 || hand.length >= 20) return; hand.push(+id.slice(2)); pop(700 + (n++ % 5) * 60); draw();
+  };
+  const name = CAST[J.to].n, ctl = () => [W && W.length ? h('div', { class: 'gways' }, ...W.map(c => h('span', {}, J.ways / c + ' × ' + money(c)))) : null, h('div', { class: 'btns' }, gBtn('Here you go ▸', give, 'go'))];
+  const give = () => {
+    const t = total(), m = money(t); if (!t) return gMiss(gPick(['That is a lot of no coins.', 'The hand is still out. It has nothing in it.']), ctl());
+    if (W && new Set(hand).size > 1) return gMiss('Those are not all the same. Tiny shuts his eyes. He is very let down.', ctl());
+    if (t !== J.need) return gMiss(t < J.need ? gPick(['That is ' + m + '. It is not enough. ' + name + ' looks at it, and then at you.', 'That is only ' + m + '. I sold a shop that way once.', m + ' is not enough. The next one in the line has sat down.']) : gPick(['That is ' + m + '! It is too much. ' + name + ' starts to run.', m + ' is too much! Now they all want to come to this shop.', 'That is ' + m + '. Too much! I can not look.']), ctl());
+    if (!W) return gWin(J.win, J.paid ? money(J.paid) + ' - ' + (J.thing.length > 2 ? '(' + money(J.thing[1]) + ' + ' + money(J.thing[3]) + ')' : money(J.thing[1])) + ' = ' + m : hand.map(money).join(' + ') + ' = ' + m);
+    const c = hand[0], sum = hand.length + ' × ' + money(c) + ' = ' + m; if (W.includes(c)) return gSay('Tiny has seen that one. He wants a new one.', ctl()); W.push(c); const left = W.length < all, drop = GD.drop;
+    gWin(left ? J.win : J.all, sum, left ? h('div', { class: 'btns' }, gBtn('Find one more way', () => { hand = []; GD.drop = drop; draw(); gSay('Off you go. He is watching.', ctl()); })) : null);
+  };
+  gSay(J.say, ctl()); draw();
+}
+function gTill(J) {
+  let on = []; const eq = () => on.map(i => money(J.things[i][1])).join(' + '), draw = () => {
+    let s = SHOP_BG + gWho(J.to, 150, 268, 236) + gR(560, 330, 330, 250, '#5b6b8c', 18, `stroke="${G_INK}" stroke-width="5"`) + gR(590, 352, 270, 78, '#d8f3c9', 8, `stroke="${G_INK}" stroke-width="4"`) + gT(725, 404, on.length ? eq() + (on.length === J.things.length ? ' = ?' : '') : '', on.length > 2 ? 27 : 32) + gR(610, 452, 230, 18, '#ff6b5e', 9, 'class="gscan"') + gR(590, 488, 270, 70, '#445274', 10);
+    J.things.forEach(([e, c], i) => { if (on.includes(i)) return; const x = 180 + i * 150; s += `<g data-m="${i}" class="gtap">${gR(x - 70, 370, 140, 200, 'transparent')}${gEm(x, 480, J.two ? 58 : 96, J.two || e)}${tagArt(x, 530, money(c))}</g>`; });
+    on.forEach((i, k) => { s += gEm(640 + k * 85, 545, J.two ? 34 : 54, J.two || J.things[i][0]); }); gDraw(s, '');
+  };
+  const pad = () => gPad('That is that ▸', v => { const need = J.things.reduce((a, t) => a + t[1], 0) / 100; if (v === need) return gWin(J.win, eq() + ' = $' + need); const nm = CAST[J.to].n; gMiss(v < need ? gPick(['$' + v + '? It is more than that. ' + nm + ' says YES PLEASE, very fast.', 'It is more than $' + v + '. I have to feed the cat, you know.']) : gPick(['$' + v + '? It is not that much! ' + nm + ' has to sit down.', '$' + v + ' is too much. This is a shop, not a ship.']), [pad()]); });
+  GD.drop = (id, p) => { if (p && (p.x < 500 || p.y < 290)) return; on.push(+id); [84, 84].forEach((_, k) => setTimeout(() => pop(1200), k * 90)); draw(); if (on.length === J.things.length) { GD.drop = null; gSay('Beep! So how much is that?', [pad()]); } };
+  gSay(J.say); draw();
+}
+/* ---------- How many boxes, or pots? ---------- */
+function gBox(J) {
+  const { n, per } = J, full = Math.floor(n / per), boxes = Math.ceil(n / per), zh = CJK.test(J.say); let put = 0;
+  const cols = Math.min(boxes, 4), bw = 920 / 4, bh = boxes > 4 ? 150 : 200, draw = () => {
+    let s = WIDE(-900, J.pot ? '#fff0e0' : '#fde9d9') + WIDE(360, J.pot ? '#d8b48e' : '#c98d52'); const shown = Math.min(boxes, Math.floor(put / per) + 1);
+    for (let b = 0; b < shown; b++) {
+      const x = 44 + (b % 4) * bw, y = 24 + Math.floor(b / 4) * (bh + 14), k = Math.min(per, put - b * per), pc = Math.ceil(per / 2), sz = Math.min(56, (bw - 40) / pc);
+      s += J.pot ? gR(x, y + 20, bw - 24, bh - 20, '#8d97a3', 34, `stroke="${G_INK}" stroke-width="5"`) + gR(x + 12, y + 30, bw - 48, bh - 46, '#dff1f7', 26) : gR(x, y, bw - 24, bh, '#fff', 10, `stroke="${k === per ? '#2f8f5b' : G_INK}" stroke-width="5"`); for (let i = 0; i < k; i++) { const [a, c] = gSpot(i, x + (bw - 24 - pc * sz) / 2, y + (J.pot ? 20 : 0) + (bh - (J.pot ? 20 : 0) - 2 * sz) / 2, sz, pc); s += gEm(a, c + sz * .3, sz * .84, J.art); }
+    }
+    const pw = n > 20 ? 58 : 86, pc = n > 20 ? 15 : 10; for (let i = 0; i < n - put; i++) { const [x, y] = gSpot(i, 552 - pc * pw / 2, 400, pw, pc); s += `<g data-m="${i}" class="gtap">${gR(x - pw / 2, y - pw / 2, pw, pw, 'transparent')}${gEm(x, y + pw * .3, pw * .8, J.art)}</g>`; }
+    gDraw(s, '');
+  };
+  GD.drop = (id, p) => { if (p && p.y > 380) return; put++; pop(put % per ? 420 + (put % per) * 40 : 900); draw(); };
+  const ask = t => gSay(t, [gPad(J.pot ? 'Cook ▸' : 'Shut the boxes ▸', v => {
+    if (v === full) { put = n; draw(); return gWin(J.win, n + ' = ' + full + ' × ' + per + (n % per ? ' + ' + n % per : '')); }
+    gMiss(zh ? v < full ? '不夠！水餃在排隊。' : '太多了！那個鍋子是空的。' : v < full ? gPick(['I can fill more than ' + v + '. Pack some and see.', 'More than ' + v + '! They are all over my shop.']) : gPick([v + '? One of them will not be full. A sad box. Pack some and see.', 'Not ' + v + '. I can not sell a box of air. I have tried.']), [again()]);
+  })]), again = () => h('div', { class: 'btns' }, gBtn('Try again', () => ask(J.say), 'go'));
+  ask(J.say); draw();
+}
+/* ---------- The kitchens ---------- */
+const FOOD = { egg: ['蛋', 'eggs', '🥚'], potato: ['', 'potatoes', '🥔'], onion: ['', 'onions', '🧅'], salt: ['鹽', 'salt', '🧂'], water: ['水', 'water', 0, '#8fd0ea'], rice: ['米', 'rice', 0, '#fffef8'], flour: ['麵粉', 'flour', 0, '#f3e6cc'], milk: ['', 'milk', 0, '#ffffff'] };
+const amount = v => (Math.floor(v) || '') + ({ .25: '¼', .5: '½' }[v % 1] || '') || '0';
+// A cup of something (a smaller cup when it only holds a bit), or the thing itself
+function foodArt(k, x, y, s, size = 1) {
+  const f = FOOD[k]; if (f[2]) return gEm(x, y + s * .32, s * .9, f[2]);
+  const w = s * (size < 1 ? size < .5 ? .5 : .64 : .84), t = w * .5; return `<path d="M${x - t} ${y - t} h${w} l${-w * .1} ${w} h${-w * .8} Z" fill="#fff" stroke="${G_INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x - t * .93} ${y - t * .62} h${w * .93} l${-w * .07} ${w * .75} h${-w * .79} Z" fill="${f[3]}"/>${f[3] === '#ffffff' ? gEm(x, y + w * .3, w * .5, '🥛') : k === 'rice' ? [-.2, .05, .25].map((d, i) => `<ellipse cx="${x + d * w}" cy="${y + (i % 2 ? .1 : -.08) * w}" rx="${w * .08}" ry="${w * .04}" fill="#d9cdbd"/>`).join('') : ''}${size < 1 ? gT(x, y + w * .34, amount(size), w * .62) : ''}`;
+}
+const KITCHEN_BG = zh => WIDE(-900, zh ? '#fff0e0' : '#e4f0e6') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<path d="M${i * 100} -900 V330" stroke="#fff" stroke-width="4" opacity=".7"/>`).join('') + gR(-900, 150, 2800, 12, '#a86f45') + WIDE(330, zh ? '#c98d52' : '#d9a878') + gR(-900, 330, 2800, 14, '#eac08f');
+function gMix(J) {
+  const zh = CJK.test(J.say), ks = Object.keys(J.card), times = J.serves ? J.eats / J.serves : 1, size = k => (J.scoop || {})[k] || 1, need = k => J.card[k] * times / size(k); let bowl = [];
+  const draw = () => {
+    let s = KITCHEN_BG(zh) + gWho(GD.who, 860, 336, 262); ks.forEach((k, i) => { const x = 110 + i * 185; s += `<g data-m="in${k}" class="gtap">${gR(x - 70, 20, 140, 130, 'transparent')}${foodArt(k, x, 88, 118, size(k))}</g>`; });
+    s += `<path d="M170 400 H750 Q740 610 460 616 Q180 610 170 400 Z" fill="#f59ab8" stroke="${G_INK}" stroke-width="6"/><ellipse cx="460" cy="400" rx="290" ry="34" fill="#ffd9e6" stroke="${G_INK}" stroke-width="6"/>`;
+    const per = 9, w = Math.min(60, 500 / per), byKind = bowl.map((k, i) => [k, i]).sort((a, b) => ks.indexOf(a[0]) - ks.indexOf(b[0])); let row = 0, col = 0, last = null; byKind.forEach(([k, i]) => { if (last && k !== last || col >= per) { row++; col = 0; } last = k; const x = 220 + (col++ + .5) * w, y = 414 + row * 50; s += `<g data-m="out${i}" class="gtap">${gR(x - w / 2, y - 24, w, 50, 'transparent')}${foodArt(k, x, y, 56, size(k))}</g>`; });
+    gDraw(s, '');
+  };
+  GD.drop = (id, p) => {
+    if (id.startsWith('out')) { if (p && p.y > 350 && p.x < 770) return; bowl.splice(+id.slice(3), 1); pop(280); return draw(); }
+    const k = id.slice(2); if (p && (p.y < 300 || p.x > 800) || bowl.filter(q => q === k).length >= 9) return; bowl.push(k); FOOD[k][2] ? pop(440) : hotSound('splash'); draw();
+  };
+  const faces = m => h('div', { class: 'eat' }, '🍽️', ...Array.from({ length: m }, (_, i) => portrait(['bf', GD.who, zh ? 'agong' : 'grandad', 'bao', 'cocoa', 'pip'][i])));
+  const card = bad => h('div', { class: 'gcard' }, J.serves ? faces(J.serves) : null, ...ks.map(k => h('div', { class: k === bad ? 'bad' : '' }, h('span', { class: 'noruby', html: `<svg viewBox="0 0 60 60">${foodArt(k, 30, 30, 54)}</svg>` }), h('b', {}, amount(J.card[k])), zh ? FOOD[k][0] : J.card[k] === 1 && FOOD[k][2] ? { onion: 'onion', egg: 'egg', potato: 'potato', salt: 'salt' }[k] : FOOD[k][1])));
+  const ctl = bad => [card(bad), J.serves ? h('div', { class: 'gcard now' }, faces(J.eats)) : null, h('div', { class: 'btns' }, gBtn(zh ? '好了 ▸' : 'Mix it ▸', mix, 'go'))];
+  const mix = () => {
+    const bad = ks.find(k => bowl.filter(q => q === k).length !== need(k)); if (!bad) return gWin(J.win, J.scoop ? ks.map(k => need(k) + ' × ' + amount(size(k)) + ' = ' + amount(J.card[k])).join(', ') : times > 1 ? ks.map(k => times + ' × ' + J.card[k] + ' = ' + need(k)).join(', ') : times < 1 ? ks.map(k => J.card[k] + ' = ' + need(k) + ' + ' + need(k)).join(', ') : ks.map(k => need(k)).join(' + ') + ' = ' + bowl.length);
+    const v = bowl.filter(q => q === bad).length, more = v > need(bad), f = FOOD[bad];
+    gMiss(zh ? more ? gPick(['太多' + f[0] + '了！湯站起來了！', '太多' + f[0] + '了！鍋子說不要！']) : gPick([f[0] + '不夠！外公會哭。', f[0] + '不夠！再看一次。']) : more ? gPick(['Too much! I see ' + v + ' in there. It is getting up. It wants to go out.', v + ' is too many! It will not fit in the pan, or in Grandad.']) : gPick(['I only see ' + v + ' in there. It needs more. Grandad could eat that by mistake.', 'Not enough! That is a snack for an ant.']), ctl(bad));
+  };
+  gSay(J.say, ctl()); draw();
+}
+function gShare(J) {
+  const zh = CJK.test(J.say), P = J.to.length, pw = 960 / P; let at = Array(J.n).fill(-1); const on = k => at.filter(a => a === k).length;
+  const draw = () => {
+    let s = KITCHEN_BG(zh); J.to.forEach((w, k) => { const x = 20 + pw * (k + .5); s += gWho(w, x, 240, Math.min(200, pw * 1.1)); }); s += WIDE(222, zh ? '#c98d52' : '#d9a878'); const nth = {};
+    J.to.forEach((w, k) => { const x = 20 + pw * (k + .5); s += `<ellipse cx="${x}" cy="330" rx="${Math.min(130, pw / 2 - 8)}" ry="84" fill="#fff" stroke="${G_INK}" stroke-width="5"/><ellipse cx="${x}" cy="330" rx="${Math.min(130, pw / 2 - 8) - 18}" ry="66" fill="none" stroke="#d5dfe8" stroke-width="4"/>`; });
+    at.forEach((a, i) => { let x, y; if (a < 0) [x, y] = gSpot(nth.p = nth.p === undefined ? 0 : nth.p + 1, 500 - 8 * 88 / 2, 446, 88, 8); else { const q = nth[a] = nth[a] === undefined ? 0 : nth[a] + 1, per = 3, w = 50; x = 20 + pw * (a + .5) + (q % per - 1) * w; y = 296 + (Math.floor(q / per) % 3) * 36; } const z = a < 0 ? 72 : 48; s += `<g data-m="${i}" class="gtap">${gR(x - z / 2, y - z / 2, z, z, 'transparent')}${gEm(x, y + z * .34, z * .92, J.art)}</g>`; });
+    gDraw(s, '');
+  };
+  GD.drop = (id, p) => { if (!p) return; at[+id] = p.y > 425 ? -1 : Math.max(0, Math.min(P - 1, Math.floor((p.x - 20) / pw))); pop(at[+id] < 0 ? 280 : 420 + at[+id] * 60); draw(); };
+  const ctl = () => [h('div', { class: 'gtip' }, zh ? null : 'Put them on the plates.'), h('div', { class: 'btns' }, gBtn(zh ? '吃飯了 ▸' : 'Dinner! ▸', eat, 'go'))];
+  const eat = () => {
+    const c = J.to.map((_, k) => on(k)), left = on(-1), min = Math.min(...c), max = Math.max(...c), low = CAST[J.to[c.indexOf(min)]].n, top = CAST[J.to[c.indexOf(max)]].n;
+    if (min === max && left < (J.left ? P : 1)) return gWin(J.win, J.n + ' = ' + P + ' × ' + min + (left ? ' + ' + left : ''));
+    if (min !== max) return gMiss(zh ? '不一樣多！' + low + '會哭！' : gPick([top + ' has ' + max + '. ' + low + ' has ' + min + '. ' + low + ' has gone very quiet.', max + ' for ' + top + ', and ' + min + ' for ' + low + '? There will be tears.']), ctl());
+    gMiss(zh ? '還有' + J.art + '！再分一次！' : 'It is fair. But there are still ' + left + ' left! They can all have more.', ctl());
+  };
+  gSay(J.say, ctl()); draw();
+}

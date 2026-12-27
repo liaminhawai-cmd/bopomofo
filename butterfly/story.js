@@ -111,6 +111,7 @@ const ITEMS = {
   phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number. And 外公, when he is awake.', use: () => phoneTask() },
   tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. One free tea. Write the order in ㄅㄆㄇ.', use: () => teaTask() },
   torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' },
+  apron:    { e: '🧤', n: 'Helping gloves', d: 'Put them on and go and help somebody. Stop when you like.', look: () => helpWhere() },
   sandwich: { e: '🥪', n: 'Ama\'s sandwich', d: 'It is a cheese one. If you eat it, she gives you two more.', use: 'now' }
 };
 /* What happens when she tries the wrong thing. It costs nothing: it is a joke, and the problem is still there.
@@ -125,6 +126,7 @@ const FLOP = {
   phone: 'She rings 外婆. 外婆 asks if she has eaten.',
   tea: 'She has a bubble tea. Now she has the same problem, and she needs a wee.',
   torch: 'Click! Now she can see the problem much better.',
+  apron: 'She puts on the gloves. They are very big. She claps. It does not help.',
   sandwich: 'She eats it. Yum! Now the problem has crumbs on it.',
   voice: 'She sings a little song. The problem does not like it.',
   stickers: 'She puts a sticker on the problem. It looks nice. It is still a problem.'
@@ -197,6 +199,7 @@ function catchUpItems() {
     S.items.journal = S.items.journal || today();
     Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
   });
+  if (isDone('ep1')) S.items.apron = S.items.apron || today();   // she can help Mr Mack
   const at = S.story && S.story.cur; if (at && at.ep === 'ep1' && ['call', 'pack'].includes(at.scene)) S.items.trans = S.items.trans || today();   // saves from before the translator
   save();
 }
@@ -236,7 +239,8 @@ function showHome() {
   st.style.removeProperty('--bg');
   // Things to do, not things to look for: one tap starts each one.
   const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Grow the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book'], ['tell', '💭', 'Tell a story']].filter(x => x[0] === 'tell' || hasItem(x[0]));
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'tell' ? tellHome() : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  todo.push(['help', '🧤', 'Go and help']);
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'help' ? helpWhere() : id === 'tell' ? tellHome() : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
 
@@ -597,7 +601,7 @@ function endEpisode(end) {
   const page = () => { t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       h('div', { class: 'small wrote' }, h('span', { class: 'noruby' }, '📔🖊️ '), 'Butterfly writes it all in her journal.')),
     h('div', { class: 'btns' }, h('button', { onclick: () => tellHome(continueStory) }, '💭 Tell a story'), h('button', { class: 'go', onclick: continueStory }, 'Next ▸'))); };
-  giveItem('journal', page);   // after the first chapter
+  giveItem('journal', () => giveItem('apron', page));   // after the first chapter
 }
 
 /* ─────────── Little choices that come back later ───────────
@@ -902,6 +906,7 @@ function trackZy(got, want, skill) {
 }
 
 const SKILL_NAMES = {
+  'ma:fence': 'Maths: adding and taking away lengths', 'ma:path': 'Maths: rows of tiles', 'ma:carrots': 'Maths: even rows', 'ma:square': 'Maths: square numbers', 'ma:plot': 'Maths: squares and fences', 'ma:shop': 'Maths: money', 'ma:wok': 'Maths: recipes with 外婆', 'ma:pan': 'Maths: recipes with Ama',
   'en:read': 'Reading notes and clues', 'en:spell': 'Spelling words', 'en:write': 'Building sentences', 'en:aloud': 'Reading out loud',
   'zy:listen': 'Hear it → write ㄅㄆㄇ', 'zy:read': 'See a character → write ㄅㄆㄇ', 'hz:pick': 'Find the character', 'hz:write': 'Write characters', 'hz:order': 'Stroke order', 'en:hear': 'Hear it → find or write the words',
   'zh:read': 'Chinese picture stories', 'zh:reply': 'Chinese conversations', 'en:reply': 'English conversations',

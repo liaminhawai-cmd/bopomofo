@@ -10,7 +10,7 @@ function openJournal() {
   openPanel('📔 Butterfly\'s journal', p => { p.classList.add('journalpage'); p.append(bookCards(chaptersDone(), e => { closePanel(); openBook(e.id); })); }, () => $('panelBody').classList.remove('journalpage'));
 }
 const inBook = () => document.documentElement.classList.toggle('inbook', !!S.book);
-function quiet() { if (penStop) penStop(); if (memOff) memOff(); if (cardOff) cardOff(); stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); clearHot(); tellCloud(); closeBag(); panelClose = null; mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); closePanel(); }
+function quiet() { if (penStop) penStop(); if (memOff) memOff(); if (cardOff) cardOff(); stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); clearHot(); tellCloud(); closeBag(); closeGarden(); panelClose = null; mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); closePanel(); }
 function openBook(id) {
   const ep = window.EPISODES.find(e => e.id === id), was = S.book ? S.book.was : JSON.stringify(BOOK_KEEPS()); quiet();
   S.book = { ep: id, was }; S.story.cur = null; S.story.past = []; S.names = Object.assign({}, S.names); save(); inBook(); rustle();

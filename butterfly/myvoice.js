@@ -15,7 +15,7 @@ const MY_LINES = {
 /* Things Butterfly says a lot. TO ADD ONE, ADD A LINE HERE. Nothing else is needed:
    the first time Butterfly is about to say it, the game asks her to say it. After that, every line of
    Butterfly's that has it at the start of a sentence uses her voice. No more than three new ones a chapter.
-   She can add her own too (in the bag: Butterfly's voice). Butterfly says those when she is tapped. */
+   She can add her own too (in the bag: Butterfly's voice). What she says when she is tapped: TAPS. */
 const SAYINGS = {
   huh:     { zh: '聽不懂！', en: 'I do not understand!' },   // asked for before the first line in Taiwanese (story.js)
   thanks:  { t: 'Thank you!' },
@@ -30,7 +30,7 @@ const SAYINGS = {
 const SAY_ASK = ['My voice is worn out. I talk a lot! Can I use yours for this bit?', 'I say this one all the time. Will you say it for me?', 'My voice is having a nap. You do this one!', 'How do I say this? Show me!'];
 const HAN = /[\u3400-\u9fff]/, bareSay = s => s.toLowerCase().replace(/[^a-z0-9'\u3400-\u9fff]+/g, ' ').trim();
 const mySayings = () => Object.assign({}, SAYINGS, ...Object.entries(S.sayings || {}).map(([k, t]) => ({ [k]: HAN.test(t) ? { zh: t, en: '', own: 1 } : { t, own: 1 } })));
-const myLine = id => MY_LINES[id] || mySayings()[id];
+const myLine = id => MY_LINES[id] || TAPS[id] || mySayings()[id];
 // Which saying is in this line? At the start, or straight after . ! ? or a comma. whole = the line is only that.
 function sayingIn(what) {
   const text = typeof what === 'string' ? what : what && what.zh; if (!text) return null;
@@ -50,18 +50,36 @@ function askSaying(l) {
   if (a.ids.includes(s.id) || a.ids.length >= 3 || a.scenes.includes(cur.scene)) return null;
   return { record: s.id, who: 'bf', ask: SAY_ASK[Object.keys(S.myVoice || {}).filter(k => SAYINGS[k]).length % SAY_ASK.length], done: () => { a.ids.push(s.id); a.scenes.push(cur.scene); } };
 }
-// Tap Butterfly and she says again, in her own voice, the last thing she said in this scene. Nothing yet: she only hops. Never just any phrase.
-async function sayAgain(el) {
-  if (!cur || !EP || !sceneOf(cur.scene)) return false;
-  const said = (sceneOf(cur.scene).lines || []).slice(0, cur.line).filter(l => Array.isArray(l) && l[0] === 'bf').map(l => sayingIn(fillNames(l[1]))).filter(s => s && (S.myVoice || {})[s.id]).pop(); if (!said) return false;
-  const id = said.id;
-  const b = await myDB.get(id); if (!b) return false;
-  const m = myLine(id), was = document.querySelector('.saybub'); if (was) was.remove();
-  const bub = h('div', { class: 'saybub' + (m.zh ? ' cjk' : '') }, m.zh || m.t); if (el) el.append(bub);
-  myPlay(b, 1, () => setTimeout(() => bub.remove(), 500)); return true;
+/* Tap Butterfly and she says something back that fits what is going on: the first one here that is true. Never just any phrase.
+   Zoe can record them (🎤 in the bag); until then the machine says them. */
+const TAPS = {
+  taptickle: { t: 'Hee hee! That tickles!', when: n => n.times > 2 },   // again and again
+  tapsleep:  { t: 'Zzzzz...', when: n => /sleep/.test(n.me) },
+  tapphone:  { t: 'Shh! I am on the phone.', when: n => n.call },
+  tapwho:    { t: 'Eek! Who is that?', when: n => n.dark === true },
+  tapwhee:   { t: 'Wheee!', when: n => n.go === 'go' || n.up || /^(sky|plane|cabinstorm)$/.test(n.bg) },
+  tapshh:    { t: 'Shh! No waking up!', when: n => n.nap },
+  taplaugh:  { t: 'Ha ha ha!', when: n => /laugh/.test(n.me) },
+  tapeek:    { t: 'Eek!', when: n => /shocked|scared/.test(n.me) },
+  taprain:   { t: 'My wings are wet!', when: n => /^(rainy|storm)$/.test(n.bg) },
+  taphey:    { t: 'Hey!', when: () => true }
+};
+let tapped = { at: null, n: 0 };
+function tapSay() {
+  const sc = cur && EP && sceneOf(cur.scene); if (!sc) return 'taphey';
+  const spot = EP.id + ':' + cur.scene + ':' + cur.line; tapped = tapped.at === spot ? { at: spot, n: tapped.n + 1 } : { at: spot, n: 1 };
+  const s = stageAt(sc), a = castAv('bf'), n = { times: tapped.n, me: s.look.bf || '', call: s.call, dark: s.dark, go: s.go, bg: sc.bg, up: a && a.classList.contains('aloft'), nap: Object.keys(s.look).some(id => id !== 'bf' && !s.away.has(id) && /sleep/.test(s.look[id])) };
+  return Object.keys(TAPS).find(k => TAPS[k].when(n));
+}
+async function sayTap(el) {
+  const id = tapSay(), t = TAPS[id].t, was = document.querySelector('.saybub'); if (was) was.remove();
+  const bub = h('div', { class: 'saybub' }, t), gone = () => setTimeout(() => bub.remove(), 700); if (el) el.append(bub); setTimeout(() => bub.remove(), 4000);
+  if (el) { const r = bub.getBoundingClientRect(), q = $('stage').getBoundingClientRect(), z = q.width / $('stage').offsetWidth || 1, d = Math.max(0, q.left + 8 - r.left) || Math.min(0, q.right - 8 - r.right); if (d) bub.style.marginLeft = d / z + 'px'; }   // all of it in the picture
+  const b = (S.myVoice || {})[id] && await myDB.get(id); if (b) return myPlay(b, 1, gone);
+  if (!/^Zz/.test(t)) { talker = 'bf'; speak(t, 'en-AU', undefined, null, gone); }
 }
 /* In the bag: everything Butterfly can say so far. Hear it, do it again, or write a new one. */
-ITEMS.voice = { e: '🎤', n: 'Butterfly\'s voice', d: 'It is YOUR voice! Tap Butterfly and she says it again.', look: () => voicePanel() };
+ITEMS.voice = { e: '🎤', n: 'Butterfly\'s voice', d: 'It is YOUR voice! Tap Butterfly and she says something back.', look: () => voicePanel() };
 function voicePanel(open) {
   openPanel('🎤 Butterfly\'s voice', p => {
     const spot = h('div', { class: 'recspot' }), all = Object.entries(mySayings()).filter(([id]) => (S.myVoice || {})[id]);
@@ -79,7 +97,9 @@ function voicePanel(open) {
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
     spot.append(h('div', { class: 'q' }, 'What else should Butterfly say?'), h('div', { class: 'typerow' }, inp, h('button', { class: 'go', onclick: add }, 'Next ▸')), msg);
-    p.append(chips, spot);
+    // What she says when she is tapped: hers has a tick.
+    const taps = h('div', { class: 'saychips taps' }, ...Object.entries(TAPS).map(([id, m]) => h('button', { class: (S.myVoice || {})[id] ? 'mine' : '', onclick: () => record(id) }, '🎤 ' + m.t)));
+    p.append(chips, h('div', { class: 'small' }, 'When somebody taps me, I say:'), taps, spot);
   });
 }
 Object.assign(CAST, {

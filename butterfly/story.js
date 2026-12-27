@@ -269,7 +269,7 @@ function paintBackdrop(sc, st = $('stage')) {   // st: or the flashback picture 
 }
 function avatar(id, small) {
   const c = CAST[id] || { n: id, e: '❓' };
-  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: async e => { const el = e.currentTarget; if (id === 'bf' ? !await sayAgain(el) : !await sayReal(id, el)) bio(id); } },
+  return h('button', { class: 'av' + (small ? ' small' : ''), 'data-id': id, style: '--c:' + (c.c || '#eee'), onclick: async e => { const el = e.currentTarget; if (id === 'bf') sayTap(el); else if (!await sayReal(id, el)) bio(id); } },
     figure(id) || h('span', { class: 'ae ' + (c.cls || '') }, c.e),
     h('span', { class: 'an' }, c.n));
 }

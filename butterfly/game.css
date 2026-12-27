@@ -1012,3 +1012,4 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 @media (prefers-reduced-motion: reduce) { .bookcover.open { transform: none; opacity: 0; } }
 .phone .words:has(> .tellrow, > .fixedsaid) > .who { display: none; } .phone #talk .words:has(> .tellrow, > .fixedsaid) .line { font-size: 28px; } .phone #talk .words:has(> .tellrow, > .fixedsaid) { align-self: start; padding-top: 4px; } .phone #talk:has(.tellrow, .fixedsaid) > .face { width: 64px; height: 64px; }
 :is(#stage, .memstage).bare .goods { display: none; }
+.saychips.taps { margin: 6px 0 12px; } .saychips.taps button { font-size: 18px; } .saychips.taps .mine { background: #c9efcf; }

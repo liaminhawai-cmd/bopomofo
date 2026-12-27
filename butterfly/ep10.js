@@ -123,7 +123,7 @@ EPISODES.push({
     spoons: { bg: 'truck', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'huang'], look: { grandad: 'rubbish1' }, sound: 'maiden', lines: [
       ['_', 'Da-da-da-da-da! Grandad runs out with his bag.'],
       ['grandad', { zh: '垃圾車來了！', en: 'The rubbish truck is here!' }, { play: 'truckyell' }],
-      ['_', 'All the doors open. All the neighbours run out. They have bags. And they have spoons.'],
+      ['_', 'All the doors open. All the neighbours run out. They have bags. And they have spoons.', { act: 'spoons' }],
       ['bf', 'Why do they all have SPOONS?', { mood: 'shocked' }],
       ['ama', { zh: '我說，澳洲的垃圾車有冰淇淋！', en: 'I told them the rubbish trucks in Australia have ice cream!' }, { mood: 'laugh' }],
       ['huang', { zh: '我只有垃圾！', en: 'I only have rubbish!' }, { mood: 'scared' }],
@@ -132,7 +132,7 @@ EPISODES.push({
       { t: '🏪 Run to the 7-Eleven', go: 'shoprun' },
       { t: '📱 Ring the number on Nev\'s card', go: 'nevring' }] },
     shoprun: { bg: 'seven', cast: ['bf', 'bao', 'grandad', 'chen'], lines: [
-      ['_', 'Butterfly runs to the shop. Grandad runs after her. Twenty neighbours run after Grandad.'],
+      ['_', 'Butterfly runs to the shop. Grandad runs after her. Twenty neighbours run after Grandad.', { act: 'spoons' }],
       ['chen', { zh: '歡迎光臨～～～♪', en: 'Welcome~~~' }],
       ['_', 'He sings it for every one of them. By number twelve he has to sit down.', { mood: { chen: 'scared' } }],
       ['grandad', 'Twenty choc ones, please, mate!'],
@@ -141,7 +141,7 @@ EPISODES.push({
     nevring: { bg: 'truck', cast: ['bf', 'bao', 'grandad', 'ama', 'huang'], sound: 'icecream', lines: [
       ['_', 'Nev cannot come. He is in Australia, and the van is not a boat. But he can play his song down the phone.'],
       ['_', 'Ding-a-ling-a-ling! The whole street goes quiet.'],
-      ['_', 'Then the neighbours all run home. They come back with MORE rubbish.', { mood: { huang: 'shocked', bf: 'laugh' } }],
+      ['_', 'Then the neighbours all run home. They come back with MORE rubbish.', { act: 'neighbours', mood: { huang: 'shocked', bf: 'laugh' } }],
       ['bf', 'I should have thought about that.'],
       ['_', '黃大哥 fills up his truck. Then he goes to the shop and gets twenty ice creams. He needs one, too.']
     ], go: 'last' },

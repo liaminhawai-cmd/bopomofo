@@ -198,11 +198,11 @@ function recorder(id, keep, later, must) {
     const btn = mic('on', () => { if (Date.now() - t0 > 500) stop(); }, 'Stop'), t0 = Date.now();
     show('Read it now! Tap when you are done.', btn);
     // The ring grows with her voice, so she can see it can hear her.
-    let ctx = null, raf = 0;
+    let ctx = null, raf = 0, dead = true;   // dead: not one sound, not even the room. Then the tablet has shut the microphone.
     try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(), data = new Uint8Array(512); an.fftSize = 512; ctx.createMediaStreamSource(stream).connect(an);
-      const look = () => { an.getByteTimeDomainData(data); let m = 0; data.forEach(v => { m = Math.max(m, Math.abs(v - 128)); }); btn.style.setProperty('--loud', Math.min(1, m / 60).toFixed(2)); raf = requestAnimationFrame(look); }; look();
-    } catch (e) {}
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(), data = new Uint8Array(512), fine = new Float32Array(512); an.fftSize = 512; if (ctx.state !== 'running') ctx.resume().catch(() => {}); ctx.createMediaStreamSource(stream).connect(an);
+      const look = () => { if (dead) { an.getFloatTimeDomainData(fine); dead = !fine.some(v => v); } an.getByteTimeDomainData(data); let m = 0; data.forEach(v => { m = Math.max(m, Math.abs(v - 128)); }); btn.style.setProperty('--loud', Math.min(1, m / 60).toFixed(2)); raf = requestAnimationFrame(look); }; look();
+    } catch (e) { dead = false; }
     const watch = setInterval(() => { if (!box.isConnected || document.hidden || Date.now() - t0 > 9000) stop(); }, 200);
     const stop = () => { if (mr.state !== 'inactive') mr.stop(); };
     off = stop;
@@ -211,6 +211,7 @@ function recorder(id, keep, later, must) {
       clearInterval(watch); cancelAnimationFrame(raf); if (ctx) ctx.close(); end(); off = null;
       const c = chunks.length ? await tidyVoice(new Blob(chunks, { type: mr.mimeType })) : null;
       if (!c) bad++;
+      if (!c && dead) return noMic('The tablet has shut the microphone. Is there any time left on it? Ask a grown-up.');
       if (!c) return clip ? have('I did not hear you. Here is the one from before.') : idle('I did not hear you. Come close and try again.');
       clip = c; have(); if (box.isConnected) hear();
     };

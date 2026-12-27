@@ -110,7 +110,7 @@ EPISODES.push({
       ['_', 'Grandad looks at his trolley. There is one bag of peas in it.', { mood: { grandad: 'shocked' } }]
     ], go: 'thongs' },
     belltram: { bg: 'tramfull', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolley' }, lines: [
-      ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { hot: [455, 440], snd: 'ding' }],
+      ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { act: 'tramrun', hot: [455, 440], snd: 'ding' }],
       ['trish', 'But I am not going yet!', { mood: 'shocked' }],
       ['_', 'Now there is nobody in the shop. Grandad gets all the milk. He is very happy.', { mood: { grandad: 'laugh' } }]
     ], go: 'thongs' },

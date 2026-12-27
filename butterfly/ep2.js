@@ -50,7 +50,7 @@ EPISODES.push({
       ['bf', 'Give back Mr Mack\'s chocs!'],
       ['baron', 'Never! When this plane lands, I will be gone. Mwa ha ha!', { mood: 'cross' }]
     ], go: 'airport' },
-    airport: { travel: 'tw', bg: 'twair', cast: ['bf', 'pa'], lines: [
+    airport: { travel: 'tw', bg: 'twair', life: 'celery', cast: ['bf', 'pa'], lines: [
       ['_', 'The plane lands in Taiwan. Butterfly waits at the door of the plane. She will grab the Baron!'],
       ['pa', { zh: '歡迎來到台灣！', en: 'Welcome to Taiwan!' }],
       ['pa', 'Welcome to Taiwan!'],
@@ -66,7 +66,7 @@ EPISODES.push({
       ['bf', 'Oh no. He got away. I will find him. But first... 外婆!', { out: ['baron'], mood: 'cross' }]
     ], go: 'land' },
     land: { bg: 'twstreet', cast: ['bf'], lines: [
-      ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!'],
+      ['_', 'It is hot and sticky in Taiwan. Scooters zoom past. Beep, beep!', { act: 'scooters' }],
       ['_', { zh: 'Butterfly飛到外婆家。', en: 'Butterfly flies to 外婆\'s house.' }],
       { map: 'tw', to: 'house', ask: 'Where is 外婆? Fly to 外婆家!' },
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }, { in: ['ama'] }],

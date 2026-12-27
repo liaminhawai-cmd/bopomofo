@@ -82,7 +82,13 @@ async function sndBuf(code) {
   if (!sndBufs[code]) { const bin = atob(SOUND_AUDIO[code]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); sndBufs[code] = await TAC.decodeAudioData(u.buffer); }
   return sndBufs[code];
 }
-function wakeTAC() { try { TAC = TAC || new (window.AudioContext || window.webkitAudioContext)(); if (TAC.state === 'suspended') TAC.resume(); } catch (e) {} }
+function wakeTAC() { try { TAC = TAC || new (window.AudioContext || window.webkitAudioContext)(); if (TAC.state !== 'running') TAC.resume().catch(() => {}); } catch (e) {} }
+// A tablet that has slept, or was locked, can leave the sound stuck: it says it is on, but its clock stands still. Then start a new one.
+async function soundOn() {
+  wakeTAC(); if (!TAC) return; const c = TAC, t = c.currentTime;
+  for (let i = 0; i < 8; i++) { if (c.state === 'running' && c.currentTime > t) return; await new Promise(r => setTimeout(r, 50)); }
+  if (TAC !== c) return; try { c.close().catch(() => {}); } catch (e) {} TAC = null; wakeTAC();
+}
 // Say one bit. Gives back how long it takes, in ms.
 async function sayBit(b, isZh) {
   if (!b.say) return 0;
@@ -104,9 +110,9 @@ function soundCard(w, bits, whole) {
     b.ranges.forEach(g => { const q = g.getBoundingClientRect(), m = h('div', { class: 'penmark' }); Object.assign(m.style, { left: q.left - 1 + 'px', top: q.top + 'px', width: q.width + 2 + 'px', height: q.height + 'px' }); document.body.append(m); marks.push(m); });
   };
   const wait = ms => new Promise(f => setTimeout(f, ms));   // "No waiting" (dev.js) does not touch voices: sounds must never pile up
-  const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; wakeTAC(); light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
+  const els = bits.map(b => h('button', { class: 'bit' + (b.say || b.pal ? '' : ' quiet') + (b.tone ? ' tonebit' : ''), onclick: async () => { const me = ++run, x = b.pal || b; if (!x.say) return; await soundOn(); if (me !== run) return; light(x, els[bits.indexOf(x)]); await wait(await sayBit(x, w.zh)); if (me === run) light(null); } }, b.t));
   const row = h('div', { class: 'bits' + (w.zh ? ' cjk' : '') }, ...bits.flatMap((b, i) => [b.ch ? h('span', { class: 'bitchar' }, b.ch) : null, els[i]]));
-  const all = async () => { const me = ++run; wakeTAC(); for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh) + SOUND_GAP); if (me !== run) return; } light(null); };
+  const all = async () => { const me = ++run; await soundOn(); if (me !== run) return; for (let i = 0; i < bits.length; i++) { if (!bits[i].say) continue; light(bits[i], els[i]); await wait(await sayBit(bits[i], w.zh) + SOUND_GAP); if (me !== run) return; } light(null); };
   const big = h('button', { class: 'go wholebtn', onclick: () => {
     if (!paid && !spend(WORD_COST, 'Talking pen: ' + w.text)) return;
     const first = !paid; paid = true; if (first) whole(); run++; light(null);

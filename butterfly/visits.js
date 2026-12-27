@@ -22,12 +22,12 @@ const VISITS = {
       { if: c => c.ep !== 'ep1', bg: 'beach', cast: ['bf', 'gary'], l: [['_', 'A seagull has the shell now. It talks!'], ['shell', 'I ate the last choc!', { play: 'shell' }], ['_', 'The seagull looks at Butterfly. It is shocked.']] }]
   },
   tw: {
-    airport: [{ if: c => c.ep !== 'ep2', bg: 'twair', cast: ['bf'], l: [['_', 'The bags go round and round. A kid sits on one of them.'], ['_', '"My mum said wait here," he says.'], ['_', 'He has been round nine times.']] }],
+    airport: [{ if: c => c.ep !== 'ep2', bg: 'twair', life: 'kid', cast: ['bf'], l: [['_', 'The bags go round and round. A kid sits on one of them.'], ['_', '"My mum said wait here," he says.'], ['_', 'He has been round nine times.']] }],
     house: [
       { if: c => c.rain, bg: 'amahouse', cast: ['bf', 'ama'], l: [['_', '外婆 has a big pot of soup on. She has a bigger pot of soup next to it.'], ['ama', { zh: '這一鍋是給你的。', en: 'This pot is for you.' }]] },
       { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], l: [['ama', { zh: '帶一個包子去！', en: 'Take a bun with you!' }], ['_', '包包 looks at the bun. The bun does not look back.'], ['bao', { zh: '他不會講話。', en: 'That one can\'t talk.' }]] }],
     market: [
-      { if: c => c.rain, bg: 'rainy', cast: ['bf'], l: [['_', 'The market is shut. It is too wet.'], ['_', 'A fish swims down the street. It has never been so happy.']] },
+      { if: c => c.rain, bg: 'rainy', life: 'fish', cast: ['bf'], l: [['_', 'The market is shut. It is too wet.'], ['_', 'A fish swims down the street. It has never been so happy.']] },
       { bg: 'market', cast: ['bf', 'wang'], l: [['wang', { zh: '魚喔！魚喔！', en: 'Fish! Fish!' }], ['bf', { zh: '你好！', en: 'Hello!' }], ['wang', { zh: '你好！', en: 'Hello!' }], ['wang', { zh: '魚喔！', en: 'Fish!' }]] }],
     hill: [
       { if: c => c.rain, bg: 'rainy', cast: ['bf'], l: [['_', 'The path up the hill is all mud. Butterfly slips.'], ['_', 'She goes all the way back down on her bum.'], ['bf', 'I will go up when I have a plan.']] },
@@ -35,7 +35,7 @@ const VISITS = {
     post: [{ bg: 'twstreet', cast: ['bf'], l: [['_', 'There are two post boxes. One is red. One is green, and it has a big mouth.'], ['bf', 'Is that you, Baron?'], ['_', 'It is not the Baron. A man posts a letter in it. Butterfly says sorry to the box.']] }],
     park: [
       { if: c => c.rain, bg: 'rainy', cast: ['bf'], l: [['_', 'The grannies in the park are still dancing. They have raincoats on.'], ['_', 'The typhoon will have to wait until they are done.']] },
-      { bg: 'twpark', cast: ['bf'], l: [['_', 'Ten grannies are dancing in the park. Butterfly has a go. She is the worst one.'], ['_', 'A granny shows her how to do it. The granny is ninety.']] }],
+      { bg: 'twpark', life: 'grannies', cast: ['bf'], l: [['_', 'Ten grannies are dancing in the park. Butterfly has a go. She is the worst one.'], ['_', 'A granny shows her how to do it. The granny is ninety.']] }],
     agong: [{ bg: 'twpark', cast: ['bf', 'agong'], look: { agong: 'sleep' }, l: [['_', '外公 is asleep next to his chess board. There is no one with him.'], ['_', 'His hand moves a chess piece. He does not wake up.'], ['_', 'He is winning.']] }],
     temple: [{ bg: 'temple', cast: ['bf'], l: [['_', 'To ask a question at the temple, you drop two red blocks on the floor.'], ['_', 'A man asks, "Will I get rich?" He drops the blocks. They say no.'], ['_', 'He asks again. He has been here since Monday.']] }],
     seven: [
@@ -65,7 +65,7 @@ function newVisit(m, pin, ctx) {
 /* Play it as a scene of its own. The save stays on the map, so closing the game in the middle is fine. */
 function goVisit(m, pin, found, back) {
   const keep = cur; keep.asked = keep.asked || { ids: [], scenes: [] }; keep.at = keep.at || {}; setAt(m, pin);
-  EP.scenes['~visit'] = { bg: found.v.bg, cast: found.v.cast, look: found.v.look, lines: found.v.l, visit: () => {
+  EP.scenes['~visit'] = { bg: found.v.bg, cast: found.v.cast, look: found.v.look, life: found.v.life, lines: found.v.l, visit: () => {
     cur = keep; (S.visits = S.visits || {})[found.key] = today(); earn(1, 'Looked around'); back();
   } };
   cur = Object.assign({}, keep, { scene: '~visit', line: 0 }); delete cur.did;

@@ -263,7 +263,7 @@ function paintBackdrop(sc, st = $('stage')) {   // st: or the flashback picture 
   const bg = BG[sc.bg] || BG.street;
   st.innerHTML = ''; st.className = (st.id ? '' : 'memstage ') + 'story' + (bg.dark ? ' dark' : '') + (sc.bg === 'cabinstorm' ? ' bumpy' : '');
   st.style.setProperty('--sky', bg.sky); st.style.setProperty('--ground', bg.ground);
-  GOODS = sc.goods || ''; st.classList.toggle('stocked', !!sc.stock);
+  GOODS = sc.goods || ''; LIFE_MORE = sc.life || ''; st.classList.toggle('stocked', !!sc.stock);
   const cast = h('div', { class: 'castrow' });
   [...new Set([...(sc.cast || []), ...comers(sc)])].forEach(id => cast.append(avatar(id)));
   if (sc.ride) rideCar(sc.ride, cast);

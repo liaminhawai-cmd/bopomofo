@@ -26,7 +26,7 @@ EPISODES.push(...[
       ], ask: 'What will you do?', choose: [{ t: 'Wake 外公 up', go: 'wake' }, { t: 'Play for him', go: 'play' }] },
       wake: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
         ['bf', { zh: '外公，起床！', en: '外公, wake up!' }],
-        ['_', 'He does not wake up. Butterfly claps. A dog barks. A band goes past with a drum.'],
+        ['_', 'He does not wake up. Butterfly claps. A dog barks. A band goes past with a drum.', { act: 'band' }],
         ['_', '外公 smiles in his sleep. He likes the drum.'],
         ['_', '包包 climbs up on the table to yell in his ear. The table is wet.']
       ], go: 'squelch' },

@@ -111,7 +111,7 @@ EPISODES.push({
     ], go: 'wall3' },
     chase: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
       ['_', 'Butterfly flaps after him. 外公 goes past a man with a flag and thirty people in red hats.'],
-      ['_', 'They think he is their guide. They all sit down and slide after him.'],
+      ['_', 'They think he is their guide. They all sit down and slide after him.', { act: 'redhats' }],
       ['bf', 'Stop! He does not know where he is going!', { mood: 'scared' }]
     ], go: 'wall3' },
     wall3: { bg: 'wallpiles', cast: ['bf', 'bao', 'long', 'agong'], look: { agong: 'sleep snow' }, lines: [

@@ -99,7 +99,7 @@ function sendRider(st, ltr = Math.random() < .5) {
   const w = st.querySelector('.world svg'), at = w && artPoint([600, 508]); if (!at) return false;
   const c = [['#e5575d', '#f2d06b'], ['#4f8fe0', '#f7a8b8'], ['#f2b84b', '#7fc6a4'], ['#8a6bc0', '#fff3d6']][Math.floor(Math.random() * 4)], f = st.querySelector('.castrow .av:not(.away) .fig'), k = Math.min(w.getBoundingClientRect().height / 700 * 1.35 * 150, f ? f.getBoundingClientRect().height * 1.12 : 999);
   const v = h('button', { class: 'visitor rider ' + (ltr ? 'ltr' : 'rtl'), 'aria-label': 'scooter', style: `top:${at[1]}%;width:${k}px;height:${k}px;animation-duration:${5 + Math.random() * 2}s`, html: `<svg viewBox="0 0 150 150">${PLACE_KIT.rider(...c)}</svg>` });
-  v.onpointerdown = e => { e.stopPropagation(); hotSound('beep'); if (!v.got) { v.got = true; catchIt('🛵', e, true); } v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); const [x, y] = localXY(st, e); wordTag(st, x, y - 40, '🛵'); };
+  v.catchMe = e => { hotSound('beep'); if (!v.got) { v.got = true; catchIt('🛵', e, true); } v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); const [x, y] = localXY(st, e); wordTag(st, x, y - 40, '🛵'); };
   v.addEventListener('animationend', e => { if (e.target === v) v.remove(); }); st.append(v); return true;
 }
 function sendVisitor(st, kind) {
@@ -111,8 +111,8 @@ function sendVisitor(st, kind) {
   const sky = ['🕊️', '🦅', '🎈', '🦋', '🐦', '🦇', '🍃', '☂️', '🦆', '🪰'].includes(e);
   const ltr = Math.random() < .5;
   const v = h('button', { class: 'visitor' + (sky ? ' sky' : ' walk') + (ltr ? ' ltr' : ' rtl'), style: `${sky ? 'top:' + (10 + Math.random() * 30) + '%' : 'top:' + behind(st) + '%'};animation-duration:${9 + Math.random() * 5}s` }, h('span', {}, e));
-  v.onpointerdown = ev => {   // not click: it does not stand still
-    ev.stopPropagation(); if (v.classList.contains('hit')) return;
+  v.catchMe = ev => {   // not click: it does not stand still
+    if (v.classList.contains('hit')) return;
     const [x, y] = localXY(st, ev); burst(st, x, y, '💫', 6); wordTag(st, x, y - 40, e);
     v.classList.add('hit'); catchIt(e, ev, true); v.remove();   // caught: it is in the book now
   };
@@ -132,6 +132,14 @@ paintBackdrop = function (sc, other) {
   placeSticker(st, sc); gotHere = new Set();
   if (st._wired) { wireDone(); return; }
   st._wired = true;
+  // What goes past: it walks behind the people, so she can not tap the thing itself. The nearest one under her finger (and a bit round it) is caught.
+  // Not when the story waits for a tap right there.
+  st.addEventListener('pointerdown', e => {
+    if (e.target.closest('.hotspot, .ready, .tapme, .food, .phonecall, .biocard, .sticker, .saybub')) return;
+    const near = [...st.querySelectorAll('.visitor')].filter(v => v.catchMe && v.isConnected).map(v => { const r = v.getBoundingClientRect(), pad = v.classList.contains('rider') ? 4 : Math.max(16, 26 - r.width / 4); return { v, in: e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad, d: Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) }; }).filter(q => q.in).sort((a, b) => a.d - b.d)[0];
+    if (!near) return; e.stopPropagation(); e.preventDefault(); near.v.catchMe(e);
+    const stop = c => { c.stopPropagation(); c.preventDefault(); }, off = () => ['pointerup', 'click'].forEach(k => st.removeEventListener(k, stop, true)); ['pointerup', 'click'].forEach(k => st.addEventListener(k, stop, true)); addEventListener('pointerup', () => setTimeout(off, 60), { once: true, capture: true }); addEventListener('pointercancel', off, { once: true });   // the person in front of it does not think she tapped them
+  }, true);
   // sparkles when she taps the sky or the ground
   st.addEventListener('pointerdown', e => {
     if (e.target !== st && !e.target.closest('.scenery')) return;

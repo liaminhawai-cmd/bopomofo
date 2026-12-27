@@ -233,6 +233,9 @@ the tablet have separate wallets unless you copy the save across.
   When her writing is too far from the model to tell, she judges it herself.
 - **Bag** (bag.js): always open; items found in the story go in, with a little rummage animation.
 - **Something moves for one line:** `{ act: 'goldbonk' }` (`ACTS` in scenery.js): Goldie and the gate, 包包's sneeze.
+- **What moves in the picture:** `life.js`. `LIFE[bg]` is there all the time (bags on the belt, a tram, people going by). `life: 'celery'` on a scene adds one thing. For one line: `act: 'band'`, `'redhats'`, `'blowby'`, `'bigwave'`, `'neighbours'`, `'spoons'`, `'tramrun'`, `'scooters'`.
+- **No sound and no microphone on the tablet?** Look at the screen time first: when it has run out, Family Link can shut both, even in an app that still opens.
+- `life.js`: what moves in the picture (bags on the belt, tram, people going by, boat, plane) and what happens on one line (`act: 'band'`).
 - **Rides** (ride.js): `ride: { car, road, seats }` on a scene puts the people in a moving car. The scenery rolls past in strips. `{ go: 'fast' }` at the end of a line changes the speed.
 - **No English listening tasks.** Her spoken English is fine for her age: English is for reading and writing. Listening is for Chinese and Taiwanese.
 - **Full screen** starts at her first tap (main.js): browsers do not allow it sooner. If she leaves it, it stays off until the next visit.

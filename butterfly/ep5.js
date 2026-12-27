@@ -147,7 +147,7 @@ EPISODES.push({
       { t: '🧦 Climb up the sock tail', go: 'climb' }] },
     flyup: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
       ['bf', 'Please stop, typhoon!', { mood: 'scared' }],
-      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then the duck flies past and waves.'],
+      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then the duck flies past and waves.', { act: 'blowby' }],
       ['_', 'So Butterfly flies past the duck. She flaps and flaps as hard as she can. She is up at the kite!']
     ], go: 'cut' },
     climb: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [

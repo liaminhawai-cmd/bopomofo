@@ -145,7 +145,7 @@ EPISODES.push({
       ['bao', { zh: '海水好冰！', en: 'The sea is so cold!' }, { mood: 'shocked' }]
     ], task: { kind: 'zy', c: '海', ask: '包包 wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
     sea2: { bg: 'beach', cast: ['bf', 'bao'], lines: [
-      ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.', { mood: { bao: 'cross' } }]
+      ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.', { act: 'bigwave', mood: { bao: 'cross' } }]
     ], back: true },
 
     van: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat' }, lines: [

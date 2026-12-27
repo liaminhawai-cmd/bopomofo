@@ -10,12 +10,12 @@ const CATCH = { a: { '🐭': ['mouse', '老鼠'], '🐈': ['cat', '貓'], '🐈�
     '🚪': ['door', '門'], '🪟': ['window', '窗戶'], '🏮': ['lantern', '燈籠'], '💡': ['lamp', '燈'], '🛋️': ['chair', '椅子'], '💺': ['seat', '座位'], '🖼️': ['picture', '畫'], '📚': ['books', '書'], '🦷': ['tooth', '牙齒'], '🍳': ['pan', '鍋子'],
     '🫖': ['teapot', '茶壺'], '🥣': ['bowl', '碗'], '🥢': ['chopsticks', '筷子'], '🍚': ['rice', '飯'], '🍜': ['noodles', '麵'], '🥟': ['dumpling', '包子'], '🧋': ['bubble tea', '珍珠奶茶'], '🥤': ['drink', '飲料'], '🥛': ['milk', '牛奶'], '🍔': ['burger', '漢堡'],
     '🍟': ['chips', '薯條'], '🍅': ['tomato', '番茄'], '🥦': ['broccoli', '花椰菜'], '🌽': ['corn', '玉米'], '🐟': ['fish', '魚'], '🍎': ['apple', '蘋果'], '🍉': ['melon', '西瓜'], '🧀': ['cheese', '起司'], '🍫': ['choc', '巧克力'], '🍬': ['lolly', '糖果'], '🍦': ['ice cream', '冰淇淋'], '🧊': ['ice', '冰塊'],
-    '🛵': ['scooter', '機車'], '🎈': ['balloon', '氣球'], '🍃': ['leaf', '葉子'], '☂️': ['umbrella', '雨傘'], '⛱️': ['beach umbrella', '陽傘'], '⛵': ['boat', '船'], '✈️': ['plane', '飛機'], '🚐': ['van', '廂型車'], '🚛': ['truck', '卡車'], '🚋': ['tram', '電車'] } };
+    '🛵': ['scooter', '機車'], '🎈': ['balloon', '氣球'], '🍃': ['leaf', '葉子'], '☂️': ['umbrella', '雨傘'], '⛱️': ['beach umbrella', '陽傘'], '⛵': ['boat', '船'], '✈️': ['plane', '飛機'], '🚐': ['van', '廂型車'], '🚛': ['truck', '卡車'], '🚋': ['tram', '電車'], '🚗': ['car', '車子'], '🧳': ['bag', '行李'] } };
 const caughtWords = e => e[0] === '@' ? null : CATCH.a[e] || CATCH.t[e];
 const ball = (e, x, y, r) => [e, x - r, y - r, x + r, y + r], SUN = ball('☀️', 1005, 105, 85);
-const TREES = [['🌳', 0, 170, 235, 460], ['🌳', 235, 235, 375, 440], ['🌳', 990, 190, 1195, 460]], FARM = [SUN, ['☁️', 345, 5, 500, 90], ['🏠', 40, 200, 395, 440], ['🍎', 450, 255, 590, 440]], SEA = [SUN, ['☁️', 110, 15, 290, 115], ['☁️', 495, 5, 625, 75], ['⛵', 280, 250, 355, 345], ['🏠', 5, 300, 320, 450]];
+const TREES = [['🌳', 0, 170, 235, 460], ['🌳', 235, 235, 375, 440], ['🌳', 990, 190, 1195, 460]], FARM = [SUN, ['☁️', 345, 5, 500, 90], ['🏠', 40, 200, 395, 440], ['🍎', 450, 255, 590, 440]], SEA = [SUN, ['☁️', 110, 15, 290, 115], ['☁️', 495, 5, 625, 75], ['🏠', 5, 300, 320, 450]];
 const LAMPS = [[90, 95], [250, 88], [425, 128], [780, 178], [950, 38], [1110, 210]].map(q => ball('🏮', ...q, 50)), SHOPS = [['🦷', 190, 110, 245, 230], ['🍎', 205, 205, 400, 430], ['🍜', 405, 205, 590, 430], ['📚', 600, 205, 790, 430], ['🌸', 800, 205, 1000, 430]];
-const DINER = [ball('🏮', 250, 92, 50), ball('🏮', 950, 52, 50), ['🦆', 385, 145, 825, 325]], AIRPORT = [['💺', 40, 385, 240, 485], ['💺', 980, 385, 1170, 485], ['🪟', 140, 140, 1065, 365]];
+const DINER = [ball('🏮', 250, 92, 50), ball('🏮', 950, 52, 50), ['🦆', 385, 145, 825, 325]], AIRPORT = [['🪟', 140, 140, 1065, 365]], CHAIRS = [['💺', 40, 385, 240, 485], ['💺', 980, 385, 1170, 485]];
 const SPOTS = {
   amahouse: [['🥣', 250, 275, 445, 345], ['🫖', 505, 260, 630, 345], ['🥢', 695, 250, 755, 345], ['🍚', 905, 245, 1005, 345], ['🪟', 170, 130, 400, 275]],
   night: [...LAMPS, ball('🌙', 1045, 90, 50), ['🌽', 15, 150, 330, 435], ['🥟', 430, 150, 760, 435], ['🧋', 865, 150, 1195, 435]], stall: [...LAMPS, ['🍳', 750, 290, 960, 400]],
@@ -29,17 +29,23 @@ const SPOTS = {
   rainy: [['🛵', 975, 355, 1165, 495], ['☁️', 75, 0, 315, 95], ['☁️', 565, 0, 835, 90], ['☁️', 935, 0, 1165, 110], ...SHOPS],
   mrt: [['💺', 130, 300, 1085, 435], ['🪟', 160, 145, 1035, 290]], temple: [ball('🏮', 315, 325, 60), ball('🏮', 855, 375, 60), ['🚪', 520, 295, 690, 430], ['⛩️', 120, 55, 1080, 295]],
   shop: [['🍬', 185, 145, 1005, 240], ['🍫', 330, 345, 875, 465]], cheese: [['🧀', 185, 145, 1035, 220]], seven: [['🥤', 135, 150, 1055, 425]],
-  airport: [['✈️', 625, 245, 815, 330], ...AIRPORT], twair: [['✈️', 395, 245, 580, 330], ...AIRPORT],
-  street: [ball('☀️', 1005, 95, 65), ['☁️', 135, 5, 295, 100], ['☁️', 570, 0, 705, 80], ['🌳', 310, 245, 465, 460], ['🌳', 765, 240, 940, 460], ['🚋', 0, 265, 175, 525], ['🥛', 465, 205, 615, 430], ['📚', 620, 205, 765, 430]],
+  airport: [...CHAIRS, ...AIRPORT], twair: AIRPORT,
+  street: [ball('☀️', 1005, 95, 65), ['☁️', 135, 5, 295, 100], ['☁️', 570, 0, 705, 80], ['🌳', 310, 245, 465, 460], ['🌳', 765, 240, 940, 460], ['🥛', 465, 205, 615, 430], ['📚', 620, 205, 765, 430]],
   burger: [['🍔', 440, 170, 790, 225], ['🍔', 320, 225, 460, 265], ['🍟', 750, 225, 870, 265], ['🍟', 1050, 280, 1125, 400], ['🍅', 40, 320, 145, 410]], yumcha: DINER, noodles: DINER,
   marshroom: [['🪟', 185, 130, 435, 310], ['🖼️', 565, 145, 805, 255], ['🛋️', 875, 285, 1135, 520], ['💡', 105, 245, 210, 510]], marshkitchen: [['🪟', 185, 125, 385, 260], ['🧊', 825, 165, 1000, 425]],
   storm: [['☁️', 195, 0, 485, 185], ['☁️', 700, 0, 1015, 185], ['🌴', 105, 205, 295, 525], ['🌴', 1035, 205, 1195, 495]],
   sky: [ball('☀️', 1010, 100, 85), ['☁️', 20, 40, 220, 160], ['☁️', 440, 135, 640, 250], ['☁️', 0, 470, 1200, 650]], plane: [ball('☀️', 1010, 100, 85), ['☁️', 100, 15, 300, 130], ['☁️', 775, 0, 945, 100], ['✈️', 0, 180, 1190, 400]]
 };
+// What moves in the picture (life.js): the one nearest her finger, if she can see it. It hops.
+function lifeAt(ev) {
+  const l = [...$('stage').querySelectorAll('.life [data-c]')].map(e => { const q = e.getBoundingClientRect(), c = e.closest('.lfclip'), b = c && c.getBoundingClientRect(), bag = e.closest('.lfbag'); return { e, d: Math.hypot(ev.clientX - q.left - q.width / 2, ev.clientY - q.top - q.height / 2), on: ev.clientX > q.left - 14 && ev.clientX < q.right + 14 && ev.clientY > q.top - 14 && ev.clientY < q.bottom + 14 && (!b || ev.clientX > b.left && ev.clientX < b.right) && !(bag && getComputedStyle(bag).opacity < .5) }; }).filter(q => q.on).sort((a, b) => a.d - b.d)[0];
+  if (!l) return null; const s = l.e.firstElementChild; s.classList.remove('lfhop'); void s.getBoundingClientRect(); s.classList.add('lfhop'); return l.e.dataset.c;
+}
 // Where she tapped, in the picture's own numbers → the thing there.
 function spotAt(ev, bg) {
   const w = $('stage').querySelector('.world svg'), r = w && w.getBoundingClientRect(); if (!r || !r.width) return null;
   if (bg === 'shop' && $('stage').classList.contains('bare')) return null;   // the robber took them all
+  const past = lifeAt(ev); if (past) return past;
   const x = (ev.clientX - r.left) / r.width * 1200, y = (ev.clientY - r.top) / r.height * 700, s = (SPOTS[bg] || []).find(q => x >= q[1] && x <= q[3] && y >= q[2] && y <= q[4]); return s && s[0];
 }
 let gotHere = new Set();   // one of each thing for each scene, or she could tap the sun all day

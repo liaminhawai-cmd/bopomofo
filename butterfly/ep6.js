@@ -60,7 +60,7 @@ EPISODES.push({
       ['_', 'Butterfly makes a big sandcastle. 包包 sits on top of it.'],
       ['bao', { zh: '我是國王！', en: 'I am the king!' }, { mood: 'laugh' }],
       ['_', 'She gives the king three shells. One is pink. One is black. One has legs.'],
-      ['_', 'Then a wave comes. Splash! Now he is the king of a puddle.', { mood: { bao: 'cross', bf: 'laugh' } }]
+      ['_', 'Then a wave comes. Splash! Now he is the king of a puddle.', { act: 'bigwave', mood: { bao: 'cross', bf: 'laugh' } }]
     ], go: 'kev' },
     shells: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], look: { grandad: 'sleep' }, lines: [
       ['_', 'Butterfly finds a pink shell. Then she finds a black shell. Then she finds a shell with legs.'],

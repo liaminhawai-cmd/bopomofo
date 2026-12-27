@@ -13,7 +13,7 @@ if (!GUEST && sessionStorage.getItem('butterfly-dev') === 'open') { sessionStora
 function openLink() {
   if (!GUEST) return false;
   const tell = /^tell$/i.test(LINK[1]);   // #tell: Butterfly tells her stories (retell.js), as if every chapter is read
-  const dig = /^(garden|shop|wok|pan|help)$/i.test(LINK[1]) && LINK[1].toLowerCase();   // #garden, #shop, #wok, #pan, #help (garden.js, help.js)
+  const dig = /^(garden|shop|stall|wok|pan|help)$/i.test(LINK[1]) && LINK[1].toLowerCase();   // #garden, #shop, #stall, #wok, #pan, #help (garden.js, help.js)
   const ep = tell || dig ? window.EPISODES[0] : window.EPISODES.find(e => e.id === LINK[1].toLowerCase()); if (!ep) { history.replaceState(null, '', location.pathname + location.search); location.reload(); return true; }
   if (sessionStorage.getItem('butterfly-link') === location.hash) return false;
   sessionStorage.setItem('butterfly-link', location.hash);

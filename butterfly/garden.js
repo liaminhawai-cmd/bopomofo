@@ -3,9 +3,9 @@
    It lies over the story like the memory bubble, so the story under it does not move.
    Things are moved by hand: [data-m] is picked up and dropped (a tap sends it by itself), [data-g] is tapped or swept over, [data-s] is slid.
    Butterfly flies along with whatever is moving, and in the garden she walks where the finger goes.
-   The garden has seven beds. Every job in a bed can be picked from the start, easy or hard:
+   The garden has eight beds. Grandad asks for something in a different one each time (gNext). Every job in a bed can be picked from the start, easy or hard:
      grow     the first thing: one bed gets bigger and bigger. How many more each time? The numbers line up under it (3, 5, 7 ...), and soon she says the next one before the holes are dug
-     (the last of these is hers: pull an edge or the corner of a bed, longer, taller or square, as often as she likes, and put a fence round it)
+     sq       beds that should be square and are not: put some in, take some off, or just move them
      round    a fence all round a bed: saw bits off a long plank, put them on the sides, then pull them off and lay them in one straight line. Each bit shows how long it is. She adds them up, the game does not
      fence    adding lengths, sawing a bit off (taking away), and all the same plank (what goes into 12)
      path     rows of tiles (times), with a pond in the way
@@ -21,21 +21,35 @@ const BEDS = {
   grow: { n: 'The flower bed', jobs: [
     { to: 6, blind: 4, w: 6, h: 6, each: '2 more than last time', at: n => gGrid(n, n), say: 'Here is my new flower bed. It has one flower. It looks silly. Make it bigger! How many more do I need?',
       mid: ['4 flowers! It still looks silly. Go round it again.', '9! Now a bee has come. He has told his mates.', '16! Ama can see it from the kitchen. She says stop.', '25! We will not stop.'], win: '36 flowers! I can not see my house.' },
-    { to: 6, blind: 4, w: 6, h: 3, each: 'the same as last time', at: n => gGrid(n, 3), say: 'This one is for beans. It is 3 high. Make it longer! How many more do I need?',
+    { to: 6, blind: 4, w: 7, h: 2, crop: '🍅', each: 'the same as last time', at: n => gGrid(n + 1, 2), say: 'The tomatoes want to be longer. They told me. There are 4. Make the bed one longer! How many more do I need?',
+      mid: ['They like it. They want to be longer still.', 'Longer! One of them has gone red.', 'All of them have gone red.', 'They say that is nearly it.'], win: 'Now they want to be soup. They did not think this through.' },
+    { to: 6, blind: 4, w: 6, h: 3, crop: '🫛', each: 'the same as last time', at: n => gGrid(n, 3), say: 'This one is for beans. It is 3 high. Make it longer! How many more do I need?',
       mid: ['It is a bit longer. The beans want more.', 'Longer! It is nearly at the shed.', 'It is at the shed. The shed can move.', 'Longer! Do not look at the shed.'], win: 'That will do. Has anybody seen my shed?' },
+    { to: 5, blind: 3, w: 5, h: 5, crop: '🌽', each: 'the same as last time', at: n => gGrid(5, n), say: 'The corn wants to be taller. I said, "Then stand up!" It is 5 across. Put in one more row. How many is that?',
+      mid: ['The corn can see over the bin now.', 'Taller! It can see the road.', 'It can see Nev. Nev waved.'], win: 'It can see the sea! There is no sea here. That corn tells fibs.' },
     { to: 6, blind: 4, w: 6, h: 6, each: '1 more than last time', at: n => Array.from({ length: n }, (_, x) => Array.from({ length: x + 1 }, (_, k) => [x, 5 - k])).flat(), say: 'I want flowers that go up like steps. Put in the next step. How many more is that?',
       mid: ['A snail went up it. He is very proud.', 'One more step! The snail wants to go higher.', 'Up and up! The snail has to stop for a snack.', 'Nearly at the top! The snail will not look down.'], win: 'He got to the top! Now he wants to be picked up.' },
     { to: 5, blind: 4, w: 9, h: 9, each: 'the same as last time', at: n => [[4, 4], ...Array.from({ length: n - 1 }, (_, k) => [[5 + k, 4], [3 - k, 4], [4, 5 + k], [4, 3 - k]]).flat()], say: 'This bed is a star. Make each arm one longer. How many more flowers is that?',
       mid: ['It looks like a plus. I did this at school. I was not good at it.', 'It is getting big! The bees use it to land.', 'Bigger! Now a plane wants to land.'], win: 'What a star! I mean the bed. You are not bad, too.' },
     { to: 4, w: 7, h: 7, each: '8 more than last time', at: n => gGrid(2 * n - 1, 2 * n - 1, 4 - n, 4 - n), say: 'This time go ALL the way round the flower. How many more do I need?',
       mid: ['Brenda walks round it. She is looking for the door.', 'Again! Brenda has gone round 9 times. She has to sit down.'], win: '49 flowers! Brenda has a map now.' },
-    { free: true, say: 'You pick this time. Pull the side to make it longer. Pull the end to make it taller. Pull the corner to do both!' }] },
+    { to: 5, blind: 3, w: 10, h: 5, crop: '🎃', each: 'the same as last time', at: n => gGrid(10, n), say: 'Ama asked for a pumpkin. I put in 10. She said, "One is fine." So put in one more row!',
+      mid: ['Ama has seen it. She has sat down.', 'I will tell her it is just the one, but a lot.', 'There are pumpkins on the roof. I do not know how.'], win: '50! It is pumpkin soup until you are nine.' } ] },
   round: { n: 'Round the beds', jobs: [
     { at: gGrid(3, 2), say: 'Brenda likes this bed. Put a fence all the way round. Saw a bit off the plank and put it on a side.', win: 'She can not get in! She looks at the bed. She looks at me.' },
     { at: gGrid(6, 1), say: 'This bed has 6 squares, just like the last one. Will it need just as much fence?', win: '6 squares, but a lot more fence! It is long and thin. Like my uncle.' },
     { at: gGrid(4, 4), say: 'Now a big square one. Brenda is watching you do it.', win: 'She has gone to get a ladder.' },
     { at: gGrid(5, 4), say: 'This is the best bed. I put my best beans in it.', win: 'My beans are safe! I sang to them. They did not like it.' },
     { at: gGrid(5, 4).filter(([x, y]) => x < 3 || y > 1), say: 'Oh no! Brenda ate a corner off the best bed. Now it is smaller. Will it need less fence?', win: 'It is just as much as before! She ate all that, and I do not save one bit.' }] },
+  sq: { n: 'Not square!', jobs: [
+    { at: gGrid(3, 2), more: true, say: 'I told my mates I have a square bed. This is it. It is not square! Put some more in, quick!', win: 'They came to see it. They stayed for 4 hours.' },
+    { at: gGrid(5, 3), less: true, say: 'This bed sticks out. I fall over it each day. Take some off and make it square.', win: 'Now I can walk past it! I fell over the hose.' },
+    { at: gGrid(4, 1, 1, 1), say: 'I have no more flowers. But I want this one to be square. Can you just move them?', win: 'Same flowers, new shape! They look a bit dizzy.' },
+    { at: gGrid(4, 4).filter(([x, y]) => x < 2 || y > 1), more: true, say: 'Brenda had a bite of my square. She says it was like that. Fix it up!', win: 'Good as new! Brenda has a petal on her nose.' },
+    { at: gGrid(4, 3), more: true, less: true, say: 'This one is so close! Put some in or take some off. I do not mind. Just make it square.', win: 'That is what I call a square. I do not know what my mates call it.' },
+    { at: gGrid(8, 2), say: 'This is two long rows, and I have no more flowers. Can you move them and make a square?', win: 'I had a square all this time! It was just lying down.' },
+    { at: [...gGrid(3, 2, 1, 0), [0, 1], [4, 1], [2, 2], [3, 3]], less: true, say: 'I did this one in the dark. Can it be a square? Take off as few as you can.', few: 1, win: 'Just one left over! I will put it in my hat.' },
+    { at: gGrid(5, 5).filter(c => !['1,1', '4,0', '2,3'].includes(c.join())), more: true, say: 'A mole has moved in. He made some holes. Fill them up, but say sorry to the mole.', win: 'The mole has popped up in Ama\'s slipper. She is fine. The mole is not.' }] },
   fence: { n: 'The fence', jobs: [
     { gap: 5, have: [2, 3, 1, 4], say: 'The gap is 5 long. Brenda gets out of it each night. She comes back with chips.', win: 'It fits! Brenda looks at it. She looks at you. She is cross.' },
     { gap: 8, have: [5, 4, 3, 3, 2], say: 'This gap is 8 long. I had a plank for it. Brenda had it for lunch.', win: 'Good as gold! Now I can have a nap.' },
@@ -146,40 +160,46 @@ function gHello(i) {
   gClear(); GD.who = 'grandad'; GD.foot.replaceChildren(); gBf(90, 600); gDraw(gR(110, 330, 780, 210, '#a5744a', 30) + [180, 320, 470, 610, 760].map((x, k) => `<path d="M${x} 440 l${k % 2 ? 6 : -6} -40" stroke="#4fa05a" stroke-width="8" stroke-linecap="round"/>`).join('') + sheepArt(300, 270, 1.7, 'gchew') + sheepArt(640, 300, 2.1, 'gchew late'));
   gSay(HELLO[i][1], [h('div', { class: 'btns' }, gBtn('▸', () => gHello(i + 1), 'go nextb'))], HELLO[i][0]);
 }
+const G_ORDER = ['grow', 'round', 'sq', 'fence', 'path', 'carrots', 'sit'];
+// What Grandad wants next: the first job of every bed, then the second of every bed ... Never the same bed two times running, if he can help it.
+function gNext(not) { const l = []; for (let i = 0; i < 12; i++) G_ORDER.forEach(b => { if (BEDS[b].jobs[i] && !gDone(b, i)) l.push([b, i]); }); return l.find(x => x[0] !== not) || l[0]; }
 const gDone = (b, i) => !!S.garden.done[b + ':' + i], gCount = b => BEDS[b].jobs.filter((_, i) => gDone(b, i)).length;
 const G_IDLE = ['Where will we start? You go first. I will point.', 'Good to see you, mate. What will we fix?', 'It is looking good! Brenda hates it.', 'I will just sit here and point.', 'Look at it! I might ask the neighbours round. Not to stay.'];
 /* The whole garden. What she has done is there to see. */
 function gHome() {
-  gClear(); GD.who = 'grandad'; const f = gCount('fence'), all = ['grow', 'round', 'fence', 'path', 'carrots', 'sit'].reduce((a, b) => a + gCount(b), 0), sign = (x, y, t) => gR(x - 112, y - 34, 224, 46, '#fffaf0', 12, `stroke="${G_INK}" stroke-width="4"`) + gT(x, y, t, 29);
+  gClear(); GD.who = 'grandad'; const f = gCount('fence'), all = G_ORDER.reduce((a, b) => a + gCount(b), 0), sign = (x, y, t) => gR(x - 112, y - 34, 224, 46, '#fffaf0', 12, `stroke="${G_INK}" stroke-width="4"`) + gT(x, y, t, 29);
   const seg = BEDS.fence.jobs.map((_, i) => gDone('fence', i) ? fenceArt(56 + i * 66, 168, 3, 22, '') : `<path d="M${60 + i * 66} 168 V130" stroke="#a5744a" stroke-width="8"/>`).join(''), hole = BEDS.fence.jobs.findIndex((_, i) => !gDone('fence', i));
   const rn = gCount('round'), rnd = gR(690, 66, 220, 100, '#a5744a', 6) + [0, 1, 2, 3].map(k => flowerArt(706 + k * 50, 92, 46, LAYER[k])).join('') + [[684, 58, 232, 16], [902, 58, 16, 116], [684, 158, 232, 16], [682, 58, 16, 116], [684, 58, 232, 16]].map((r, k) => k < rn ? gR(...r, '#e3b27c', 5, `stroke="${G_INK}" stroke-width="3"`) : '').join('');
   const path = BEDS.path.jobs.map((_, i) => [0, 1, 2, 3].map(k => { const x = 278 + (i % 4) * 52 + (k % 2) * 26, y = 270 + Math.floor(i / 4) * 56 + Math.floor(k / 2) * 26; return gDone('path', i) ? cellArt('p', x, y, 26) : gR(x + 2, y + 2, 22, 22, '#b98a5e', 4); }).join('')).join('');
   const car = BEDS.carrots.jobs.map((_, i) => { const x = 516 + (i % 4) * 53, y = 264 + Math.floor(i / 4) * 62; return gR(x, y, 50, 56, '#a5744a', 8) + (gDone('carrots', i) ? carrotArt(x, y, 50) : ''); }).join('');
-  const k = 1 + gCount('grow'), u = 132 / k, sq = gR(30, 254, 212, 144, '#a5744a', 10) + Array.from({ length: k * k }, (_, i) => flowerArt(70 + (i % k) * u, 260 + Math.floor(i / k) * u, u, LAYER[Math.max(i % k, Math.floor(i / k)) % 6])).join('');
+  const k = Math.min(6, 1 + gCount('grow')), u = 132 / k, sq = gR(30, 254, 212, 144, '#a5744a', 10) + Array.from({ length: k * k }, (_, i) => flowerArt(70 + (i % k) * u, 260 + Math.floor(i / k) * u, u, LAYER[Math.max(i % k, Math.floor(i / k)) % 6])).join('');
   const sit = gR(754, 254, 212, 144, '#a5744a', 10) + [0, 1, 2, 3].map(i => { const x = 762 + (i % 2) * 66, y = 262 + Math.floor(i / 2) * 66; return gDone('sit', i) ? flowerArt(x, y, 60) : gR(x + 6, y + 6, 48, 48, '#b98a5e', 6); }).join('') + sheepArt(920, 330, .9, 'gsnore');
+  const want = gNext(), at = { grow: [234, 262], round: [930, 60], sq: [292, 468], fence: [590, 60], path: [488, 262], carrots: [734, 262], sit: [964, 262] };
+  const sqs = BEDS.sq.jobs.map((_, i) => { const x = 40 + (i % 4) * 64, y = 462 + Math.floor(i / 4) * 64; return gDone('sq', i) ? gR(x + 4, y + 4, 52, 52, '#a5744a') + [0, 1, 2, 3].map(k => flowerArt(x + 4 + (k % 2) * 26, y + 4 + Math.floor(k / 2) * 26, 26, LAYER[2])).join('') : gR(x + 2, y + 14, 56, 28, '#a5744a') + [0, 1].map(k => flowerArt(x + 3 + k * 27, y + 15, 26)).join(''); }).join('');
   const p = S.garden.plot, mine = gR(330, 456, 340, 156, '#8cc063', 12, `stroke="${G_INK}" stroke-width="3" stroke-dasharray="12 9"`) + [...p].map((c, i) => cellArt(c, 375 + (i % PLOT_W) * 25, 459 + Math.floor(i / PLOT_W) * 25, 25)).join('');
   const zone = (id, x, y, w, d, art) => `<g data-g="${id}" class="gbed" role="button" aria-label="${BEDS[id].n}">${gR(x, y, w, d, 'transparent')}${art}</g>`;
-  gDraw(zone('fence', 40, 20, 560, 210, seg + sign(320, 214, 'The fence')) + zone('round', 660, 20, 280, 210, rnd + sign(800, 214, 'Round the beds')) + zone('grow', 24, 246, 224, 196, sq + sign(136, 430, 'The flower bed')) + zone('path', 262, 246, 236, 196, path + sign(380, 430, 'The path')) + zone('carrots', 506, 246, 236, 196, car + sign(622, 430, 'The carrots')) + zone('sit', 750, 246, 226, 196, sit + sign(862, 430, 'Brenda\'s corner')) + zone('plot', 320, 450, 360, 186, mine + sign(500, 622, 'My plot'))
+  gDraw(zone('fence', 40, 20, 560, 210, seg + sign(320, 214, 'The fence')) + zone('round', 660, 20, 280, 210, rnd + sign(800, 214, 'Round the beds')) + zone('grow', 24, 246, 224, 196, sq + sign(136, 430, 'The flower bed')) + zone('path', 262, 246, 236, 196, path + sign(380, 430, 'The path')) + zone('carrots', 506, 246, 236, 196, car + sign(622, 430, 'The carrots')) + zone('sit', 750, 246, 226, 196, sit + sign(862, 430, 'Brenda\'s corner')) + zone('sq', 24, 452, 280, 184, sqs + sign(164, 622, 'Not square!')) + zone('plot', 320, 450, 360, 186, mine + sign(500, 622, 'My plot'))
+    + (want ? `<g class="gwant" pointer-events="none">${gC(...at[want[0]], 25, '#ff6b5e', `stroke="${G_INK}" stroke-width="4"`)}${gT(at[want[0]][0], at[want[0]][1] + 13, '!', 38, '#fff')}</g>` : '')
 );
   // Two sheep. They run when she comes near.
-  const spots = [[170, 560], [840, 560], [260, 610], [760, 610], [90, 500], [930, 500]], herd = [hole >= 0 ? [92 + hole * 66, 142] : spots[0], spots[1]], els = herd.map((s, i) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = sheepArt(0, 0, i ? 1.2 : 1, 'gchew' + (i ? ' late' : '')); g.style.transition = 'transform .5s ease-out'; GD.pic.querySelector('.gsheep').append(g); return g; }), put = i => { els[i].style.transform = `translate(${herd[i][0]}px, ${herd[i][1]}px)`; }; herd.forEach((_, i) => put(i));
+  const spots = [[790, 600], [900, 520], [930, 610], [740, 510], [850, 480]], herd = [hole >= 0 ? [92 + hole * 66, 142] : spots[0], spots[1]], els = herd.map((s, i) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = sheepArt(0, 0, i ? 1.2 : 1, 'gchew' + (i ? ' late' : '')); g.style.transition = 'transform .5s ease-out'; GD.pic.querySelector('.gsheep').append(g); return g; }), put = i => { els[i].style.transform = `translate(${herd[i][0]}px, ${herd[i][1]}px)`; }; herd.forEach((_, i) => put(i));
   gBf(705, 600, 0, ''); GD.walk = p => herd.forEach((s, i) => { if (Math.hypot(s[0] - p.x, s[1] - p.y) > 105) return; const free = spots.filter(q => !herd.includes(q) && Math.hypot(q[0] - p.x, q[1] - p.y) > 200); if (!free.length) return; herd[i] = free[Math.floor(Math.random() * free.length)]; put(i); pop(230); });
   GD.tap = id => { pop(620); gBed(id); };
-  gSay(G_IDLE[all === 0 ? 0 : all >= 39 ? 4 : f >= 8 ? 2 : 1 + 2 * (all % 2)]);
+  gSay(G_IDLE[all === 0 ? 0 : !want ? 4 : f >= 8 ? 2 : 1 + 2 * (all % 2)], want ? [h('div', { class: 'btns' }, gBtn('What do you need? ▸', () => gJob(...want), 'go'))] : []);
   GD.foot.replaceChildren(gBtn('👋 Bye, Grandad!', closeGarden, 'gbye'));
 }
 function gBed(b) { if (b === 'plot') return gPlot(); const n = BEDS[b].jobs.findIndex((_, i) => !gDone(b, i)); gJob(b, Math.max(0, n)); }
 function gJob(b, i) {
   gClear(); gBf(60, 620, 300, ''); GD.job = { b, i, miss: 0 }; const nag = document.querySelector('.gnag'); if (nag) nag.remove(); GD.who = BEDS[b].who || 'grandad'; GD.nt = !!BEDS[b].nt; const J = BEDS[b].jobs[i]; if (penStop) penStop(); stopVox();
-  GD.foot.replaceChildren(BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden, 'gbye') : gBtn('◂ The garden', gHome, 'gbye'), h('span', { class: 'gjobs' }, ...BEDS[b].jobs.map((_, k) => gBtn(BEDS[b].jobs[k].free ? '⭐' : k + 1, () => gJob(b, k), (k === i ? 'on ' : '') + (gDone(b, k) ? 'did' : '')))));
+  GD.foot.replaceChildren(BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden, 'gbye') : gBtn('◂ The garden', gHome, 'gbye'), h('span', { class: 'gjobs' }, ...BEDS[b].jobs.map((_, k) => gBtn(k + 1, () => gJob(b, k), (k === i ? 'on ' : '') + (gDone(b, k) ? 'did' : '')))));
   if (BEDS[b].play) return BEDS[b].play(J);
-  ({ fence: J.saw ? gSaw : gFence, path: gPath, carrots: gCarrots, grow: gGrow, round: gRound, sit: gSit })[b](J);
+  ({ fence: J.saw ? gSaw : gFence, path: gPath, carrots: gCarrots, grow: gGrow, round: gRound, sq: gSquare, sit: gSit })[b](J);
 }
 // The job is right. sum: what she did, in numbers.
 function gWin(text, sum, extra) {
-  const { b, i, miss } = GD.job, key = b + ':' + i, first = !S.garden.done[key], next = BEDS[b].jobs[i + 1]; S.garden.done[key] = 1; track('ma:' + b, !miss, sum); const got = earn(first ? 4 : 1, 'Garden: ' + sum); GD.key = GD.tap = GD.drag = GD.drop = GD.slide = null; GD.pic.querySelector('.gcarry').innerHTML = ''; tune([72, 76, 79, 84], .08);
+  const { b, i, miss } = GD.job, key = b + ':' + i, plot = !BEDS[b].bye, first = !S.garden.done[key], next = BEDS[b].jobs[i + 1]; S.garden.done[key] = 1; track('ma:' + b, !miss, sum); const got = earn(first ? 4 : 1, 'Garden: ' + sum); GD.key = GD.tap = GD.drag = GD.drop = GD.slide = null; GD.pic.querySelector('.gcarry').innerHTML = ''; tune([72, 76, 79, 84], .08);
   [...GD.foot.querySelectorAll('.gjobs button')][i].classList.add('did');
-  gSay(text, [h('div', { class: 'gsum' }, sum.includes(', ') ? sum.split(', ').map(q => q.replace(/ /g, '\u00a0')).join(', ') : sum, h('small', { class: 'noruby' }, ' +' + got + ' 🪙')), extra, h('div', { class: 'btns' }, next ? gBtn(gL('One more ▸', '下一個 ▸'), () => gJob(b, i + 1), 'go') : BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden) : gBtn('The garden ▸', gHome, 'go'))], J_who(b, i)); gNag();
+  gSay(text, [h('div', { class: 'gsum' }, sum.includes(', ') ? sum.split(', ').map(q => q.replace(/ /g, '\u00a0')).join(', ') : sum, h('small', { class: 'noruby' }, ' +' + got + ' 🪙')), extra, h('div', { class: 'btns' }, plot && gNext(b) ? gBtn('What next, Grandad? ▸', () => gJob(...gNext(b)), 'go') : next ? gBtn(gL('One more ▸', '下一個 ▸'), () => gJob(b, i + 1), 'go') : BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden) : gBtn('The garden ▸', gHome, 'go'))], J_who(b, i)); gNag();
 }
 /* She can stop in the middle of a story to help, for as long as she likes. But somebody in that story will come and ask. Tap them to go back. Nobody makes her. */
 const NAGS = {
@@ -254,6 +274,36 @@ function gSaw(J) {
   gSay(J.say); draw();
 }
 
+/* ---------- Make it square ---------- */
+// more: she can put new ones in. less: she can take them off. Neither: just move them. She says when it is square, and then how many that was.
+function gSquare(J) {
+  const u = 78, x0 = 34, y0 = 34, MW = 9, MH = 6, start = J.at.length, hi = J.more ? 54 : start, lo = J.less ? 1 : start, ox = J.at.some(c => c[0] > 5) ? 0 : 1; let bed = J.at.map(([x, y]) => [x + ox, y + 1]);
+  const has = (x, y) => bed.findIndex(c => c[0] === x && c[1] === y), one = (x, y, k) => flowerArt(x, y, u, LAYER[k % 6]);
+  const size = () => { const xs = bed.map(c => c[0]), ys = bed.map(c => c[1]), w = Math.max(...xs) - Math.min(...xs) + 1, d = Math.max(...ys) - Math.min(...ys) + 1; return { w, d, full: w * d === bed.length }; };
+  const draw = () => {
+    let s = LAWN; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) s += gR(x0 + x * u, y0 + y * u, u, u, '#9acb70', 0, 'stroke="#86b95e" stroke-width="2"');
+    bed.forEach(([x, y], k) => { s += `<g data-m="${k}" class="gtap">${gR(x0 + x * u, y0 + y * u, u, u, '#a5744a', 0, 'stroke="#8a5d38" stroke-width="2"')}${one(x0 + x * u, y0 + y * u, k < start ? 1 : 2)}</g>`; });
+    if (hi !== lo) { s += gR(768, 150, 206, 260, '#c98d52', 22, `stroke="${G_INK}" stroke-width="5"`) + [0, 1, 2, 3].map(k => (J.more || k < start - bed.length) ? flowerArt(786 + (k % 2) * 84, 176 + Math.floor(k / 2) * 100, 84, LAYER[J.more ? 2 : 1]) : '').join(''); if (bed.length < hi) s += `<g data-m="new" class="gtap">${gR(768, 150, 206, 260, 'transparent')}<g class="gone">${flowerArt(829, 226, 84, LAYER[J.more ? 2 : 1])}</g></g>`; }
+    gDraw(s, '');
+  };
+  GD.drop = (id, p) => {
+    const k = id === 'new' ? -1 : +id, out = p ? p.x > 750 : k >= 0;
+    if (out) { if (k < 0) return; if (bed.length <= lo) { if (p) gMiss(J.more ? 'No, no! I want more, not less.' : 'I like that one! Just move them.', ctl()); return; } bed.splice(k, 1); pop(260); return draw(); }
+    if (!p) return; const x = Math.floor((p.x - x0) / u), y = Math.floor((p.y - y0) / u); if (x < 0 || y < 0 || x >= MW || y >= MH || has(x, y) >= 0) return;
+    if (k < 0) bed.push([x, y]); else bed[k] = [x, y]; pop(420 + bed.length * 8); draw();
+  };
+  const ctl = () => [h('div', { class: 'btns' }, gBtn('It is square! ▸', test, 'go'))];
+  const test = () => {
+    const z = size(), n = Math.abs(bed.length - start), drop = GD.drop;
+    if (!z.full) return gMiss(gPick(['It has a hole in it, or a bit that sticks out. Brenda is laughing at it.', 'Hmm. If I shut one eye it is square. No. It is not.']), ctl());
+    if (z.w !== z.d) return gMiss('It goes ' + z.w + ' across and ' + z.d + ' down. ' + gPick(['A square has to be the same both ways.', 'That is a door, mate. I want a square.']), ctl());
+    if (z.w < 2) return gMiss('One flower! Well, yes. That is a square. But come on.', ctl());
+    if (J.few && n > J.few) return gMiss('It is square! But you took off a lot. Can you do it and take off fewer?', ctl());
+    GD.drop = null; const up = bed.length > start, ask = t => gSay(t, [gPad('That many ▸', v => { if (v === (n || bed.length)) return gWin(J.win, n ? start + (up ? ' + ' : ' - ') + n + ' = ' + bed.length : z.w + ' rows of ' + z.w + ' = ' + bed.length); gMiss(gPick(['Not ' + v + '. I counted on my toes. Have one more go.', v + '? Hmm. Brenda is shaking her head.']), [h('div', { class: 'btns' }, gBtn('Try again', () => ask(q), 'go'))]); })]);
+    const q = n ? 'How many did you ' + (up ? 'put in?' : 'take off?') : 'How many flowers are in it?'; ask('It is square! ' + q);
+  };
+  gBf(870, 600); gSay(J.say, ctl()); draw();
+}
 /* ---------- A fence round a bed ---------- */
 // The straight sides of any shape: { x, y, n, v } from the corner x, y, n long, going down (v) or across
 function gSides(at) {
@@ -294,12 +344,11 @@ function gRound(J) {
     }
     draw(); gBf(900, 240, 450); if (!done && full()) { done = true; tune([72, 79], .08); ask('It goes all the way round! Now pull the bits off and put them in one long line. How long is all the fence?'); }
   };
-  const away = J.back ? h_btns(gBtn('◂ Back to the bed', () => J.back('No fence, then. Brenda says thank you.'))) : null;
   const ask = t => gSay(t, [gPad('That long ▸', v => {
-    if (v === all) { if (J.back) { earn(2, 'Garden: fence ' + all); tune([72, 76, 79, 84], .08); return J.back(all + ' bits of fence! Brenda can not get in. She can look.'); } const l = [...of('line'), ...bits.filter(b => b.at !== 'line')].filter(b => b.at !== 'loose'), use = l.reduce((a, b) => a + b.v, 0) === all ? l.map(b => b.v) : sides.map(q => q.n); return gWin(J.win, use.join(' + ') + ' = ' + all); }
+    if (v === all) { const l = [...of('line'), ...bits.filter(b => b.at !== 'line')].filter(b => b.at !== 'loose'), use = l.reduce((a, b) => a + b.v, 0) === all ? l.map(b => b.v) : sides.map(q => q.n); return gWin(J.win, use.join(' + ') + ' = ' + all); }
     gMiss(v < all ? gPick(['I got ' + v + ' from the shop. It did not go all the way round. Brenda is in there now.', v + '? It is longer than that. Put the bits in a line and add them up.']) : gPick(['I got ' + v + ' from the shop. I have some left. I made Brenda a hat.', v + '? It is not that long. Put the bits in a line and add them up.']), [again()]);
   })]), again = () => h('div', { class: 'btns' }, gBtn('Try again', () => ask('Put the bits in one long line. Add them up. How long is it?'), 'go'));
-  gBf(900, 240); gSay(J.say, [away]); draw();
+  gBf(900, 240); gSay(J.say); draw();
 }
 /* ---------- A number to say ---------- */
 function gPad(label, then) {
@@ -372,43 +421,18 @@ function gCarrots(J) {
 }
 /* ---------- The flower bed that grows ---------- */
 // What went in each time, in the colour it has in the bed: 1, 3 more, 5 more ... and over it how many there are by then: 1, 4, 9 ...
-function gStrip(added, ask, from = 0) {
-  const t = [...added.map((v, i) => (i || from ? '+ ' : '') + v), ...(ask ? ['+ ?'] : [])], w = 104; let sum = from;
+function gStrip(added, ask) {
+  const t = [...added.map((v, i) => (i ? '+ ' : '') + v), ...(ask ? ['+ ?'] : [])], w = 104; let sum = 0;
   return t.map((v, i) => { const x = 500 + (i - (t.length - 1) / 2) * w; if (i < added.length) sum += added[i]; return (i < added.length ? gT(x, 566, sum, 28) : '') + gR(x - 46, 576, 92, 50, i < added.length ? LAYER[i % 6] : '#fff', 14, `stroke="${G_INK}" stroke-width="4"`) + gT(x, 612, v, 32); }).join('');
 }
-/* Her own way: pull the side (longer), the end (taller) or the corner (both). It grows by one each time, so she can count in 2s or 3s, or keep it square. */
-function gFree(J, keep) {
-  const u = 84, x0 = 170, y0 = 30, MW = 7, MH = 5; let { w, h, cells, added, from, steps } = keep || { w: 1, h: 1, cells: [[0, 0, 0]], added: [1], from: 0, steps: 0 };
-  const bed = () => cells.map(([x, y, k]) => gR(x0 + x * u - 1, y0 + y * u - 1, u + 2, u + 2, '#a5744a') + flowerArt(x0 + x * u, y0 + y * u, u, LAYER[k % 6])).join('');
-  const knob = (id, x, y, turn) => `<g data-m="${id}" class="gtap">${gC(x, y, 46, 'transparent')}${gC(x, y, 30, '#ffc93c', `stroke="${G_INK}" stroke-width="4"`)}<path transform="rotate(${turn} ${x} ${y})" d="M${x - 14} ${y} h28 M${x + 4} ${y - 10} l10 10 l-10 10" stroke="${G_INK}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  const pull = say => {
-    GD.key = GD.tap = GD.drag = null; const X = x0 + w * u, Y = y0 + h * u;
-    gDraw(LAWN + bed() + gStrip(added, false, from) + (w < MW ? knob('w', X + 42, y0 + h * u / 2, 0) : '') + (h < MH ? knob('h', x0 + w * u / 2, Y + 42, 90) : '') + (w < MW && h < MH ? knob('b', X + 40, Y + 40, 45) : ''));
-    GD.drop = (id, p) => { if (p && (id === 'w' ? p.x < X + 60 : id === 'h' ? p.y < Y + 60 : p.x < X + 50 && p.y < Y + 50)) return; GD.drop = null; grow(id); };
-    gSay(say, [h_btns(gBtn('Put a fence round it', fence), w * h > 1 ? gBtn('A new bed', () => gFree({ say: 'Here is one flower. Off you go!' })) : null)]);
-  };
-  const grow = id => {
-    const W2 = id === 'h' ? w : w + 1, H2 = id === 'w' ? h : h + 1, add = gGrid(W2, H2).filter(([x, y]) => x >= w || y >= h); if (id === 'b') add.sort((a, b) => (a[0] >= w ? a[1] : 100 - a[0]) - (b[0] >= w ? b[1] : 100 - b[0])); const was = w * h, k = added.length % 6;
-    gLay({ cells: add.map(([x, y]) => [x0 + x * u, y0 + y * u]), u, under: LAWN + bed() + gStrip(added, true, from), art: (x, y, q = u) => flowerArt(x, y, q, LAYER[k]), icon: flowerArt(-24, -24, 52, LAYER[k]), go: 'Get the flowers ▸', say: gPick2(id, W2, H2) + ' How many more do I need?', hint: 'Walk on the holes to count them.', lay: ['Here you go. Pop them in!', 'In they go!', 'Mind the bees.'],
-      less: k2 => [k2 + (k2 > 1 ? ' holes' : ' hole') + ' left. Brenda sits in one.'], more: k2 => [k2 + ' too many. I will put them in my hat.'],
-      win: () => {
-        cells = [...cells, ...add.map(([x, y]) => [x, y, k])]; added = [...added, add.length]; if (added.length > 6) { cells = cells.map(c => [c[0], c[1], (c[2] + 5) % 6]); from += added[0]; added = added.slice(1); }
-        w = W2; h = H2; steps++; earn(1, 'Garden: ' + was + ' + ' + add.length); track('ma:grow', true, was + ' + ' + add.length); if (steps === 3) S.garden.done['grow:5'] = 1; save(); tune([72, 79], .08); GD.pic.querySelector('.gcarry').innerHTML = ''; gBf(60, 620, 500);
-        pull(was + ' + ' + add.length + ' = ' + w * h + '. ' + (w === MW && h === MH ? 'It is as big as it can get! The gate will not open.' : w === h ? ['', '', 'It is a square! 2 by 2.', 'A square! 3 by 3. I feel very smart.', 'A square! 4 by 4. Do not let Brenda sit on it.', 'A square! 5 by 5. It is a beauty.'][w] : ['Longer or taller? You pick.', 'It is looking good!', 'The bees say more, please.', 'What will you do next?'][steps % 4]));
-      } });
-  };
-  const fence = () => { const now = { w, h, cells, added, from, steps }, back = t => { gClear(); gBf(60, 620, 300, ''); gFree(J, now).pull(t); }; gClear(); gRound({ at: gGrid(w, h), say: 'Saw the bits you need, and put them all the way round.', back }); };
-  if (!keep) pull(J.say); return { pull };
-}
-const h_btns = (...b) => h('div', { class: 'btns' }, ...b.filter(Boolean)), gPick2 = (id, w, h) => id === 'w' ? 'Longer!' : id === 'h' ? 'Taller!' : w === h ? 'A bigger square!' : 'Longer AND taller!';
 function gGrow(J) {
-  if (J.free) return gFree(J);
   const u = Math.min(82, 820 / J.w, 500 / J.h), x0 = (1000 - J.w * u) / 2, y0 = (530 - J.h * u) / 2, added = [J.at(1).length], xy = c => [x0 + c[0] * u, y0 + c[1] * u], key = c => c.join(), fresh = n => { const old = new Set(n > 1 ? J.at(n - 1).map(key) : []); return J.at(n).filter(c => !old.has(key(c))); };
-  const plants = n => { let s = ''; for (let k = 1; k <= n; k++) s += fresh(k).map(xy).map(c => gR(c[0] - 1, c[1] - 1, u + 2, u + 2, '#a5744a') + flowerArt(c[0], c[1], u, LAYER[(k - 1) % 6])).join(''); return s; };
+  const plant = (x, y, w, k) => J.crop ? gC(x + w / 2, y + w / 2, w * .44, LAYER[k % 6], 'opacity=".75"') + `<text x="${x + w / 2}" y="${y + w * .73}" font-size="${w * .64}" text-anchor="middle">${J.crop}</text>` : flowerArt(x, y, w, LAYER[k % 6]);
+  const plants = n => { let s = ''; for (let k = 1; k <= n; k++) s += fresh(k).map(xy).map(c => gR(c[0] - 1, c[1] - 1, u + 2, u + 2, '#a5744a') + plant(c[0], c[1], u, k - 1)).join(''); return s; };
   const strip = ask => gStrip(added, ask);
   const step = (n, say, more) => {
-    const cells = fresh(n).map(xy), need = cells.length, was = J.at(n - 1).length, col = LAYER[(n - 1) % 6], under = LAWN + plants(n - 1) + strip(true), blind = J.blind && n > J.blind;
-    gLay({ cells, u, under, blind: blind && under, art: (x, y, w = u) => flowerArt(x, y, w, col), icon: flowerArt(-24, -24, 52, col), go: 'Get the flowers ▸', say: blind ? say + ' How many this time? I have not dug the holes yet.' : more ? say + ' How many more this time?' : say, hint: 'Walk on the holes to count them.', lay: ['Here you go. Pop them in!', 'In they go!', 'Mind the bees.'],
+    const cells = fresh(n).map(xy), need = cells.length, was = J.at(n - 1).length, under = LAWN + plants(n - 1) + strip(true), blind = J.blind && n > J.blind;
+    gLay({ cells, u, under, blind: blind && under, art: (x, y, w = u) => plant(x, y, w, n - 1), icon: plant(-24, -24, 52, n - 1), go: 'Get them ▸', say: blind ? say + ' How many this time? I have not dug the holes yet.' : more ? say + ' How many more this time?' : say, hint: 'Walk on the holes to count them.', lay: ['Here you go. Pop them in!', 'In they go!', 'Mind the bees.'],
       less: k => [gPick([k + (k > 1 ? ' holes' : ' hole') + ' left. Brenda sits in one.', 'We are ' + k + ' short. I will stand there and be a flower.'])], more: k => [gPick([k + ' too many. I will put them in my hat.', k + ' left over! Brenda has them in her teeth. She looks lovely.'])],
       win: () => {
         added.push(need); GD.tap = GD.drag = null; GD.pic.querySelector('.gcarry').innerHTML = ''; gDraw(LAWN + plants(n) + strip()); gBf(60, 620, 500, ''); tune([72, 79], .08);

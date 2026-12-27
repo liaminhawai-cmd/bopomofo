@@ -906,7 +906,7 @@ function trackZy(got, want, skill) {
 }
 
 const SKILL_NAMES = {
-  'ma:round': 'Maths: how long is it all the way round', 'ma:fence': 'Maths: adding and taking away lengths', 'ma:path': 'Maths: rows of tiles', 'ma:carrots': 'Maths: even rows', 'ma:grow': 'Maths: how a pattern grows', 'ma:sit': 'Maths: squares and rows', 'ma:plot': 'Maths: squares and fences', 'ma:shop': 'Maths: money', 'ma:stall': 'Maths: money, in Chinese', 'ma:wok': 'Maths: recipes with 外婆', 'ma:pan': 'Maths: recipes with Ama',
+  'ma:sq': 'Maths: make it square', 'ma:round': 'Maths: how long is it all the way round', 'ma:fence': 'Maths: adding and taking away lengths', 'ma:path': 'Maths: rows of tiles', 'ma:carrots': 'Maths: even rows', 'ma:grow': 'Maths: how a pattern grows', 'ma:sit': 'Maths: squares and rows', 'ma:plot': 'Maths: squares and fences', 'ma:shop': 'Maths: money', 'ma:stall': 'Maths: money, in Chinese', 'ma:wok': 'Maths: recipes with 外婆', 'ma:pan': 'Maths: recipes with Ama',
   'en:read': 'Reading notes and clues', 'en:spell': 'Spelling words', 'en:write': 'Building sentences', 'en:aloud': 'Reading out loud',
   'zy:listen': 'Hear it → write ㄅㄆㄇ', 'zy:read': 'See a character → write ㄅㄆㄇ', 'hz:pick': 'Find the character', 'hz:write': 'Write characters', 'hz:order': 'Stroke order', 'en:hear': 'Hear it → find or write the words',
   'zh:read': 'Chinese picture stories', 'zh:reply': 'Chinese conversations', 'en:reply': 'English conversations',

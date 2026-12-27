@@ -3,7 +3,7 @@
    - Characters: tap one and it hops (and shows who it is).
    - Hidden stickers: a little animal hides in some outdoor scenes. Tap it to
      keep it in the sticker book (+2 coins, once each).
-   - Visitors: now and then a bird, cat or crab wanders across. Tap it!
+   - Visitors: now and then a bird, cat or mouse wanders across. She can catch it. Things in the picture, too (catch.js).
    - Tap the sky or the ground for sparkles. Move the mouse to look around (parallax). */
 
 const EMOJI_EN = {}, EMOJI_ZH = {};
@@ -33,12 +33,13 @@ function burst(st, x, y, glyph, n) {
   }
 }
 function wordTag(st, x, y, emoji) {
-  const en = EMOJI_EN[bare(emoji)], zh = EMOJI_ZH[bare(emoji)];
+  const [en, zh] = caughtWords(emoji) || [EMOJI_EN[bare(emoji)], EMOJI_ZH[bare(emoji)]];
   if (!en && !zh) return;
   if (y < 60) y += 130;   // too near the top: show it under the thing instead
   const t = h('div', { class: 'wtag', style: `left:${x}px;top:${y}px` }, en ? h('span', {}, en) : null, zh ? h('span', { class: 'cjk' }, zh) : null);
   st.querySelectorAll('.wtag').forEach(o => o.remove());
-  st.append(t); setTimeout(() => t.classList.add('out'), 2200); setTimeout(() => t.remove(), 2700);
+  st.append(t); const fit = () => { const w = t.offsetWidth / 2 + 6; t.style.left = Math.max(w, Math.min(st.clientWidth - w, x)) + 'px'; }; fit(); setTimeout(fit, 40); setTimeout(fit, 150);   // again with its ㄅㄆㄇ
+  setTimeout(() => t.classList.add('out'), 2200); setTimeout(() => t.remove(), 2700);
 }
 const localXY = (st, e) => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
@@ -61,14 +62,7 @@ function allStickers() {
   (window.EPISODES || []).forEach(ep => Object.keys(ep.scenes).forEach(id => { const s = stickerFor(ep.id, id); if (s) out.push(s); }));
   return out;
 }
-ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Little animals like to hide. Tap them and they jump in here!', look: () => showStickers() };
-function showStickers() {
-  const all = allStickers(), got = Object.fromEntries(all.filter(s => (S.stickers || {})[s.key]).map(s => [s.key, 1]));
-  openPanel('📒 Sticker book', p => {
-    p.append(h('p', {}, 'You found ' + Object.keys(got).length + ' of ' + all.length + '. Look carefully in every place!'),
-      h('div', { class: 'stickergrid' }, ...all.map(s => h('div', { class: 'stk' + (got[s.key] ? ' got' : '') }, got[s.key] ? s.e : '?'))));
-  });
-}
+ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Tap a thing and it jumps in here. Tap somebody, too!', look: () => showStickers() };
 function placeSticker(st, sc) {
   if (!EP || !cur) return;
   const s = stickerFor(EP.id, cur.scene);
@@ -94,7 +88,7 @@ function placeSticker(st, sc) {
 /* ---------- Visitors who wander across ---------- */
 const VISITORS = { flying: ['🕊️', '🦅', '🎈'], beach: ['🦀', '🐦'], city: ['🐈', '🐕'], hills: ['🦋', '🐦', '🐇'], night: ['🦇', '🐈‍⬛'],
   indoor: ['🐭'], tunnel: ['🐭'], temple: ['🐈', '🕊️'], storm: ['🍃', '☂️', '🦆'], rain: ['🐸', '🐌'] };
-let visitT = null;
+let visitT = null, visit1 = 0;
 // Where something on the ground goes past: a step behind the people, never in front of them.
 function behind(st) {
   const s = st.getBoundingClientRect(), f = [...st.querySelectorAll('.castrow .av:not(.away):not(.aloft) .fig')].map(a => a.getBoundingClientRect()).filter(r => r.height);
@@ -105,7 +99,7 @@ function sendRider(st, ltr = Math.random() < .5) {
   const w = st.querySelector('.world svg'), at = w && artPoint([600, 508]); if (!at) return false;
   const c = [['#e5575d', '#f2d06b'], ['#4f8fe0', '#f7a8b8'], ['#f2b84b', '#7fc6a4'], ['#8a6bc0', '#fff3d6']][Math.floor(Math.random() * 4)], f = st.querySelector('.castrow .av:not(.away) .fig'), k = Math.min(w.getBoundingClientRect().height / 700 * 1.35 * 150, f ? f.getBoundingClientRect().height * 1.12 : 999);
   const v = h('button', { class: 'visitor rider ' + (ltr ? 'ltr' : 'rtl'), 'aria-label': 'scooter', style: `top:${at[1]}%;width:${k}px;height:${k}px;animation-duration:${5 + Math.random() * 2}s`, html: `<svg viewBox="0 0 150 150">${PLACE_KIT.rider(...c)}</svg>` });
-  v.onclick = e => { e.stopPropagation(); hotSound('beep'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); const [x, y] = localXY(st, e); wordTag(st, x, y - 40, '🛵'); };
+  v.onpointerdown = e => { e.stopPropagation(); hotSound('beep'); if (!v.got) { v.got = true; catchIt('🛵', e, true); } v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); const [x, y] = localXY(st, e); wordTag(st, x, y - 40, '🛵'); };
   v.addEventListener('animationend', e => { if (e.target === v) v.remove(); }); st.append(v); return true;
 }
 function sendVisitor(st, kind) {
@@ -117,10 +111,10 @@ function sendVisitor(st, kind) {
   const sky = ['🕊️', '🦅', '🎈', '🦋', '🐦', '🦇', '🍃', '☂️', '🦆', '🪰'].includes(e);
   const ltr = Math.random() < .5;
   const v = h('button', { class: 'visitor' + (sky ? ' sky' : ' walk') + (ltr ? ' ltr' : ' rtl'), style: `${sky ? 'top:' + (10 + Math.random() * 30) + '%' : 'top:' + behind(st) + '%'};animation-duration:${9 + Math.random() * 5}s` }, h('span', {}, e));
-  v.onclick = ev => {
+  v.onpointerdown = ev => {   // not click: it does not stand still
     ev.stopPropagation(); if (v.classList.contains('hit')) return;
-    const [x, y] = localXY(st, ev); pop(700 + Math.random() * 300); burst(st, x, y, '💫', 6); wordTag(st, x, y - 40, e);
-    v.classList.add('hit');
+    const [x, y] = localXY(st, ev); burst(st, x, y, '💫', 6); wordTag(st, x, y - 40, e);
+    v.classList.add('hit'); catchIt(e, ev, true); v.remove();   // caught: it is in the book now
   };
   v.addEventListener('animationend', ev => { if (ev.target === v) v.remove(); });
   st.append(v);
@@ -133,15 +127,16 @@ paintBackdrop = function (sc, other) {
   _paintBackdrop(sc);
   const st = $('stage');
   st.querySelectorAll('.castrow .av').forEach(a => {
-    a.addEventListener('pointerup', () => { a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
+    a.addEventListener('pointerup', e => { catchIt('@' + a.dataset.id, e); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
   });
-  placeSticker(st, sc);
+  placeSticker(st, sc); gotHere = new Set();
   if (st._wired) { wireDone(); return; }
   st._wired = true;
   // sparkles when she taps the sky or the ground
   st.addEventListener('pointerdown', e => {
     if (e.target !== st && !e.target.closest('.scenery')) return;
-    const [x, y] = localXY(st, e); burst(st, x, y, '✨', 6); pop(900);
+    const [x, y] = localXY(st, e), sc = cur && EP && sceneOf(cur.scene), got = sc && !sc.ride && spotAt(e, sc.bg); burst(st, x, y, '✨', 6);
+    if (got) wordTag(st, x, y - 40, got); if (!got || !catchIt(got, e)) pop(900);
   });
   // look around: the far things move a little, the near things a bit more
   st.addEventListener('pointermove', e => {
@@ -151,11 +146,11 @@ paintBackdrop = function (sc, other) {
   });
   wireDone();
   function wireDone() {
-  clearInterval(visitT);
+  clearInterval(visitT); clearTimeout(visit1);
   if (!window.__fast && !/^cabin/.test(sc.bg)) {
     const kind = SCENE_KIND[sc.bg] || 'city';
-    setTimeout(() => sendVisitor(st, kind), 2500 + Math.random() * 3000);
-    visitT = setInterval(() => sendVisitor(st, kind), 14000 + Math.random() * 6000);
+    clearTimeout(visit1); visit1 = setTimeout(() => sendVisitor(st, kind), 2500 + Math.random() * 3000);
+    visitT = setInterval(() => sendVisitor(st, kind), 11000 + Math.random() * 5000);
   }
   }
 };

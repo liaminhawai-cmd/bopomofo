@@ -135,7 +135,7 @@ function feedOf(f, st) {
 
 /* ---------- She drives ---------- */
 $('stage').addEventListener('pointerdown', e => {
-  const st = $('stage'), car = st.querySelector('.car'); if (!car || st.querySelector('.food') || e.target.closest('.biocard, .phonecall, .sticker')) return;
+  const st = $('stage'), car = st.querySelector('.car'); if (!car || st.querySelector('.food') || e.target.closest('.biocard, .phonecall, .sticker, .hide')) return;
   const s = st.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, x0 = car._x || 0, y0 = car._y || 0, on = car.classList.contains('moving'), mine = e.target.closest('.av'); let moved = false, last = sx;
   const move = v => {
     if (Math.hypot(v.clientX - sx, v.clientY - sy) > 8 && on) moved = true; if (!moved) return;

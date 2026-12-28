@@ -319,4 +319,102 @@ EPISODES.push(...[
         ['grandad', 'Ha! I can read that one on my own.', { mood: 'laugh' }]
       ], end: { coins: 10, text: 'ㄅㄞ ㄅㄞ！' } }
     } })
+  ,
+  /* Butterfly takes Grandad to Taiwan to play chess with 外公. His tones are wrong. Real pairs: 臭/醜, 象棋/香氣, 眼鏡/眼睛, 水餃/睡覺. */
+  SHORT({ id: 'grandadtones', title: 'Grandad Wants to Play', zh: '我要下棋！', flag: '🇹🇼', cover: '♟️', color: '#ffd9e4', needs: ['ep10'], at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, ends: 'tw', start: 'nobody',
+    scenes: {
+      nobody: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['grandad', 'I want to play chess. But Ama will not play with me. She says I hum.'],
+        ['bf', '外公 plays chess! He plays all day long.'],
+        ['grandad', 'Then take me to 外公! What is chess in Chinese?'],
+        ['bf', { zh: '象棋。', en: 'Chess.' }],
+        ['_', 'Grandad says it all the way to Taiwan. He says it a bit wrong. Then he says it a bit more wrong.']
+      ], go: 'smell' },
+      smell: { bg: 'twpark', travel: 'tw', cast: ['bf', 'bao', 'grandad', 'chess', 'agong'], lines: [
+        ['grandad', 'There he is! Shh. Do not help me. I will ask him in Chinese.'],
+        ['grandad', { zh: '我要香氣！', en: 'I want a nice smell!' }],
+        ['agong', { zh: '香氣？好！跟我來！', en: 'A nice smell? OK! Come with me!' }],
+        ['_', '外公 gets up. He walks away from the chess board.'],
+        ['grandad', 'Where is he going? The chess is right HERE!', { mood: 'shocked' }]
+      ], go: 'stall' },
+      stall: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+        ['_', '外公 takes them to the best smell in Taiwan. It is a long walk. It gets dark. Then he stops and takes a big sniff.'],
+        ['agong', { zh: '好香喔！', en: 'It smells so good!' }, { mood: 'laugh' }],
+        ['_', 'Grandad takes a big sniff, too. His hat falls off. He puts it back on, over his nose.', { mood: { grandad: 'shocked' } }],
+        ['grandad', 'What IS that? It smells like a wet sheep in a boot! I must tell the man.'],
+        ['grandad', { zh: '好醜！好醜！', en: 'So ugly! So ugly!' }],
+        ['chou', { zh: '醜？我的豆腐不醜！', en: 'Ugly? My tofu is not ugly!' }, { mood: 'shocked' }],
+        ['_', '周老闆 puts a flower on the tofu.'],
+        ['bf', 'Grandad! You said it is UGLY! It is the same sound, but the tone is wrong.', { mood: { bf: 'laugh' } }]
+      ], task: { kind: 'tone', who: 'grandad', title: '🗣️ Help Grandad say it', want: '臭', en: 'stinky', e: '🤢', said: '醜', saidEn: 'ugly', saidE: '👹', zy: ['ㄔㄡˋ'], was: ['ㄔㄡˇ'],
+        still: 'That is still ugly. 周老闆 puts one more flower on the tofu.', huh: '周老闆 shakes his head. That is not it.' }, then: 'stinky' },
+      stinky: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+        ['grandad', { zh: '好臭！', en: 'So stinky!' }],
+        ['chou', { zh: '臭？謝謝！', en: 'Stinky? Thank you!' }, { mood: 'laugh' }],
+        ['_', 'He gives Grandad a very big plate of it.'],
+        ['grandad', 'Oh no. He is looking at me. How do I eat it?', { mood: 'scared' }]
+      ], ask: 'What will you tell him?', choose: [{ t: 'Hold your nose!', go: 'nose' }, { t: 'Eat it with the pickles!', go: 'pickles' }] },
+      nose: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+        ['_', 'Grandad holds his nose with one hand. He holds his chopsticks with the other hand. Now he has no hand for the plate.'],
+        ['_', '包包 holds the plate. 包包 has no one to hold his nose.', { mood: { bao: 'scared' } }]
+      ], go: 'yum' },
+      pickles: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+        ['agong', { zh: '要跟泡菜一起吃。', en: 'You have to eat it with the pickles.' }],
+        ['_', 'Grandad eats all the pickles. Then he looks at the plate. The tofu is still there.', { mood: { grandad: 'scared' } }]
+      ], go: 'yum' },
+      yum: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+        ['_', 'Crunch. Grandad stops. He looks at the tofu. He looks at it for a long time.'],
+        ['grandad', 'It smells like feet. But it tastes like CHIPS!', { mood: 'laugh' }],
+        ['_', 'He eats four plates. Now Grandad smells, too.'],
+        ['grandad', 'That was good. But I still want to play chess! Why did he take me here?'],
+        ['bf', 'You asked for a nice smell! Let me help you.', { mood: 'laugh' }]
+      ], task: { kind: 'tone', who: 'grandad', title: '🗣️ Now ask for chess', want: '象棋', en: 'chess', e: '♟️', said: '香氣', saidEn: 'nice smell', saidE: '👃', zy: ['ㄒㄧㄤˋ', 'ㄑㄧˊ'], was: ['ㄒㄧㄤ', 'ㄑㄧˋ'],
+        still: 'That is still a nice smell. 周老闆 gets a fifth plate.', huh: '外公 does not know that word. He takes one more sniff.' }, then: 'board' },
+      board: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
+        ['_', 'At last! 外公 takes them home and gets out the chess. 外婆 opens all the windows.'],
+        ['grandad', 'The words on these are very small. Where are my reading glasses?'],
+        ['grandad', { zh: '我的眼睛不見了！', en: 'My eyes are gone!' }],
+        ['ama', { zh: '你的眼睛在這裡！', en: 'Your eyes are here!' }, { mood: 'shocked' }],
+        ['_', '外婆 taps him on the nose. 外公 looks under the table.']
+      ], task: { kind: 'tone', who: 'grandad', title: '🗣️ What has he lost?', want: '眼鏡', en: 'glasses', e: '👓', said: '眼睛', saidEn: 'eyes', saidE: '👀', zy: ['ㄧㄢˇ', 'ㄐㄧㄥˋ'], was: ['ㄧㄢˇ', 'ㄐㄧㄥ'],
+        still: 'That is still eyes. 外公 looks for them in the soup pot.', huh: '外婆 shakes her head. That is not it.' }, then: 'hat' },
+      hat: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
+        ['grandad', { zh: '我的眼鏡不見了！', en: 'My glasses are gone!' }],
+        ['ama', { zh: '在你的帽子上！', en: 'They are on your hat!' }, { mood: 'laugh' }],
+        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: '' } }],
+        ['_', 'They play and play. Grandad hums. 外公 hums, too. Grandad is winning!'],
+        ['grandad', 'I can smell dumplings! Shh. I will ask for some.'],
+        ['grandad', { zh: '我要睡覺！', en: 'I want to sleep!' }],
+        ['agong', { zh: '好！不玩了！大家去睡覺！', en: 'Good! No more chess! Everyone go to sleep!' }, { mood: 'laugh' }],
+        ['_', '外公 puts out the light, very fast. 外婆 puts the dumplings away.', { dark: 'dusk' }],
+        ['grandad', 'No! I was WINNING! And where are my dumplings going?', { mood: 'shocked' }]
+      ], task: { kind: 'tone', who: 'grandad', title: '🗣️ Save the dumplings!', want: '水餃', en: 'dumplings', e: '🥟', said: '睡覺', saidEn: 'sleep', saidE: '😴', zy: ['ㄕㄨㄟˇ', 'ㄐㄧㄠˇ'], was: ['ㄕㄨㄟˋ', 'ㄐㄧㄠˋ'],
+        still: 'That is still sleep. 外公 gets Grandad a pillow.', huh: '外婆 does not know that word. The dumplings go in the fridge.' }, then: 'eat' },
+      eat: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'agong', 'ama'], lines: [
+        { record: 'wantdumplings', who: 'grandad', ask: 'You say it for me. Then I will say it just like you!' },
+        ['grandad', { zh: '我要水餃！', en: 'I want dumplings!' }, { play: 'wantdumplings' }],
+        ['ama', { zh: '水餃！好！', en: 'Dumplings! Good!' }, { mood: 'laugh' }],
+        ['_', 'Grandad eats twenty dumplings. He asks for more, just so he can say it again.'],
+        ['bao', { zh: '別看我！我不是水餃！', en: 'Do not look at me! I am not that sort of dumpling!' }, { mood: 'scared' }]
+      ], go: 'night' },
+      night: { bg: 'amahouse', dark: 'dusk', cast: ['bf', 'bao', 'grandad', 'agong', 'ama'], look: { agong: 'sleep' }, lines: [
+        ['_', 'Now it is late. Grandad is very full. This time, he DOES want to go to bed.'],
+        ['grandad', 'I know this one. I do not need any help at all.'],
+        ['grandad', { zh: '我要水餃！', en: 'I want dumplings!' }, { play: 'wantdumplings' }],
+        ['ama', { zh: '你還要吃？好！', en: 'You want to eat more? Good!' }, { mood: 'laugh' }],
+        ['_', '外婆 gets out her biggest pot.'],
+        ['grandad', 'That is a very big pot. Butterfly, is that my bed?', { mood: 'shocked' }]
+      ], ask: 'What will Butterfly do?', choose: [{ t: 'Tell 外婆 he wants to sleep', go: 'bed' }, { t: 'Say nothing', go: 'more' }] },
+      bed: { bg: 'amahouse', dark: 'dusk', cast: ['bf', 'bao', 'grandad', 'ama'], lines: [
+        ['bf', { zh: '外婆，他要睡覺！', en: '外婆, he wants to sleep!' }],
+        ['ama', { zh: '好。那我們吃！', en: 'OK. Then WE will eat!' }],
+        ['_', 'Grandad gets a bed. 包包 gets a seat a long way from the pot.']
+      ], end: { coins: 10, text: '晚安！' } },
+      more: { bg: 'amahouse', dark: 'dusk', cast: ['bf', 'bao', 'grandad', 'ama'], lines: [
+        ['_', 'Plop, plop, plop. Thirty dumplings go in the pot. Thirty dumplings come out.'],
+        ['ama', { zh: '多吃一點！', en: 'Eat more!' }],
+        ['_', 'Grandad eats them. He falls asleep with the last one still on his chopsticks.', { look: { grandad: 'sleep' } }]
+      ], end: { coins: 10, text: '晚安！' } }
+    } })
 ].map(shortWear));
+Object.assign(MY_LINES, { wantdumplings: { e: '🥟', at: 'Grandad Wants to Play', zh: '我要水餃！', en: 'I want dumplings!' } });

@@ -6,7 +6,7 @@ const FREE = { id: 'free', noMap: true, scenes: { town: { bg: 'street', cast: []
 const FREE_AT = { mel: 'street', tw: 'mrt' };
 function endedAt(ep) {
   const map = ep.ends || (ep.at && ep.at.map !== 'tw' ? ep.at.map : ep.flag === '🇹🇼' || ep.at ? 'tw' : 'mel');
-  S.free = { map, at: { [map]: ep.short ? ep.at.pin : FREE_AT[map] }, n: 0 }; save();
+  S.free = { map, at: { [map]: ep.short && map === ep.at.map ? ep.at.pin : FREE_AT[map] }, n: 0 }; save();
 }
 function freeTown() {
   if (!S.free) endedAt((window.EPISODES || []).filter(e => isDone(e.id) && !e.short).pop() || { flag: '🇹🇼' });

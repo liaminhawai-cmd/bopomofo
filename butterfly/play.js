@@ -63,24 +63,31 @@ function allStickers() {
   return out;
 }
 ITEMS.stickers = { e: '📘', n: 'Sticker book', d: 'When she sees a good thing, she makes a sticker of it. People, too!', look: () => showStickers() };
+// She has found it: into the book.
+function foundSticker(st, s, e) {
+  S.stickers = S.stickers || {}; if (S.stickers[s.key]) return; S.stickers[s.key] = today();
+  const first = !S.items.stickers; if (first) S.items.stickers = today(); save();
+  const [x, y] = localXY(st, e); burst(st, x, y, '⭐', 10); chime();
+  earn(2, 'Found a hidden ' + s.e);
+  toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📘 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
+  paintTop();
+}
+// What hides in this picture (hide.js). It waits for the people to be in their places. Not in every picture.
+function placeHiders(st, sc) {
+  const me = ++hideJob, id = cur && cur.scene; st.querySelectorAll('.hide').forEach(e => e.remove()); if (!EP || !cur) return;
+  let s = stickerFor(EP.id, id); if (s && (S.stickers || {})[s.key]) s = null; if (!s && Math.random() < .5 && !window.__hideAll) return;
+  setTimeout(() => { if (me !== hideJob || !cur || cur.scene !== id || !st.classList.contains('story')) return; if (!hideHere(st, sc, s) && s) placeSticker(st, sc); }, 350);
+}
 function placeSticker(st, sc) {
   if (!EP || !cur) return;
   const s = stickerFor(EP.id, cur.scene);
   if (!s || (S.stickers || {})[s.key]) return;
   const el = h('button', { class: 'sticker', 'aria-label': 'Something is hiding' }, s.e);
   el.onclick = e => {
-    e.stopPropagation();
-    S.stickers = S.stickers || {}; S.stickers[s.key] = today();
-    const first = !S.items.stickers;
-    if (first) S.items.stickers = today();
-    save();
-    const [x, y] = localXY(st, e); burst(st, x, y, '⭐', 10); chime && chime();
+    e.stopPropagation(); foundSticker(st, s, e);
     const bag = $('bagBtn').getBoundingClientRect(), r = el.getBoundingClientRect();
     el.style.setProperty('--fx', (bag.left - r.left) + 'px'); el.style.setProperty('--fy', (bag.top - r.top) + 'px');
     el.classList.add('caught'); setTimeout(() => el.remove(), 900);
-    earn(2, 'Found a hidden ' + s.e);
-    toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📘 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
-    paintTop();
   };
   st.append(el); const seen = q => { const p = artPoint(q); return p && p[0] > 5 && p[0] < 95 && p[1] > 9; }, i = s.n % s.at.length; pinTo(el, [...s.at.slice(i), ...s.at.slice(0, i)].find(seen) || s.at[i]);
 }
@@ -107,7 +114,8 @@ function sendVisitor(st, kind) {
   if (st.querySelector('.car')) return;   // nobody can keep up with a car
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // it could not walk, so it would sit at the edge
   if (/^(twstreet|rainy)$/.test(cur && EP && (EP.scenes[cur.scene] || {}).bg) && Math.random() < .65 && sendRider(st)) return;
-  const list = VISITORS[kind] || VISITORS.city, e = list[Math.floor(Math.random() * list.length)];
+  const list = (VISITORS[kind] || VISITORS.city).filter(q => !(HIDERS[kind] || []).includes(q)); if (!list.length) return;   // those hide (hide.js)
+  const e = list[Math.floor(Math.random() * list.length)];
   const sky = ['🕊️', '🦅', '🎈', '🦋', '🐦', '🦇', '🍃', '☂️', '🦆', '🪰'].includes(e);
   const ltr = Math.random() < .5;
   const v = h('button', { class: 'visitor' + (sky ? ' sky' : ' walk') + (ltr ? ' ltr' : ' rtl'), style: `${sky ? 'top:' + (10 + Math.random() * 30) + '%' : 'top:' + behind(st) + '%'};animation-duration:${9 + Math.random() * 5}s` }, h('span', {}, e));
@@ -129,13 +137,13 @@ paintBackdrop = function (sc, other) {
   st.querySelectorAll('.castrow .av').forEach(a => {
     a.addEventListener('pointerup', e => { catchIt('@' + a.dataset.id, e); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
   });
-  placeSticker(st, sc); gotHere = new Set();
+  placeHiders(st, sc); gotHere = new Set();
   if (st._wired) { wireDone(); return; }
   st._wired = true;
   // What goes past: it walks behind the people, so she can not tap the thing itself. The nearest one under her finger (and a bit round it) is caught.
   // Not when the story waits for a tap right there.
   st.addEventListener('pointerdown', e => {
-    if (e.target.closest('.hotspot, .ready, .tapme, .food, .phonecall, .biocard, .sticker, .saybub')) return;
+    if (e.target.closest('.hotspot, .ready, .tapme, .food, .phonecall, .biocard, .sticker, .hide, .saybub')) return;
     const near = [...st.querySelectorAll('.visitor')].filter(v => v.catchMe && v.isConnected).map(v => { const r = v.getBoundingClientRect(), pad = v.classList.contains('rider') ? 4 : Math.max(16, 26 - r.width / 4); return { v, in: e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad, d: Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) }; }).filter(q => q.in).sort((a, b) => a.d - b.d)[0];
     if (!near) return; e.stopPropagation(); e.preventDefault(); near.v.catchMe(e);
     const stop = c => { c.stopPropagation(); c.preventDefault(); }, off = () => ['pointerup', 'click'].forEach(k => st.removeEventListener(k, stop, true)); ['pointerup', 'click'].forEach(k => st.addEventListener(k, stop, true)); addEventListener('pointerup', () => setTimeout(off, 60), { once: true, capture: true }); addEventListener('pointercancel', off, { once: true });   // the person in front of it does not think she tapped them

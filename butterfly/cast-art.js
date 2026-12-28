@@ -232,6 +232,8 @@ const LOOKS = (() => {
     paintgun: P('M134 176 H196 V196 H160 L156 222 H138 L142 196 H134Z', '#8a94a6') + P('M150 176 V150 H180 V176Z', '#4f9d49') + C(204, 186, 9, '#7ccf5a') + C(222, 178, 6, '#7ccf5a') + C(220, 196, 5, '#7ccf5a'),
     sock: P('M140 150 H170 V196 Q170 204 180 208 L196 214 Q206 232 184 232 L152 226 Q138 220 140 202Z', '#6cb04e') + P('M138 146 H172 V162 H138Z', '#fff') + L('M182 142 q-8 -8 0 -18 M196 146 q-8 -8 0 -18', 4, '#9aa84f'),
     icebox: P('M124 196 H212 V252 H124Z', '#3f8fd0') + P('M118 182 H218 V200 H118Z', '#fff') + L('M144 182 Q168 160 192 182', 5, '#8a94a6') + '<text x="168" y="234" text-anchor="middle" font-size="26">🍦</text>',
+    // Grandad's reading glasses, on his hat.
+    hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)
     firestick: '<ellipse cx="176" cy="62" rx="110" ry="104" fill="#fff3a0" opacity=".4"/>' + L('M160 204 L176 96', 17) + L('M160 204 L176 96', 10, '#8a5a33') + P('M178 108 Q138 92 150 52 Q160 62 164 46 Q168 16 188 -2 Q188 28 202 38 Q206 30 206 22 Q226 62 210 88 Q200 106 178 108Z', '#ff8a2b') + '<path d="M179 102 Q158 90 168 66 Q174 72 180 44 Q198 66 196 84 Q192 100 179 102Z" fill="#ffe27a"/>',
     rug: P('M40 176 Q100 160 160 176 L176 246 Q100 262 24 246Z', '#b5485a') + L('M34 206 Q100 192 166 206 M28 230 Q100 218 172 230', 6, '#f3c98a') + L('M70 172 L60 250 M100 168 V254 M130 172 L140 250', 5, '#7f2f45'),

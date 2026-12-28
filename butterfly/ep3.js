@@ -31,7 +31,7 @@ EPISODES.push({
     mrt2: { bg: 'mrt', cast: ['bf', 'bao', 'lady'], lines: [
       ['bao', { zh: '不好意思……可是，我是吃的東西！', en: 'Sorry... but I AM something to eat!' }],
       ['_', 'The lady thinks about this for a very long time. Then she gets off the train.', { out: ['lady'] }],
-      ['bf', 'This is our stop. Which way is out?']
+      ['bf', { zh: '我們到了！出口在哪裡？', en: 'This is our stop! Which way is out?' }]
     ], task: { kind: 'zhpick', c: '出', pics: { '出': ['🚶', 'way OUT'], '入': ['🚉', 'way IN'] }, ask: 'Two signs: 出口 and 入口. Which way is out?' }, then: 'arrive' },
 
     arrive: { bg: 'nightgate', cast: ['bf', 'bao'], lines: [
@@ -66,7 +66,7 @@ EPISODES.push({
       { tap: 'bao', how: 'shake', ask: 'A bubble tea needs a good shake. Tap 包包!' },
       ['bao', { zh: '我好暈！', en: 'I am so dizzy!' }, { mood: 'shocked' }],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
-      ['bf', 'Ten green teas! What a weird snack.', { mood: 'shocked' }],
+      ['bf', { zh: '十杯綠茶？好奇怪喔！', en: 'Ten green teas? How weird!' }, { mood: 'shocked' }],
       ['lin', { zh: '他跑去臭豆腐那邊了。', en: 'He went over towards the stinky tofu.' }],
       ['lin', { zh: '這張卡給你，下次再來喔！', en: 'Take this card. Come again!' }],
       ['bf', { zh: '謝謝阿姨！', en: 'Thank you, Auntie!' }],

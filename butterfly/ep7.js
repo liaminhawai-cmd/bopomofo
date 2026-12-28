@@ -44,7 +44,7 @@ EPISODES.push({
       ['_', '外公 stops smiling. He has said that to a lot of people. Nobody has ever said it to HIM.'],
       ['agong', { hok: 'siannmih', to: 'ma', re: '她聽不懂！' }],
       ['ma', { zh: '還是聽不懂！', en: 'I still do not understand!' }, { mood: 'cross' }],
-      ['bf', 'Now you know how it feels, 外公.'],
+      ['bf', { zh: '外公，現在你知道了吧！', en: 'Now you know how it feels, 外公!' }],
       ['ma', { zh: '小妹妹，你們要去哪裡？', en: 'Where do you want to go, little girl?' }]
     ], task: { kind: 'reply', who: 'ma', line: { zh: '你們要去哪裡？' }, title: '💬 Tell the taxi driver',
       options: [{ zh: '我們要去長城！', ok: true, back: '好！上車！', why: '長城 is the Great Wall. 長 means long. She says, "OK! Get in!"' },
@@ -75,7 +75,7 @@ EPISODES.push({
     wall: { bg: 'wallview', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They get to 小龍\'s house. He is waiting for them at the door.', { in: ['long'] }],
       ['long', { zh: '你看到我的信了！', en: 'You got my note!' }],
-      ['bf', 'It went all the way to Australia! Did you put it in the sea?'],
+      ['bf', { zh: '你的信到澳洲了！你把它丟到海裡嗎？', en: 'Your letter went all the way to Australia! Did you put it in the sea?' }],
       ['long', { zh: '沒有，我把它沖進馬桶！', en: 'No, I flushed it down the toilet!' }],
       ['_', 'Butterfly looks at her hands. Then she wipes them on 包包.', { mood: { bf: 'shocked', long: 'laugh' }, hot: 'bao', how: 'shake', snd: 'swish' }],
       ['long', { zh: '你看！這是我家後面的牆！', en: 'Look! This is the wall behind my house!' }],
@@ -98,7 +98,7 @@ EPISODES.push({
         { e: '🛝', label: 'have a slide', why: 'That is what 外公 did! But look at 小心 at the start.' },
         { e: '🏃', label: 'run fast', why: 'Not on this ground! Look at 小心 at the start.' }] }, then: 'wall2' },
     wall2: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
-      ['bf', '外公, STOP! It says BE CAREFUL!', { mood: 'scared' }],
+      ['bf', { zh: '外公，停！要小心！', en: '外公, STOP! Be careful!' }, { mood: 'scared' }],
       ['_', '外公 cannot hear her. He is a very small dot now.']
     ], ask: 'How will you catch him?', choose: [
       { t: '🏃 Run after him', go: 'slide' },
@@ -112,7 +112,7 @@ EPISODES.push({
     chase: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
       ['_', 'Butterfly flaps after him. 外公 goes past a man with a flag and thirty people in red hats.'],
       ['_', 'They think he is their guide. They all sit down and slide after him.', { act: 'redhats' }],
-      ['bf', 'Stop! He does not know where he is going!', { mood: 'scared' }]
+      ['bf', { zh: '停！他不認識路！', en: 'Stop! He does not know the way!' }, { mood: 'scared' }]
     ], go: 'wall3' },
     wall3: { bg: 'wallpiles', cast: ['bf', 'bao', 'long', 'agong'], look: { agong: 'sleep snow' }, lines: [
       ['_', 'At the bottom there are six big piles of snow. 外公 is in one of them. But which one?'],
@@ -156,7 +156,7 @@ EPISODES.push({
     food2: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
       ['_', 'The waiter brings one tiny bowl of peanuts. 外公 has never been so happy.'],
       ['agong', { zh: '好吃！', en: 'Yum!' }],
-      ['bf', 'Who is going to eat all this potato?'],
+      ['bf', { zh: '這麼多土豆，誰要吃？', en: 'So much potato! Who is going to eat it?' }],
       ['_', 'They all look at the nine plates. Butterfly thinks of Ama. Ama would know what to do.'],
       ['long', { zh: '我們帶去火車上吃！', en: 'Let us take it to eat on the train!' }]
     ], go: 'army' },
@@ -165,7 +165,7 @@ EPISODES.push({
       ['_', 'The train is very fast. When they get off, there is no potato left and nobody can do up their coat.'],
       ['_', 'They have come to see the clay army. Thousands of clay soldiers stand in rows. They are more than two thousand years old.'],
       ['guide', { zh: '每個人的臉都不一樣。', en: 'Every one of them has a different face.' }],
-      ['bf', 'Wow! Look, 外公! Um. 外公?'],
+      ['bf', { zh: '哇！外公，你看！……外公？', en: 'Wow! Look, 外公! Um. 外公?' }],
       ['_', '外公 is not there.'],
       ['guide', { zh: '奇怪，多了一個人！', en: 'That is odd. There is one too many!' }, { mood: 'shocked' }],
       ['_', 'One of the clay soldiers has glasses. He has two coats on, and he is snoring.'],
@@ -185,7 +185,7 @@ EPISODES.push({
     sorry: { bg: 'soldiers', cast: ['bf', 'bao', 'agong', 'long', 'guide'], lines: [
       ['guide', { zh: '他睡得很好。他可以來上班！', en: 'He sleeps very well. He can come and work here!' }],
       ['_', '外公 thinks about it. Standing still, all day, with his eyes shut. It is the best job in the world.'],
-      ['bf', 'No, 外公. You live in Taiwan.']
+      ['bf', { zh: '不行，外公。你家在台灣。', en: 'No, 外公. Your home is in Taiwan.' }]
     ], go: 'eve' },
 
     eve: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
@@ -223,7 +223,7 @@ EPISODES.push({
       ['long', { zh: '他們聽得懂我講話嗎？', en: 'Will they understand me?' }],
       ['_', '外公 opens one eye.', { look: { agong: '' } }],
       ['agong', { hok: 'holah', to: 'long', re: '外公說好！' }],
-      ['bf', 'Hmm. We will see.']
+      ['bf', { zh: '嗯……再看看吧。', en: 'Hmm. We will see.' }]
     ], end: { coins: 25, text: 'Next time: 小龍 goes to Taiwan. What are all those little fish bones next to the words?' } }
   }
 });

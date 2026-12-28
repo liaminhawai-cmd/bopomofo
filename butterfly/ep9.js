@@ -43,7 +43,7 @@ EPISODES.push({
       ['_', 'So Shane puts in all of it. Egg, cheese, bacon, onion, pineapple, beetroot. Then the fish. Then the chips. Then the menu.'],
       ['_', 'The burger is as tall as 外婆. She takes one bite. Something red runs down her arm.', { mood: { bf: 'shocked', shane: 'laugh' }, feed: ['ama', '🍔'] }],
       ['ama', { zh: '流血了！', en: 'It is bleeding!' }, { mood: 'scared' }],
-      ['bf', 'It is just beetroot, 外婆! It is a vegetable!']
+      ['bf', { zh: '外婆，那不是血！那是甜菜根！', en: 'It is not blood, 外婆! It is beetroot!' }]
     ], ask: '外婆 does not trust this burger. What now?', choose: [
       { t: '🥢 Give her some chopsticks', go: 'sticks' },
       { t: '👩🏻‍🍳 Let her into the kitchen', go: 'kitchen' }] },

@@ -201,7 +201,7 @@ EPISODES.push({
       ['bao', { zh: '還有Butterfly！', en: 'And Butterfly!' }],
       ['_', 'Then 外公 wakes up. He looks at the Baron.', { look: { agong: '' } }],
       ['agong', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
-      ['bf', 'WE KNOW, 外公.', { mood: 'cross' }],
+      ['bf', { zh: '外公，我們知道了！', en: 'WE KNOW, 外公!' }, { mood: 'cross' }],
       ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
       ['_', 'Butterfly gets out her journal. Case closed: {caseName}! It just needs a last line.']
     ], task: { kind: 'ownline', name: 'lastline', title: '📔 Butterfly\'s journal', ask: 'What will the last line say? You are the writer. Write what you like!' }, then: 'fin' },

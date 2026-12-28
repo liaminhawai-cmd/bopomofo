@@ -56,7 +56,7 @@ EPISODES.push({
     nevcard: { bg: 'icestreet', cast: ['bf', 'bao', 'grandad', 'ama', 'nev'], lines: [
       ['_', '外婆 has one lick. Then she has the whole thing in four bites.', { feed: ['ama', '🍦', 5] }],
       ['ama', { zh: '澳洲的垃圾車真好！', en: 'The rubbish trucks in Australia are so good!' }, { mood: 'laugh' }],
-      ['bf', 'No, 外婆! It is STILL not a rubbish truck!'],
+      ['bf', { zh: '外婆，那不是垃圾車啦！', en: 'No, 外婆! It is STILL not a rubbish truck!' }],
       { pick: 'flav', e: '🍦', ask: 'Nev has one more cone. It is for Butterfly. What kind will she have?', opts: [{ t: 'mango' }, { t: 'mint' }, { t: 'peanut' }] },
       ['_', 'She gets {flav}. She looks for fish. There is no fish.'],
       ['_', 'Nev gives Butterfly a card with his number on it.'],
@@ -131,7 +131,7 @@ EPISODES.push({
       ['_', 'Da-da-da-da-da! Grandad runs out with his bag.'],
       ['grandad', { zh: '垃圾車來了！', en: 'The rubbish truck is here!' }, { play: 'truckyell' }],
       ['_', 'All the doors open. All the neighbours run out. They have bags. And they have spoons.', { act: 'spoons' }],
-      ['bf', 'Why do they all have SPOONS?', { mood: 'shocked' }],
+      ['bf', { zh: '為什麼大家都拿湯匙？', en: 'Why do they all have SPOONS?' }, { mood: 'shocked' }],
       ['ama', { zh: '我說，澳洲的垃圾車有冰淇淋！', en: 'I told them the rubbish trucks in Australia have ice cream!' }, { mood: 'laugh' }],
       ['huang', { zh: '我只有垃圾！', en: 'I only have rubbish!' }, { mood: 'scared' }],
       ['_', 'Twenty neighbours look at him. Twenty spoons go up in the air.']

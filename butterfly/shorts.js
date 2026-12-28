@@ -68,7 +68,7 @@ EPISODES.push(...[
         ['_', '外公 and 王伯伯 are playing chess in the park. It is 外公\'s turn.'],
         ['wang', { zh: '他想了三個小時。', en: 'He has been thinking for three hours.' }],
         ['_', 'Butterfly looks at 外公. His eyes are shut. His mouth is open.'],
-        ['bf', 'Shh. He is not thinking.'],
+        ['bf', { zh: '噓……他沒有在想。', en: 'Shh. He is not thinking.' }],
         ['wang', { zh: '他一定在想很厲害的一步！', en: 'He must be thinking of a very good move!' }, { mood: 'scared' }]
       ], ask: 'What will you do?', choose: [{ t: 'Wake 外公 up', go: 'wake' }, { t: 'Play for him', go: 'play' }] },
       wake: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
@@ -78,14 +78,14 @@ EPISODES.push(...[
         ['_', '包包 climbs up on the table to yell in his ear. The table is wet.']
       ], go: 'squelch' },
       play: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
-        ['bf', 'I do not know how to play this kind of chess.'],
+        ['bf', { zh: '我不會下這種棋。', en: 'I do not know how to play this kind of chess.' }],
         ['bao', { zh: '我會！我很厲害！', en: 'I do! I am very good!' }],
         ['_', '包包 climbs up on the table to have a look. The table is wet.']
       ], go: 'squelch' },
       squelch: { bg: 'twpark', cast: ['bf', 'wang', 'chessbao', 'agong'], look: { agong: 'sleep' }, lines: [
         ['_', 'SQUELCH! 包包 sits down on the chess board. Now all the chess is stuck to his bum.'],
         ['wang', { zh: '這一步我沒看過。', en: 'I have never seen that move before.' }, { mood: 'shocked' }],
-        ['bf', 'Quick! Put it all back before 外公 wakes up!']
+        ['bf', { zh: '快點！外公要醒了！', en: 'Quick! 外公 is waking up!' }]
       ], task: { kind: 'zhpick', c: '馬', title: '♟️ Put the chess back', ask: 'Each round piece has one word on it. Drag it to where it goes.', pics: { '馬': ['🐴', 'horse'], '象': ['🐘', 'elephant'], '車': ['🚗', 'car'], '兵': ['💂', 'soldier'] } }, then: 'turn' },
       turn: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
         ['_', '外公 opens one eye. He picks up the horse. He moves it one step.', { look: { agong: '' } }],

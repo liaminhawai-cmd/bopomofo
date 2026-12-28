@@ -80,7 +80,7 @@ EPISODES.push({
 
     table: { bg: 'amahouse', cast: ['bf', 'ama'], lines: [
       ['_', { zh: '外婆做了很多菜。', en: '外婆 made lots of food.' }],
-      ['bf', 'Wow. That is a LOT of food.']
+      ['bf', { zh: '哇！好多菜！', en: 'Wow! That is a LOT of food!' }]
     ], task: { kind: 'zhstory', title: '📖 外婆\'s table',
       text: '外婆做了很多菜。有一條大魚，有三個小包子，還有一杯水。', 
       ask: { zh: '哪一個是大的？' }, options: [{ e: '🐟', ok: true, why: '大魚 is a big fish. It is so big that it needs its own chair.' },
@@ -94,7 +94,7 @@ EPISODES.push({
       ['bao', { zh: '我不是包子。我是包包！', en: 'I am not a bun. I am 包包!' }, { mood: 'cross' }],
       ['_', '包包 is a soup dumpling. He jumped out of the steamer and never went back.'],
       ['bao', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
-      ['bf', 'The Baron! He got off the scooter? Where is he?', { mood: 'shocked' }],
+      ['bf', { zh: '綠色的人！他在哪裡？', en: 'The green man! Where is he?' }, { mood: 'shocked' }],
       ['bao', { zh: '在市場！', en: 'At the market!' }],
       ['ama', { zh: '好啊，去市場。幫外婆買東西。', en: 'Good, go to the market. Buy things for 外婆.' }],
       ['_', '外婆 gives Butterfly a list. It is in Chinese.']
@@ -138,7 +138,7 @@ EPISODES.push({
       ['hua', { zh: '早安！', en: 'Good morning!' }],
       ['bf', { zh: '阿姨早安！', en: 'Good morning, Auntie!' }],
       ['_', '花阿姨 talks to all her flowers. "Good morning, Rose. Good morning, Lily."'],
-      ['bf', '外婆 needs flowers for the temple.']
+      ['bf', { zh: '外婆要去廟裡，要買花。', en: '外婆 is going to the temple. She needs flowers.' }]
     ], task: { kind: 'zhpick', c: '花', pics: { '花': ['🌸'], '草': ['🌿'], '樹': ['🌳'] }, ask: 'The wind blew 花阿姨\'s signs off! Drag each sign back.' }, then: 'flower2' },
     flower2: { bg: 'market', cast: ['bf', 'bao', 'hua'], goods: 'flowers', lines: [
       ['hua', { zh: '你好棒！', en: 'You are great!' }],
@@ -159,7 +159,7 @@ EPISODES.push({
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
       ['agong', { hok: 'khiau' }],
       ['agong', { zh: '讚喔！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
-      ['bf', '外公, did you see a green man?'],
+      ['bf', { zh: '外公，你有看到綠色的人嗎？', en: '外公, did you see a green man?' }],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
       ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.', { look: { agong: 'sleep mango' } }],
       ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.', { look: { agong: 'sleep' }, feed: ['bf', '🥭', 3] }],
@@ -210,11 +210,11 @@ EPISODES.push({
       ['ama', { zh: '我有一個空的花盆。', en: 'I have an empty pot.' }],
       { use: 'seed', goal: 'Find something to plant in the pot.', hint: 'It is small. One day it will be a tree.', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the riddle book. "Hmph," says the pot.', library: 'She plants a library book. No more books come up.' } },
       ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
-      ['bf', '外婆, the Baron is going to the night market. We must go too!', { look: { bf: 'fishbucket' } }],
+      ['bf', { zh: '外婆，他要去夜市！我們也要去！', en: '外婆, he is going to the night market! We must go, too!' }, { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],
       ['ama', { zh: '魚呢？', en: 'Where is the fish?' }],
-      ['bf', '{fish} is in the bucket, 外婆. He is our friend now. Please do not cook him.', { mood: 'scared' }],
+      ['bf', { zh: '魚在水桶裡。牠是我們的朋友，不要煮牠！', en: 'The fish is in the bucket. He is our friend. Do not cook him!' }, { mood: 'scared' }],
       ['ama', { zh: '好啦，不吃{fish}。吃豆腐。', en: 'OK, we won\'t eat {fish}. We\'ll eat tofu.' }],
       ['ama', { zh: '這支手機給你。要打給外婆喔！', en: 'This phone is for you. Ring 外婆!' }],
       ['bf', { zh: '謝謝外婆！', en: 'Thank you, 外婆!' }],

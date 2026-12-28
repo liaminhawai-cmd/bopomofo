@@ -19,7 +19,7 @@ EPISODES.push({
       ['long', { zh: '這些字旁邊怎麼有魚骨頭？', en: 'Why are there fish bones next to the words?' }],
       ['bf', 'Fish bones? Oh! That is ㄅㄆㄇ! It tells you how to say the word.'],
       ['long', { zh: '我們用ABC。', en: 'We use ABC.' }],
-      ['bf', 'I can teach you. Let\'s start with fish!']
+      ['bf', { zh: '我教你！先寫「魚」！', en: 'I will teach you! First, write fish!' }]
     ], task: { kind: 'zyread', c: '魚', title: '🐟 Teach 小龍 the fish bones', ask: 'Show him how to write 魚 in ㄅㄆㄇ.' }, then: 'land2' },
     land2: { bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }, { mood: 'laugh' }],
@@ -33,7 +33,7 @@ EPISODES.push({
       ['_', 'Now he stands at the door with his sign. 小龍 walks right past him.', { in: ['agong'] }],
       ['_', '外公 runs round to the front. He holds the sign up higher. 小龍 walks past him again.'],
       ['long', { zh: '他在等誰？', en: 'Who is he waiting for?' }],
-      ['bf', 'YOU! That is your name!', { mood: 'laugh' }],
+      ['bf', { zh: '就是你啊！這是你的名字！', en: 'YOU! That is your name!' }, { mood: 'laugh' }],
       ['long', { zh: '我的名字沒有這麼多筆！', en: 'My name does not have this many lines!' }, { mood: 'shocked' }],
       ['_', '小龍 counts. At home, his dragon has 5 lines. Here it has 16.']
     ], task: { kind: 'zhpick', c: '龍', back: true, title: '🐉 Too many lines', ask: '小龍 cannot read the words here. Drag the one he knows onto each word.',
@@ -115,7 +115,7 @@ EPISODES.push({
     post: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
       ['_', 'Then it is time for 小龍 to go home. He has a pineapple, six buns and a bag of 外婆\'s fish.'],
       ['long', { zh: '我會再寫信給你！', en: 'I will write to you again!' }],
-      ['bf', 'OK. But NOT in the toilet!', { mood: 'cross' }],
+      ['bf', { zh: '好，可是不要丟馬桶喔！', en: 'OK. But NOT in the toilet!' }, { mood: 'cross' }],
       ['bf', 'I will put a note in your bag. You can read it on the plane.']
     ], task: { kind: 'ownline', name: 'longnote', title: '💌 A note for 小龍', ask: 'What will Butterfly\'s note say? You are the writer!', where: 'bag', coins: 12 }, then: 'post2' },
     post2: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [

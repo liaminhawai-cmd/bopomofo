@@ -38,17 +38,19 @@ function worldSVG() {
   svg.setAttribute('class', 'worldsvg');
   const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'zoomer'); svg.append(g);
   Object.entries(LANDS).forEach(([k, pts]) => {
-    const p = document.createElementNS(NS, 'polygon');
-    p.setAttribute('points', pts.map(q => GEO(...q).join(',')).join(' '));
-    p.setAttribute('class', 'land ' + k);
-    g.append(p);
+    // Round the corners off: from the middle of one side to the middle of the next.
+    const c = pts.map(q => GEO(...q)), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = c.length, d = 'M' + mid(c[n - 1], c[0]) + c.map((q, i) => ' Q' + q + ' ' + mid(q, c[(i + 1) % n])).join('') + 'Z';
+    ['shore', 'land ' + k].forEach((cls, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); i ? g.append(p) : g.prepend(p); });
   });
   // Names sit on top of the map as ordinary text, so they get their ㄅㄆㄇ like everything else.
   const names = h('div', { class: 'wnames' });
   const label = (x, y, t, cls) => { const e = h('span', { class: cls, style: 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%' }, t); names.append(e); return e; };
-  label(...GEO(128, -25), '澳洲 Australia', 'cname');
-  label(...GEO(100, 30), '亞洲 Asia', 'cname');
+  label(...GEO(124, -28.6), '澳洲 Australia', 'cname');
+  label(...GEO(99, 26.5), '亞洲 Asia', 'cname');
   label(...GEO(122.8, 19.6), '台灣', 'cname small');
+  // What lives there, and what to see. Only a picture: it fades out with the names.
+  [[122, -24, '🐪', 34], [132, -20, '🦘', 40], [148.5, -32.5, '🐨', 32], [151.5, -15.5, '🐠', 28], [148.8, -12.6, '🐢', 26], [108, -22, '🐋', 44], [140, -42.6, '🐧', 30], [156, -37, '⛵', 32], [113.8, .5, '🦧', 32], [102, -.4, '🐅', 28], [110, -7.4, '🌋', 26], [141.5, -5.5, '🦜', 28], [121.6, 12.5, '🥭', 26], [101, 16, '🐘', 34], [105, 33.5, '🐼', 36], [138.6, 36.6, '🗻', 30], [139, 14, '🐳', 40], [94, -12, '🐬', 34], [128, 23.8, '🧋', 28], [92, 9, '⛵', 28], [150, 27, '🐙', 34], [143, 3, '🦈', 30]].filter(q => q[3]).forEach(([lon, lat, e, size]) => { const [x, y] = GEO(lon, lat), m = h('i', { class: 'wpic noruby', style: 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%;font-size:' + size / 7.6 + 'cqw' }, e); names.append(m); });
+  label(...GEO(133.6, 41.2), '日本 Japan', 'cname small');
   return { svg, g, label, names };
 }
 

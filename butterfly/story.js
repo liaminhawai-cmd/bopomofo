@@ -34,7 +34,7 @@ const CAST = {
   gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Drives a taxi. No worries.' },
   baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'He wants to turn every choc into broccoli.' },
   ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. You are too thin.' },
-  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Butterfly\'s grandpa in Taiwan. He plays chess and then he' },
+  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Butterfly\'s grandpa in Taiwan. He plays chess and then he... Zzzzz.' },
   bao:    { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling. He is NOT a bun.' },
   lin:    { n: '林阿姨', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'She makes bubble tea. She knows what you had last time.' },
   chen:   { n: '陳先生', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'He works at the 7-Eleven. He sings. Sorry.' },
@@ -537,7 +537,7 @@ function showLine(l, again) {
     // Or she goes on: she does not have to ask every time. Nothing in the story hangs on it.
     const ask = h('button', { class: 'choice hokbtn', onclick: () => {
       ask.disabled = true; talker = 'bf'; sayLine(ask, who, ask.textContent, false, 600, () => showLine([who, what.en], true));
-    } }, c.n + ', I don\'t know Spanish!');
+    } }, c.n + ', I don\'t know how to speak Spanish!');
     body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), h('div', { class: 'hokrow' }, ask));
     setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {

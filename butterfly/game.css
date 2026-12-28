@@ -1065,3 +1065,12 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 .lfhop { animation: lfhop .6s cubic-bezier(.3,1.5,.5,1); } @keyframes lfhop { 40% { translate: 0 -22%; rotate: -8deg; } 70% { rotate: 6deg; } }
 @media (prefers-reduced-motion: reduce) { .life * { animation-play-state: paused !important; } }
 .helpgo .face.emoji { font-size: 58px; display: grid; place-items: center; background: none; border: 0; }
+
+/* Secret codes (code.js): a phone message, one card for each word, and a space under it. */
+.codebubble { display: flex; gap: 14px; align-items: flex-start; } .codewho .face { width: 64px; height: 64px; flex: none; }
+.codemsg { flex: 1; display: flex; flex-wrap: wrap; gap: 14px 12px; padding: 14px 16px; background: #dff3ff; border: 3px solid var(--ink, #3b2a3d); border-radius: 6px 24px 24px 24px; }
+.codeword { display: flex; flex-direction: column; gap: 8px; align-items: stretch; text-align: center; }
+.codecard { padding: 6px 14px; min-height: 60px; display: flex; gap: 14px; justify-content: center; align-items: center; background: #fff; border: 0; border-radius: 14px; font: 400 32px/1.2 'Andika', 'Noto Sans TC', sans-serif; color: inherit; }
+.codecard.zyc { font-family: 'Noto Sans TC', sans-serif; font-weight: 700; } .codecard i { font-style: normal; display: inline-block; padding: 0 2px; border-radius: 8px; transition: transform .12s; } .codecard i.on { background: #ffd45e; transform: scale(1.25); }
+.codeslot { min-width: 104px; min-height: 60px; padding: 4px 12px; background: rgba(255,255,255,.55); border: 3px dashed #7fa9c4; border-radius: 14px; font: 400 28px/1.2 'Andika', 'Noto Sans TC', sans-serif; color: inherit; box-shadow: none; }
+.codeslot.at { border-color: #ff8fb8; background: #fff3f8; } .codeslot.full { border-style: solid; background: #fff; } .codeslot.ok { border: 3px solid var(--go); background: #dff6e3; }

@@ -275,5 +275,48 @@ EPISODES.push(...[
         ['_', 'Baa. Baa. Baa.'],
         ['_', 'Three. They are all here.']
       ], end: { coins: 10, text: 'The sheep can go to bed now.' } }
+    } }),
+
+  /* 外公 writes English in ㄅㄆㄇ. Grandad writes Chinese in English letters. Neither can read it, so they both need Butterfly (code.js). */
+  SHORT({ id: 'mangocode', title: 'The Mango Code', zh: '芒果密碼', flag: '🇦🇺', cover: '🕵️', color: '#ffe3b0', needs: ['ep10'], at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, start: 'ding',
+    scenes: {
+      ding: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['_', 'Ding! 外公 has sent a message to Grandad\'s phone.'],
+        ['grandad', 'Is it Chinese?'],
+        ['bao', { zh: '這不是中文！', en: 'This is not Chinese!' }],
+        ['_', 'Grandad turns the phone upside down. It does not help.'],
+        ['bf', 'Wait. It is in ㄅㄆㄇ. But the words are ENGLISH! We have to say it out loud.']
+      ], task: { kind: 'code', from: 'agong', title: '🕵️ 外公\'s code', intro: 'Say it out loud. What English words can you hear?', skill: 'en:read',
+        words: [['ㄏㄜ ㄌㄡ', 'Hello'], ['ㄇㄞ', 'my'], ['ㄇㄤ ㄍㄡ', 'mango'], ['ㄍㄡ', 'go'], ['ㄅㄞ ㄅㄞ', 'bye bye']], decoys: ['me', 'monkey', 'boy'], say: 'Hello! My mango go bye bye!' }, then: 'gone' },
+      gone: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['grandad', 'His mango has gone? Who took it?', { mood: 'shocked' }],
+        ['bao', { zh: '不是我！我在這裡！', en: 'It was not me! I am here!' }, { mood: 'scared' }]
+      ], ask: 'How will they find out more?', choose: [{ t: 'Ring 外公', go: 'ring' }, { t: 'Send him a message', go: 'write' }] },
+      ring: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['_', 'Butterfly rings 外公.', { call: 'agong', dial: true }],
+        ['_', 'Zzzzz. Squelch. Zzzzz.'],
+        ['bf', 'He has gone back to sleep on the sofa.', { call: '' }],
+        ['grandad', 'Then I will send him a message. He can read it when he wakes up.']
+      ], go: 'write' },
+      write: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['grandad', 'I know some Chinese. I wrote it down the way it sounds.'],
+        ['_', 'He shows Butterfly. It says: nee how, why gong! shay?'],
+        ['bao', { zh: '這也不是中文！', en: 'This is not Chinese either!' }, { mood: 'shocked' }]
+      ], task: { kind: 'code', from: 'grandad', to: 'zh', title: '🕵️ Grandad\'s code', intro: 'Say it out loud. What Chinese words can you hear?', skill: 'zy:read',
+        words: [['nee how', '你好'], ['why gong', '外公'], ['shay', '誰']], decoys: ['外婆', '好吃', '牛'], say: '你好，外公！誰？' }, then: 'wait' },
+      wait: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['_', 'Butterfly sends it. They wait. Grandad eats an apple. 包包 eats the rest of the apple.'],
+        ['_', 'Ding!']
+      ], task: { kind: 'code', from: 'agong', title: '🕵️ 外公\'s next code', intro: 'Say it out loud. What English words can you hear?', skill: 'en:read',
+        words: [['ㄋㄡ', 'No'], ['ㄇㄞ', 'my'], ['ㄇㄤ ㄍㄡ', 'mango'], ['ㄙㄡ ㄈㄚ', 'sofa']], decoys: ['new', 'may', 'soap'], say: 'No! My mango! Sofa!' }, then: 'photo' },
+      photo: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['grandad', 'What is a mango sofa?'],
+        ['_', 'Ding! Now there is a photo. It is the back of 外公\'s trousers. They are very yellow.'],
+        ['bf', 'Nobody took his mango. He SAT on it!', { mood: 'laugh' }],
+        ['_', 'Then the phone rings. It is 外婆. She is not happy.'],
+        ['ama', { zh: '我的沙發為什麼是黃色的？', en: 'Why is my sofa yellow?' }, { call: 'ama', mood: 'cross' }],
+        ['_', 'Ding! One last message from 外公: ㄅ⁠ㄞ ㄅ⁠ㄞ⁠！', { call: '' }],
+        ['grandad', 'Ha! I can read that one on my own.', { mood: 'laugh' }]
+      ], end: { coins: 10, text: 'ㄅㄞ ㄅㄞ！' } }
     } })
 ].map(shortWear));

@@ -69,6 +69,8 @@ Inside the story:
 Chapters 1-5 are the Baron story, in order, with a free afternoon before the night market (after chapter 2). From chapter 6 on, the map is open.
 A chapter with `at: { map, pin, who }` waits on the map with a "!" next to the short adventures. `needs` says what has to be done first.
 Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuck: three stops with no story in them, then only adventures are left; if nobody needs her here, the airport glows.
+**Codes (`code.js`, first used in "The Mango Code", `#mangocode`):** 外公 writes English in ㄅㄆㄇ, Grandad writes Chinese in English letters ("nee how"). She says it out loud and puts the real words under it. Only sounds that both have, and spellings that sound right read as English: no Pinyin, she has not learned it yet.
+
 A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
 
 ### Telling the story again (`retell.js`)

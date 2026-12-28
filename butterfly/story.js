@@ -636,6 +636,7 @@ function pickLine(l) {
 
 /* ─────────── Tasks ─────────── */
 function pay(key, base, what) {
+  if (S.book) return 0;   // a memory: she was paid the first time
   const es = epState(EP ? EP.id : 'free');
   const k = (EP ? EP.id : '') + ':' + key;
   const n = es.paid[k] ? Math.max(1, Math.floor(base / 4)) : base;
@@ -666,7 +667,7 @@ const TASKS = {
       p.append(askBox(t));
       const tb = typeBox(p, t.a, (ok, tries, v) => {
         track('en:spell', ok && tries === 1, t.a[0]); trackUnits(t.a[0], ok && tries === 1);
-        if (ok) { const own = v === t.a[0] && countWord(t.a[0]); tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(v) + '</b> +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Spelled ' + v) + ' 🪙' + (own ? '<br>📒 <b>' + esc(t.a[0]) + '</b> is in your notebook now.' : ''); }
+        if (ok) { const own = v === t.a[0] && countWord(t.a[0]); tb.fb.innerHTML = 'Yes! <b class="w">' + unitHTML(v) + '</b>' + plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Spelled ' + v)) + (own ? '<br>📒 <b>' + esc(t.a[0]) + '</b> is in your notebook now.' : ''); }
         else log('Spelling: ' + t.a[0] + ' — wrote "' + v + '"', 0, false);
         contBtn(p, done, ok);
       });
@@ -692,7 +693,7 @@ const TASKS = {
         if (!put.length) return;
         tries++;
         const got = put.join(' ');
-        if ([t.answer, ...(t.also || [])].some(x => same(got, x))) { track(t.hear ? 'en:hear' : 'en:write', tries === 1, t.answer); fb.innerHTML = 'Yes! “' + esc(same(got, t.answer) ? t.say || t.answer : got) + '” +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer) + ' 🪙'; check.remove(); contBtn(p, done, true); return; }
+        if ([t.answer, ...(t.also || [])].some(x => same(got, x))) { track(t.hear ? 'en:hear' : 'en:write', tries === 1, t.answer); fb.innerHTML = 'Yes! “' + esc(same(got, t.answer) ? t.say || t.answer : got) + '”' + plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer)); check.remove(); contBtn(p, done, true); return; }
         if (t.hear && tries < 4) {   // read back what she wrote, then say the real one, so she can hear the difference
           fb.textContent = 'Listen. This is what you wrote...'; talker = null; speak(got, 'en-AU', 0.75); check.disabled = true;
           setTimeout(() => { if (!check.isConnected) return; check.disabled = false; fb.textContent = 'And this is what ' + CAST[t.hear].n + ' said.'; tell(); }, window.__fast ? 0 : 1200 + 420 * put.length); return;
@@ -721,7 +722,7 @@ const TASKS = {
         const ok = zyKey(got) === zyKey(c.zy);
         if (ok || tries >= 3) {
           trackZy(got, c.zy, 'zy:listen');
-          fb.innerHTML = (ok ? 'Yes! ' : 'It is ') + '<span class="cjk bigc">' + c.c + ' ' + c.zy + '</span> ' + esc(c.m || '') + (ok ? ' +' + reward(true, tries === 1 ? 6 : 3, 'Bopomofo ' + c.c + ' ' + c.zy) + ' 🪙' : '<br>' + zyFeedback(got, c.zy).map(esc).join('<br>'));
+          fb.innerHTML = (ok ? 'Yes! ' : 'It is ') + '<span class="cjk bigc">' + c.c + ' ' + c.zy + '</span> ' + esc(c.m || '') + (ok ? plusCoins(reward(true, tries === 1 ? 6 : 3, 'Bopomofo ' + c.c + ' ' + c.zy)) : '<br>' + zyFeedback(got, c.zy).map(esc).join('<br>'));
           if (!ok) log('Bopomofo ' + c.c + ' ' + c.zy + ' — wrote ' + got, 0, false);
           pad.checkBtn.disabled = true; contBtn(p, done, ok); return;
         }
@@ -744,7 +745,7 @@ const TASKS = {
         if (ok || tries >= 2) {
           trackZy(got, c.zy, 'zy:read'); if (CHAR[c.c] && S.hz[c.c]) hzResult(c.c, ok);
           zh(c.c + '，' + c.w);
-          fb.innerHTML = (ok ? 'Yes! ' : 'It is ') + '<span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + (ok ? ' +' + reward(true, tries === 1 ? 6 : 3, 'Read ' + c.c) + ' 🪙' : '<br>' + zyFeedback(got, c.zy).map(esc).join('<br>'));
+          fb.innerHTML = (ok ? 'Yes! ' : 'It is ') + '<span class="cjk bigc">' + c.zy + '</span> — ' + esc(c.m) + (ok ? plusCoins(reward(true, tries === 1 ? 6 : 3, 'Read ' + c.c)) : '<br>' + zyFeedback(got, c.zy).map(esc).join('<br>'));
           pad.checkBtn.disabled = true; contBtn(p, done, ok); return;
         }
         fb.innerHTML = ''; fb.append(zyCompare(got, c.zy, c.c));
@@ -773,7 +774,7 @@ const TASKS = {
         tries++; btns.classList.add('hidden');
         strokeResult(fb, c, pad.strokes, ok => {
           track('hz:write', ok && tries === 1, c.c); if (ok) track('hz:order', tries === 1, c.c); if (S.hz[c.c]) hzResult(c.c, ok);
-          if (ok) fb.append(h('div', {}, '+' + reward(true, tries === 1 ? 6 : 3, 'Wrote ' + c.c) + ' 🪙')); else log('Wrote ' + c.c + ': not yet', 0, false);
+          if (ok) fb.append(h('div', {}, plusCoins(reward(true, tries === 1 ? 6 : 3, 'Wrote ' + c.c)))); else log('Wrote ' + c.c + ': not yet', 0, false);
           contBtn(p, done, ok);
         }, () => { fb.innerHTML = ''; pad.clear(); btns.classList.remove('hidden'); }, tries);
       } }, 'Check');
@@ -811,7 +812,7 @@ const TASKS = {
             if (o.ok) {
               track(o.zh ? 'zh:reply' : 'en:reply', tries === 1, t.line.zh || t.line);
               const g = reward(true, tries === 1 ? (t.coins || 6) : 1, 'Conversation');
-              chat.append(bubble(who, says(o.back || (zhTalk ? '好！' : 'Yes!'))), noteLine((o.why ? o.why + ' ' : '') + '+' + g + ' 🪙'));
+              chat.append(bubble(who, says(o.back || (zhTalk ? '好！' : 'Yes!'))), noteLine((o.why || '') + plusCoins(g)));
               scroll(); contBtn(p, done, true);
             } else {
               b.classList.add('wrong'); b.disabled = true;
@@ -875,6 +876,7 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
 /* ─────────── Skill tracking (shown on the Grown-ups page) ─────────── */
 const DAILY = { en: 8, zh: 8, bonus: 15 };
 function dailyTick(skill) {
+  if (S.book) return;   // old chapters do not fill the daily goal, or they would pay its bonus
   const k = /^(en:|sound:)/.test(skill) ? 'en' : /^(zy:|hz:|zh:)/.test(skill) ? 'zh' : null;
   if (!k || skill.startsWith('sound:')) return;
   const d = day(); d.do = d.do || { en: 0, zh: 0 };

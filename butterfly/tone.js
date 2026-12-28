@@ -24,7 +24,7 @@ TASKS.tone = (t, reward, done) => {
       tries++; const bad = put.map((k, i) => k === want[i][1] ? -1 : i).filter(i => i >= 0);
       if (!bad.length) {
         mine.forEach((m, i) => { locked[i] = true; }); paint(); pad.remove(); go.remove(); job++; stopSound(); zh(t.want); track('tone:fix', tries === 1, t.want);
-        fb.replaceChildren(h('b', {}, 'That is it! '), CAST[t.who].n + ' says ', h('span', { class: 'cjk', html: rubyHTML(t.want) }), '. +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Fixed the tone: ' + t.want) + ' 🪙');
+        fb.replaceChildren(h('b', {}, 'That is it! '), CAST[t.who].n + ' says ', h('span', { class: 'cjk', html: rubyHTML(t.want) }), '.' + plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Fixed the tone: ' + t.want)));
         return contBtn(p, done, true);
       }
       const same = put.every((k, i) => k === was[i][1]), fast = bad.length === 1 && put[bad[0]] === 'ˊ' && want[bad[0]][1] === 'ˇ' && want[bad[0] + 1] && want[bad[0] + 1][1] === 'ˇ';

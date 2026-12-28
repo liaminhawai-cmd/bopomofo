@@ -42,7 +42,7 @@ Object.assign(TASKS, {
         wrong: (it, s) => { s.c.miss++; fb.textContent = 'That piece does not fit there.'; },
         done: tries => {
           const msg = t.chars.map(c => c.c).join('');
-          fb.append(h('div', {}, 'The note says: ' + (t.meaning || '') + ' +' + reward(true, tries ? 4 : (t.coins || 8), 'Torn note: ' + msg) + ' 🪙'));
+          fb.append(h('div', {}, 'The note says: ' + (t.meaning || '') + plusCoins(reward(true, tries ? 4 : (t.coins || 8), 'Torn note: ' + msg))));
           contBtn(p, done, true);
         }
       });

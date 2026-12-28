@@ -40,7 +40,7 @@ Object.assign(TASKS, {
         tries = 0; i++;
         if (i < t.steps.length) { fb.textContent = t.read ? 'Yes! Here is the next one.' : 'Yes! Listen for the next one...'; setTimeout(speakIt, 900); return; }
         replay.remove(); if (note) note.remove();
-        fb.innerHTML = 'All done! +' + reward(true, firstTry === t.steps.length ? (t.coins || 8) : 4, (t.read ? 'Read and did it: ' : 'Listening: ') + who.n) + ' 🪙';
+        fb.innerHTML = 'All done!' + plusCoins(reward(true, firstTry === t.steps.length ? (t.coins || 8) : 4, (t.read ? 'Read and did it: ' : 'Listening: ') + who.n));
         contBtn(p, done, true);
       };
       const wrong = el => {
@@ -117,7 +117,7 @@ Object.assign(TASKS, {
       const finish = () => {
         box.innerHTML = '';
         box.append(h('div', { class: 'note' }, ...t.items.map(it => h('div', {}, it.s.split('___')[0], it.base, it.end ? h('span', { class: 'mend e-' + it.end }, it.end) : null, it.s.split('___')[1]))));
-        fb.innerHTML = 'All fixed! +' + reward(true, t.coins || 8, 'Word builder') + ' 🪙';
+        fb.innerHTML = 'All fixed!' + plusCoins(reward(true, t.coins || 8, 'Word builder'));
         contBtn(p, done, true);
       };
       show();

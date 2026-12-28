@@ -28,7 +28,7 @@ TASKS.claw = (t, reward, done) => {
         const to = got === 1 ? 140 : 330; put(arm, (x + to) / 2, 0, 600); put(sk, (x + to) / 2, 114, 600); await nap(640);
         x = (x + to) / 2; sock = to; put(sk, to, 206, 350); pop(200); await nap(400);
         fb.textContent = got === 1 ? 'You got it! ... And the claw dropped it. Try again!' : 'You got it! ... And it dropped it AGAIN!';
-        if (got === 2) { track('en:read', !wrong, t.title); fb.textContent += ' +' + reward(true, wrong ? 5 : 8, 'Worked the claw machine') + ' 🪙'; box.querySelectorAll('button').forEach(b => { b.disabled = true; }); return contBtn(p, done, true); }
+        if (got === 2) { track('en:read', !wrong, t.title); fb.textContent += plusCoins(reward(true, wrong ? 5 : 8, 'Worked the claw machine')); box.querySelectorAll('button').forEach(b => { b.disabled = true; }); return contBtn(p, done, true); }
       } else {
         const i = Math.floor(x / 51) % 5; if (far > 60) toy.innerHTML = ball(0, 100, i);
         put(arm, x, 0, 700); await nap(760); toy.innerHTML = '';

@@ -190,7 +190,7 @@ function decorateLine(l, lineEl, next, speakBtn) {
     done: tries => {
       next.classList.remove('hidden'); if (tell) tell.remove();
       chk.items.forEach(it => track(chk.zh ? 'zh:read' : 'en:read', tries === 0, it.w));
-      if (tries === 0) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
+      if (tries === 0 && !S.book) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
       next.focus({ preventScroll: true });
     }
   });
@@ -250,7 +250,7 @@ Object.assign(TASKS, {
       matchUp(spots, t.fix.map(f => ({ w: f[1], e: f[1] })), row, { words: true, gentle: true,
         right: (it, spot) => { spot.el.textContent = it.w; fb.textContent = ''; },
         wrong: () => { fb.textContent = 'Hmm. Is that what the poster said?'; },
-        done: tries => { look.remove(); ask.remove(); track('en:read', tries === 0 && !peeked, t.text); fb.innerHTML = 'Now it is right! +' + reward(true, tries ? 4 : (t.coins || 9), 'Fixed the poster') + ' 🪙'; contBtn(p, done, true); } });
+        done: tries => { look.remove(); ask.remove(); track('en:read', tries === 0 && !peeked, t.text); fb.innerHTML = 'Now it is right!' + plusCoins(reward(true, tries ? 4 : (t.coins || 9), 'Fixed the poster')); contBtn(p, done, true); } });
       let first = true;
       go.onclick = () => {
         one.classList.add('hidden'); two.classList.remove('hidden');
@@ -272,7 +272,7 @@ Object.assign(TASKS, {
       p.append(h('div', { class: 'q' }, t.ask), board, row, fb);
       matchUp(spots, [{ w: 'cut', e: gnomeHat() }], row, { gentle: true,
         right: () => {}, wrong: (it, spot) => { spot.el.classList.add('snipped'); fb.textContent = spot.g.back; },
-        done: tries => { removeEventListener('pointermove', light); board.classList.add('lit'); track('en:read', tries === 0, 'string tags'); fb.innerHTML = 'SNIP! +' + reward(true, tries ? 4 : (t.coins || 10), 'Cut the right string') + ' 🪙'; contBtn(p, done, true); } });
+        done: tries => { removeEventListener('pointermove', light); board.classList.add('lit'); track('en:read', tries === 0, 'string tags'); fb.innerHTML = 'SNIP!' + plusCoins(reward(true, tries ? 4 : (t.coins || 10), 'Cut the right string')); contBtn(p, done, true); } });
     });
   },
   /* Her own last line. Nothing is marked; it is printed on the last page. */
@@ -283,7 +283,7 @@ Object.assign(TASKS, {
         const v = box.value.trim().replace(/\s+/g, ' ');
         if (!v) { fb.textContent = 'Write something first. It can be silly!'; return; }
         S.names = S.names || {}; S.names[t.name] = v; save();
-        fb.innerHTML = 'Now it is in the ' + (t.where || 'journal') + '! +' + reward(true, t.coins || 12, 'Wrote: ' + t.title) + ' 🪙';
+        fb.innerHTML = 'Now it is in the ' + (t.where || 'journal') + '!' + plusCoins(reward(true, t.coins || 12, 'Wrote: ' + t.title));
         box.disabled = true; p.querySelector('.btns').remove(); contBtn(p, done, true);
       } }, (t.where ? '💌' : '📔') + ' Put it in the ' + (t.where || 'journal'))), fb);
       if (S.names && S.names[t.name]) box.value = S.names[t.name];
@@ -297,7 +297,7 @@ Object.assign(TASKS, {
     openPanel(t.title || '📜 Read it', p => {
       const fb = h('div', { class: 'fb' }), skill = isZh ? 'zh:read' : t.skill || 'en:read';
       const row = h('div', { class: 'wigrow noruby' + (t.pics && t.pull ? ' slots' : '') });
-      const win = tries => { track(skill, tries === 0, t.ask || t.title); fb.innerHTML = esc(t.why || 'Yes!') + ' +' + reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + (t.title || t.ask)) + ' 🪙'; contBtn(p, done, true); };
+      const win = tries => { track(skill, tries === 0, t.ask || t.title); fb.innerHTML = esc(t.why || 'Yes!') + plusCoins(reward(true, tries ? 3 : (t.coins || 6), 'Read: ' + (t.title || t.ask))); contBtn(p, done, true); };
       let note = null;
       if (t.text) p.append(note = h('div', { class: 'note' + (isZh ? ' zhnote cjk' : ''), html: isZh ? rubyHTML(t.text) : esc(t.text) }));
       let heard = false;
@@ -329,7 +329,7 @@ Object.assign(TASKS, {
       matchUp(spots, Object.keys(t.pics).map(w => ({ w, e: w })), row, { words: true,
         right: (it, sp) => { sp.el.append(h('span', { class: 'got cjk', html: t.back ? it.w : rubyHTML(it.w) })); zh(t.back ? t.pics[it.w][0] : it.w); },
         wrong: it => { const o = CHAR[it.w]; if (!o) fb.textContent = 'That one means ' + t.pics[it.w][1] + '.'; else fb.innerHTML = '<span class="cjk noruby">' + it.w + ' ' + o.zy + '</span> means ' + esc(o.m) + '.'; },
-        done: tries => { track('hz:pick', tries === 0, t.c); fb.innerHTML = 'Yes! +' + reward(true, tries ? 3 : 6, 'Matched signs: ' + Object.keys(t.pics).join('')) + ' 🪙'; contBtn(p, done, true); } });
+        done: tries => { track('hz:pick', tries === 0, t.c); fb.innerHTML = 'Yes!' + plusCoins(reward(true, tries ? 3 : 6, 'Matched signs: ' + Object.keys(t.pics).join(''))); contBtn(p, done, true); } });
     });
   },
   /* Hear it, then drag what it means into the speech bubble. */
@@ -340,7 +340,7 @@ Object.assign(TASKS, {
       p.append(h('div', { class: 'askline' }, h('button', { class: 'go', onclick: play }, '🔊 Listen'), slot), h('div', { class: 'dragsay' }, 'Drag what it means into the box.'), row, fb);
       matchUp([{ el: slot, w: 'yes' }], t.options.map((o, i) => ({ w: o.ok ? 'yes' : 'no' + i, e: h('span', {}, o.e, h('span', { class: 'cap' }, ' ' + o.label)), o })), row, {
         right: it => { slot.textContent = ''; slot.append(it.e.cloneNode(true)); }, wrong: () => { fb.textContent = 'Not that. Listen again.'; },
-        done: tries => { track('listen:' + t.lang, tries === 0, t.say); fb.innerHTML = 'Yes! +' + reward(true, 3, 'Listening (' + t.lang + ')') + ' 🪙'; contBtn(p, done, true); } });
+        done: tries => { track('listen:' + t.lang, tries === 0, t.say); fb.innerHTML = 'Yes!' + plusCoins(reward(true, 3, 'Listening (' + t.lang + ')')); contBtn(p, done, true); } });
       setTimeout(play, 300);
     });
   }

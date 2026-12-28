@@ -2,7 +2,7 @@
    It is the real chapter (the same scenes, choices and jobs), played inside the book. ✕ shuts the book at any time, and she is back where she was.
    S.book = { ep, was }: was = everything the chapter could change (her place in the real story, what she remembers, the names she picked).
    What is not the same as the first time: names are the ones she picked, nothing is recorded again, a job can be left out ("Turn the page"),
-   and a job pays a quarter (pay in story.js). Finishing pays nothing. */
+   and nothing in the chapter pays (pay in story.js, listen.js, map.js). It does not count for the daily goal. */
 const BOOK_KEEPS = () => ({ cur: S.story.cur, past: S.story.past, heard: S.story.heard, free: S.free, names: S.names, mode: S.mode, place: S.place });
 const chaptersDone = () => (window.EPISODES || []).filter(e => isDone(e.id));
 const bookCards = (list, tap, more) => h('div', { class: 'bookgrid' }, ...list.map(e => h('button', { class: 'bookcard', 'data-ep': e.id, style: '--c:' + e.color, onclick: () => tap(e) }, h('span', { class: 'ie' }, e.cover), h('b', {}, e.title), more ? more(e) : null)));

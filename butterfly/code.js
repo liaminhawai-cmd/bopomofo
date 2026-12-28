@@ -32,7 +32,7 @@ TASKS.code = (t, reward, done) => {
       put.forEach((w, i) => { if (w === t.words[i][1]) locked[i] = true; else { bad.push(i); put[i] = null; } });
       if (!bad.length) {
         track(t.skill || (zhs ? 'zy:read' : 'en:read'), tries === 1, t.say); paint(); bank.remove(); check.remove();
-        fb.replaceChildren(h('b', {}, 'You cracked it! '), h('span', { class: zhs ? 'cjk' : '', html: zhs ? rubyHTML(t.say) : '“' + esc(t.say) + '”' }), ' +' + reward(true, tries === 1 ? (t.coins || 8) : 4, 'Cracked: ' + t.say) + ' 🪙');
+        fb.replaceChildren(h('b', {}, 'You cracked it! '), h('span', { class: zhs ? 'cjk' : '', html: zhs ? rubyHTML(t.say) : '“' + esc(t.say) + '”' }), plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Cracked: ' + t.say)));
         return contBtn(p, done, true);
       }
       next(); paint();

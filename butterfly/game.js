@@ -60,6 +60,7 @@ function log(what, coins, ok) { if (ok === false) misses++;
 }
 
 /* ─────────── Money ─────────── */
+const plusCoins = n => n ? ' +' + n + ' 🪙' : '';   // nothing to say when a job in the journal pays nothing
 function earn(n, what) {
   S.coins += n; S.earned += n; day().coins += n;
   log(what, n, true); save(); coinsIn(n); paintTop();

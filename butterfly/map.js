@@ -96,7 +96,7 @@ function mapStep(l, then) {
   cur.map = l.map; save(); paintTop();
   const text = fillNames(l.ask), P = MAPS[l.map].pins, n = roam(), ctx = { ep: EP.id, to: l.to, rain: l.rain }, pins = {}; let open = 0;
   Object.keys(P).forEach(id => {
-    if (id === l.to) return pins[id] = { go: () => { if (!n) { track('en:map', true, l.to); earn(2, 'Found the way: ' + l.to); } setAt(l.map, id); setTimeout(then, window.__fast ? 0 : 500); } };
+    if (id === l.to) return pins[id] = { go: () => { if (!n) { track('en:map', true, l.to); if (!S.book) earn(2, 'Found the way: ' + l.to); } setAt(l.map, id); setTimeout(then, window.__fast ? 0 : 500); } };
     const v = n < 4 && id !== mapAt(l.map) && newVisit(l.map, id, ctx);
     if (v) { open++; pins[id] = { go: () => goVisit(l.map, id, v, () => { roam(true); mapStep(l, then); }) }; } else if (P[id].n) pins[id] = {};
   });
@@ -112,7 +112,7 @@ function guessStep(l, then) {
   let tries = 0, held = false; const pins = {}, P = MAPS[l.map].pins, ask = fillNames(l.ask), again = fillNames(l.again || l.ask);
   Object.keys(l.wrong).forEach(id => { if (P[id]) pins[id] = { go: back => { tries++; held = true; pop(260); mapTalk('_', fillNames(l.wrong[id])); m.els[id].classList.add('nothere');
     setTimeout(() => { if (!m.els[id].isConnected) return; held = false; back(); const t = $('talk').querySelector('.words'); if (t) t.append(h('div', { class: 'line small' }, tries > 2 ? again : ask)); if (tries > 2) glow(m, l.map, l.to, tries > 4 ? 3 : 2); }, window.__fast ? 0 : 2200); } }; });
-  pins[l.to] = { go: () => { track('en:map', !tries, l.to); earn(tries ? 2 : 5, 'Worked it out: ' + l.to); setAt(l.map, l.to); setTimeout(then, window.__fast ? 0 : 500); } };
+  pins[l.to] = { go: () => { track('en:map', !tries, l.to); if (!S.book) earn(tries ? 2 : 5, 'Worked it out: ' + l.to); setAt(l.map, l.to); setTimeout(then, window.__fast ? 0 : 500); } };
   const m = drawMap({ map: l.map, pins, rain: l.rain, hold: () => held }); mapTalk('bf', ask);
   window.__map = { solve: () => m.goTo(l.to), visit: id => m.goTo(id), open: () => Object.keys(pins) };
 }

@@ -226,8 +226,8 @@ function recorder(id, keep, later, must) {
 function recordStep(l, then) {
   const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = '';
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === l.who));
-  const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text)), paid = S.story.heard = S.story.heard || {}, key = 'me:' + l.record;
-  const pen = penButton(() => line.firstChild, text, isZh, CFG.readCost, 'Line read aloud', () => paid[key], () => { paid[key] = 1; }); pen.classList.add('mini');
+  const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text));
+  const pen = penButton(() => line.firstChild, text, isZh, 0, 'Line read aloud', () => true, () => {});   // how to say it is free: she has to say it herself pen.classList.add('mini');
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
   t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
     recorder(l.record, async blob => { await myDB.put(l.record, blob); if (!(S.myVoice || {})[l.record]) earn(5, 'Recorded her voice: ' + text); keptVoice(l.record);
@@ -260,7 +260,7 @@ function myVoiceBox() {
     const play = h('button', { onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '▶');
     const del = h('button', { onclick: async () => { if (!confirm('Delete this recording? It can\'t be brought back.')) return; myStop(); await myDB.del(id); if (S.myVoice) delete S.myVoice[id]; save(); paint(); } }, '🗑 Delete');
     const rec = h('button', { onclick: () => { spot.innerHTML = ''; spot.append(recorder(id, async b => { await myDB.put(id, b); keptVoice(id); spot.innerHTML = ''; paint(); }, () => { spot.innerHTML = ''; })); } }, '🎤 Record');
-    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), rec, play, del, st), spot); paint();
+    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), h('button', { onclick: () => (m.zh ? zh(m.zh) : en(m.t)) }, '🔊 How to say it'), rec, play, del, st), spot); paint();
   });
   return box;
 }

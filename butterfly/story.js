@@ -323,7 +323,7 @@ function stageAt(sc) {
   // The face for the line on screen now.
   const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;
   Object.keys(mood).forEach(id => { look[id] = ((look[id] || '') + ' ' + mood[id]).trim(); });
-  return { away, look, up, call, dark, bare, go, act: f.act };
+  return { away, look, up, call, dark, bare, go, act: f.act || sc.act };
 }
 // A phone call: a big phone on the picture with the other person on its screen. It rings when it starts.
 function onPhone(id, quiet) {
@@ -610,7 +610,7 @@ function endEpisode(end) {
 /* ─────────── Little choices that come back later ───────────
    { pick: 'fish', ask: 'Name the fish!', opts: [{ zh: '嘟嘟' }, { zh: '泡泡' }] } in a scene's lines.
    Any line can then say {fish}. NAME_DEFAULTS covers saves that skipped the choice. */
-const NAME_DEFAULTS = { longnote: 'Come back soon!', sockspot: 'at the night market', lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '嘟嘟', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
+const NAME_DEFAULTS = { flav: 'mango', jellyend: 'Dusty has six jam sandwiches for the beach. Dusty still calls them jelly.', longnote: 'Come back soon!', sockspot: 'at the night market', lastline: 'The Baron is not bad now.', amafood: 'apple pie', amafoodshort: 'apple pie', amafoodzh: '蘋果派', fish: '嘟嘟', caseName: 'The Case of the Missing Chocs', snack: 'stinky tofu', snackzh: '臭豆腐' };
 function fillNames(w) {
   const f = s => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => (S.names && S.names[k]) || NAME_DEFAULTS[k] || m) : s;
   if (typeof w === 'string') return f(w);

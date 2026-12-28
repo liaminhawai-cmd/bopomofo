@@ -299,11 +299,11 @@ EPISODES.push(...[
         ['grandad', 'Then I will send him a message. He can read it when he wakes up.']
       ], go: 'write' },
       write: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
-        ['grandad', 'I know some Chinese. I wrote it down the way it sounds.'],
-        ['_', 'He shows Butterfly. It says: nee how, why gong! shay?'],
+        ['grandad', 'You have to say hello first. I know some Chinese. I wrote it down the way it sounds.'],
+        ['_', 'He shows Butterfly. It says: why gong! nee how mah?'],
         ['bao', { zh: '這也不是中文！', en: 'This is not Chinese either!' }, { mood: 'shocked' }]
       ], task: { kind: 'code', from: 'grandad', to: 'zh', title: '🕵️ Grandad\'s code', intro: 'Say it out loud. What Chinese words can you hear?', skill: 'zy:read',
-        words: [['nee how', '你好'], ['why gong', '外公'], ['shay', '誰']], decoys: ['外婆', '好吃', '牛'], say: '你好，外公！誰？' }, then: 'wait' },
+        words: [['why gong', '外公'], ['nee how', '你好'], ['mah', '嗎']], decoys: ['外婆', '好吃', '牛'], say: '外公！你好嗎？' }, then: 'wait' },
       wait: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
         ['_', 'Butterfly sends it. They wait. Grandad eats an apple. 包包 eats the rest of the apple.'],
         ['_', 'Ding!']

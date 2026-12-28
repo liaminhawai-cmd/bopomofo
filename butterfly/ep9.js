@@ -99,8 +99,9 @@ EPISODES.push({
       ['agong', { zh: '我請客！', en: 'This is my treat!' }, { mood: 'cross' }],
       ['grandad', 'No, no, mate. I will pay!', { mood: 'cross' }],
       ['_', 'They pull. They pull harder. Rip!', { mood: { agong: 'cross', grandad: 'cross' } }],
-      ['_', 'Ama paid ten minutes ago.']
-    ], go: 'tapas' },
+      ['_', 'Ama paid ten minutes ago.'],
+      ['grandad', 'I do not want any more sugar soup. Can you write 湯 on my hand?']
+    ], task: { kind: 'zy', c: '湯', zy: 'ㄊㄤ', w: '熱湯', m: 'soup', title: '✍️ Grandad\'s hand', ask: 'Write 湯 in ㄅㄆㄇ on Grandad\'s hand.' }, then: 'tapas' },
 
     tapas: { bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'carmen'], lines: [
       ['_', 'Dinner three is at a Spanish restaurant. Ama is so happy. She can talk Spanish all night!'],
@@ -123,8 +124,10 @@ EPISODES.push({
       ['bf', 'I know who can help. Carmen, can we take it home?'],
       ['carmen', { es: '¡Sí!', en: 'Yes!' }],
       ['agong', { zh: '四！', en: 'Four!' }],
-      ['_', '外公 winks. He was joking that time.', { mood: { agong: 'laugh' } }]
-    ], go: 'home' },
+      ['_', '外公 winks. He was joking that time.', { mood: { agong: 'laugh' } }],
+      ['_', 'Carmen puts all the food in a box. She puts 包包 in the box, too.', { mood: { bao: 'shocked' } }]
+    ], task: { kind: 'build', title: '✏️ A sign for 包包', ask: '包包 wants a sign on him. Quick!', answer: 'I am not food. Do not eat me.', also: ['Do not eat me. I am not food.'], decoys: ['hungry'],
+        odd: { hungry: 'He IS hungry. But that is not the problem.' } }, then: 'home' },
 
     home: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', 'They take it all back to Bacchus Marsh. They put out one long table under the apple tree.'],
@@ -138,7 +141,10 @@ EPISODES.push({
       ['ama', { hok: 'ketsiah', en: 'Eat a bit more!' }],
       ['bmama', { es: '¡Come más!', en: 'Eat some more!' }],
       ['grandad', 'Tuck in!'],
-      ['bf', 'Wait. You are all saying the SAME THING!', { mood: 'shocked' }],
+      ['bf', 'Wait. You are all saying the SAME THING!', { mood: 'shocked' }]
+    ], task: { kind: 'readpick', title: '🗣️ The same thing', ask: 'What are they all telling her?', options: [{ e: '🍛', label: 'Eat more!', ok: true, why: 'Yes! In Taiwanese, in Spanish and in English.' },
+        { e: '🛏️', label: 'Go to bed!', why: 'Not yet. There is too much food left.' }, { e: '🤫', label: 'Be quiet!', why: 'Nobody here is quiet.' }] }, then: 'home2' },
+    home2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { bf: 'torch' }, dark: 'dusk', lines: [
       ['_', 'Four grandparents look at each other. Then they all look at Butterfly.'],
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
       ['_', 'Ama nods. She did not need Butterfly to tell her what THAT meant.'],

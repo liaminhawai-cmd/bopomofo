@@ -74,13 +74,13 @@ const TALES = {
     ['lot', 5, '外婆 got a {burger} with the lot. It had a {fish} in it. And the menu!', 'pillow,taxi'],
     ['tang', 7, 'Grandad asked for {soup}. He got {sugar}! He asked again. He got more sugar.', 'snow,undies'],
     ['tapas2', 1, 'Ama said "Sí." 外公 thinks that is {four}. We got forty-four {plates}!', 'hot,neighbours'],
-    ['home', 16, 'Then we all sat under a {tree}. I got four {dinners}!', 'fish,keys']] },
+    ['home2', 4, 'Then we all sat under a {tree}. I got four {dinners}!', 'fish,keys']] },
   ep10: { t: 'The wrong truck', e: '🚛', to: ['agong', 'mack'], bits: [
     ['nevvan', 5, '外婆 heard a {song}. So she put her {rubbish} in the ice cream van!', 'potato,clothes'],
     ['left', 5, '外婆 went home with six {bags}. But 外公 was still under the {tree}!', 'bones,bath'],
     ['queue', 4, 'Then Grandad heard a song. He asked a {rubbish} truck for {ice cream}.', 'choc,peanuts'],
     ['spoons', 3, 'The next night all the {neighbours} ran out. They had {spoons}!', 'soldiers,fish'],
-    ['last', 3, 'Now the truck has rubbish in the back and {ice cream} in the front.', 'soldiers']] },
+    ['last', 1, 'Now the truck has rubbish in the back and {ice cream} in the front.', 'soldiers']] },
   ep11: { t: 'Dusty\'s pants', e: '🤠', to: ['ama', 'agong', 'mack'], bits: [
     ['bath', 2, 'Dusty had to go to the {toilet}. Grandad ran a hot {bath}!', 'school,sandwich'],
     ['lunch', 7, 'Then Dusty had a {jelly} {sandwich}. The jelly landed on Grandad.', 'sock,taxi'],

@@ -42,14 +42,14 @@ Object.assign(BEDS, {
 BEDS.stall = { n: '夜市', who: 'chou', bye: '再見！', zh: true, nt: true, play: J => ({ order: gOrder, till: gTill, coins: gCoins, box: gBox })[J.k](J), jobs: [
   { k: 'order', to: 'yuki', by: 'yuki', want: { tea: 1 }, say: '你好！我要一杯珍珠奶茶。', win: '謝謝！我要先拍照！' },
   { k: 'order', to: 'kenji', by: 'kenji', want: { tofu: 2 }, say: '我要兩份臭豆腐。一份給我，一份也給我。', win: '好臭！好好吃！' },
-  { k: 'till', to: 'agong', things: [['tofu', 60], ['🧋', 50]], say: '外公要一份臭豆腐和一杯珍珠奶茶。一共多少錢？', win: '一百一十元！外公呢？他睡著了！' },
+  { k: 'till', to: 'agong', things: [['tofu', 60], ['🧋', 50]], say: '外公要一份臭豆腐跟一杯珍珠奶茶。一共多少錢？', win: '一百一十元！外公呢？他睡著了！' },
   { k: 'coins', to: 'yuki', give: [10, 50], paid: 100, need: 40, thing: ['tofu', 60], say: '臭豆腐六十元。Yuki 給我一百元。要找多少錢？', win: '對了！她又去排隊了。' },
-  { k: 'order', to: 'ama', by: 'ama', want: { tofu: 3, tea: 2 }, say: '我要三份臭豆腐和兩杯珍珠奶茶。不要跟外公說！', win: '好吃！外公在我後面嗎？' },
+  { k: 'order', to: 'ama', by: 'ama', want: { tofu: 3, tea: 2 }, say: '我要三份臭豆腐跟兩杯珍珠奶茶。不要跟外公說！', win: '好吃！外公在我後面嗎？' },
   { k: 'box', n: 24, per: 4, art: 'cube', say: '一份有四塊臭豆腐。這裡有二十四塊。可以做幾份？', win: '六份！好臭！我好開心！' },
   { k: 'coins', to: 'kenji', give: [5, 10, 50], ways: 100, need: 100, thing: ['🧋', 50, '🧋', 50], say: '兩杯珍珠奶茶一百元。Kenji 的硬幣都要一樣！', win: '對了！還有別的嗎？', all: '全部都找到了！Kenji 的口袋空了！' },
   { k: 'coins', to: 'ama', give: [5, 10, 50], paid: 100, need: 15, thing: ['tofu', 60, '🌽', 25], say: '臭豆腐六十元，玉米二十五元。外婆給我一百元。要找多少錢？', win: '對了！外婆數了三次。' },
   { k: 'till', to: 'kenji', things: [['tofu', 60], ['tofu', 60], ['tofu', 60]], say: 'Kenji 要三份臭豆腐。一份六十元。一共多少錢？', win: '一百八十元！他一口就吃完了！' },
-  { k: 'order', to: 'agong', by: 'agong', want: { tofu: 3, ice: 1 }, say: '我要四份臭豆腐和一碗芒果冰。不對！臭豆腐少一份！', win: '對了！你真聰明！不要跟外婆說！' }] };
+  { k: 'order', to: 'agong', by: 'agong', want: { tofu: 3, ice: 1 }, say: '我要四份臭豆腐跟一碗芒果冰。不對！臭豆腐少一份！', win: '對了！你真聰明！不要跟外婆說！' }] };
 const PLACES = [['garden', 'grandad', 'Grandad\'s garden', 'ep4'], ['shop', 'mack', 'Mr Mack\'s shop', 'ep1'], ['wok', 'ama', '外婆\'s kitchen', 'ep2'], ['pan', 'bmama', 'Ama\'s kitchen', 'ep4'], ['stall', 'chou', 'The night market', 'ep3']];
 
 const gEm = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${o}>${t}</text>`;

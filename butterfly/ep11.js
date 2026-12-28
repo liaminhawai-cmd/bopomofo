@@ -6,6 +6,8 @@ Object.assign(CAST, {
   trish: { n: 'Trish', e: '👩🏽‍✈️', c: '#d6ecdc', bio: 'She drives the tram. She rings the bell a lot. She does not need to.' }
 });
 Object.assign(BG, {
+  marshdunny:   { sky: '#cfe8ff', ground: '#c9d98f', where: 'Ama and Grandad\'s house, Bacchus Marsh' },
+  marshlamp:    { sky: '#cfe8ff', ground: '#c9d98f', where: 'Ama and Grandad\'s house, Bacchus Marsh' },
   marshroom:    { sky: '#f3e3c8', ground: '#b98a5e', where: 'Ama and Grandad\'s house' },
   marshbath:    { sky: '#dff1f1', ground: '#e8eef0', where: 'The bathroom' },
   marshkitchen: { sky: '#fbeccb', ground: '#c99d74', where: 'Ama\'s kitchen' },
@@ -27,6 +29,10 @@ EPISODES.push({
     gate: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'A cousin from Texas is coming to stay. A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
       ['dusty', 'Howdy! I am Dusty. I\'m from Texas!'],
+      ['bao', { zh: '好大的帽子！', en: 'What a big hat!' }, { mood: 'shocked' }],
+      ['_', '包包 wants to draw the hat in his book. It will not fit on the page.']
+    ], task: { kind: 'hanzi', c: '大', show: true, title: '✍️ The big hat', ask: 'Write 大 (big) next to his picture.' }, then: 'gate2' },
+    gate2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],
       ['dusty', 'That was a long trip. May I please use the restroom?'],
@@ -48,16 +54,21 @@ EPISODES.push({
       options: [{ t: 'Dusty needs the toilet.', ok: true, back: 'The TOILET! It is out the back, mate. RUN!' },
         { t: 'Dusty wants a bigger duck.', back: 'That is the biggest duck I have.' },
         { t: 'Dusty likes to dance.', back: 'Me too! But not next to the bath.' }] }, then: 'loo' },
-    loo: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
-      ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'], hot: [220, 415], snd: 'bang', by: '' }],
+    loo: { bg: 'marshdunny', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+      ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'], hot: [940, 390], snd: 'bang', by: '' }],
       ['dusty', 'Phew! But there is a big spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
       ['grandad', 'That is just Bruce.'],
       ['_', '包包 makes signs for the whole house. Now nobody will get it wrong.']
     ], task: { kind: 'zhpick', c: '所', title: '🪧 Signs for the house', ask: 'Drag each word onto the right picture.',
-      pics: { '廁所': ['🚽', 'toilet'], '浴缸': ['🛁', 'bath'], '椅子': ['🪑', 'chair'], '廚房': ['🍳', 'kitchen'] } }, then: 'signs' },
+      pics: { '廁所': ['🚽', 'toilet'], '浴缸': ['🛁', 'bath'], '椅子': ['🪑', 'chair'], '廚房': ['🍳', 'kitchen'] } }, then: 'chair' },
+    chair: { bg: 'marsh', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+      ['_', 'One sign has no ㄅㄆㄇ on it. It is the one for the chair.']
+    ], task: { kind: 'zy', c: '椅', zy: 'ㄧˇ', w: '椅子', m: 'chair', title: '🪑 The chair sign', ask: 'Write 椅 in ㄅㄆㄇ.' }, then: 'signs' },
     signs: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['dusty', 'Those are very nice signs. What do they say?'],
       ['_', '包包 did not think of that.', { mood: { bao: 'shocked' } }],
+      ['bao', { zh: '我教你！', en: 'I will teach you!' }],
+      { record: 'wheretoilet', who: 'dusty', ask: 'Teach me how to ask for the toilet. You say it, and I will learn it!' },
       ['bmama', { es: '¡A comer!', en: 'Time to eat!' }]
     ], go: 'lunch' },
 
@@ -72,14 +83,15 @@ EPISODES.push({
       ['dusty', 'That is not jelly! That\'s JELL-O!'],
       ['grandad', 'Jell-WHO?', { mood: 'cross' }]
     ], ask: 'Dusty is still hungry. What will you give Dusty?', choose: [
-      { t: '🍓 The jam', go: 'jam' },
-      { t: '🥄 A spoon for the jelly', go: 'spoon' }] },
+      { t: '🍓 The jam', go: 'jam', set: { jellyend: 'Dusty has six jam sandwiches for the beach. Dusty still calls them jelly.' } },
+      { t: '🥄 A spoon for the jelly', go: 'spoon', set: { jellyend: 'Dusty has a spoon, too. Grandad keeps his hat a long way away from it.' } }] },
     jam: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Butterfly gets the red jam and spreads it on the bread.', { hot: [632, 215], snd: 'pop' }],
       ['dusty', 'JELLY! Now THAT is jelly!', { mood: 'laugh' }],
       ['bmama', 'That is jam, darling.'],
-      ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.', { feed: ['dusty', '🥪🥪🥪🥪'] }]
-    ], go: 'shops' },
+      ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.', { feed: ['dusty', '🥪🥪🥪🥪'] }],
+      ['bao', { zh: '這是果醬！', en: 'This is jam!' }]
+    ], task: { kind: 'type', title: '✏️ The jar', ask: 'There is no word on the jar. What is in it? Write it on.', a: ['jam'], coins: 5 }, then: 'shops' },
     spoon: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], look: { grandad: 'jellyhead' }, lines: [
       ['_', 'Dusty gets the spoon. There is no jelly left on the plate.'],
       ['_', 'So Dusty eats it off Grandad.', { look: { grandad: '' }, mood: { grandad: 'shocked' } }],
@@ -93,14 +105,16 @@ EPISODES.push({
       ['grandad', 'We need a lot of milk. Can you get me a trolley, mate?'],
       ['dusty', 'A trolley? To get milk? Yes, sir!'],
       ['_', 'Dusty runs off. Dusty is gone for a long time.', { out: ['dusty'] }]
-    ], go: 'tram' },
+    ], task: { kind: 'readpick', title: '🛒 The big shops', ask: 'Why did Grandad drive to the big shops?', options: [{ e: '🥛', label: 'to get milk', ok: true, why: 'Yes! Dusty drank all the rest.' },
+        { e: '🚋', label: 'to go on a tram', why: 'No. He wants a trolley, not a trip.' }, { e: '👒', label: 'to get a hat', why: 'He has a hat. It has had jelly on it, but he has one.' }] }, then: 'tram' },
     tram: { bg: 'tramstop', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], lines: [
       ['_', 'Ding ding! A tram stops at the shops. Dusty hops off.', { hot: [455, 440], snd: 'ding', by: '', mood: { grandad: 'shocked', bao: 'shocked' } }],
       ['dusty', 'I got you a trolley! It is a BIG one!', { mood: 'laugh' }],
       ['grandad', 'That is a TRAM!', { mood: 'shocked' }],
       ['trish', 'Are you the man with no milk?'],
       ['_', 'Grandad goes to get a trolley. One of the wheels squeaks.', { look: { grandad: 'trolley' }, mood: { grandad: 'cross' } }],
-      ['dusty', 'That is not a trolley! That is a SHOPPING CART!', { mood: 'laugh' }]
+      ['dusty', 'That is not a trolley! That is a SHOPPING CART!', { mood: 'laugh' }],
+      ['bao', { zh: '這是電車！', en: 'And this is a tram!' }]
     ], ask: 'Now they have a trolley and a tram. What will you do?', choose: [
       { t: '🥛 Fill the tram with milk', go: 'milktram' },
       { t: '🔔 Ring the bell on the tram', go: 'belltram' }] },
@@ -125,7 +139,8 @@ EPISODES.push({
       ['_', 'Dusty looks at the undies. Dusty looks at both feet.'],
       ['dusty', 'I do not think they will fit.', { mood: 'scared' }],
       ['_', 'Butterfly runs and gets Grandad\'s old thongs. Flip! Flop!', { look: { bf: 'flipflops' } }],
-      ['dusty', 'Oh! Those are FLIP-FLOPS!', { mood: 'laugh' }]
+      ['dusty', 'Oh! Those are FLIP-FLOPS!', { mood: 'laugh' }],
+      ['bao', { zh: '這是拖鞋！', en: 'These are thongs!' }]
     ], go: 'bin' },
 
     bin: { bg: 'marshroom', cast: ['grandad', 'dusty'], look: { dusty: 'clothes' }, dark: 'dusk', lines: [
@@ -145,14 +160,14 @@ EPISODES.push({
       ['grandad', 'Where else would I put it?']
     ], go: 'dark' },
 
-    dark: { bg: 'marshroom', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
-      ['_', 'Dusty gets up very early. It is still dark. Grandad puts the light on. Pop! It goes out.', { hot: [150, 285], by: '', dim: true, snd: 'pop' }],
+    dark: { bg: 'marshlamp', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
+      ['_', 'Dusty gets up very early to feed the sheep. It is still dark. Grandad puts the outside light on. Pop! It goes out.', { hot: [300, 362], by: '', dim: true, snd: 'pop' }],
       ['grandad', 'Bother. Can you get me a torch, mate?', { dark: true }],
       ['dusty', 'A torch? Yes, sir! I will go and make one!'],
       ['_', 'Dusty is gone for a long time. Then there is a lot of light.', { out: ['dusty'] }],
       ['dusty', 'Here is your torch!', { in: ['dusty'], look: { dusty: 'firestick' }, dark: 'dusk', mood: { dusty: 'laugh', grandad: 'shocked', bf: 'shocked' } }],
       ['grandad', 'That is a STICK! It is on FIRE!', { mood: 'scared' }],
-      ['_', 'Ama runs in with a bucket. SPLASH! She gets the fire. She gets Grandad, too.', { in: ['bmama'], look: { dusty: '', grandad: 'wet' }, dark: true, mood: { grandad: 'shocked' } }],
+      ['_', 'Ama runs out with a bucket. SPLASH! She gets the fire. She gets Grandad, too.', { in: ['bmama'], look: { dusty: '', grandad: 'wet' }, dark: true, mood: { grandad: 'shocked' } }],
       { use: 'torch', goal: 'Find something that makes light.', hint: 'It was Grandad\'s.', ask: 'I cannot see a thing. I can just hear Grandad drip.', no: {
         phone: 'The phone lights up one wet eyebrow. It is not a happy eyebrow.',
         map: 'She holds up the map in the dark. It could be a map. It could be a sock.',
@@ -169,7 +184,7 @@ EPISODES.push({
       ['dusty', 'In the bin! Grandad helped me!'],
       ['bf', 'In the BIN?', { mood: 'shocked' }],
       ['grandad', 'Yep. It is bin day.'],
-      ['_', 'Outside, something goes BEEP. BEEP. BEEP.', { mood: { bf: 'scared' } }]
+      ['_', 'Then something goes BEEP. BEEP. BEEP.', { mood: { bf: 'scared' } }]
     ], go: 'truck' },
 
     truck: { bg: 'bintruck', cast: ['bf', 'bao', 'grandad', 'dusty'], sound: 'beep', lines: [
@@ -202,7 +217,10 @@ EPISODES.push({
       pics: { toilet: '🚽', jam: '🍓', trolley: '🛒', thongs: '🩴', torch: '🔦', bin: '🗑️' }, pull: true, why: 'Now Dusty can speak English in two ways!' }, then: 'last' },
     last: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Then it is time for the beach. Dusty has thongs on. They are on Dusty\'s feet.', { look: { dusty: 'flipflops' } }],
+      ['_', '{jellyend}'],
       ['dusty', 'G\'day, mate! I have been to the toilet, and I have a torch!'],
+      ['dusty', { zh: '廁所在哪裡？', en: 'Where is the toilet?' }, { play: 'wheretoilet' }],
+      ['bao', { zh: '你剛剛去過了！', en: 'You just went!' }, { mood: 'laugh' }],
       ['grandad', 'Good on ya! And where are your clothes?'],
       ['dusty', 'Do not worry. They are not in a bin. They are in a BAG.'],
       ['dusty', 'I put it by the gate.'],
@@ -210,3 +228,4 @@ EPISODES.push({
     ], end: { coins: 30, text: 'What would YOU call it: a torch or a flashlight? Jam or jelly?' } }
   }
 });
+Object.assign(MY_LINES, { wheretoilet: { e: '🤠', at: 'Dusty\'s first Chinese', zh: '廁所在哪裡？', en: 'Where is the toilet?' } });

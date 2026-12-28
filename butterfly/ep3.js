@@ -5,6 +5,7 @@ Object.assign(CAST, {
   lady: { n: '捷運阿姨', zh: '捷運阿姨', e: '👩🏻‍💼', c: '#e4ecf4', bio: 'She rides the MRT every day. She knows ALL the rules.' }
 });
 Object.assign(BG, {
+  nightgate: { sky: '#241d4d', ground: '#4a3a5e', where: 'The night market, Taipei', dark: true },
   claw: { sky: '#ffe3f1', ground: '#e6c7dc', where: 'A claw machine shop, Taipei' },
   stall: { sky: '#3a2f5c', ground: '#5a4a66', where: 'The stinky tofu stall', dark: true }
 });
@@ -16,7 +17,7 @@ EPISODES.push({
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
       { map: 'tw', from: 'house', to: 'mrt', ask: 'The night market is far away. Take the train. Go to the 捷運!' },
-      ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train that runs under the city.'],
+      ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train to Taipei.'],
       ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
       ['_', 'You must not shout on the train. So 包包 whispers.'],
       { catch: '我餓了。', who: 'bao', ask: 'What did he say?', yes: 'Yes! He is hungry. He is always hungry.', not: [['我累了。', 'Butterfly finds him a seat. 包包 shakes his head.'], ['我熱了。', 'Butterfly fans him with her wings. 包包 shakes his head.']] },
@@ -33,7 +34,7 @@ EPISODES.push({
       ['bf', 'This is our stop. Which way is out?']
     ], task: { kind: 'zhpick', c: '出', pics: { '出': ['🚶', 'way OUT'], '入': ['🚉', 'way IN'] }, ask: 'Two signs: 出口 and 入口. Which way is out?' }, then: 'arrive' },
 
-    arrive: { bg: 'night', cast: ['bf', 'bao'], lines: [
+    arrive: { bg: 'nightgate', cast: ['bf', 'bao'], lines: [
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
       ['bao', { zh: '哇！好香喔！', en: 'Wow! It smells so good!' }],
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
@@ -119,7 +120,7 @@ EPISODES.push({
       ['bf', 'Shhh. The Baron must not hear us. Not one sound.', { mood: 'scared' }],
       ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
       ['_', 'The noise comes from the bag! All over the night market, people look round for 外婆. They sit up straight and hide their snacks.', { mood: { bf: 'shocked', bao: 'shocked' } }],
-      { use: 'phone', goal: 'Find the thing that is ringing.', hint: '外婆 gave it to you.', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up the library card. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
+      { use: 'phone', goal: 'Find the thing that is ringing.', hint: '外婆 gave it to you.', ask: 'It will not stop! He will HEAR us!', no: { library: 'She holds up a library book. A library is quiet. The bag is not.', seed: 'The seed likes the song. It wants to hear it again.', tea: 'You cannot give a tea to a noise.', map: 'The map says, "The noise is here." Yes. She knew that.', riddles: '"What is green and loud?" says the card. Not now!', casebook: 'She writes, "It is very loud." It is still very loud.' } },
       ['_', 'They get to the stinky tofu stall. The smell is so big that it has its own rain cloud.'],
       ['_', '周老闆 cannot smell a thing. He is the happiest man in Taipei.'],
       ['chou', { zh: '要不要吃臭豆腐？', en: 'Do you want some stinky tofu?' }]

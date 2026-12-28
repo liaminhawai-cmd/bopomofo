@@ -4,6 +4,18 @@
 const PHOTOS = {
   lookout:  { src: 'photos/lookout.jpg', by: 'Phil Whitehouse', lic: 'CC BY 2.0', page: 'File:Entrance (3114224949).jpg' },
   lakes:    { src: 'photos/lakes.jpg', by: 'Roni', lic: 'CC BY-SA 4.0', page: 'File:Ninety-Mile Beach at Lakes Entrance.JPG' },
+  twstreet: { src: 'photos/taoyuan.jpg', y: 0.75, by: 'Kiyoteru Awaji', lic: 'CC BY 4.0', page: 'File:Tongde 5th. Street, Taoyuan (at Zhongzhen Road W).jpg', spots: [['🛵', 145, 465, 270, 620], ['🛵', 285, 455, 525, 665], ['🚗', 615, 465, 835, 585]] },
+  temple: { src: 'photos/temple.jpg', y: 0.45, by: 'Achehsieh', lic: 'CC BY-SA 4.0', page: 'File:2021 桃園景福宮.jpg' },
+  nightgate: { src: 'photos/raohe-gate.jpg', y: 0.12, by: 'ironypoisoning', lic: 'CC BY-SA 2.0', page: 'File:East Entrance of Raohe Street Night Market 20150619 night.jpg', spots: [['🏮', 520, 285, 770, 370], ['⛩️', 300, 10, 980, 280]] },
+  night: { src: 'photos/raohe.jpg', y: 0.4, by: 'NevinThompson', lic: 'CC BY-SA 4.0', page: 'File:Raohe Street Night Market looking toward the gate, Taipei, June 2019.jpg' },
+  sanxia: { src: 'photos/sanxia.jpg', y: 0.5, by: 'lienyuan lee', lic: 'CC BY 3.0', page: 'File:Sanxia Old Street 三峽民權老街 - panoramio.jpg' },
+  hornshop: { src: 'photos/horns.jpg', y: 0.4, by: 'lienyuan lee', lic: 'CC BY 3.0', page: 'File:Jinniujiao Croissant Store 金牛角祖師店 - panoramio.jpg' },
+  sanxiatemple: { src: 'photos/zushi.jpg', y: 0.4, by: 'Rutger van der Maar', lic: 'CC BY 2.0', page: 'File:Sanxia Qingshui Zushi Temple.jpg' },
+  avenue: { src: 'photos/avenue.jpg', y: 0.95, by: 'russhaines', lic: 'CC BY-SA 4.0', page: 'File:Bacchus Marsh Avenue of Honour.jpg' },
+  bigapple: { src: 'photos/bigapple.jpg', y: 0.15, by: 'Bilby', lic: 'CC BY 3.0', page: 'File:Big Apple.jpg', spots: [['🍎', 260, 0, 915, 540]] },
+  laketown: { src: 'photos/boats.jpg', y: 0.6, by: 'Bernard Spragg', lic: 'CC0', page: 'File:Fishing boats Lakes Entrance Victoria. (13277365844).jpg', spots: [['⛵', 65, 20, 580, 630], ['🚤', 585, 200, 1190, 560]] },
+  pelicans: { src: 'photos/pelicans.jpg', y: 0.08, by: 'Sheba_Also', lic: 'CC BY-SA 2.0', page: 'File:Pelicans at the end of Jetty-1 (8531542585).jpg' },
+  lakebridge: { src: 'photos/footbridge.jpg', y: 0.3, by: 'gérard', lic: 'CC BY-SA 2.0', page: 'File:Walking Bridge (24407455881).jpg' },
   wallview: { src: 'photos/wall.jpg', by: 'Severin.stalder', lic: 'CC BY-SA 3.0', page: 'File:The Great Wall of China at Jinshanling-edit.jpg' },
   soldiers: { src: 'photos/soldiers.jpg', by: 'xiquinhosilva', lic: 'CC BY 2.0', page: 'File:51714-Terracota-Army.jpg' }
 };
@@ -22,6 +34,7 @@ world = function (bg) {
 const drawnScenery = scenery;
 scenery = function (bg) {
   const s = drawnScenery(bg), f = PHOTOS[bg];
+  if (f && !f.cut && !f.life) { s.querySelectorAll('.life, .cloud').forEach(l => l.remove()); }   // drawn clouds do not go in a real sky, and what moves in the drawing (life.js) does not stand in the right place in a photo, unless we looked: life: true
   if (f && !(f.cut && window.noTram)) s.append(h('span', { class: 'photoby noruby' }, '📷 ' + f.by + ', ' + f.lic));
   return s;
 };

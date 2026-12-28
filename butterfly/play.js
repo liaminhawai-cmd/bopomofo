@@ -62,7 +62,7 @@ function allStickers() {
   (window.EPISODES || []).forEach(ep => Object.keys(ep.scenes).forEach(id => { const s = stickerFor(ep.id, id); if (s) out.push(s); }));
   return out;
 }
-ITEMS.stickers = { e: '📒', n: 'Sticker book', d: 'Tap a thing and it jumps in here. Tap somebody, too!', look: () => showStickers() };
+ITEMS.stickers = { e: '📘', n: 'Sticker book', d: 'When she sees a good thing, she makes a sticker of it. People, too!', look: () => showStickers() };
 function placeSticker(st, sc) {
   if (!EP || !cur) return;
   const s = stickerFor(EP.id, cur.scene);
@@ -79,7 +79,7 @@ function placeSticker(st, sc) {
     el.style.setProperty('--fx', (bag.left - r.left) + 'px'); el.style.setProperty('--fy', (bag.top - r.top) + 'px');
     el.classList.add('caught'); setTimeout(() => el.remove(), 900);
     earn(2, 'Found a hidden ' + s.e);
-    toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📒 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
+    toast(first ? 'You found a hiding ' + s.e + '! It goes in your new sticker book 📘 (in your bag).' : 'Sticker! ' + allStickers().filter(s => S.stickers[s.key]).length + ' of ' + allStickers().length);
     paintTop();
   };
   st.append(el); const seen = q => { const p = artPoint(q); return p && p[0] > 5 && p[0] < 95 && p[1] > 9; }, i = s.n % s.at.length; pinTo(el, [...s.at.slice(i), ...s.at.slice(0, i)].find(seen) || s.at[i]);

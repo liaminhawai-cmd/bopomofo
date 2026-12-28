@@ -51,10 +51,6 @@ BEDS.stall = { n: '夜市', who: 'chou', bye: '再見！', zh: true, nt: true, p
   { k: 'till', to: 'kenji', things: [['tofu', 60], ['tofu', 60], ['tofu', 60]], say: 'Kenji 要三份臭豆腐。一份六十元。一共多少錢？', win: '一百八十元！他一口就吃完了！' },
   { k: 'order', to: 'agong', by: 'agong', want: { tofu: 3, ice: 1 }, say: '我要四份臭豆腐和一碗芒果冰。不對！臭豆腐少一份！', win: '對了！你真聰明！不要跟外婆說！' }] };
 const PLACES = [['garden', 'grandad', 'Grandad\'s garden', 'ep4'], ['shop', 'mack', 'Mr Mack\'s shop', 'ep1'], ['wok', 'ama', '外婆\'s kitchen', 'ep2'], ['pan', 'bmama', 'Ama\'s kitchen', 'ep4'], ['stall', 'chou', 'The night market', 'ep3']];
-// Who needs a hand? Only people she has met.
-function helpWhere() {
-  gSave(); closeBag(); openPanel('Who can I help?', p => p.append(h('div', { class: 'helpgo' }, ...PLACES.filter(x => isDone(x[3])).map(([id, who, n]) => h('button', { 'data-help': id, onclick: () => openGarden(id) }, faceOf(who), h('span', {}, n))))));
-}
 
 const gEm = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${o}>${t}</text>`;
 const gWho = (id, x, y, H) => { const f = ART[id], v = f.v || '0 -10 200 266', [, , w, hh] = v.split(' ').map(Number); return `<svg x="${x - H * w / hh / 2}" y="${y - H}" width="${H * w / hh}" height="${H}" viewBox="${v}" overflow="visible">${f.art}</svg>`; };

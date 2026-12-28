@@ -10,9 +10,9 @@ Object.assign(CAST, {
 });
 Object.assign(BG, {
   plane:    { sky: '#bfe0ff', ground: '#e9eef3', where: 'Next to a plane, over the sea' },
-  twstreet: { sky: '#ffeccc', ground: '#c9c1b6', where: '外婆\'s street, Taiwan' },
+  twstreet: { sky: '#ffeccc', ground: '#c9c1b6', where: '外婆\'s street, Taoyuan' },
   twair:    { sky: '#e3eefa', ground: '#cfd6de', where: 'Taoyuan Airport, Taiwan' },
-  twpark:   { sky: '#e1f5d9', ground: '#b8d99a', where: 'The little park, Taiwan' }
+  twpark:   { sky: '#e1f5d9', ground: '#b8d99a', where: 'The little park, Taoyuan' }
 });
 ZY_EXTRA['做'] = 'ㄗㄨㄛˋ'; ZY_EXTRA['夜'] = 'ㄧㄝˋ'; ZY_EXTRA['市'] = 'ㄕˋ'; ZY_EXTRA['買'] = 'ㄇㄞˇ'; ZY_EXTRA['杯'] = 'ㄅㄟ'; ZY_EXTRA['兩'] = 'ㄌㄧㄤˇ'; ZY_EXTRA['條'] = 'ㄊㄧㄠˊ';
 
@@ -24,7 +24,7 @@ EPISODES.push({
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],
-      { use: 'library', goal: 'Find something to read.', hint: 'You can get books with it.', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was green. It is always green.', stickers: 'She counts all the stickers. That took four seconds.' } },
+      { use: 'library', goal: 'Find something to read.', hint: 'Captain Cocoa gave them to you.', ask: 'This trip is SO long. I am so bored that my wings are asleep!', no: { map: 'The map says SEA. Then it says more SEA.', casebook: 'She writes, "I am bored." Now she is bored and she has a pencil.', riddles: 'She did this one. It was green. It is always green.', stickers: 'She counts all the stickers. That took four seconds.' } },
       ['_', 'She lands on the wing of a plane. She peeks in the window at seat 7B.'],
       ['baron', 'Mwa ha ha. Soon all of Taiwan will be broccoli. Now, my snack.', { mood: 'laugh' }],
       ['_', 'It is the Baron! He is eating a big bowl of broccoli for fun.', { in: ['baron'], feed: ['baron', '🥦🥦🥦'] }]
@@ -174,7 +174,7 @@ EPISODES.push({
       ['bf', 'I cannot think AND write. I will say it. You write it!']
     ], task: { kind: 'build', hear: 'bf', title: '✉️ A postcard home', ask: 'Write what Butterfly says.', answer: 'I am in Taiwan with 外婆 . Do not melt', say: 'I am in Taiwan with 外婆. Do not melt!', decoys: ['an', 'on', 'wish', 'meet'] }, then: 'card2' },
     card2: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
-      ['_', 'Butterfly sends the card. Back in Melbourne, Captain Cocoa reads it under the shelf. "I will try," he says.']
+      ['_', 'Butterfly sends the card. It takes a week to get to Melbourne. Captain Cocoa reads it under the shelf. "I will try," he says.']
     ], back: true },
 
     cai: { bg: 'market', cast: ['bf', 'bao', 'cai'], goods: 'veg', lines: [
@@ -208,7 +208,7 @@ EPISODES.push({
 
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['ama', { zh: '我有一個空的花盆。', en: 'I have an empty pot.' }],
-      { use: 'seed', goal: 'Find something to plant in the pot.', hint: 'It is small. One day it will be a tree.', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the apple card. "Hmph," says the pot.', library: 'She plants the library card. No books come up.' } },
+      { use: 'seed', goal: 'Find something to plant in the pot.', hint: 'It is small. One day it will be a tree.', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the riddle book. "Hmph," says the pot.', library: 'She plants a library book. No more books come up.' } },
       ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
       ['bf', '外婆, the Baron is going to the night market. We must go too!', { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],

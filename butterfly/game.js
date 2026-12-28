@@ -577,7 +577,7 @@ function teaTask(onWin, label) {
   const c = pickTeaChar();
   const order = c.c + '，' + c.w + '的' + c.c;
   let tries = 0, hinted = false;
-  openPanel(label || '🧋 林阿姨: "Write the order!"', p => {
+  openPanel(label || '📱 林阿姨: "It is so busy! Write this order down for me!"', p => {
     p.append(h('div', { class: 'order' }, h('button', { class: 'big go', onclick: () => zh(order) }, '🔊 Hear the order'),
       h('button', { onclick: () => { if (!hinted && spend(CFG.hintCost, 'Bopomofo hint')) { hinted = true; playSym([...c.zy.replace('˙', '')][0]); hintEl.textContent = 'It starts with ' + [...c.zy.replace('˙', '')][0]; } } }, '💡 Hint ', coinSlot(CFG.hintCost))));
     const hintEl = h('div', { class: 'small cjk' });
@@ -663,7 +663,7 @@ function meetHanzi(c, tree, plotIndex, water) {
 }
 function treeTask(plotIndex) {
   const n = nextHanzi(), c = CHAR[n.c];
-  const tree = '🥭 The mango seed';
+  const tree = planted() && !bagWant ? '🥭 The mango tree, on the phone' : '🥭 The mango seed';
   const water = () => { if (plotIndex != null) { const pl = S.plots[plotIndex]; if (pl && !pl.water.includes(today())) { pl.water.push(today()); save(); } } };
   const pay = v => n.extra ? Math.ceil(v / 2) : v;
   if (n.mode === 'meet') return meetHanzi(c, tree, plotIndex, water);

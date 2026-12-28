@@ -283,9 +283,9 @@ Object.assign(TASKS, {
         const v = box.value.trim().replace(/\s+/g, ' ');
         if (!v) { fb.textContent = 'Write something first. It can be silly!'; return; }
         S.names = S.names || {}; S.names[t.name] = v; save();
-        fb.innerHTML = 'Now it is in the ' + (t.where || 'diary') + '! +' + reward(true, t.coins || 12, 'Wrote: ' + t.title) + ' 🪙';
+        fb.innerHTML = 'Now it is in the ' + (t.where || 'journal') + '! +' + reward(true, t.coins || 12, 'Wrote: ' + t.title) + ' 🪙';
         box.disabled = true; p.querySelector('.btns').remove(); contBtn(p, done, true);
-      } }, (t.where ? '💌' : '📔') + ' Put it in the ' + (t.where || 'diary'))), fb);
+      } }, (t.where ? '💌' : '📔') + ' Put it in the ' + (t.where || 'journal'))), fb);
       if (S.names && S.names[t.name]) box.value = S.names[t.name];
       box.focus();
     });

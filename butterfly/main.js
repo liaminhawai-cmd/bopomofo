@@ -18,7 +18,7 @@ function openLink() {
   if (sessionStorage.getItem('butterfly-link') === location.hash) return false;
   sessionStorage.setItem('butterfly-link', location.hash);
   S = Object.assign(freshState(), { coins: 50, story: { eps: {}, cur: null } });   // some coins, so "Read it" works
-  if (tell || dig) { window.EPISODES.forEach(e => { epState(e.id).done = 1; }); catchUpItems(); showHome(); dig ? dig === 'help' ? helpWhere() : openGarden(dig === 'garden' ? LINK[2] : dig) : tellHome(); findVoices(); return true; }
+  if (tell || dig) { window.EPISODES.forEach(e => { epState(e.id).done = 1; }); catchUpItems(); showHome(); dig ? dig === 'help' ? seePeople(showHome) : openGarden(dig === 'garden' ? LINK[2] : dig) : seePeople(showHome); findVoices(); return true; }
   DEV.jump(ep.id, ep.scenes[LINK[2]] ? LINK[2] : ep.start); findVoices(); return true;
 }
 addEventListener('hashchange', () => location.reload());

@@ -16,7 +16,7 @@ function rustle() {
 }
 function chime() { if (typeof tune === 'function') tune([79, 84, 88, 91], 0.09); }
 
-function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && id !== 'trans' && id !== 'pen' && hasItem(id)); }
+function bagThings() { return Object.keys(ITEMS).filter(id => id !== 'bag' && id !== 'wallet' && id !== 'trans' && id !== 'pen' && (id !== 'seed' || !planted() || bagWant && bagWant.id === 'seed') && hasItem(id)); }
 function isNew(id) { return !(S.itemSeen || {})[id]; }
 
 function itemCard(id, i, onPick) {

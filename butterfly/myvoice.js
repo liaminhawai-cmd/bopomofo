@@ -79,9 +79,9 @@ async function sayTap(el) {
   if (!/^Zz/.test(t)) { talker = 'bf'; speak(t, 'en-AU', undefined, null, gone); }
 }
 /* In the bag: everything Butterfly can say so far. Hear it, do it again, or write a new one. */
-ITEMS.voice = { e: '🎤', n: 'Butterfly\'s voice', d: 'It is YOUR voice! Tap Butterfly and she says something back.', look: () => voicePanel() };
+ITEMS.voice = { e: '🎤', n: 'A toy microphone', d: 'Say something silly into it. Then tap Butterfly!', look: () => voicePanel() };
 function voicePanel(open) {
-  openPanel('🎤 Butterfly\'s voice', p => {
+  openPanel('🎤 The toy microphone', p => {
     const spot = h('div', { class: 'recspot' }), all = Object.entries(mySayings()).filter(([id]) => (S.myVoice || {})[id]);
     const record = id => { const m = myLine(id); spot.innerHTML = ''; spot.append(h('div', { class: 'mycard' }, h('div', { class: 'line myline' + (m.zh ? ' cjk' : '') }, m.zh || m.t)),
       recorder(id, async b => { await myDB.put(id, b); keptVoice(id); voicePanel(); }, () => { if (S.sayings && S.sayings[id] && !(S.myVoice || {})[id]) { delete S.sayings[id]; save(); } voicePanel(); })); };
@@ -231,7 +231,7 @@ function recordStep(l, then) {
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
   t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
     recorder(l.record, async blob => { await myDB.put(l.record, blob); if (!(S.myVoice || {})[l.record]) earn(5, 'Recorded her voice: ' + text); keptVoice(l.record);
-      if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('Butterfly has your voice now! Tap her and she talks. 🎤'), 300); }
+      if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('A toy microphone! Now tap Butterfly. 🎤'), 300); }
       save(); paintTop(); then(); }, () => { skipVoice(l.record); then(); }, true)));
   placeTail(l.who);
 }

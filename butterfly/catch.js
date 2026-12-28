@@ -1,4 +1,4 @@
-/* What she taps goes in the sticker book (📒 in the bag).
+/* What she taps goes in the sticker book (📘 in the bag).
    - What goes past (VISITORS in play.js): she catches it, and it is gone. A scooter only stops to beep.
    - A thing in the picture (SPOTS: boxes in the picture, 1200 × 700, as in scene-art.js): a sticker of it. The thing stays. The first box that fits wins.
    - Somebody: a sticker of them, once.
@@ -36,6 +36,8 @@ const SPOTS = {
   storm: [['☁️', 195, 0, 485, 185], ['☁️', 700, 0, 1015, 185], ['🌴', 105, 205, 295, 525], ['🌴', 1035, 205, 1195, 495]],
   sky: [ball('☀️', 1010, 100, 85), ['☁️', 20, 40, 220, 160], ['☁️', 440, 135, 640, 250], ['☁️', 0, 470, 1200, 650]], plane: [ball('☀️', 1010, 100, 85), ['☁️', 100, 15, 300, 130], ['☁️', 775, 0, 945, 100], ['✈️', 0, 180, 1190, 400]]
 };
+// A photo is not the drawing: it has its own things (spots in photos.js), or none.
+Object.keys(PHOTOS).forEach(b => { if (!PHOTOS[b].cut) SPOTS[b] = PHOTOS[b].spots || []; });
 // What moves in the picture (life.js): the one nearest her finger, if she can see it. It hops.
 function lifeAt(ev) {
   const l = [...$('stage').querySelectorAll('.life [data-c]')].map(e => { const q = e.getBoundingClientRect(), c = e.closest('.lfclip'), b = c && c.getBoundingClientRect(), bag = e.closest('.lfbag'); return { e, d: Math.hypot(ev.clientX - q.left - q.width / 2, ev.clientY - q.top - q.height / 2), on: ev.clientX > q.left - 14 && ev.clientX < q.right + 14 && ev.clientY > q.top - 14 && ev.clientY < q.bottom + 14 && (!b || ev.clientX > b.left && ev.clientX < b.right) && !(bag && getComputedStyle(bag).opacity < .5) }; }).filter(q => q.on).sort((a, b) => a.d - b.d)[0];
@@ -46,7 +48,12 @@ function spotAt(ev, bg) {
   const w = $('stage').querySelector('.world svg'), r = w && w.getBoundingClientRect(); if (!r || !r.width) return null;
   if (bg === 'shop' && $('stage').classList.contains('bare')) return null;   // the robber took them all
   const past = lifeAt(ev); if (past) return past;
-  const x = (ev.clientX - r.left) / r.width * 1200, y = (ev.clientY - r.top) / r.height * 700, s = (SPOTS[bg] || []).find(q => x >= q[1] && x <= q[3] && y >= q[2] && y <= q[4]); return s && s[0];
+  let x = (ev.clientX - r.left) / r.width * 1200, y = (ev.clientY - r.top) / r.height * 700;
+  const f = PHOTOS[bg]; if (f && !f.cut) {   // a photo covers the scene in its own way: 1200 x 700, cut at the sides, or at the top and bottom (y)
+    const q = $('stage').querySelector('.world .photo'), b = q && q.getBoundingClientRect(); if (!b) return null;
+    const k = Math.max(b.width / 1200, b.height / 700); x = (ev.clientX - b.left - (b.width - 1200 * k) / 2) / k; y = (ev.clientY - b.top - (b.height - 700 * k) * (f.y === undefined ? .5 : f.y)) / k;
+  }
+  const s = (SPOTS[bg] || []).find(q => x >= q[1] && x <= q[3] && y >= q[2] && y <= q[4]); return s && s[0];
 }
 let gotHere = new Set();   // one of each thing for each scene, or she could tap the sun all day
 // e: the picture, or '@bao'. ev: where she tapped.
@@ -57,7 +64,7 @@ function catchIt(e, ev, live) {
   document.body.append(fly); const dx = (b.left + b.width / 2 - ev.clientX) / z, dy = (b.top + b.height / 2 - ev.clientY) / z;
   fly.animate([{ transform: 'translate(-50%,-50%) scale(.6)' }, { transform: 'translate(-50%,-90%) scale(1.5) rotate(-8deg)', offset: .3 }, { transform: 'translate(-50%,-90%) scale(1.4) rotate(6deg)', offset: .55 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3) rotate(160deg)`, opacity: .8 }], { duration: 1050, easing: 'ease-in-out' }).onfinish = () => { fly.remove(); const t = $('bagBtn'); t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); };
   if (fresh && !who) { chime(); earn(1, 'New sticker: ' + e); } else pop(760);
-  if (first) toast('A sticker book! 📒 It is in the bag.');
+  if (first) toast('A sticker book! 📘 It is in the bag.');
   return true;
 }
 /* The book. One page for each sort. She taps a sticker to see its name. */
@@ -65,7 +72,7 @@ let stickerPage = 'a';
 function showStickers() {
   const C = S.caught || {}, hid = allStickers(), H = S.stickers || {}, pals = [...new Set((window.EPISODES || []).flatMap(e => Object.values(e.scenes).flatMap(s => s.cast || [])))].filter(id => portrait(id, 'face'));
   const pages = { a: ['🐭', 'Animals', Object.keys(CATCH.a)], t: ['🌳', 'Things', Object.keys(CATCH.t)], p: ['🧑', 'People', pals.map(id => '@' + id)], h: ['🐨', 'Hiding', hid] };
-  openPanel('📒 Sticker book', p => {
+  openPanel('📘 Sticker book', p => {
     const tabs = h('div', { class: 'btns casetabs' }), show = h('div', { class: 'stkshow' }), grid = h('div', { class: 'stkpage noruby' });
     const cell = (got, pic, n, tap) => h('button', { class: 'stk' + (got ? ' got' : ''), disabled: got ? null : '', 'aria-label': got ? 'Sticker' : 'Not found yet', onclick: tap }, got ? pic : '?', n > 1 ? h('i', {}, '×' + n) : null);
     const turn = id => {

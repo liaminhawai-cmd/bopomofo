@@ -53,9 +53,9 @@ const BG = {
   taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', where: 'Gaz\'s taxi, Melbourne' },
   airport: { sky: '#cfe6ff', ground: '#d9d9d9', where: 'Melbourne Airport' },
   sky:     { sky: '#9fd0ff', ground: '#6fb3e8', where: 'Over the sea' },
-  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', where: '外婆\'s house, Taiwan' },
-  market:  { sky: '#fff4dc', ground: '#cfb79a', where: 'The morning market, Taiwan' },
-  temple:  { sky: '#ffe7c7', ground: '#c8a27a', where: 'The temple, Taiwan' },
+  amahouse:{ sky: '#fff0e0', ground: '#d8b48e', where: '外婆\'s house, Taoyuan' },
+  market:  { sky: '#fff4dc', ground: '#cfb79a', where: 'The morning market, Taoyuan' },
+  temple:  { sky: '#ffe7c7', ground: '#c8a27a', where: 'The temple, Taoyuan' },
   mrt:     { sky: '#e6eef5', ground: '#9aa7b3', where: 'The MRT, Taipei' },
   night:   { sky: '#2e2a55', ground: '#4b3f62', where: 'The night market, Taipei', dark: true },
   seven:   { sky: '#eaf6ea', ground: '#d7dfd7', where: '7-Eleven, Taiwan' }
@@ -99,19 +99,18 @@ const G = {
    d: what it is. use(): start its activity. It counts once it has earned something. */
 const ITEMS = {
   bag:      { e: '🎒', n: 'Butterfly\'s bag', d: 'Everything she finds goes in here.' },
-  pen:      { e: '🖊️', n: 'The talking pen', d: 'It lives at the top. Feed it a coin and it reads a word or a line.' },
-  trans:    { e: '📟', n: '外公\'s old translator', d: 'It lives at the top. Feed it coins and it flips a word into the other language.' },
+  pen:      { e: '🖊️', n: 'The talking pen', d: 'It is from Captain Cocoa. Feed it a coin and it reads a word or a line.' },
+  trans:    { e: '📟', n: '外公\'s old translator', d: 'Feed it coins and it flips a word into the other language.' },
   wallet:   { e: '🐷', n: 'A piggy bank', d: 'Mr Mack pays you for clues. The coins go in the slot.' },
-  map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'It shows where to go.', look: () => lookMap() },
+  map:      { e: '🗺️', n: 'Mr Mack\'s map', d: 'Melbourne is on the front. Taiwan is on the back.', look: () => lookMap() },
   casebook: { e: '📒', n: 'Pip\'s case book', d: 'All the clues so far, and the words she knows.', look: () => notebook(), use: () => clueRecap() },
   journal:  { e: '📔', n: 'Butterfly\'s journal', d: 'She writes down all her adventures. Open it and you are in one again!', look: () => openJournal() },
-  riddles:  { e: '🍏', n: 'Granny Smith\'s riddle card', d: 'A new riddle each day. Hmph.', use: () => appleTask() },
-  library:  { e: '📖', n: 'A library card', d: 'Little books to read, in English and in Chinese.', use: () => openLibrary() },
+  riddles:  { e: '🍏', n: 'Granny Smith\'s riddle book', d: 'One riddle a day. Do not skip to the end. Hmph.', use: () => appleTask() },
+  library:  { e: '📚', n: 'Captain Cocoa\'s library books', d: 'Little books, in English and in Chinese. The bag is a bit heavy now.', use: () => openLibrary() },
   seed:     { e: '🥭', n: 'A mango seed', d: '外公\'s seed. It grows when it hears a new word.', use: () => treeTask(null) },
-  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Only 外婆 has the number. And 外公, when he is awake.', use: () => phoneTask() },
-  tea:      { e: '🧋', n: 'A bubble tea card', d: '林阿姨\'s card. One free tea. Write the order in ㄅㄆㄇ.', use: () => teaTask() },
+  phone:    { e: '📱', n: '外婆\'s old phone', d: 'Ring 外婆. Ring 外公, when he is awake. Ring the mango tree!', use: () => bagWant ? phoneTask() : ringWho() },
+  tea:      { e: '🧋', n: 'A bubble tea card', d: 'Show it to 林阿姨 and get a free tea. Her number is on it. Ring her, and you can help with the orders.', use: () => teaTask() },
   torch:    { e: '🔦', n: 'Grandad\'s old torch', d: 'From Grandad in Bacchus Marsh. "Typhoons are dark," he said.', use: 'now' },
-  apron:    { e: '🧤', n: 'Helping gloves', d: 'Put them on and go and help somebody. Stop when you like.', look: () => helpWhere() },
   sandwich: { e: '🥪', n: 'Ama\'s sandwich', d: 'It is a cheese one. If you eat it, she gives you two more.', use: 'now' }
 };
 /* What happens when she tries the wrong thing. It costs nothing: it is a joke, and the problem is still there.
@@ -120,13 +119,12 @@ const FLOP = {
   map: 'The map says, "You are here." She knew that.',
   casebook: 'She writes it all down. Now it is a problem in a book.',
   journal: 'She writes, "Dear journal, I have a problem." The journal does not write back.',
-  riddles: '"What is green and round?" says the card. "Not NOW!" says Butterfly.',
-  library: 'She reads page one. It is very good. But the problem is still there.',
+  riddles: '"What is green and round?" says the riddle book. "Not NOW!" says Butterfly.',
+  library: 'She reads a book. It is very good. But the problem is still there.',
   seed: 'She waits for the seed to help. It is a seed. It just sits there.',
   phone: 'She rings 外婆. 外婆 asks if she has eaten.',
   tea: 'She has a bubble tea. Now she has the same problem, and she needs a wee.',
   torch: 'Click! Now she can see the problem much better.',
-  apron: 'She puts on the gloves. They are very big. She claps. It does not help.',
   sandwich: 'She eats it. Yum! Now the problem has crumbs on it.',
   voice: 'She sings a little song. The problem does not like it.',
   stickers: 'She puts a sticker on the problem. It looks nice. It is still a problem.'
@@ -183,6 +181,11 @@ function clueRecap() {
   const last = clueList().slice(-4), pics = Object.assign({}, ...last.map(c => c[3] || {}));
   TASKS.readpick({ title: '📒 The clues', text: last.map(c => c[2]).join(' '), pics, why: 'That is all the clues!' }, (ok, n, what) => earn(n, what), closePanel);
 }
+// Planted in 外婆's pot (chapter 2), so it is not in the bag any more. 外婆 holds her phone up to it, and it grows when it hears a new word.
+const planted = () => hasItem('phone');
+function ringWho() {
+  openPanel('📱 Who will I ring?', p => p.append(h('div', { class: 'helpgo' }, ...[['ama', () => phoneTask('ama'), '外婆'], ['agong', () => phoneTask('agong'), '外公'], ['🥭', () => treeTask(null), 'The mango tree']].map(([w, f, n]) => h('button', { 'data-ring': w, onclick: f }, CAST[w] ? faceOf(w) : h('div', { class: 'face emoji' }, w), h('span', {}, n)))), h('div', { class: 'small' }, '外婆 holds her phone up to the tree. It grows when it hears a new word.')));
+}
 // 外婆 or 外公 rings. They say something in Taiwanese; drag what it means into the box.
 function phoneTask(ring) {
   const who = ring ? ring : Math.random() < .5 ? 'ama' : 'agong', all = C.hokkien.filter(p => p.who === who), ph = all[Math.floor(Math.random() * all.length)];
@@ -199,7 +202,7 @@ function catchUpItems() {
     S.items.journal = S.items.journal || today();
     Object.values(e.scenes).forEach(sc => (sc.lines || []).forEach(l => { if (l && l.give) S.items[l.give] = S.items[l.give] || today(); }));
   });
-  if (isDone('ep1')) S.items.apron = S.items.apron || today();   // she can help Mr Mack
+  delete S.items.apron;   // the old helping gloves: now she flies to people on the map (people.js)
   const at = S.story && S.story.cur; if (at && at.ep === 'ep1' && ['call', 'pack'].includes(at.scene)) S.items.trans = S.items.trans || today();   // saves from before the translator
   save();
 }
@@ -209,7 +212,7 @@ function openWallet() {
       h('div', { class: 'idcard' },
         h('img', { src: 'butterfly.jpg' }),
         h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID'), h('b', {}, 'Butterfly'),
-          h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taipei 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'))),
+          h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taoyuan 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'))),
       h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')),
       ticketBox());
   });
@@ -238,9 +241,9 @@ function showHome() {
   const st = $('stage'); st.innerHTML = ''; st.className = 'home';
   st.style.removeProperty('--bg');
   // Things to do, not things to look for: one tap starts each one.
-  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Grow the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book'], ['tell', '💭', 'Tell a story']].filter(x => x[0] === 'tell' || hasItem(x[0]));
-  todo.push(['help', '🧤', 'Go and help']);
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'help' ? helpWhere() : id === 'tell' ? tellHome() : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Ring the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
+  if (peopleJobs().length) todo.push(['people', '👋', 'Go and see somebody']);
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
 
@@ -600,8 +603,8 @@ function endEpisode(end) {
   const t = $('talk'); t.innerHTML = ''; endedAt(EP);
   const page = () => { t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, end.text || ''), first ? h('div', { class: 'line' }, h('b', {}, '+' + got + ' 🪙')) : null,
       h('div', { class: 'small wrote' }, h('span', { class: 'noruby' }, '📔🖊️ '), 'Butterfly writes it all in her journal.')),
-    h('div', { class: 'btns' }, h('button', { onclick: () => tellHome(continueStory) }, '💭 Tell a story'), h('button', { class: 'go', onclick: continueStory }, 'Next ▸'))); };
-  giveItem('journal', () => giveItem('apron', page));   // after the first chapter
+    h('div', { class: 'btns' }, h('button', { class: 'go', onclick: continueStory }, 'Next ▸'))); };
+  giveItem('journal', page);   // after the first chapter
 }
 
 /* ─────────── Little choices that come back later ───────────
@@ -938,7 +941,7 @@ function openLibrary(lang) {
   S.books = S.books || {};
   const list = (window.BOOKS || []).filter(b => b.lang === lang);
   const next = list.find(b => !S.books[b.id]);
-  openPanel('📖 The Library', p => {
+  openPanel('📚 The library books', p => {
     p.append(h('div', { class: 'btns' },
       h('button', { class: lang === 'en' ? 'go' : '', onclick: () => openLibrary('en') }, 'English books'),
       h('button', { class: 'cjk ' + (lang === 'zh' ? 'go' : ''), onclick: () => openLibrary('zh') }, '中文書')));

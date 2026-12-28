@@ -4,10 +4,11 @@ Object.assign(CAST, {
   keeper: { n: '廟婆婆', zh: '廟婆婆', e: '👵🏻', c: '#ffe3c2', bio: 'She looks after the temple. This is her hundredth typhoon.' }
 });
 Object.assign(BG, {
+  amagarden: { sky: '#e1f5d9', ground: '#b8d99a', where: '外婆\'s garden, Taoyuan' },
   storm: { sky: '#7c8ea3', ground: '#5d6f61', where: 'A hill in the typhoon', dark: true },
   cabin: { sky: '#e8eef4', ground: '#7f93b3', where: 'On the plane' },
   cabinstorm: { sky: '#cfd6e0', ground: '#6b7c99', where: 'On the plane' },
-  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', where: '外婆\'s street, Taiwan' }
+  rainy: { sky: '#a9b7c6', ground: '#8f9a8a', where: '外婆\'s street, Taoyuan' }
 });
 Object.assign(ZY_EXTRA, { '颱': 'ㄊㄞˊ', '用': 'ㄩㄥˋ', '學': 'ㄒㄩㄝˊ', '謝': 'ㄒㄧㄝˋ', '邊': 'ㄅㄧㄢ', '心': 'ㄒㄧㄣ', '廟': 'ㄇㄧㄠˋ', '婆': 'ㄆㄛˊ', '朋': 'ㄆㄥˊ' });
 
@@ -48,7 +49,7 @@ EPISODES.push({
       list: [{ id: 'seven', pin: 'seven', t: 'The 7-Eleven', go: 'seven' }, { id: 'temple', must: true, pin: 'temple', t: 'The temple', go: 'temple' }, { id: 'agong', pin: 'agong', who: 'agong', t: 'Help 外公', go: 'agong' }, { id: 'cocoa', pin: 'lesson', who: 'cocoa', t: 'Captain Cocoa wants a lesson', go: 'lesson' }, { id: 'note', pin: 'window', t: 'Something hits the window', go: 'note' }] } },
 
     note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'Splat! A wet note blows in the window and sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
+      ['_', 'They run out into the rain. Splat! A wet note sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
       ['cocoa', 'Get it off! Get it off!', { mood: 'shocked' }],
       ['_', 'The rain has broken it into little bits.', { look: { cocoa: 'hat' } }]
     ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Drag each piece to its place.',
@@ -191,7 +192,7 @@ EPISODES.push({
       ['ama', { zh: '還有呢？', en: 'And what else?' }],
       ['baron', 'And I will grow food for 外婆. A LOT of food. Please do not feed me again today.']
     ], go: 'garden' },
-    garden: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], look: { agong: 'sleep' }, lines: [
+    garden: { bg: 'amagarden', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], look: { agong: 'sleep' }, lines: [
       ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
@@ -202,11 +203,11 @@ EPISODES.push({
       ['agong', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],
       ['bf', 'WE KNOW, 外公.', { mood: 'cross' }],
       ['bf', 'And {fish} swam in his bucket the whole time. He loved the typhoon.'],
-      ['_', 'Butterfly gets out her diary. Case closed: {caseName}! It just needs a last line.']
-    ], task: { kind: 'ownline', name: 'lastline', title: '📔 Butterfly\'s diary', ask: 'What will the last line say? You are the writer. Write what you like!' }, then: 'fin' },
-    fin: { bg: 'twpark', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], lines: [
+      ['_', 'Butterfly gets out her journal. Case closed: {caseName}! It just needs a last line.']
+    ], task: { kind: 'ownline', name: 'lastline', title: '📔 Butterfly\'s journal', ask: 'What will the last line say? You are the writer. Write what you like!' }, then: 'fin' },
+    fin: { bg: 'amagarden', cast: ['bf', 'bao', 'cocoa', 'ama', 'agong', 'baron'], lines: [
       ['bf', 'The Baron is not bad now. Captain Cocoa is a hero. 包包 has a sticker. And 外婆 has broccoli.'],
-      ['_', 'And the last line of the diary says: “{lastline}”'],
+      ['_', 'And the last line of the journal says: “{lastline}”'],
       ['bf', { zh: '我們下次再見！', en: 'See you next time!' }],
       ['_', 'The end. For now!']
     ], end: { coins: 30, text: 'No more robbers! Now Butterfly can go where she likes.' } }

@@ -230,7 +230,7 @@ EPISODES.push({
       ['_', 'Butterfly eats {amafood}. It is so good that she licks the plate. 包包 licks his plate too.'],
       ['bmama', { es: '¡Muy bien!', en: 'Very good!' }],
       ['grandad', 'Now. That green bloke. Here he is, on page one.']
-    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A man in a green cape got on a plane to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', 
+    ], task: { kind: 'readpick', title: '📰 Grandad\'s paper', text: 'A green man in a black cape got a ticket to Taiwan. He had a big bag. The bag had a hole in it, and seeds fell out. He said, "Mwa ha ha."', 
       ask: 'What fell out of his bag?', options: [{ e: '🌱', ok: true, why: 'Yes! Seeds fell out of the hole in his bag.' },
         { e: '🍫', why: 'Not chocs. We got the chocs back. Captain Cocoa counted them twice.' }, { e: '🧦', why: 'Not socks. He is very careful with his socks now.' }] },
       then: 'marsh3' },
@@ -243,7 +243,7 @@ EPISODES.push({
       ['bmama', 'And say hello to 外婆 and 外公 for us.']
     ], go: 'utedrive' },
     utedrive: { bg: 'drive', cast: ['bf', 'bao', 'cocoa', 'grandad'], look: { cocoa: 'hat' }, ride: { car: 'ute', road: 'bush', seats: ['grandad', 'cocoa', 'bao', 'bf'] }, lines: [
-      { map: 'mel', to: 'airport', ask: 'It is the next day. The plane to Taiwan goes today, and the Baron will be on it! To the airport!' },
+      { map: 'mel', to: 'airport', ask: 'It is the next day. The Baron has gone to Taiwan. We must get the next plane. To the airport!' },
       ['_', 'Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
       ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
       { use: 'riddles', goal: 'Find something that will make him think.', hint: 'Granny Smith gave it to you.', ask: 'He has said it ninety times! He needs something else to think about.', no: { map: '"We are HERE," says Butterfly. "Is here there?" says Captain Cocoa.', phone: 'She rings 外婆. Captain Cocoa asks 外婆 if we are there yet.', torch: 'Click! Now he can SEE that we are not there yet.', library: 'He reads a book. It takes him one minute. "Are we there yet?"', tea: 'A hot tea, next to a choc? No. NO.', seed: 'He looks at the seed. "Is IT there yet?"', casebook: 'He writes in the case book. He writes, "Are we there yet?"' } },

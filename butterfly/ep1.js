@@ -44,7 +44,7 @@ EPISODES.push({
 
     hub: { bg: 'street', cast: ['bf'], lines: [
       ['bf', 'The cheese is next. But who is the Big Green Boss?'],
-      ['_', 'A little voice comes from inside Butterfly\'s bag. It is Captain Cocoa.'],
+      ['_', 'A little voice comes from inside Butterfly\'s bag. It is Captain Cocoa. He is hiding in there now.'],
       { catch: 'Ask the dogs!', who: 'cocoa', ask: 'What did he say?', not: [['Pack the socks!', 'Butterfly packs some socks. "No! Not SOCKS!" says the bag.'], ['Catch the frogs!', 'Butterfly looks for a frog. "No! Not FROGS!" says the bag.']] },
       ['cocoa', 'Yes! Dogs know things!'],
       ['bf', 'Let\'s ask around town.']
@@ -80,7 +80,7 @@ EPISODES.push({
       ['granny', 'Something green has been in town. Something a bit like that, but bossy. With a stalk.'],
       ['granny', 'It went past me this morning with a big sack. It said "Mwa ha ha" a lot.'],
       ['bf', 'Thank you, Granny Smith!'],
-      ['granny', 'Take this riddle card. It gets a new riddle each day. Hmph.'],
+      ['granny', 'Take my riddle book. Do one riddle a day. Do NOT skip to the end. Hmph.'],
       { give: 'riddles' },
       ['granny', 'Now go. The ducks need frowning at.']
     ], back: true },
@@ -127,7 +127,7 @@ EPISODES.push({
     ], go: 'shop2' },
 
     shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
-      ['_', 'They get to the cheese shop. A man is in the shop with a big sack of cheese.'],
+      ['_', 'There is a man in the cheese shop. He has a big sack of cheese.'],
       ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
       ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!', { mood: 'laugh' }],
@@ -151,8 +151,8 @@ EPISODES.push({
     ], task: { kind: 'zyread', c: '小', ask: 'The tag says 小心 (be careful). How do you say 小? Write it in ㄅㄆㄇ.' }, then: 'call' },
 
     call: { bg: 'cheese', cast: ['bf', 'cocoa'], lines: [
-      ['bf', 'He is going to Taipei. In Taiwan! That is where my 外婆 lives!', { mood: 'shocked' }],
-      ['_', 'Butterfly rings 外婆.', { call: 'ama', dial: true }],
+      ['bf', 'He is going to Taiwan! That is where my 外婆 lives!', { mood: 'shocked' }],
+      ['_', 'There is a phone in the cheese shop. Butterfly rings 外婆.', { call: 'ama', dial: true }],
       ['ama', { hok: 'jiapa', en: 'Have you eaten yet?' }],
       ['bf', '外婆 always says that first.'],
       ['ama', { zh: '你什麼時候要來？', en: 'When are you coming?' }]
@@ -163,17 +163,17 @@ EPISODES.push({
       then: 'pack' },
     pack: { bg: 'airport', cast: ['bf', 'cocoa'], lines: [
       { map: 'mel', to: 'airport', ask: 'We must catch the Baron. Quick, to the airport!' },
-      ['_', 'Ring, ring! It is 外婆 again.', { call: 'ama' }],
+      ['_', 'Ring, ring! It is the phone on the airport wall. It is 外婆 again. No one knows how she does it.', { call: 'ama' }],
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
-      ['bf', 'Captain Cocoa, you stay here and look after the shop.', { call: '' }],
+      ['bf', 'The plane has gone, and the Baron is on it! I will have to fly there with my own wings. Captain Cocoa, you go back and look after the shop.', { call: '' }],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
       ['cocoa', 'But what if a robber comes? I need an alarm. A LOUD one.', { mood: 'scared' }],
       { record: 'alarm', who: 'cocoa', ask: 'Will you be my alarm? Read this in a big, loud voice!' },
       ['cocoa', 'Perfect. I am scared already.', { ifMine: 'alarm', mood: 'scared' }],
-      ['cocoa', 'Take my library card. It is a long way. You will need a book.'],
+      ['cocoa', 'Take my library books. It is a long way. You will need something to read.'],
       { give: 'library' },
-      ['_', 'Butterfly packs her bag. She packs socks, a toothbrush and a snack for the trip.'],
+      ['_', 'Butterfly gets some things at the airport shop. She gets socks, a toothbrush and a snack for the trip.'],
       ['bf', 'Next stop: Taiwan! 台灣，我來了！'],
     ], end: { coins: 20, text: 'The Baron is off to Taiwan. So is Butterfly.' } }
   }

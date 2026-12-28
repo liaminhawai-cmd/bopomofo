@@ -25,7 +25,7 @@ EPISODES.push({
   noMap: true, start: 'gate',
   scenes: {
     gate: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
-      ['_', 'A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
+      ['_', 'A cousin from Texas is coming to stay. A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
       ['dusty', 'Howdy! I am Dusty. I\'m from Texas!'],
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],

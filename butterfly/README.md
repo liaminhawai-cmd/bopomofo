@@ -19,11 +19,11 @@ shows what the story has handed her.
 | 👛 Wallet | Mr Mack (ch. 1) | Detective ID card, coins and their real-money value |
 | 🎒 Bag | Mr Mack (ch. 1) | Today's English / 中文 goal and everything below |
 | 📒 Case book | Detective Pip | Word notebook |
-| 🍏 Riddle card | Granny Smith | Read a riddle, type the answer |
-| 📖 Library card | Captain Cocoa | 32 short phonics books (English and 中文), a question after each |
+| 🍏 Riddle book | Granny Smith | Read a riddle, type the answer |
+| 📚 Library books | Captain Cocoa | 32 short phonics books (English and 中文), a question after each |
 | 🗺️ Mr Mack's map | Mr Mack | Where to go next, all through the story |
-| 🥭 Mango seed | Waigong (ch. 2) | Grandpa Tree: 2 new characters a day plus review |
-| 📱 Waipo's phone | Waipo (ch. 2) | Taiwanese (Hokkien) listening, from a grown-up's recording |
+| 🥭 Mango seed | Waigong (ch. 2) | Planted at 外婆's, so she rings the tree on the phone: 2 new characters a day plus review |
+| 📱 Waipo's phone | Waipo (ch. 2) | Who will I ring? 外婆 and 外公 for Taiwanese (Hokkien) listening, from a grown-up's recording |
 | 🧋 Tea card | Auntie Lin (ch. 3) | Hear an order, spell it in ㄅㄆㄇ |
 
 Inside the story:
@@ -33,6 +33,7 @@ Inside the story:
   drag the words down onto the pictures. Tap-tap works too. Never on a punchline:
   add those to `PUNCH`. Notes and signs use the same game: `pics: { word: '🍫' }`
   in a `readpick`/`zhstory` task, `pull: true` for words onto pictures.
+- **It has to make sense in the story.** She never jumps to a place: she flies on the map, takes the train, or rings somebody. A thing in the bag does what that thing does (a book: you read it). Where did it come from, how did they get there, who is holding it? If there is no answer, change it.
 - **Only drag things that go somewhere.** No loose icons in scenes.
 - **Nothing scrolls.** `fitTo()` in `play.js` shrinks what is too tall.
 - **Reading a sign out** (`fixread`): she reads the sign, it goes away, a
@@ -71,7 +72,7 @@ Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuc
 A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
 
 ### Telling the story again (`retell.js`)
-Between chapters, 外婆, 外公, Ama, Grandad or Mr Mack may have a 💭 on the map: they want to hear about an adventure they were not in. (On the last page: "Tell a story".)
+Between chapters, 外婆, 外公, Ama, Grandad or Mr Mack may have a 💭 on the map: they want to hear about an adventure they were not in. ("Go and see somebody" on the map: people.js.)
 Butterfly tells it in four or five short bits, and the old picture comes back in a thought cloud. The listener gets stuck on a word (外婆 and 外公 on an English one,
 the others on a Chinese one), and she drags the right word onto it. A wrong word costs nothing: the listener says it back with a picture. "The end!" is always there, and next time it goes on from that bit.
 Only scenes she played are told. It is never needed for the story. Everything is in `TALES`, `TELL_WORDS` and `LISTENERS`; the picture must match the words (`line` = how many lines of the scene have been said).
@@ -191,7 +192,7 @@ the tablet have separate wallets unless you copy the save across.
   come back to the same menu, no one-button choices. On a map, places left out are fine; when only one is left Butterfly just goes.
 - **Flights:** a scene with `travel: 'tw'`, `'au'`, `'cn'` (Taiwan to Beijing) or `'home'` (Beijing to Taiwan) first shows the world map
   (`ROUTES` in travel.js). `noMap: true` on a chapter hides the 🗺️ button when the story is somewhere the maps do not show.
-- **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load.
+- **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load. Crop them to 1200 x 700. Nobody's face should be easy to know: pick empty ones, or blur. `spots` = what can be caught in it. `life: true` keeps the drawing's moving things (only if they stand in the right place).
   Only free licences, credit on screen and in ../THIRD-PARTY.md, and the photo must match the words (no summer photo when it snows).
 - **China (ep6 note, ep7):** simplified characters and pinyin only show on signs and in matching tasks, never as lines to read. Everything she reads is
   full characters with ㄅㄆㄇ. Jokes there are real mix-ups (土豆, NAN and MEN, a snowy sign with only 滑 showing, 福 upside down,
@@ -217,8 +218,8 @@ the tablet have separate wallets unless you copy the save across.
 - **Jokes:** never explain one before it happens. If an English hint would give it away, leave `en` off that line.
 - **Catching (catch.js):** what she taps goes in the sticker book: animals that go past (gone from the picture), things in the picture (`SPOTS`, boxes in 1200 × 700) and people. The first of each kind is 1 coin. A new background: add its boxes. Nothing gets hurt.
 - **The journal (journal.js):** a book in the bag, from the end of the first chapter. She picks a finished chapter and plays it again inside the book. ✕ shuts it at any time and she is back in her place (`S.book.was`). A job can be left out ("Turn the page"). Nothing is recorded or named again.
-- **Helping (garden.js, help.js):** maths by hand, whenever she likes: Grandad's garden (first a flower bed that grows: how many more each time? Then a fence round a bed, beds to make square, patterns that have to finish, triangle tiles, lengths, rows, her own plot. Grandad asks for a different bed each time. She does the adding, the game does not), Mr Mack's shop (money), a night market stall (money, in Chinese), 外婆's kitchen and Ama's kitchen (recipes: twice as much, half, sharing). The gloves in the bag, the map between chapters, and the last page. Links: `#garden`, `#garden/grow`, `#shop`, `#stall`, `#wok`, `#pan`, `#help`. Every job is open from the start. In the middle of a story somebody in it asks her to come back (NAGS), but nobody makes her. A wrong number is built just as she said.
-- **Telling stories (retell.js):** "💭 Tell a story" is at the end of every chapter, on the map and on the last page. She asks anybody, they say yes, and she picks any finished chapter. She swaps the words they do not know: Chinese ones for 外婆 and 外公 (always with ㄅㄆㄇ), English ones for the rest. One in three is told by Captain Cocoa or 包包, who get words wrong: she puts them right. After one miss the picture of the right word shows. A new chapter needs a `TALES` entry with wrong words that make it silly, not random.
+- **Helping (garden.js, help.js):** maths by hand, whenever she likes: Grandad's garden (first a flower bed that grows: how many more each time? Then a fence round a bed, beds to make square, patterns that have to finish, triangle tiles, lengths, rows, her own plot. Grandad asks for a different bed each time. She does the adding, the game does not), Mr Mack's shop (money), a night market stall (money, in Chinese), 外婆's kitchen and Ama's kitchen (recipes: twice as much, half, sharing). She flies there: "Go and see somebody" on the map between chapters and on the last page (people.js). Links: `#garden`, `#garden/grow`, `#shop`, `#stall`, `#wok`, `#pan`, `#help`. Every job is open from the start. In the middle of a story somebody in it asks her to come back (NAGS), but nobody makes her. A wrong number is built just as she said.
+- **Telling stories (retell.js):** She flies to somebody on the map (people.js) and asks, they say yes, and she picks any finished chapter. She swaps the words they do not know: Chinese ones for 外婆 and 外公 (always with ㄅㄆㄇ), English ones for the rest. One in three is told by Captain Cocoa or 包包, who get words wrong: she puts them right. After one miss the picture of the right word shows. A new chapter needs a `TALES` entry with wrong words that make it silly, not random.
 - **Remembering (remember.js):** the thought-cloud button. The last 60 lines (`S.story.past`) inside Butterfly's thought bubble. One line is one page, and the picture is the page as it was (`memShot`, `memPicture`): the same people, looks, faces, dark and phone calls. The story itself never goes back.
 - **外公's Mandarin:** `AGONG_ZH` in voices.js, clips in `audio/waigong/zh/`. Made with Kokoro v1.1-zh (sherpa-onnx, speaker 58, speed 0.82), the stock man closest to
   外公's own pitch (about 115 Hz) and tone. Not a copy of his voice. The engine puts a stray vowel before s, sh, x and h at the start of a line: cut it off. Real recordings can take their place, one file at a time.

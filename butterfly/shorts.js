@@ -1,12 +1,17 @@
 /* Short adventures: a few minutes each, in any order, from the map (free.js). They change nothing in the big story.
    needs: what has to be done first (people she has met, things she has seen). at: where on the map, and who is standing there. */
 Object.assign(BG, {
+  sanxia:   { sky: '#ffeccc', ground: '#c9c1b6', where: 'Sanxia Old Street 三峽老街' },
+  hornshop: { sky: '#ffeccc', ground: '#c9c1b6', where: 'Sanxia 三峽' },
+  sanxiatemple: { sky: '#ffe7c7', ground: '#c8a27a', where: 'The temple in Sanxia 三峽' },
   parkgate: { sky: '#d6f0ff', ground: '#bfe3a5', where: 'The park gate, Melbourne' },
   sheep:    { sky: '#cfe8ff', ground: '#c9d98f', where: 'Grandad\'s sheep, Bacchus Marsh' },
   hotsocks: { sign: { t: 'HOT SOCKS' }, sky: '#fde9d9', ground: '#e8c9a8', where: 'The choc shop, Melbourne' },
   hotchocs: { sign: { t: 'HOT CHOCS' }, sky: '#fde9d9', ground: '#e8c9a8', where: 'The choc shop, Melbourne' }
 });
 Object.assign(CAST, {
+  family:   { n: '外婆\'s family', zh: '外婆的家人', e: '👨‍👩‍👧', c: '#ffe3c2' },
+  horn:     { n: '牛角阿姨', zh: '牛角阿姨', e: '👩🏻‍🍳', c: '#f6dcb8', bio: 'She bakes horns all day. Nobody has ever run at her.' },
   chess:    { n: '象棋', zh: '象棋', e: '♟️', c: '#dcefd2', bio: 'Chess, the way 外公 plays it. The pieces are round and have words on them.' },
   chessbao: { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'He is NOT a chess piece.' }
 });
@@ -14,6 +19,48 @@ const SHORT = o => Object.assign(o, { short: true, noMap: true });
 const shortWear = e => Object.defineProperty(e, 'wear', { get: () => FREE.wear });
 
 EPISODES.push(...[
+  /* 外婆 takes them to see her family in 三峽: the old brick street, and its horn-shaped buns (牛角). */
+  SHORT({ id: 'horns', title: 'Gold Horns', zh: '金牛角', flag: '🇹🇼', cover: '🥐', color: '#f6dcb8', needs: ['ep8'], at: { map: 'tw', pin: 'house', who: ['ama'] }, start: 'bus',
+    scenes: {
+      bus: { bg: 'twstreet', cast: ['bf', 'bao', 'ama'], lines: [
+        ['ama', { zh: '走，我們去三峽！我的家人都住在那裡。', en: 'Come on, we are going to Sanxia! All my family lives there.' }],
+        ['_', '外婆 has two big bags of food for them. She thinks they may be too thin.'],
+        ['_', 'They get on the bus.']
+      ], go: 'old' },
+      old: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], lines: [
+        ['_', 'This is the old street. The shops are made of red bricks. They are more than a hundred years old.'],
+        ['_', 'All of 外婆\'s family comes out to say hello. They look at Butterfly from top to toe.'],
+        ['family', { zh: '太瘦了！', en: 'Too thin!' }],
+        ['bf', 'Oh. So THAT is where she gets it from.']
+      ], go: 'buns' },
+      buns: { bg: 'hornshop', cast: ['bf', 'bao', 'ama', 'horn'], lines: [
+        ['_', 'There is a shop that sells gold horns. They are as big as 包包.'],
+        ['bf', { zh: '這是牛的角嗎？', en: 'Did these come off a cow?' }],
+        ['bao', { zh: '牛角麵包裡面沒有牛。', en: 'There is no cow in a cow horn bun.' }],
+        ['horn', { zh: '你要幾個？', en: 'How many do you want?' }]
+      ], task: { kind: 'reply', who: 'horn', line: { zh: '你要幾個？' }, title: '💬 Get some horns',
+        options: [{ zh: '我要兩個！', ok: true, back: '好！小心，很燙！', why: '兩個 means two of them. She says, "OK! Careful, they are hot!"' },
+          { zh: '我今年七歲！', back: '好棒！可是你要幾個牛角？', why: 'You told her how old you are. She says, "Great! But how many horns do you want?"' },
+          { zh: '我不是牛！', back: '我知道！你要幾個？', why: 'You said, "I am not a cow!" She says, "I know! How many do you want?"' }] }, then: 'two' },
+      two: { bg: 'hornshop', cast: ['bf', 'bao', 'ama', 'horn'], lines: [
+        ['bf', 'Two horns! What can you do with two horns?']
+      ], ask: 'What will you do with them?', choose: [{ t: '🐂 Put them on 包包', go: 'bull' }, { t: '😋 Eat them', go: 'eat' }] },
+      bull: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], look: { bao: 'horns' }, lines: [
+        ['bao', { zh: '我是牛！', en: 'I am a bull!' }],
+        ['_', '包包 stamps his foot. He puts his head down. He runs at 外婆 as fast as he can.'],
+        ['_', 'Boing! 外婆 did not feel a thing. 包包 is on his back in a flower pot.']
+      ], go: 'home' },
+      eat: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], lines: [
+        ['_', 'Butterfly starts at one end. 包包 starts at the other end. Crunch, crunch, crunch.'],
+        ['_', 'They meet in the middle. There is one bite left. They both look at it.'],
+        ['_', '外婆 eats it.']
+      ], go: 'home' },
+      home: { bg: 'sanxiatemple', cast: ['bf', 'bao', 'ama'], lines: [
+        ['_', 'They say goodbye at the old temple. 外婆 gave her family two bags of food.'],
+        ['_', 'Her family gives her five bags back.'],
+        ['ama', { zh: '他們說我太瘦了！', en: 'They said I am too thin!' }, { mood: 'shocked' }]
+      ], end: { coins: 10, text: 'It is a very full bus home.' } }
+    } }),
   /* 外公 and 王伯伯 play chess. It is a very slow game. */
   SHORT({ id: 'chess', title: 'A Very Long Think', zh: '想很久', flag: '🇹🇼', cover: '♟️', color: '#dcefd2', needs: ['ep2'], at: { map: 'tw', pin: 'agong', who: ['wang'] }, start: 'board',
     scenes: {

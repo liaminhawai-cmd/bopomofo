@@ -1,7 +1,7 @@
 /* Episode 8 — 小龍 Goes to Taiwan. The mix-ups go the other way: he can talk to everybody, but
    ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and he claps for the rubbish truck. (The ice cream mix-up is chapter 10.) */
 Object.assign(BG, {
-  truck: { sky: '#ffd9a8', ground: '#c9d2bf', where: '外婆\'s street, Taiwan' },
+  truck: { sky: '#ffd9a8', ground: '#c9d2bf', where: '外婆\'s street, Taoyuan' },
   namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport, Taiwan' }
 });
 
@@ -12,7 +12,7 @@ EPISODES.push({
     land: { travel: 'home', bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', '小龍 has never been on a plane before. He asked for the window. 外公 asked for the pillow.'],
       ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
-      ['_', 'That is the airport speaker. Every man in the airport holds on to his hat.'],
+      ['_', 'That is Butterfly\'s voice! Now all the airports want it. Every man here holds on to his hat.'],
       ['agong', { zh: '回家了！大家都聽得懂我講話！', en: 'Home! Everybody understands me!' }],
       ['_', '外公 says hello to a man. He says hello to a shop. He says hello to a bin.'],
       ['agong', { hok: 'lihoo', to: 'bin', en: 'Hello!' }],
@@ -25,7 +25,7 @@ EPISODES.push({
       ['long', { zh: '好好玩！魚骨頭會講話！', en: 'This is fun! The fish bones can talk!' }, { mood: 'laugh' }],
       ['_', 'He reads every sign in the airport. It takes two hours. He reads one that says "Do not stand here" while he stands there.'],
       ['_', 'Then there are no signs left. So he starts again from the first one.'],
-      { use: 'library', goal: 'Find him something with lots and lots of words.', hint: 'You can get books with it.', ask: 'We will be here all NIGHT! He just wants to read, and read, and read.', no: { map: 'He reads the map. It says PARK. It says POND. No fish bones at all!', casebook: 'He reads all the clues. Then he looks under a seat for the Baron.', riddles: 'He looks at the card. It is an apple with a frown. No fish bones.', torch: 'He reads the torch. It says ON.', phone: 'He reads the phone. One, two, three. Then he runs out of numbers.', sandwich: 'He reads the sandwich. It says cheese.', tea: 'He reads the tea card nine times. It is a very small card.' } },
+      { use: 'library', goal: 'Find him something with lots and lots of words.', hint: 'They came from Captain Cocoa.', ask: 'We will be here all NIGHT! He just wants to read, and read, and read.', no: { map: 'He reads the map. It says PARK. It says POND. No fish bones at all!', casebook: 'He reads all the clues. Then he looks under a seat for the Baron.', riddles: 'He looks at the riddle book. It has an apple with a frown on it. No fish bones.', torch: 'He reads the torch. It says ON.', phone: 'He reads the phone. One, two, three. Then he runs out of numbers.', sandwich: 'He reads the sandwich. It says cheese.', tea: 'He reads the tea card nine times. It is a very small card.' } },
       ['_', 'He likes the book so much that he walks into a door.']
     ], go: 'name' },
     name: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [

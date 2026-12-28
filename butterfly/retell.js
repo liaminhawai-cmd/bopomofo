@@ -1,4 +1,4 @@
-/* Telling the story again. On the map between chapters (and on the last page) somebody wants to hear about an adventure, and she can ask anybody herself (tellHome).
+/* Telling the story again. On the map between chapters somebody wants to hear about an adventure, and she can fly to anybody and ask (people.js).
    Butterfly tells it in four or five short bits, and the old picture comes back in a thought cloud, with everybody as they were.
    The listener does not know every word: 外婆 and 外公 get stuck on an English word, the others on a Chinese one. Zoe drags the right word onto it.
    "The end!" is there from the first bit. She can stop when she likes, and next time it goes on from there.
@@ -131,9 +131,9 @@ const LISTENERS = {
   mack: { at: ['mel', 'shop', 'shop'], stuck: 'The what?', hi: [['mack', 'Yes! The shop is shut for lunch.']], was: [['mack', 'I was there. They were MY chocs. Go on.']], short: [['mack', 'Good. I have chocs to count.']],
     end: { any: [['mack', 'Good story. Have a choc. ONE choc.']], ep2: [['mack', 'And did you ask him about my chocs?']], ep3: [['mack', 'Did any of the paint get on my chocs?']], ep5: [['mack', 'All those seeds! And not one choc tree.']], ep7: [['mack', 'I never lose a choc. I put them in rows, too.']],
       ep8: [['mack', 'A choc bun has choc in it. I looked.']], ep9: [['mack', 'Two bowls of sugar? Where is this shop?']], ep10: [['mack', 'I will keep my window shut.']], ep11: [['mack', 'Jelly on bread? Put a choc on it.']] } },
-  baron: { at: ['mel', '', 'park'], after: 'ep5', stuck: 'The WHAT?', hi: [['baron', 'Yes! Am I in it?']], short: [['baron', 'Is that all? I was just getting good!']], was: [['baron', 'Oh! That one has ME in it!']],
+  baron: { at: ['tw', 'house', 'amagarden'], after: 'ep5', stuck: 'The WHAT?', hi: [['baron', 'Yes! Am I in it?']], short: [['baron', 'Is that all? I was just getting good!']], was: [['baron', 'Oh! That one has ME in it!']],
     end: { any: [['baron', 'It needs more broccoli.']] } },
-  dusty: { at: ['mel', '', 'marsh'], after: 'ep11', stuck: 'The what now?', hi: [['dusty', 'Yes, please! I love a story.']], short: [['dusty', 'In Texas, the stories are bigger.']], was: [['dusty', 'I was there! I still do not know what happened.']],
+  dusty: { at: ['mel', 'marsh', 'marsh'], after: 'ep11', stuck: 'The what now?', hi: [['dusty', 'Yes, please! I love a story.']], short: [['dusty', 'In Texas, the stories are bigger.']], was: [['dusty', 'I was there! I still do not know what happened.']],
     end: { any: [['dusty', 'We do not have that in Texas.']] } }
 };
 /* Sometimes a helper wants to tell it, and gets it all mixed up: one story in three. The wrong words are the last thing in each bit of TALES.
@@ -214,7 +214,3 @@ function tellCloud(who) {
   return bub;
 }
 // Who will she tell? From the end of a chapter, the map and the last page.
-function tellHome(back = showHome) {
-  let picked = false;
-  openPanel('💭 Who wants a story?', body => body.append(h('div', { class: 'tellpick' }, ...Object.keys(LISTENERS).filter(w => talesFor(w).length).map(w => h('button', { 'data-who': w, onclick: () => { picked = true; closePanel(); tellTo(w, back); } }, faceOf(w), h('b', {}, CAST[w].n))))), () => { if (!picked && back !== showHome) back(); });
-}

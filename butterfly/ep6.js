@@ -8,7 +8,12 @@ Object.assign(CAST, {
 Object.assign(BG, {
   drive: { sky: '#cfe8ff', ground: '#c9d98f', where: 'On the road, Victoria' },
   lookout: { sky: '#bde6ff', ground: '#8fae9a', where: 'Lakes Entrance, Victoria' },
-  lakes: { sky: '#bde6ff', ground: '#f3dfa2', where: 'Lakes Entrance, Victoria' }
+  lakes: { sky: '#bde6ff', ground: '#f3dfa2', where: 'Lakes Entrance, Victoria' },
+  laketown: { sky: '#bde6ff', ground: '#8fae9a', where: 'Lakes Entrance, Victoria' },
+  pelicans: { sky: '#bde6ff', ground: '#8fae9a', where: 'The jetty, Lakes Entrance' },
+  avenue: { sky: '#cfe8ff', ground: '#c9d98f', where: 'The Avenue of Honour, Bacchus Marsh' },
+  bigapple: { sky: '#cfe8ff', ground: '#c9d98f', where: 'The Big Apple, Bacchus Marsh' },
+  lakebridge: { sky: '#bde6ff', ground: '#8fae9a', where: 'The footbridge, Lakes Entrance' }
 });
 
 EPISODES.push({
@@ -21,10 +26,20 @@ EPISODES.push({
       ['bmama', 'Quick, get in! We are going to the beach at Lakes Entrance!'],
       ['grandad', 'It is a long drive. It takes more than four hours.'],
       ['_', 'Ama packs one bag of clothes. Then she packs six bags of food.']
+    ], go: 'avenue' },
+    avenue: { bg: 'avenue', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'They stop on a long road with big old trees. The trees make a green tunnel.'],
+      ['bmama', 'They planted these trees after a big war. There is one tree for everybody from here who went to it.'],
+      ['_', 'Nobody says a thing. Even Grandad.']
+    ], go: 'apple' },
+    apple: { bg: 'bigapple', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'Then they stop at an apple. It is as big as a house.'],
+      ['_', '包包 opens his mouth as wide as he can.'],
+      ['grandad', 'You cannot eat that one, mate. I have tried.']
     ], go: 'drive' },
     drive: { bg: 'drive', cast: ['bf', 'bao', 'bmama', 'grandad'], ride: { car: 'ute', road: 'bush', seats: ['grandad', 'bmama', 'bao', 'bf'] }, lines: [
       ['grandad', 'Are we there yet?'],
-      ['bmama', 'We are still in our street.'],
+      ['bmama', 'We are still in Bacchus Marsh.'],
       ['_', 'They drive past a hill. They drive past a lot of sheep. They drive past more sheep.'],
       ['grandad', 'Are we there yet?'],
       ['bmama', 'YOU are driving!', { mood: 'cross' }],
@@ -47,6 +62,17 @@ EPISODES.push({
       ['grandad', 'Are we there yet?'],
       ['bmama', 'YES!', { mood: 'laugh' }],
       ['grandad', 'Good. Then I can have a nap.']
+    ], go: 'town' },
+    // The beach is on the other side of the water: you walk over the footbridge.
+    town: { bg: 'laketown', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'They drive down into the town. It has boats. It has more boats. It has fish and chips.']
+    ], go: 'jetty' },
+    jetty: { bg: 'pelicans', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'Lakes Entrance has a lot of pelicans. They all look the other way. They are NOT looking at the chips. No, no.']
+    ], go: 'bridge' },
+    bridge: { bg: 'lakebridge', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'The beach is over the water, so they walk across a long bridge. Grandad has all five bags of food.'],
+      ['_', 'A pelican walks behind him. It can smell cheese.']
     ], go: 'lakes' },
 
     lakes: { bg: 'lakes', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [

@@ -18,9 +18,9 @@ Object.assign(BG, {
   wall:     { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
   noodles:  { sign: { t: '牛肉面', cls: 'red' }, sky: '#f7dfc8', ground: '#b98b62', where: 'A restaurant in Beijing' },
   soldiers: { sky: '#d9cbb0', ground: '#b89a72', where: 'The clay army, Xi\'an' },
-  newyear:  { sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true },
-  noheart:  { sign: { t: '爱', cls: 'card', by: 'long' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true },
-  heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, Beijing', dark: true }
+  newyear:  { sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, China', dark: true },
+  noheart:  { sign: { t: '爱', cls: 'card', by: 'long' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, China', dark: true },
+  heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, China', dark: true }
 });
 Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
 Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
@@ -189,7 +189,7 @@ EPISODES.push({
     ], go: 'eve' },
 
     eve: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
-      ['_', 'They go back to Beijing. It is the night before Chinese New Year. All of 小龍\'s family is there.'],
+      ['_', 'They go back to 小龍\'s house. It is the night before Chinese New Year. All of 小龍\'s family is there.'],
       ['_', 'There are dumplings for dinner. 包包 sits with his back to them.'],
       // The grandpa knows why. The kids do not.
       ['_', 'There is a red sign on the door. The character is upside down.'],

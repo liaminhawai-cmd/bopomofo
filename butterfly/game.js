@@ -177,7 +177,8 @@ function followClip(text, onAt) {
   look();
 }
 // Names written in ㄅㄆㄇ, and words the robot voice says the same way.
-const ZY_NAMES = [['ㄚ ㄇㄚ', '阿媽'], ['ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ', '格蘭代德']];
+const plainTxt = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // Grandad's něe hǒw, without the tone marks
+const ZY_NAMES = [['ㄚ ㄇㄚ', '阿媽'], ['ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ', '格然代德']];
 function speak(text, lang, rate, onAt, onEnd, noReal) {
   const who = talker, real = !noReal && who && /^(en|es)/.test(lang) && realLine(who, String(text));
   if (real && real.from) return speak(String(text).slice(0, real.from), lang, rate, onAt, () => { talker = who; speak(String(text).slice(real.from), lang, rate, onAt && (i => onAt(real.from + i)), onEnd); }, true);
@@ -204,7 +205,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     if (me.lg && lg === 'en-AU') lg = me.lg;   // Dusty is American
-    ZY_NAMES.forEach(([zy, s]) => { t = t.replaceAll(zy, s); }); const u = new SpeechSynthesisUtterance(t);
+    ZY_NAMES.forEach(([zy, s]) => { t = t.replaceAll(zy, s); }); if (lg.startsWith('en')) t = plainTxt(t); const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
     const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
     // Many tablets only have a woman's voice: a man's part has to go well down, or he sounds like a woman.

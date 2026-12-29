@@ -48,7 +48,7 @@ function lookalikes(w) {
   return [...out];
 }
 function hashStr(s) { let x = 7; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0; return x; }
-function wordsOf(s) { return s.match(/[A-Za-z']+/g) || []; }
+function wordsOf(s) { return s.match(/[A-Za-z'\u00c0-\u024f\u1e00-\u1eff]+/g) || []; }
 
 /* Lines that are a joke's punchline: never stop on these, the joke has to land. */
 const PUNCH = [/吃的東西/, /He is not a man/, /我看到一個綠色的人/, /bum sleeps/, /He has no kids/, /ten feet/, /ate the clue/, /and waves/, /was six/, /pecked them off/, /a bath in it/, /middle of a word/, /not Butterfly/, /too thin/i, /twelfth/, /I AM a choc/, /fine with it/, /already green/, /Heroes fly/, /very clean/, /under the shelf/, /Not a|not a dinner/, /both\./, /SPRINKLES/, /worse than/, /front of the air con/, /lunch\.$/,
@@ -162,7 +162,7 @@ function matchUp(spots, items, row, o) {
 // Lay a sentence out as separate words.
 function wordSpots(el, text) {
   const spots = []; let last = null; el.textContent = '';
-  text.split(/([A-Za-z']+)/).forEach((part, i) => {
+  text.split(/([A-Za-z'\u00c0-\u024f\u1e00-\u1eff]+)/).forEach((part, i) => {
     if (i % 2) { const sp = h('span', { class: 'tw' }, part); last = h('span', { style: 'white-space:nowrap' }, sp); el.append(last); spots.push({ el: sp, w: part.toLowerCase() }); }
     else { const dot = last ? /^[^\s]*/.exec(part)[0] : ''; if (dot) last.append(dot); el.append(part.slice(dot.length)); }   // a full stop stays with its word
   });

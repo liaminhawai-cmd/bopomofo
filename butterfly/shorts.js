@@ -300,10 +300,10 @@ EPISODES.push(...[
       ], go: 'write' },
       write: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
         ['grandad', 'You have to say hello first. I know some Chinese. I wrote it down the way it sounds.'],
-        ['_', 'He shows Butterfly. It says: why gong! nee how mah?'],
+        ['_', 'He shows Butterfly. It says: whỳ gong! něe hǒw mah?'],
         ['bao', { zh: '這也不是中文！', en: 'This is not Chinese either!' }, { mood: 'shocked' }]
       ], task: { kind: 'code', from: 'grandad', to: 'zh', title: '🕵️ Grandad\'s code', intro: 'Say it out loud. What Chinese words can you hear?', skill: 'zy:read',
-        words: [['why gong', '外公'], ['nee how', '你好'], ['mah', '嗎']], decoys: ['外婆', '好吃', '牛'], say: '外公！你好嗎？' }, then: 'wait' },
+        words: [['whỳ gong', '外公'], ['něe hǒw', '你好'], ['mah', '嗎']], decoys: ['外婆', '好吃', '牛'], say: '外公！你好嗎？' }, then: 'wait' },
       wait: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
         ['_', 'Butterfly sends it. They wait. Grandad eats an apple. 包包 eats the rest of the apple.'],
         ['_', 'Ding!']
@@ -374,7 +374,7 @@ EPISODES.push(...[
         ['_', 'At last! 外公 takes them home and gets out the chess. 外婆 opens all the windows.'],
         ['grandad', 'The words on these are very small. Where are my reading glasses?'],
         ['grandad', { zh: '我的眼睛不見了！', en: 'My eyes are gone!' }],
-        ['ama', { zh: 'ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ，你的眼睛在這裡！', en: 'Grandad, your eyes are here!' }, { mood: 'shocked' }],
+        ['ama', { zh: 'ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ，你的眼睛在這裡！', en: 'Grandad, your eyes are here!' }, { mood: 'shocked' }],
         ['_', '外婆 taps him on the nose. 外公 looks under the table.']
       ], task: { kind: 'tone', who: 'grandad', title: '🗣️ What has he lost?', want: '眼鏡', en: 'glasses', e: '👓', said: '眼睛', saidEn: 'eyes', saidE: '👀', zy: ['ㄧㄢˇ', 'ㄐㄧㄥˋ'], was: ['ㄧㄢˇ', 'ㄐㄧㄥ'],
         still: 'That is still eyes. 外公 looks for them in the soup pot.', huh: '外婆 shakes her head. That is not it.' }, then: 'hat' },

@@ -22,7 +22,7 @@ EPISODES.push({
       ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
       ['grandad', 'Good to see you, Warren! And you, Anne!'],
       ['bmama', { es: '¡Hola! ¡Qué alegría!', en: 'Hello! What joy!' }],
-      ['agong', { zh: 'ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ！', en: 'Grandad!' }, { mood: 'laugh' }],
+      ['agong', { zh: 'ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ！', en: 'Grandad!' }, { mood: 'laugh' }],
       ['grandad', 'What did he say? Is that a kind of soup?'],
       ['bf', 'No! He said GRANDAD!', { mood: 'laugh' }],
       ['ama', { zh: 'ㄚ ㄇㄚ！', en: 'Ama!' }, { mood: 'laugh' }],

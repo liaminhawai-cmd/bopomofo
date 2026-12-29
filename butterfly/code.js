@@ -2,7 +2,7 @@
    She says it out loud, hears the word in it, and puts the real word under it.
    { kind: 'code', title, from: 'agong', to: 'zh' (the answers are Chinese), skill, intro,
      words: [['ㄇㄤ ㄍㄡ', 'mango'], ...], decoys: ['monkey'], say: 'the whole thing, as you would write it' }
-   Only use sounds that both have. No 'th', no 'v', no 't' at the end. Chinese in English letters: spell it so that it sounds right read as English (nee how). It is not Pinyin: she has not learned that yet.
+   Only use sounds that both have. No 'th', no 'v', no 't' at the end. Chinese in English letters: spell it so that it sounds right read as English (něe hǒw), with the tone marks from ㄅㄆㄇ on it. It is not Pinyin: she has not learned that yet.
    Tap a card in ㄅㄆㄇ: it says its sounds one by one, for nothing. She puts them together. */
 TASKS.code = (t, reward, done) => {
   openPanel(t.title || '🕵️ Crack the code', p => {

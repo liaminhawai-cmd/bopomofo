@@ -1155,3 +1155,11 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 .phone .fname { font-size: 19px; } .phone .fname.big { font-size: 25px; } .phone .wnames > .cname { font-size: 21px; } .phone .wnames .sea.small { display: none; } .phone .travel .tcap { font-size: 32px; } .phone .fcore { top: calc(50% + 32px); width: min(100vw, (100dvh - 68px) * 1.5); }
 /* Pocket money */
 .biocard { cursor: pointer; } .jobask { display: block; margin-top: 6px; font-size: 20px; } .pin.jobs::after { content: '🪙'; left: 100%; bottom: calc(100% - 14px); background: #fff; border-color: #d9a52b; font-family: 'Story Emoji', Fredoka, sans-serif; }
+
+/* A name sounded out in ㄅㄆㄇ: along the line, not down the side. */
+.zyn { white-space: nowrap; writing-mode: horizontal-tb; font-size: .92em; }
+.phone .zyn { font-size: .74em; }
+.zyn > span { display: inline-block; margin-right: .12em; }
+/* The piggy bank: who has a job. */
+.joblist { text-align: center; margin: 10px 0; } .joblist > div { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin-top: 6px; }
+.jobwho { display: flex; flex-direction: column; align-items: center; min-width: 74px; } .jobwho .face { width: 48px; height: 48px; margin: 0; }

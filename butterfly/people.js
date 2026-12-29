@@ -7,9 +7,15 @@ function peopleJobs() {
   return [...Object.keys(LISTENERS).filter(w => talesFor(w).length).map(w => ({ who: w, map: LISTENERS[w].at[0], pin: LISTENERS[w].at[1], tell: 1 })),
     ...PLACES.filter(x => isDone(x[3])).map(([id, who]) => ({ who, map: PEOPLE_AT[id][0], pin: PEOPLE_AT[id][1], help: id }))];
 }
-// The jobs somebody has for her, if she has read far enough to know them.
-const jobsOf = who => PLACES.filter(x => x[1] === who && isDone(x[3])).map(x => x[0]);
-const canEarn = () => !S.book && PLACES.some(x => isDone(x[3])) && (S.mode === 'home' || !!cur && (cur.ep === 'free' || cur === S.story.cur));
+/* The jobs somebody has for her, if she has read far enough to know them. She has to be there: Grandad's garden is in Bacchus Marsh, not wherever Grandad is.
+   There is no button that takes her to a job from anywhere else. She goes on the map. */
+const JOB_AT = { garden: ['marsh'], pan: ['marsh', 'marshkitchen'], shop: ['shop'], wok: ['amahouse'], stall: ['stall', 'night'] };
+const jobsOf = who => S.book || S.mode !== 'story' || !cur || cur.ep === 'free' ? [] : PLACES.filter(x => x[1] === who && isDone(x[3]) && JOB_AT[x[0]].includes((sceneOf(cur.scene) || {}).bg)).map(x => x[0]);
+// Who has a job for her, and where they live: only to look at, in the piggy bank.
+function jobList() {
+  const l = PLACES.filter(x => isDone(x[3])).filter((x, i, all) => all.findIndex(y => y[1] === x[1]) === i); if (!l.length) return null;
+  return h('div', { class: 'joblist' }, h('b', {}, 'Who has a job for me?'), h('div', {}, ...l.map(([id, who]) => h('span', { class: 'jobwho' }, faceOf(who), h('span', {}, nameOf(who)), h('span', { class: 'small' }, PEOPLE_AT[id][0] === 'tw' ? 'Taiwan' : 'Australia')))));
+}
 /* Butterfly wants some pocket money. She asks, and they give her a job. The first time they talk about it. ASK[place] = who says what. */
 const ASK = {
   garden: [['bf', 'Can I earn some pocket money?'], ['grandad', 'You can! And I know just the job.']],
@@ -19,15 +25,6 @@ const ASK = {
   stall: [['bf', '周老闆，我想賺零用錢！'], ['chou', '太好了！客人好多，我只有兩隻手！']]
 };
 function askJobs(who) { const l = jobsOf(who); if (l.length) openGarden(l[0], true); }
-/* From the piggy bank or home: off to somebody who has a job for her. In a story she stays in the same country if she can, and then the story goes on from where it was. */
-function goEarn() {
-  const st = S.mode === 'story' && cur && cur === S.story.cur, was = S.free; if (S.mode === 'home') return seePeople(showHome, true);
-  if (!st) return seePeople(freeTown, true);
-  const map = EP.flag === '🇹🇼' ? 'tw' : 'mel', m = cur.map === 'tw' || cur.map === 'mel' ? cur.map : map;
-  S.free = { map: m, at: { [m]: (cur.at && cur.at[m]) || MAPS[m].start }, n: 0 };
-  const back = () => { if (was) S.free = was; else delete S.free; continueStory(); };
-  back.story = true; seePeople(back, true);
-}
 const nameOf = w => ({ mack: 'Mr Mack', baron: 'the Baron' })[w] || CAST[w].n;
 function seePeople(back = freeTown, jobs) {   // jobs: only the people who have a job for her
   quietMap(); if (!S.free) endedAt((window.EPISODES || []).filter(e => isDone(e.id) && !e.short).pop() || { flag: '🇹🇼' });
@@ -38,7 +35,7 @@ function seePeople(back = freeTown, jobs) {   // jobs: only the people who have 
   Object.keys(MAPS[map].pins).forEach(id => { if (!pins[id] && MAPS[map].pins[id].n) pins[id] = {}; });
   const m = drawMap({ map, pins });
   mapTalk('bf', jobs ? here.length ? 'I want to earn some pocket money. Who has a job for me?' : 'Nobody here has a job for me. Off to the airport!' : here.length ? 'Who will I go and see?' : 'I do not know anybody here!');
-  $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => back() }, back.story ? '◂ Back to the story' : '◂ Not now'));
+  $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => back() }, '◂ Not now'));
   window.__map = { solve: () => m.goTo(Object.keys(pins).find(id => pins[id].go)), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }
 const quietMap = () => { if (penStop) penStop(); closeBag(); closePanel(); };

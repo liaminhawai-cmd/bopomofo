@@ -34,7 +34,6 @@ function freeTown() {
   else if (F.n > 1) mapTalk('bf', 'Somebody is waiting for me!');
   else mapTalk('bf', night ? here.length > 1 ? 'The night market opens when it gets dark. Who can I help first?' : 'It is dark now. Time for the night market!' : 'Who needs me today?', 'Drag Butterfly to a place on the map.');
   if (fresh && here.length && F.n < 2) { (S.jobTold = S.jobTold || {})[fresh[0]] = 1; save(); mapTalk('bf', 'Who needs me today? I want some pocket money, too. Does ' + nameOf(fresh[1]) + ' have a job?'); }
-  if (canEarn()) $('talk').querySelector('.btns').append(h('button', { class: 'telltown earnmore', onclick: goEarn }, '🪙 Earn some pocket money'));
   if (peopleJobs().length) $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => seePeople() }, '👋 Go and see somebody'));
   (here.length ? F.n > 1 || here.length === 1 ? here : [] : ['airport']).forEach(id => glow(m, map, id, 2));
   window.__map = { solve: () => m.goTo(here[0] || 'airport'), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };

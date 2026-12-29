@@ -3,6 +3,7 @@
    Needs piper-tts (for its English pronunciations):  pip install --target DIR piper-tts
    Run from butterfly/:  PYTHONPATH=DIR python3 tools/phonics.py
    Words it cannot split are listed at the end; add them to FIX."""
+import unicodedata
 import glob, json, re, sys
 from piper_tts.phonemize_espeak import EspeakPhonemizer
 
@@ -68,6 +69,7 @@ def words():
         if f in ('phonics.js', 'phonics-audio.js', 'readings.js', 'scene-art.js', 'cast-art.js'): continue
         for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`([^`]*)`", open(f, encoding='utf8').read()):
             t = (m.group(1) or m.group(2) or m.group(3) or '').replace("\\'", "'")
+            t = ''.join(c for c in unicodedata.normalize('NFD', t) if not 0x300 <= ord(c) <= 0x36f)
             if '<' in t or 'px' in t or '{ ' in t: continue
             out |= {x.strip("'").lower() for x in re.findall(r"[A-Za-z']+", t)}
     return sorted(x for x in out if x)

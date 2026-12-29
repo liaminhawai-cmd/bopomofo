@@ -39,8 +39,8 @@ function wordAt(x, y, target) {
   if (/[㐀-鿿]/.test(s[off] || '')) return { text: s[off], zh: true, range: rangeOf(node, off, off + 1) };
   if (/[㐀-鿿]/.test(s[off - 1] || '')) return { text: s[off - 1], zh: true, range: rangeOf(node, off - 1, off) };
   let a = off, b = off;
-  while (a > 0 && /[A-Za-z']/.test(s[a - 1])) a--;
-  while (b < s.length && /[A-Za-z']/.test(s[b])) b++;
+  while (a > 0 && /[A-Za-z'\u00c0-\u024f\u1e00-\u1eff]/.test(s[a - 1])) a--;
+  while (b < s.length && /[A-Za-z'\u00c0-\u024f\u1e00-\u1eff]/.test(s[b])) b++;
   const w = s.slice(a, b).replace(/^'+|'+$/g, '');
   return w ? { text: w, zh: false, range: rangeOf(node, a, b) } : null;
 }
@@ -66,7 +66,7 @@ function penBits(w) {
     const syms = zySyms(zy); if (!syms.length) return null;
     return syms.map((s, i) => ({ t: s, ch: i ? '' : w.text, say: [s], tone: !!TONES[s], vowel: lastVowel(syms.slice(0, i)), ranges: els[i] ? [els[i]] : [] }));
   }
-  const src = SOUND_IT[w.text.toLowerCase()]; if (!src || typeof SOUND_AUDIO === 'undefined') return null;
+  const src = SOUND_IT[plainTxt(w.text).toLowerCase()]; if (!src || typeof SOUND_AUDIO === 'undefined') return null;
   const at = w.range.startOffset + w.range.toString().indexOf(w.text), node = w.range.startContainer, bits = []; let k = 0;
   src.split(' ').forEach(x => {
     const cut = x.lastIndexOf('/'), t = x.slice(0, cut), snd = x.slice(cut + 1), rg = rangeOf(node, at + k, at + k + t.length); k += t.length;
@@ -160,7 +160,7 @@ function penButton(getEl, text, isZh, cost, why, isPaid, pay) {
   return b;
 }
 function rangeOf(node, a, b) { const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b); return r; }
-const PEN_UNIT = /[A-Za-z0-9']+|[㐀-鿿]/g;
+const PEN_UNIT = /[A-Za-z0-9'\u00c0-\u024f\u1e00-\u1eff]+|[㐀-鿿]/g;
 // Every word (or character) of text, with its place on the page. Skips the ㄅㄆㄇ and the pictures.
 function penUnits(el, text) {
   const spots = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.zz, .gotpic, .zy, .flip') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });

@@ -70,7 +70,7 @@ Chapters 1-5 are the Baron story, in order, with a free afternoon before the nig
 A chapter with `at: { map, pin, who }` waits on the map with a "!" next to the short adventures. `needs` says what has to be done first.
 Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuck: three stops with no story in them, then only adventures are left; if nobody needs her here, the airport glows.
 **Tones (`tone.js`, first used in "Grandad Wants to Play", `#grandadtones`):** Grandad says a word with the wrong tone and it is another word (臭/醜, 象棋/香氣, 眼鏡/眼睛, 水餃/睡覺). She picks the right tone for him. Only real pairs. A wrong tone costs nothing: people just get the wrong thing.
-**Codes (`code.js`, first used in "The Mango Code", `#mangocode`):** 外公 writes English in ㄅㄆㄇ, Grandad writes Chinese in English letters ("nee how"). She says it out loud and puts the real words under it. Only sounds that both have, and spellings that sound right read as English: no Pinyin, she has not learned it yet.
+**Codes (`code.js`, first used in "The Mango Code", `#mangocode`):** 外公 writes English in ㄅㄆㄇ, Grandad writes Chinese in English letters ("něe hǒw", with the tone marks she knows from ㄅㄆㄇ, on the vowel; none on the first tone or 嗎). She says it out loud and puts the real words under it. Only sounds that both have, and spellings that sound right read as English: no Pinyin, she has not learned it yet.
 
 A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
 
@@ -273,4 +273,4 @@ Lines to record can be left out there.
 
 - Butterfly and the narrator: 外婆, 外公, Ama, Grandad.
 - The Australians (Grandad, Ama, Captain Cocoa ...) say **Anne** (外婆) and **Warren** (外公), to them and about them.
-- The Taiwanese say 奶奶 (Ama) and 爺爺 (Grandad) about them. To their faces they try the real names, written in ㄅㄆㄇ: ㄚ ㄇㄚ and ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ. `ZY_NAMES` in game.js tells the robot voice how to say them.
+- The Taiwanese say 奶奶 (Ama) and 爺爺 (Grandad) about them. To their faces they try the real names, written in ㄅㄆㄇ: ㄚ ㄇㄚ and ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ. `ZY_NAMES` in game.js tells the robot voice how to say them.

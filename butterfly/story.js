@@ -214,7 +214,7 @@ function openWallet() {
         h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID'), h('b', {}, 'Butterfly'),
           h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taoyuan 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'))),
       h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')),
-      canEarn() ? h('div', { class: 'btns' }, h('button', { class: 'go earnmore', onclick: () => { closePanel(); goEarn(); } }, '🪙 Earn some pocket money')) : null, ticketBox());
+      jobList(), ticketBox());
   });
 }
 
@@ -243,8 +243,7 @@ function showHome() {
   // Things to do, not things to look for: one tap starts each one.
   const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Ring the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
   if (peopleJobs().length) todo.push(['people', '👋', 'Go and see somebody']);
-  if (canEarn()) todo.unshift(['jobs', '🪙', 'Earn some pocket money']);
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'jobs' ? goEarn() : id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
 
@@ -300,7 +299,7 @@ const hidden = el => !!el && /(^| )sack\b/.test(el.dataset.look || '');
 function bio(id) {
   const who = hidden(castAv(id)), c = who ? { n: '???', bio: 'Who could this be?' } : CAST[id]; if (!c || !c.bio) return;
   const st = $('stage'), was = st.querySelector('.biocard'); if (was) { was.remove(); if (was.dataset.id === id) return; }
-  const work = !who && jobsOf(id).length;   // somebody with jobs: she can ask, at any time (people.js)
+  const work = !who && jobsOf(id).length;   // somebody with jobs: and she is at their place: she can ask (people.js)
   const card = h('div', { class: 'biocard', role: 'button', 'data-id': id, onclick: () => card.remove() }, who ? h('div', { class: 'face emoji noruby' }, '❓') : faceOf(id), h('span', {}, h('b', {}, c.n), h('span', { class: 'biot' }, c.bio), work ? h('button', { class: 'jobask', onclick: e => { e.stopPropagation(); card.remove(); askJobs(id); } }, '🪙 Ask for some pocket money') : null));
   st.append(card); setTimeout(() => card.remove(), work ? 12000 : 7000);
 }
@@ -864,21 +863,24 @@ function rubyHTML(text, extra) {
 }
 /* Bopomofo beside every Chinese character on screen, wherever it comes from.
    Left off where the character IS the question (say it, type its ㄅㄆㄇ, pick it). */
-const NO_RUBY = '.noruby, .zc, .rb, .answer, .pickbig, .pick, .square, .zypad, .zyshow, .zy, .meet, .nb, .zk, #top, input, textarea, script, style, option';
+const NO_RUBY = '.noruby, .zyn, .zc, .rb, .answer, .pickbig, .pick, .square, .zypad, .zyshow, .zy, .meet, .nb, .zk, #top, input, textarea, script, style, option';
+// A name sounded out in ㄅㄆㄇ goes along the line like a word, and each beat stays in one piece.
+const ZYN = /[ㄅ-ㄩ]+[ˊˇˋ˙]?(?: [ㄅ-ㄩ]+[ˊˇˋ˙]?)+/g, hasZyn = s => s.search(ZYN) >= 0;
+const zyNames = s => s.replace(ZYN, m => '<span class="zyn">' + m.split(' ').map(x => '<span>' + x + '</span>').join(' ') + '</span>');
 function rubyText(root) {
-  if (!root || !CJK.test(root.textContent || '')) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => CJK.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(NO_RUBY)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  if (!root || !CJK.test(root.textContent || '') && !hasZyn(root.textContent || '')) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (CJK.test(n.nodeValue) || hasZyn(n.nodeValue)) && !(n.parentElement && n.parentElement.closest(NO_RUBY)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
   const hits = []; while (w.nextNode()) hits.push(w.currentNode);
   hits.forEach(n => {
     const parts = n.nodeValue.split(/([\u3400-\u9fff\u3000-\u303f\uff01-\uff5e]+)/);
     const span = document.createElement('span'); span.className = 'rb';
-    span.innerHTML = parts.map((p, i) => i % 2 ? '<span class="cjk">' + rubyHTML(p) + '</span>' : esc(p)).join('');
+    span.innerHTML = parts.map((p, i) => i % 2 ? '<span class="cjk">' + rubyHTML(p) + '</span>' : zyNames(esc(p))).join('');
     n.replaceWith(span);
   });
 }
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
   if (n.nodeType === 1) { if (!n.closest(NO_RUBY)) rubyText(n); }
-  else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(NO_RUBY) && CJK.test(n.nodeValue)) rubyText(n.parentElement);
+  else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(NO_RUBY) && (CJK.test(n.nodeValue) || hasZyn(n.nodeValue))) rubyText(n.parentElement);
 }))).observe(document.body, { childList: true, subtree: true });
 
 /* ─────────── Skill tracking (shown on the Grown-ups page) ─────────── */

@@ -97,6 +97,7 @@ EPISODES.push({
       ['bf', { zh: '綠色的人！他在哪裡？', en: 'The green man! Where is he?' }, { mood: 'shocked' }],
       ['bao', { zh: '在市場！', en: 'At the market!' }],
       ['ama', { zh: '好啊，去市場。幫外婆買東西。', en: 'Good, go to the market. Buy things for 外婆.' }],
+      ['ama', { zh: '也去公園找外公。他忘了吃飯。', en: 'Find 外公 in the park, too. He forgot to eat.' }],
       ['_', '外婆 gives Butterfly a list. It is in Chinese.']
     ], go: 'help' },
 

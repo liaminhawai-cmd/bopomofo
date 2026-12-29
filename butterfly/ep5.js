@@ -16,7 +16,7 @@ EPISODES.push({
   id: 'ep5', title: 'Typhoon Day', zh: '颱風天', flag: '🇹🇼', wear: { bao: 'sticker' }, cover: '🌀', color: '#cfdcea',
   start: 'plane',
   scenes: {
-    plane: { ticket: { to: 'tw', with: ['bao', 'cocoa'], seat: true, why: 'Off to Taiwan! Captain Cocoa has never been on a plane. He wants to hold my hand.' }, bg: 'cabin', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
+    plane: { ticket: { to: 'tw', with: ['bao', 'cocoa'], seat: true, why: 'The Baron is in Taiwan. He has a plan, and a storm is coming! Captain Cocoa wants to hold my hand on the plane.' }, bg: 'cabin', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'This time they go on a real plane. Captain Cocoa has a seat. 包包 has a seat. Butterfly has wings, but she gets a seat too.'],
       ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
       ['cocoa', 'How do they know about my hat?']

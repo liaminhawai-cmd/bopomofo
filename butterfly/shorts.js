@@ -324,9 +324,19 @@ EPISODES.push(...[
   SHORT({ id: 'grandadtones', title: 'Grandad Wants to Play', zh: '我要下棋！', flag: '🇹🇼', cover: '♟️', color: '#ffd9e4', needs: ['ep10'], at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, ends: 'tw', start: 'nobody',
     scenes: {
       nobody: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
+        ['_', 'Grandad sits on his own with a chess board. He looks sad.'],
         ['grandad', 'I want to play chess. But Ama will not play with me. She says I hum.'],
-        ['bf', '外公 plays chess! He plays all day long.'],
-        ['grandad', 'Warren plays chess? Take me to Warren! What is chess in Chinese?'],
+        ['bf', 'Do you hum?'],
+        ['grandad', 'No.'],
+        ['_', 'He hums.'],
+        ['bf', { zh: '包包，你要玩嗎？', en: '包包, do you want to play?' }],
+        ['bao', { zh: '我很忙。', en: 'I am very busy.' }],
+        ['_', '包包 is not busy. He is looking at a leaf.'],
+        ['bf', '外公 plays chess! He plays in the park all day long.'],
+        ['grandad', 'Warren does? But he is in Taiwan. That is a long way to go for one game.'],
+        ['_', 'Grandad thinks. He hums. He looks at the board. Then he gets up.'],
+        ['grandad', 'Two games, then. Let me get my hat!', { mood: 'laugh' }],
+        ['grandad', 'I will ask him in Chinese. What is chess in Chinese?'],
         ['bf', { zh: '象棋。', en: 'Chess.' }],
         ['_', 'Grandad says it all the way to Taiwan. He says it a bit wrong. Then he says it a bit more wrong.']
       ], go: 'smell' },
@@ -340,7 +350,8 @@ EPISODES.push(...[
       stall: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
         ['_', '外公 takes them to the best smell in Taiwan. It is a long walk. It gets dark. Then he stops and takes a big sniff.'],
         ['agong', { zh: '好香喔！', en: 'It smells so good!' }, { mood: 'laugh' }],
-        ['_', 'Grandad takes a big sniff, too. His hat falls off. He puts it back on, over his nose.', { mood: { grandad: 'shocked' } }],
+        ['_', 'Grandad takes a big sniff, too. His hat falls off.', { mood: { grandad: 'shocked' }, look: { grandad: 'hatoff' } }],
+        ['_', 'He puts it back on, over his nose.', { mood: { grandad: 'shocked' }, look: { grandad: 'hatnose' } }],
         ['grandad', 'What IS that? It smells like a wet sheep in a boot! I must tell the man.'],
         ['grandad', { zh: '好醜！好醜！', en: 'So ugly! So ugly!' }],
         ['chou', { zh: '醜？我的豆腐不醜！', en: 'Ugly? My tofu is not ugly!' }, { mood: 'shocked' }],
@@ -348,11 +359,11 @@ EPISODES.push(...[
         ['bf', 'Grandad! You said it is UGLY! It is the same sound, but the tone is wrong.', { mood: { bf: 'laugh' } }]
       ], task: { kind: 'tone', who: 'grandad', title: '🗣️ Help Grandad say it', want: '臭', en: 'stinky', e: '🤢', said: '醜', saidEn: 'ugly', saidE: '👹', zy: ['ㄔㄡˋ'], was: ['ㄔㄡˇ'],
         still: 'That is still ugly. 周老闆 puts one more flower on the tofu.', huh: '周老闆 shakes his head. That is not it.' }, then: 'stinky' },
-      stinky: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+      stinky: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], look: { grandad: 'hatnose' }, lines: [
         ['grandad', { zh: '好臭！', en: 'So stinky!' }],
         ['chou', { zh: '臭？謝謝！', en: 'Stinky? Thank you!' }, { mood: 'laugh' }],
         ['_', 'He gives Grandad a very big plate of it.'],
-        ['grandad', 'Oh no. He is looking at me. How do I eat it?', { mood: 'scared' }]
+        ['grandad', 'Oh no. He is looking at me. How do I eat it?', { mood: 'scared', look: { grandad: '' } }]
       ], ask: 'What will you tell him?', choose: [{ t: 'Hold your nose!', go: 'nose' }, { t: 'Eat it with the pickles!', go: 'pickles' }] },
       nose: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
         ['_', 'Grandad holds his nose with one hand. He holds his chopsticks with the other hand. Now he has no hand for the plate.'],

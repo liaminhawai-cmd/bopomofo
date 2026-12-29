@@ -16,7 +16,7 @@ EPISODES.push({
   start: 'mrt',
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
-      { map: 'tw', from: 'house', to: 'mrt', ask: 'The night market is far away. Take the train. Go to the 捷運!' },
+      { map: 'tw', from: 'house', to: 'mrt', ask: 'The Baron is at the night market! It is far away. Take the train. Go to the 捷運!' },
       ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train to Taipei.'],
       ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
       ['_', 'You must not shout on the train. So 包包 whispers.'],

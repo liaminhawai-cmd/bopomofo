@@ -89,7 +89,9 @@ EPISODES.push({
       ['bf', 'It is heavy.'],
       ['barry', 'Good. A sword should feel heavy.'],
       ['grandad', 'So where do dragons live?'],
-      ['bf', 'Taiwan. They have one on every roof.', { mood: 'cross' }]
+      ['bf', 'Taiwan. They have one on every roof.', { mood: 'cross' }],
+      ['grandad', 'Then go and find him. I will stay by the phone, in case 包包 rings.'],
+      ['_', 'Grandad gives her a very long hug. The sword gets in the way a bit.']
     ], go: 'temple' },
 
     // ── The wrong dragon
@@ -125,6 +127,7 @@ EPISODES.push({
       ['_', 'It is pink. It has green spikes. It is a fruit.', { mood: { bf: 'shocked' }, hot: 'cai' }],
       ['cai', { zh: '這是火龍果。它不會咬人。', en: 'This is a dragon fruit. It does not bite.' }],
       ['bf', { zh: '我要找一隻很大的龍。', en: 'I am looking for a very big dragon.' }, { look: { bf: 'helmet armour shield sword' } }],
+      ['cai', { zh: '很大的龍？今天是端午節！', en: 'A very big dragon? Today is the Dragon Boat Festival!' }],
       ['cai', { zh: '找「舟」這個字。舟就是船。', en: 'Look for the word 舟. It means boat.' }]
     ], back: true },
     signs: { bg: 'dragonsigns', cast: ['bf'], look: { bf: 'helmet armour shield sword' }, lines: [
@@ -175,6 +178,7 @@ EPISODES.push({
       { zh: '你的鼻子太長了。', back: '我的鼻子？嗚嗚嗚！', why: 'You said, "Your nose is too long." Oh dear.' },
       { zh: '你的鬍子好吃嗎？', back: '不要吃我的鬍子！', why: 'You said, "Is your beard yummy?" He holds on to his beard.' }] }, then: 'clue' },
     clue: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
+      ['_', 'Butterfly shows him the note. He reads it two times.'],
       ['ashui', { zh: '有翅膀，又愛黃金？那是西班牙的龍。', en: 'Wings, and he loves gold? That is a dragon from Spain.' }],
       ['ashui', { zh: '他住在海邊的大石頭上。上面有很多樓梯。', en: 'He lives on a big rock by the sea. It has lots of steps.' }],
       ['bf', 'A rock in the sea, with lots of steps...']

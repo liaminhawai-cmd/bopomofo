@@ -31,6 +31,7 @@ EPISODES.push({
   scenes: {
     packing: { bg: 'amahouse', cast: ['bf', 'bao', 'ama', 'agong'], lines: [
       ['_', '外公 is going to China today. Butterfly and 包包 are going with him. He has a very big bag. There is one thing in it.'],
+      ['agong', { zh: '小龍請我們去過年！', en: '小龍 has asked us to come for New Year!' }],
       ['agong', { zh: '這是我的枕頭。', en: 'This is my pillow.' }],
       ['ama', { zh: '中國很冷！多穿一點！', en: 'China is cold! Put more clothes on!' }],
       ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.'],
@@ -158,6 +159,7 @@ EPISODES.push({
       ['agong', { zh: '好吃！', en: 'Yum!' }],
       ['bf', { zh: '這麼多土豆，誰要吃？', en: 'So much potato! Who is going to eat it?' }],
       ['_', 'They all look at the nine plates. Butterfly thinks of Ama. Ama would know what to do.'],
+      ['long', { zh: '我們坐火車去看兵馬俑吧！', en: 'Let\'s take the train and see the clay army!' }],
       ['long', { zh: '我們帶去火車上吃！', en: 'Let us take it to eat on the train!' }]
     ], go: 'army' },
 

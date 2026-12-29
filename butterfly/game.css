@@ -1265,3 +1265,5 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 .phone .tsay > .face, .phone .tsay > .face svg { width: 120px; height: 120px; } .phone #walk .tlist .choice { font-size: 1.75em; } .phone .tbub .who { font-size: 1.3em; } .phone .tagain, .phone .tagains .mini { min-height: 62px; font-size: 26px; min-width: 70px; }
 
 [data-look~="bumup"] .fig svg > :not(.look) { display: none; } [data-look~="bumup"] .look { animation: bumshake .22s ease-in-out infinite alternate; } @keyframes bumshake { to { transform: translateX(2px); } }
+
+.phat { transition: transform .45s cubic-bezier(.5, 0, .8, 1); transform-origin: 100px 50px; } [data-look~="hatoff"] .phat { transform: translate(86px, 190px) rotate(14deg); } [data-look~="hatnose"] .phat { transform: translate(0, 42px); transition: transform .35s ease-out; }

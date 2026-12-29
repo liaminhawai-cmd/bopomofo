@@ -28,7 +28,12 @@ EPISODES.push({
       ['ama', { zh: 'ㄚ ㄇㄚ！', en: 'Ama!' }, { mood: 'laugh' }],
       ['ama', { hok: 'jiapa', to: 'bmama', en: 'Have you eaten yet?' }],
       ['_', 'They all look at each other. Then they all look at Butterfly.'],
-      ['bf', 'Oh no. I am going to be very busy.', { mood: 'scared' }]
+      ['bf', 'Oh no. I am going to be very busy.', { mood: 'scared' }],
+      ['grandad', 'Dinner time! I say burgers.'],
+      ['bmama', 'No! I am going to cook. In SPAIN we know how to eat.'],
+      ['ama', { zh: '我來煮！', en: 'I will cook!' }],
+      ['bf', 'Um. We can have three dinners?'],
+      ['_', 'So they do. Butterfly takes 外婆 to get a burger first.']
     ], go: 'burger' },
 
     burger: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [

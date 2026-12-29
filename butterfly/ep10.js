@@ -76,7 +76,8 @@ EPISODES.push({
       ['ama', { zh: '外公呢？', en: 'Where is 外公?' }, { mood: 'shocked' }],
       ['_', 'They all look at the apple tree. 外公 is under it. He is fast asleep.', { call: '', in: ['agong'], look: { agong: 'sleep' } }],
       ['bf', { zh: '外婆，他在睡覺。', en: '外婆, he is asleep.' }],
-      ['grandad', 'We had better take him back.']
+      ['grandad', 'We had better take him back.'],
+      ['bmama', 'We will ALL take him back. I want to see Anne.']
     ], go: 'hot' },
 
     hot: { travel: 'tw', ticket: { to: 'tw', why: '外公 has to go home. 外婆 is in Taiwan, and she is not happy.', with: ['bao', 'bmama', 'grandad', 'agong'] }, bg: 'amahouse', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [

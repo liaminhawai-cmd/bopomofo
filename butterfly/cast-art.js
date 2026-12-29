@@ -56,7 +56,7 @@ const ART = (() => {
       + eyes(100, 88, 21) + '<g class="br">' + ln('M74 73 q7 -5 13 -1 M113 72 q7 -4 13 1', 3.5, o.brow || o.hairc || INK) + '</g>'
       + (o.glasses ? `<g fill="#fff" fill-opacity=".35" stroke="${o.glasses}" stroke-width="4"><circle cx="79" cy="88" r="16"/><circle cx="121" cy="88" r="16"/><path d="M95 86 q5 -4 10 0" fill="none"/></g>` : '')
       + ln('M98 98 q3 4 6 0', 3, '#c47d62') + mouth(100, o.beard ? 114 : 112) + (o.tache ? p('M72 108 Q86 96 100 106 Q114 96 128 108 Q114 116 100 111 Q86 116 72 108Z', o.tache, 3) : '')
-      + (o.hat ? HATS[o.hat](o.hatc || '#d9534f') : '') + (o.front || '');
+      + (o.hat ? '<g class="phat">' + HATS[o.hat](o.hatc || '#d9534f') + '</g>' : '') + (o.front || '');
   }
   const apron = (f, s = '') => p('M74 146 L126 146 L132 206 Q100 216 68 206Z', f) + ln('M74 146 Q72 136 78 131 M126 146 Q128 136 122 131', 4, f) + s;
   const dots = f => [[78, 152], [100, 146], [122, 153], [88, 170], [112, 171], [72, 190], [98, 190], [126, 191]].map(q => dot(q[0], q[1], 4, f)).join('');
@@ -267,6 +267,7 @@ const LOOKS = (() => {
     sock: P('M140 150 H170 V196 Q170 204 180 208 L196 214 Q206 232 184 232 L152 226 Q138 220 140 202Z', '#6cb04e') + P('M138 146 H172 V162 H138Z', '#fff') + L('M182 142 q-8 -8 0 -18 M196 146 q-8 -8 0 -18', 4, '#9aa84f'),
     icebox: P('M124 196 H212 V252 H124Z', '#3f8fd0') + P('M118 182 H218 V200 H118Z', '#fff') + L('M144 182 Q168 160 192 182', 5, '#8a94a6') + '<text x="168" y="234" text-anchor="middle" font-size="26">🍦</text>',
     // Grandad's reading glasses, on his hat.
+    hatoff: '<g></g>', hatnose: '<g></g>',   // where the hat is: game.css moves it
     hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)
     firestick: '<ellipse cx="176" cy="62" rx="110" ry="104" fill="#fff3a0" opacity=".4"/>' + L('M160 204 L176 96', 17) + L('M160 204 L176 96', 10, '#8a5a33') + P('M178 108 Q138 92 150 52 Q160 62 164 46 Q168 16 188 -2 Q188 28 202 38 Q206 30 206 22 Q226 62 210 88 Q200 106 178 108Z', '#ff8a2b') + '<path d="M179 102 Q158 90 168 66 Q174 72 180 44 Q198 66 196 84 Q192 100 179 102Z" fill="#ffe27a"/>',

@@ -392,9 +392,9 @@ EPISODES.push(...[
       hat: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
         ['grandad', { zh: '我的眼鏡不見了！', en: 'My glasses are gone!' }],
         ['ama', { zh: '在你的帽子上！', en: 'They are on your hat!' }, { mood: 'laugh' }],
-        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: '' } }]
+        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: 'hatglasses gethat' } }]
       ], go: 'sets' },
-      sets: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+      sets: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'reading' }, lines: [
         ['grandad', 'Now I can see! Wait. This is not MY chess. Where is the horse with the long face?', { mood: 'shocked' }],
         ['_', 'Grandad gets his own chess out of his hat. 外公 picks up the horse. He looks at the bottom of it.', { look: { chess: 'west' } }],
         ['agong', { zh: '字呢？', en: 'Where are the words?' }, { mood: 'shocked' }],
@@ -402,27 +402,27 @@ EPISODES.push(...[
         ['agong', { zh: '我要下我的棋！', en: 'I want to play MY chess!' }, { mood: 'cross' }],
         ['bf', 'Hang on. Some of them are the same!']
       ], task: { kind: 'zhpick', c: '馬', title: '♟️ Which ones are the same?', ask: '外公\'s chess has words. Drag each word to the same piece in Grandad\'s chess.', pics: { '馬': [() => chessPic('en', 'horse'), 'horse'], '兵': [() => chessPic('en', 'pawn'), 'soldier'], '車': [() => chessPic('en', 'castle'), 'castle'], '將': [() => chessPic('en', 'king'), 'king'] } }, then: 'west' },
-      west: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west' }, lines: [
+      west: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west', grandad: 'reading' }, lines: [
         ['agong', { zh: '好！客人先！', en: 'OK! Guests first!' }],
         ['_', 'So they play Grandad\'s chess. 外公 does not know how. Butterfly helps him.']
-      ], task: { kind: 'chess', title: '♟️ Help 外公 play', set: 'en', ask: 'You are purple. Get the white piece!', why: 'You got them all!', rounds: [
+      ], task: { kind: 'chess', title: '♟️ Help 外公 play', set: 'en', foe: 'Grandad', ask: 'You are purple. Get the white piece!', why: 'You got them all!', rounds: [
         { size: [5, 5], me: ['castle', 1, 4], food: ['pawn', 1, 1], rule: 'A castle goes in a straight line. It can go a long way.', dots: true },
-        { size: [5, 5], me: ['castle', 0, 4], food: ['pawn', 3, 1], rest: [['pawn', 2, 4]], rule: 'A castle goes in a straight line. This time you need two moves.' },
+        { size: [5, 5], me: ['castle', 0, 4], food: ['pawn', 3, 1], rest: [['pawn', 2, 4]], rule: 'A castle goes in a straight line. This time you need two moves. Do not stop where the pawn can take you!' },
         { size: [5, 5], me: ['horse', 1, 4], food: ['castle', 2, 2], rest: [['pawn', 1, 3]], rule: 'A horse hops. It goes two steps, then one step to the side.', dots: true }] }, then: 'eatit' },
-      eatit: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west' }, lines: [
+      eatit: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west', grandad: 'reading' }, lines: [
         ['agong', { zh: '吃！', en: 'Eat!' }, { mood: 'laugh' }],
         ['grandad', 'EAT? Warren is going to eat my castle?', { mood: 'shocked' }],
         ['bf', 'No! In Chinese, you do not TAKE the other pieces. You EAT them.'],
         ['_', '包包 gets down off the table.', { mood: { bao: 'scared' } }]
       ], go: 'east' },
-      east: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+      east: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'reading' }, lines: [
         ['agong', { zh: '換我的棋！', en: 'Now it is time for my chess!' }],
         ['_', 'Now Grandad does not know how to play. Butterfly helps him, too.']
-      ], task: { kind: 'chess', title: '♟️ Help Grandad play', set: 'zh', ask: 'You are red. Eat the black piece!', why: 'You ate them all!', rounds: [
-        { size: [5, 4], me: ['兵', 2, 3], food: ['卒', 2, 1], rule: '兵 is a soldier. It goes up, one step at a time.', dots: true },
+      ], task: { kind: 'chess', title: '♟️ Help Grandad play', set: 'zh', foe: '外公', ask: 'You are red. Eat the black piece!', why: 'You ate them all!', rounds: [
+        { size: [5, 4], me: ['兵', 2, 3], food: ['馬', 2, 1], rule: '兵 is a soldier. It goes up, one step at a time.', dots: true },
         { size: [5, 4], me: ['車', 0, 3], food: ['卒', 3, 0], rule: '車 goes just like a castle.' },
         { size: [5, 4], me: ['馬', 1, 3], food: ['車', 2, 1], rule: '馬 hops just like a horse.', dots: true }] }, then: 'winning' },
-      winning: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+      winning: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'reading' }, lines: [
         ['grandad', { zh: '吃！', en: 'Eat!' }, { mood: 'laugh' }],
         ['_', 'They play and play. Grandad hums. 外公 hums, too. Grandad is winning!'],
         ['grandad', 'I can smell dumplings! Shh. I will ask for some.'],

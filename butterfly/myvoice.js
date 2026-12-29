@@ -10,6 +10,10 @@ const MY_LINES = {
   alarm:  { e: '🚨', at: 'Captain Cocoa\'s shop alarm', t: 'Stop! Put the chocs back!' },
   ringer: { e: '📱', at: 'The phone from 外婆', zh: '外婆來了！', en: '外婆 is here!' },
   button: { e: '🔘', at: 'The button on Captain Cocoa\'s cape', zh: '不要吃我！', en: 'Do not eat me!' },
+  // Three bits of Spanish (chapter 12). lang: 'es' = the machine says it in Spanish when she wants to hear how it goes.
+  si:        { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: '¡Sí!', en: 'Yes!' },
+  gracias:   { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: '¡Gracias!', en: 'Thank you!' },
+  nogracias: { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: 'No, gracias.', en: 'No, thank you.' },
   plane:  { e: '📢', at: 'The airport speaker', t: 'This is your plane. Hold on to your hat!' }
 };
 /* Things Butterfly says a lot. TO ADD ONE, ADD A LINE HERE. Nothing else is needed:
@@ -245,9 +249,9 @@ function recordStep(l, then) {
   const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = ''; REC.row = REC.lines < 2 ? REC.row + 1 : 1; REC.lines = 0;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === l.who));
   const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text));
-  const pen = penButton(() => line.firstChild, text, isZh, 0, 'Line read aloud', () => true, () => {});   // how to say it is free: she has to say it herself pen.classList.add('mini');
+  const pen = m.lang === 'es' ? h('button', { class: 'mini', onclick: () => { myStop(); talker = 'bmama'; es(m.t); } }, '🔊 Ama') : penButton(() => line.firstChild, text, isZh, 0, 'Line read aloud', () => true, () => {});   // how to say it is free: she has to say it herself pen.classList.add('mini');
   const face = faceOf(l.who || 'bf'); wear(face, stageAt(sceneOf(cur.scene)).look[l.who]);
-  t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh ? h('span', { class: 'small' }, m.en) : null)),
+  t.append(face, h('div', { class: 'words' }, h('div', { class: 'myask' }, fillNames(l.ask)), h('div', { class: 'mycard' }, line, h('div', { class: 'linebtns' }, pen, isZh || m.lang ? h('span', { class: 'small' }, m.en) : null)),
     recorder(l.record, async blob => { await myDB.put(l.record, blob); if (!(S.myVoice || {})[l.record]) earn(5, 'Recorded her voice: ' + text); keptVoice(l.record);
       if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('A toy microphone! Now tap Butterfly. 🎤'), 300); }
       save(); paintTop(); then(); }, () => { skipVoice(l.record); then(); }, true)));
@@ -278,7 +282,7 @@ function myVoiceBox() {
     const play = h('button', { onclick: async () => { const b = await myDB.get(id); if (b) myPlay(b); } }, '▶');
     const del = h('button', { onclick: async () => { if (!confirm('Delete this recording? It can\'t be brought back.')) return; myStop(); await myDB.del(id); if (S.myVoice) delete S.myVoice[id]; save(); paint(); } }, '🗑 Delete');
     const rec = h('button', { onclick: () => { spot.innerHTML = ''; spot.append(recorder(id, async b => { await myDB.put(id, b); keptVoice(id); spot.innerHTML = ''; paint(); }, () => { spot.innerHTML = ''; })); } }, '🎤 Record');
-    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), h('button', { onclick: () => (m.zh ? zh(m.zh) : en(m.t)) }, '🔊 How to say it'), rec, play, del, st), spot); paint();
+    box.append(h('div', { class: 'recrow noruby' }, h('span', {}, (m.e || '🦋') + ' ' + (m.at || 'Butterfly') + ': ' + text), h('button', { onclick: () => (m.zh ? zh(m.zh) : m.lang === 'es' ? es(m.t) : en(m.t)) }, '🔊 How to say it'), rec, play, del, st), spot); paint();
   });
   return box;
 }

@@ -45,7 +45,7 @@ const ART = (() => {
     const top = o.top || '#6f9fd8', legs = o.legs || '#4d5a80', shoe = o.shoe || '#5b3b35';
     const arm = (s, up) => up
       ? `<g class="wave">${p(s > 0 ? 'M140 150 Q168 140 170 112 L186 116 Q186 156 146 176Z' : 'M60 150 Q32 140 30 112 L14 116 Q14 156 54 176Z', top)}${c(s > 0 ? 178 : 22, 106, 11, sk)}</g>`
-      : p(s > 0 ? 'M136 142 Q164 150 164 188 L148 190 Q148 172 134 168Z' : 'M64 142 Q36 150 36 188 L52 190 Q52 172 66 168Z', top) + c(s > 0 ? 156 : 44, 195, 10, sk);
+      : `<g class="parm${s > 0 ? 1 : 0}">` + p(s > 0 ? 'M136 142 Q164 150 164 188 L148 190 Q148 172 134 168Z' : 'M64 142 Q36 150 36 188 L52 190 Q52 172 66 168Z', top) + c(s > 0 ? 156 : 44, 195, 10, sk) + '</g>';
     const body = o.dress ? p('M66 134 Q100 122 134 134 L152 218 Q100 232 48 218Z', top) : p('M64 138 Q100 124 136 138 L142 212 Q100 222 58 212Z', top);
     const leg = o.dress ? [[74, 78], [109, 122]].map(([x, f], i) => `<g class="lg${i}">` + rr(x, 214, 17, 26, 6, sk) + el(f, 243, 19, 9, shoe) + '</g>').join('') : [[66, 78], [104, 122]].map(([x, f], i) => `<g class="lg${i}">` + rr(x, 206, 30, 34, 8, legs) + el(f, 243, 19, 9, shoe) + '</g>').join('');
     return hr[0] + leg + arm(-1, o.wave === -1) + (o.behind || '') + body + (o.on || '') + arm(1, o.wave === 1)
@@ -268,6 +268,8 @@ const LOOKS = (() => {
     icebox: P('M124 196 H212 V252 H124Z', '#3f8fd0') + P('M118 182 H218 V200 H118Z', '#fff') + L('M144 182 Q168 160 192 182', 5, '#8a94a6') + '<text x="168" y="234" text-anchor="middle" font-size="26">🍦</text>',
     // Grandad's reading glasses, on his hat.
     hatoff: '<g></g>', hatnose: '<g></g>',   // where the hat is: game.css moves it
+    reading: '<g fill="#fff" fill-opacity=".35" stroke="#2f2838" stroke-width="4.5"><circle cx="79" cy="90" r="16"/><circle cx="121" cy="90" r="16"/><path d="M95 88 q5 -4 10 0" fill="none"/></g>',
+    gethat: '<path d="M134 142 Q176 140 176 96 Q176 66 162 50 L148 58 Q160 78 158 100 Q156 120 132 126Z" fill="#d5665a" stroke="#3b2a3d" stroke-width="5" stroke-linejoin="round"/><circle cx="152" cy="48" r="11" fill="#efbf98" stroke="#3b2a3d" stroke-width="5"/>',   // Grandad's hand, up at his hat
     hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)
     firestick: '<ellipse cx="176" cy="62" rx="110" ry="104" fill="#fff3a0" opacity=".4"/>' + L('M160 204 L176 96', 17) + L('M160 204 L176 96', 10, '#8a5a33') + P('M178 108 Q138 92 150 52 Q160 62 164 46 Q168 16 188 -2 Q188 28 202 38 Q206 30 206 22 Q226 62 210 88 Q200 106 178 108Z', '#ff8a2b') + '<path d="M179 102 Q158 90 168 66 Q174 72 180 44 Q198 66 196 84 Q192 100 179 102Z" fill="#ffe27a"/>',

@@ -645,7 +645,7 @@ function pickLine(l) {
 function pay(key, base, what) {
   const es = epState(EP ? EP.id : 'free');
   const k = (EP ? EP.id : '') + ':' + key;
-  if (S.book && es.paid[k]) return 0;   // a memory: she was paid the first time
+  if (S.book && (es.paid[k] || oldNews())) return 0;   // a memory: she was paid the first time
   const n = es.paid[k] ? Math.max(1, Math.floor(base / 4)) : base;
   es.paid[k] = 1; save();
   return earn(n, what);

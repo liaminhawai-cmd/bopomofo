@@ -13,8 +13,8 @@ const inBook = () => document.documentElement.classList.toggle('inbook', !!S.boo
 function quiet() { if (penStop) penStop(); if (memOff) memOff(); if (cardOff) cardOff(); stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); clearHot(); tellCloud(); closeBag(); closeGarden(); panelClose = null; mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); closePanel(); }
 function openBook(id) {
   const ep = window.EPISODES.find(e => e.id === id), was = S.book ? S.book.was : JSON.stringify(BOOK_KEEPS()); quiet();
-  // Read before the game kept a list of the scenes she had seen: then she has seen them all.
-  const chap = window.EPISODES.find(e => e.id === id), seen = S.seen = S.seen || {}; if (chap && isDone(id) && !Object.keys(chap.scenes).some(k => seen[id + ':' + k])) Object.keys(chap.scenes).forEach(k => { seen[id + ':' + k] = 1; });
+  // Read before the game kept a list of the scenes she had seen: then the list has no start or no end, and we say she has seen them all.
+  const chap = window.EPISODES.find(e => e.id === id), seen = S.seen = S.seen || {}; if (chap && isDone(id) && !(seen[id + ':' + chap.start] && Object.keys(chap.scenes).some(k => chap.scenes[k].end && seen[id + ':' + k]))) Object.keys(chap.scenes).forEach(k => { seen[id + ':' + k] = 1; });
   S.book = { ep: id, was }; S.story.cur = null; S.story.past = []; S.names = Object.assign({}, S.names); save(); inBook(); rustle();
   startEpisode(id, true);
   if (window.__fast) return;

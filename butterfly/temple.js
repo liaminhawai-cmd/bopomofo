@@ -2,30 +2,24 @@
    Each block has a flat side and a round side. One of each: yes. Two round: no. Two flat: the god is laughing.
    The god is never the joke, 包包 is. Nobody touches the oranges. The offerings are left alone.
    { kind: 'jiao', rounds: [{ q: '我可以……嗎？', en, lands: 'yes' | 'no' | 'ha', after }] } */
-const jiaoBlock = flat => '<svg viewBox="0 0 120 70"><path d="M6 22 Q60 -8 114 22 Q104 66 60 66 Q16 66 6 22Z" fill="' + (flat ? '#f08a7c' : '#c4252d') + '" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/>' +
-  (flat ? '<path d="M17 26 Q60 2 103 26 Q94 56 60 56 Q26 56 17 26Z" fill="none" stroke="#c4252d" stroke-width="3" stroke-linecap="round"/>' : '<path d="M16 34 Q28 58 60 60 Q92 58 104 34 Q88 48 60 48 Q32 48 16 34Z" fill="#8e1620"/><path d="M28 22 Q58 6 88 18" fill="none" stroke="#ff9a94" stroke-width="7" stroke-linecap="round"/>') + '</svg>';
 const JIAO = { yes: { zh: '可以', en: 'yes', up: [1, 0], why: 'One is flat and one is round.' }, no: { zh: '不可以', en: 'no', up: [0, 0], why: 'Both of them are round.' }, ha: { zh: '哈哈', en: 'he is laughing', up: [1, 1], why: 'Both of them are flat.' } };
-const clack = () => { if (!window.__fast) { pop(620); setTimeout(() => pop(540), 110); } };
-
 TASKS.jiao = (t, reward, done) => {
   openPanel(t.title, p => {
-    let i = 0, tries = 0;
-    const q = h('div', { class: 'q' }), floor = h('div', { class: 'jfloor' }), say = h('div', { class: 'jsay' }), fb = h('div', { class: 'fb' });
-    const card = h('div', { class: 'jcard' }, ...Object.values(JIAO).map(k => h('div', {}, h('span', { class: 'jpair', html: k.up.map(jiaoBlock).join('') }), h('b', {}, k.en))));
+    let i = 0, tries = 0, toss = null;
+    const q = h('div', { class: 'q' }), say = h('div', { class: 'jsay' }), fb = h('div', { class: 'fb' }), bao = h('div', { class: 'av jbao', 'data-id': 'bao' }, figure('bao'));
+    const cv = h('canvas', { class: 'jcv', tabindex: '0', role: 'button', 'aria-label': 'Drop the blocks' }), floor = h('div', { class: 'jfloor' }, cv, bao);
+    const card = h('div', { class: 'jcard' }, ...Object.values(JIAO).map(k => h('div', {}, blockPic(k.up), h('b', {}, k.en))));
+    const feel = (m, act) => { wear(bao, m); bao.classList.remove('jhop', 'jslump'); void bao.offsetWidth; if (act) bao.classList.add(act); };
     const show = () => {
-      const r = t.rounds[i], hand = h('button', { class: 'jhand', 'aria-label': 'Drop the blocks', html: jiaoBlock(0) + jiaoBlock(0), onclick: drop });
-      q.replaceChildren(h('span', { class: 'cjk', html: rubyHTML(r.q) }), h('small', {}, r.en)); fb.textContent = 'Tap the blocks to drop them.'; say.replaceChildren(); floor.className = 'jfloor'; floor.replaceChildren(hand);
-      function drop() {
-        if (hand.disabled) return; hand.disabled = true; fb.textContent = '';
-        const land = JIAO[r.lands].up; floor.className = 'jfloor down'; floor.replaceChildren(...land.map((f, k) => h('div', { class: 'jb jb' + k, html: jiaoBlock(f) })));
-        setTimeout(clack, 520); setTimeout(ask, window.__fast ? 0 : 950);
-      }
+      const r = t.rounds[i];
+      q.replaceChildren(h('span', { class: 'cjk', html: rubyHTML(r.q) }), h('small', {}, r.en)); say.replaceChildren(); fb.textContent = 'Pick up the blocks and shake them. Then let go!'; feel('');
+      if (toss) toss.stop(); toss = blockToss(cv, { up: JIAO[r.lands].up, hold: true, onDrop: () => { fb.textContent = ''; feel('shocked'); }, onRest: ask });
     };
     const ask = () => {
-      const r = t.rounds[i]; fb.textContent = 'What does the god say?';
+      const r = t.rounds[i]; fb.textContent = 'What does the god say?'; feel('');
       say.replaceChildren(...Object.entries(JIAO).map(([k, v]) => h('button', { class: 'choice cjk', 'data-k': k, html: rubyHTML(v.zh), onclick: e => {
         if (k !== r.lands) { tries++; e.currentTarget.disabled = true; fb.textContent = 'Look at the blocks. ' + JIAO[r.lands].why; return; }
-        pop(k === 'yes' ? 880 : 420); say.replaceChildren(); i++;
+        pop(k === 'yes' ? 880 : 420); say.replaceChildren(); i++; toss.react(k); feel({ yes: 'laugh', no: 'scared', ha: 'cross' }[k], k === 'yes' ? 'jhop' : k === 'no' ? 'jslump' : '');
         if (i < t.rounds.length) { fb.replaceChildren(h('span', {}, r.after), h('button', { class: 'choice go jnext', onclick: show }, 'Ask again')); return; }
         track('zh:read', !tries, t.title); fb.textContent = r.after + plusCoins(reward(true, tries < 2 ? t.rounds.length * 2 + 1 : 3, t.title)); contBtn(p, done, true);
       } })));
@@ -34,8 +28,8 @@ TASKS.jiao = (t, reward, done) => {
     window.__match = { solve: () => { while (i < t.rounds.length) { const n = p.querySelector('.jnext'); if (n) n.click(); ask(); say.querySelector(`[data-k="${t.rounds[i].lands}"]`).click(); } } };
   });
 };
-// Two blocks fall on the floor of the picture.
-const jiaoAct = k => () => { setTimeout(clack, 520); return h('div', { class: 'jact' }, ...JIAO[k].up.map((f, n) => h('div', { class: 'jb jb' + n, html: jiaoBlock(f) }))); };
+// The same two blocks fall on the floor of the picture.
+const jiaoAct = k => () => { const c = h('canvas', { class: 'jact' }); requestAnimationFrame(() => blockToss(c, { up: JIAO[k].up, bare: true })); return c; };
 Object.assign(ACTS, { jiaoyes: jiaoAct('yes'), jiaoha: jiaoAct('ha') });
 Object.assign(BG, { riceshop: { sky: '#f7dfc8', ground: '#b98b62', where: 'A lunch shop, Taoyuan' } });
 Object.assign(SCENE_KIND, { riceshop: 'indoor' });
@@ -71,7 +65,7 @@ EPISODES.push(shortWear(SHORT({ id: 'blocks', title: 'Two Red Blocks', zh: '擲�
       { q: '我可以吃明天的早餐嗎？', en: 'Can I have breakfast for tomorrow?', lands: 'no', after: '外婆 takes the blocks away.' }] }, then: 'grr' },
     grr: { bg: 'temple', cast: ['bf', 'bao', 'ama', 'keeper'], lines: [
       ['ama', { zh: '不要一直問！', en: 'Stop asking!' }, { mood: 'cross' }],
-      ['bao', { zh: '神明跟外婆說的一樣。', en: 'The god says the same as 外婆.' }, { mood: 'sad' }],
+      ['bao', { zh: '神明跟外婆說的一樣。', en: 'The god says the same as 外婆.' }, { mood: 'cross' }],
       ['_', 'GRRRRRR. What was that? They all look at 包包.', { mood: { ama: 'shocked', bf: 'shocked' } }],
       ['bao', { zh: '不是我！', en: 'It was not me!' }, { mood: 'shocked' }],
       ['_', 'GRRRRRR. It is 外婆\'s tummy.', { mood: { bf: '' } }],

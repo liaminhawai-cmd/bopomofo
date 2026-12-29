@@ -25,7 +25,7 @@ function goEarn() {
   if (!st) return seePeople(freeTown, true);
   const map = EP.flag === '🇹🇼' ? 'tw' : 'mel', m = cur.map === 'tw' || cur.map === 'mel' ? cur.map : map;
   S.free = { map: m, at: { [m]: (cur.at && cur.at[m]) || MAPS[m].start }, n: 0 };
-  const back = () => { if (was) S.free = was; else delete S.free; const at = S.story.cur; if (at) at.line = Math.max(0, at.line - 1); continueStory(); };   // the last line again, so she knows where she was
+  const back = () => { if (was) S.free = was; else delete S.free; continueStory(); };
   back.story = true; seePeople(back, true);
 }
 const nameOf = w => ({ mack: 'Mr Mack', baron: 'the Baron' })[w] || CAST[w].n;

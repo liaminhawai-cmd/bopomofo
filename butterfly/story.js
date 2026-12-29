@@ -259,7 +259,8 @@ function startEpisode(id, fresh) {
   if (!EP.scenes[cur.scene]) { cur.scene = MOVED[id + ':' + cur.scene] || EP.start; cur.line = 0; }
   save();
   paintTop();
-  playScene(cur.scene, cur.line);
+  // The line she was on comes again (cur.line counts it as said). The first line after a flight: do not fly again.
+  const again = cur.line - 1, flown = cur.line === 1 && EP.scenes[cur.scene].travel; playScene(cur.scene, flown ? 1 : Math.max(0, again), flown);
 }
 function sceneOf(id) { const s = EP.scenes[id]; if (!s) throw new Error('No scene ' + id); return s; }
 
@@ -359,12 +360,12 @@ function wear(box, look) {
 
 // In the journal, in a scene she has been in before: its small jobs do not pay again. (A way she did not go the first time does pay, and so does a sticker she missed.)
 const oldNews = () => !!(S.book && cur && S.book.fresh !== cur.scene);
-function playScene(id, from) {
+function playScene(id, from, flown) {
   const sc = sceneOf(id);
   mustDo = ''; if (cur.did && cur.did[0] !== id) delete cur.did;
   bagWant = null; $('bagBtn').classList.remove('askbag'); myStop();
   if (S.book && !from) S.book.fresh = (S.seen || {})[EP.id + ':' + id] ? '' : id;
-  cur.scene = id; cur.line = from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
+  cur.scene = id; cur.line = flown ? 0 : from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
   if (sc.flag) G.flag(sc.flag);
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }

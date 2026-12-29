@@ -3,17 +3,18 @@
    On a PC: type the password anywhere on the page. On a tablet: Grown-ups → password box.
    It stays on until it is turned off or the tab is closed.
    Parent mode → 🛠 Developer is for testing. It plays on a copy of the save (see KEY in game.js), so coins, progress and
-   the practice log in the real game stay as they were. Closing the tab ends it too. */
+   the practice log in the real game stay as they were. Leaving it takes the place she is at over to the real game (keep):
+   that is how to catch up on another tablet. "Go back to her old place" and closing the tab do not. */
 const DEV = {
   parent: !!sessionStorage.getItem('butterfly-parent'),
   parentOn() { DEV.parent = true; sessionStorage.setItem('butterfly-parent', '1'); DEV.bar(); if (typeof closeBag === 'function') closeBag(); grownPanel(); },
-  parentOff() { DEV.parent = false; sessionStorage.removeItem('butterfly-parent'); if (DEV.on) return DEV.stop(); DEV.bar(); closePanel(); },
+  parentOff() { DEV.parent = false; sessionStorage.removeItem('butterfly-parent'); if (DEV.on) return DEV.keep(); DEV.bar(); closePanel(); },
   // The little buttons at the top right, only while a mode is on.
   bar() {
     if ($('devbar')) $('devbar').remove();
     if (!DEV.on && !DEV.parent) return;
     document.body.append(h('div', { id: 'devbar', class: 'noruby' }, ...(DEV.on
-      ? [h('button', { onclick: () => DEV.open() }, '🛠 TEST'), h('button', { onclick: () => DEV.skip() }, 'Skip scene ⏭')]
+      ? [h('button', { onclick: () => DEV.open() }, '🛠 TEST'), h('button', { onclick: () => DEV.skip() }, 'Skip scene ⏭'), h('button', { onclick: DEV.keep }, '✓ Play from here')]
       : [h('button', { onclick: grownPanel }, '👨 Parent'), h('button', { 'aria-label': 'Turn parent mode off', onclick: DEV.parentOff }, '✕')])));
   },
   on: !GUEST && !!sessionStorage.getItem('butterfly-dev'),
@@ -23,6 +24,20 @@ const DEV = {
     localStorage.setItem(KEY + '-test', JSON.stringify(S));
     sessionStorage.setItem('butterfly-dev', 'open');
     location.reload();
+  },
+  /* Out of the test copy, and the real game goes on from the place it is at. Only the place: chapters done, the bag, the names she picked.
+     Coins, practice and what was paid stay as they are in the real game, and a chapter she has done stays done.
+     The save from just before is kept: Grown-ups → Undo the last reset. */
+  keep() {
+    const REAL = KEY.replace(/-test$/, ''), old = localStorage.getItem(REAL); if (!DEV.on || REAL === KEY) return;
+    const R = Object.assign(freshState(), JSON.parse(old || '{}')), at = S.book ? JSON.parse(S.book.was) : Object.assign(BOOK_KEEPS(), {}), RS = R.story = R.story || { eps: {}, cur: null };
+    if (old) localStorage.setItem(REAL + '-backup', old);
+    delete R.book;
+    Object.entries(S.story.eps).forEach(([id, t]) => { const r = RS.eps[id] = RS.eps[id] || { done: 0, flags: {}, paid: {} }; r.done = Math.max(r.done || 0, t.done || 0); r.flags = Object.assign({}, r.flags, t.flags); });
+    RS.cur = at.cur || null; RS.past = at.past || []; RS.heard = Object.assign({}, RS.heard, at.heard);
+    if (at.free) R.free = at.free; else delete R.free;
+    R.names = Object.assign({}, R.names, at.names); R.seen = Object.assign({}, R.seen, S.seen); R.items = Object.assign({}, S.bagWas || S.items, R.items); R.mode = at.mode; R.place = at.place;
+    localStorage.setItem(REAL, JSON.stringify(R)); DEV.stop();
   },
   stop() {
     sessionStorage.removeItem('butterfly-dev'); sessionStorage.removeItem('butterfly-dev-fast');
@@ -71,12 +86,13 @@ const DEV = {
     openPanel('🛠 Developer', p => {
       const fast = !!window.__fast;
       const btn = (t, f) => h('button', { onclick: f }, t);
-      p.append(h('p', {}, 'You are playing on a test copy. Zoe\'s coins and progress are safe.'),
+      p.append(h('p', {}, 'Jump to her place, then tap "Play from here".'),
         h('div', { class: 'btns' },
-          h('button', { class: 'go', onclick: DEV.stop }, 'Back to Zoe\'s game'),
+          h('button', { class: 'go', onclick: DEV.keep }, '✓ Play from here'),
+          btn('Go back to her old place', DEV.stop),
           btn('+100 🪙', () => { S.coins += 100; save(); paintTop(); }),
           btn('0 🪙', () => { S.coins = 0; save(); paintTop(); }),
-          btn('Fill the bag', () => { Object.keys(ITEMS).forEach(k => { S.items[k] = S.items[k] || today(); }); save(); paintTop(); toast('Everything is in the bag'); }),
+          btn('Fill the bag', () => { S.bagWas = S.bagWas || Object.assign({}, S.items); Object.keys(ITEMS).forEach(k => { S.items[k] = S.items[k] || today(); }); save(); paintTop(); toast('Everything is in the bag'); }),
           btn(fast ? '⏩ No waiting: ON' : '⏩ No waiting: off', () => { window.__fast = !fast; sessionStorage[fast ? 'removeItem' : 'setItem']('butterfly-dev-fast', '1'); DEV.panel(); }),
           btn('🔊 Sound check', () => window.open('sounds.html', '_blank')),
           btn('Grown-ups page', grownPanel)),

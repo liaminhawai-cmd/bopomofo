@@ -17,7 +17,7 @@ function freeTown() {
     if (pins[e.at.pin]) return; here.push(e.at.pin);
     pins[e.at.pin] = { who: e.at.who, wants: true, go: () => { setAt(map, e.at.pin); startEpisode(e.id, true); } };
   });
-  if (away) pins.airport = { n: map === 'tw' ? '✈️ Australia' : '✈️ Taiwan', main: !here.length, go: () => flyTo(map === 'tw' ? 'au' : 'tw').then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
+  if (away) pins.airport = { main: !here.length, go: () => freeFlight(map).then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
   if (here.length && F.n < 3) Object.keys(P).forEach(id => {
     if (pins[id] || !P[id].n || id === mapAt(map)) return;
     const who = tellerAt(map, id), v = newVisit(map, id, { ep: 'free' });   // somebody who wants a story (retell.js), or something to see

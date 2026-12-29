@@ -14,7 +14,7 @@
 const MAPS = {
   mel: { title: 'Melbourne', start: 'shop', pins: {
     shop:    { x: 250, y: 236, n: 'The choc shop' }, street: { x: 560, y: 250, n: 'The street' }, cheese: { x: 880, y: 262, n: 'The cheese shop' },
-    airport: { x: 1060, y: 470, n: 'The airport' }, park: { x: 560, y: 486, n: 'The park' }, pond: { x: 750, y: 500, n: '' }, marsh: { x: 170, y: 470, n: 'Bacchus Marsh' }, beach: { x: 560, y: 660, n: 'The beach' } } },
+    airport: { x: 1060, y: 470, n: 'Airport' }, park: { x: 560, y: 486, n: 'The park' }, pond: { x: 750, y: 500, n: '' }, marsh: { x: 170, y: 470, n: 'Bacchus Marsh' }, beach: { x: 560, y: 660, n: 'The beach' } } },
   tw: { title: '台灣 Taiwan', start: 'airport', pins: {
     airport: { x: 140, y: 250, n: '機場' }, house: { x: 420, y: 262, n: '外婆家' }, market: { x: 760, y: 250, n: '市場' }, hill: { x: 1050, y: 230, n: '山' },
     mrt: { x: 330, y: 450, n: '捷運' }, park: { x: 590, y: 470, n: '公園' }, agong: { x: 850, y: 462, n: '外公' }, temple: { x: 1070, y: 470, n: '廟' },

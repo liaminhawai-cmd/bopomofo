@@ -79,7 +79,7 @@ EPISODES.push({
       ['grandad', 'We had better take him back.']
     ], go: 'hot' },
 
-    hot: { travel: 'tw', bg: 'amahouse', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
+    hot: { travel: 'tw', ticket: { to: 'tw', why: '外公 has to go home. 外婆 is in Taiwan, and she is not happy.', with: ['bao', 'bmama', 'grandad', 'agong'] }, bg: 'amahouse', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
       ['_', 'They take 外公 home to Taiwan. He sleeps in the car. He sleeps on the plane. He sleeps in the taxi.'],
       ['ama', { zh: '才兩天，你就變瘦了！', en: 'Only two days, and you got thinner!' }],
       ['_', 'It is very, very hot in Taiwan. Drip, drip, goes Grandad\'s beard.'],

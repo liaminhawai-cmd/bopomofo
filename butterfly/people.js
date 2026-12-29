@@ -31,7 +31,7 @@ function seePeople(back = freeTown, jobs) {   // jobs: only the people who have 
   const F = S.free, map = F.map, all = peopleJobs().filter(j => !jobs || j.help), here = all.filter(j => j.map === map), pins = {};
   EP = FREE; S.mode = 'story'; cur = { ep: 'free', scene: 'town', line: 0, flags: {}, count: {}, leads: {}, at: F.at, map }; save(); paintTop();
   here.forEach(j => { if (!pins[j.pin]) pins[j.pin] = { jobs: !!jobs, who: [...new Set(here.filter(x => x.pin === j.pin).map(x => x.who))], go: () => { setAt(map, j.pin); meetPeople(here.filter(x => x.pin === j.pin), back, jobs); } }; });
-  if (all.some(j => j.map !== map)) pins.airport = { n: map === 'tw' ? '✈️ Australia' : '✈️ Taiwan', main: !here.length, go: () => flyTo(map === 'tw' ? 'au' : 'tw').then(() => { const m = map === 'tw' ? 'mel' : 'tw'; S.free = { map: m, at: { [m]: 'airport' }, n: F.n }; save(); seePeople(back, jobs); }) };
+  if (all.some(j => j.map !== map)) pins.airport = { main: !here.length, go: () => freeFlight(map).then(() => { const m = map === 'tw' ? 'mel' : 'tw'; S.free = { map: m, at: { [m]: 'airport' }, n: F.n }; save(); seePeople(back, jobs); }) };
   Object.keys(MAPS[map].pins).forEach(id => { if (!pins[id] && MAPS[map].pins[id].n) pins[id] = {}; });
   const m = drawMap({ map, pins });
   mapTalk('bf', jobs ? here.length ? 'I want to earn some pocket money. Who has a job for me?' : 'Nobody here has a job for me. Off to the airport!' : here.length ? 'Who will I go and see?' : 'I do not know anybody here!');

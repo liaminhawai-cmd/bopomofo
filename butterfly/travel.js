@@ -29,8 +29,8 @@ const LANDS = {
   hawaii: [[204,20.2],[205.2,19.5],[204.2,19]]
 };
 const PLACES_W = {
-  mel: { at: GEO(144.84, -37.67), pin: '墨爾本機場 Melbourne Airport' },
-  tpe: { at: GEO(121.23, 25.08), pin: '桃園機場 Taoyuan Airport' },
+  mel: { at: GEO(144.84, -37.67), pin: '機場 Airport' },
+  tpe: { at: GEO(121.23, 25.08), pin: '機場 Airport' },
   pek: { at: GEO(116.6, 40.08), pin: '北京 Beijing' }
 };
 
@@ -39,6 +39,8 @@ const ROUTES = {
   tw: { from: 'mel', to: 'tpe', bend: GEO(150, -2), off: '飛去台灣！ Off to Taiwan!', on: '到台灣了！ We are in Taiwan!' },
   au: { from: 'tpe', to: 'mel', bend: GEO(150, -2), off: '飛回澳洲！ Back to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
   cn: { from: 'tpe', to: 'pek', bend: GEO(126, 33), off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
+  aucn: { from: 'mel', to: 'pek', bend: GEO(146, 6), off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
+  cnau: { from: 'pek', to: 'mel', bend: GEO(146, 6), off: '飛去澳洲！ Off to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
   // The far trips of chapter 12: all on one very wide map (farTrip). path = the way they go.
   es: { far: 1, icon: 'swim', from: '台灣 Taiwan', to: 'Bermeo', path: [[120.6, 23.4], [114, 17], [109.5, 8], [104.8, 1], [97, 6.4], [88, 4], [70, -6], [54, -24], [38, -35], [18, -38], [4, -28], [-8, -8], [-20, 6], [-21, 20], [-15, 33], [-12, 42], [-8, 45.6], [-2.8, 44.4]], ms: 11000, off: '阿水 can swim all the way!', on: '到西班牙了！ We are in Spain!', btn: 'Swim ▸', stop: 'Get out ▸' },
   eshome: { far: 1, icon: 'plane', from: 'Bilbao', to: '墨爾本 Melbourne', path: [[-2.9, 43.3], [20, 48], [55, 38], [85, 18], [112, -6], [130, -24], [144.8, -37.7]], ms: 5200, off: 'Time to go home!', on: '到墨爾本了！ We are in Melbourne!', btn: 'Fly ▸', stop: 'Land ▸' },
@@ -85,7 +87,8 @@ function closeUp(id) {
   return el;
 }
 
-function flyTo(dest) {
+const flapper = (el, look) => { const f = figure('bf'); el.innerHTML = ''; el.classList.add('bfly'); el.dataset.id = 'bf'; el.append(f); wear(el, look.trim ? look.trim() : ''); };
+function flyTo(dest, flap) {   // flap: she uses her own wings (what she has on, or ' ')
   return new Promise(done => {
     if (window.__fast) return done();
     if (ROUTES[dest].far) return farTrip(ROUTES[dest]).then(done);
@@ -100,6 +103,7 @@ function flyTo(dest) {
     const pinOn = (el, id, t) => { const [x, y] = FLYMAPS[id].air, pin = h('div', { class: 'tpin' }, h('b', {}, t), '📍'); pin.style.left = x / 12 + '%'; pin.style.top = y / 8 + '%'; el.firstChild.append(pin); };
     const A = closeUp(go.from), B = closeUp(go.to); B.classList.add('hidden'); pinOn(A, go.from, from.pin);
     ov.append(box, A, B, plane, puff, cap, h('div', { class: 'tbtns' }, btn)); document.body.append(ov);
+    if (flap) flapper(plane, flap);
     // The camera. z: 0 = the whole world, 1 = close up. The close-up takes over inside a cloud, at SWAP.
     const K = 26, SWAP = .7;
     let last = [0, 0, 0];
@@ -111,7 +115,7 @@ function flyTo(dest) {
       let px;
       if (near) { const c = map.firstChild.getBoundingClientRect(), a = FLYMAPS[map === A ? go.from : go.to].air; px = [c.left + a[0] / 1200 * c.width, c.top + a[1] / 800 * c.height]; }
       else { const p = put(q); px = [r.left + p[0] * k, r.top + (p[1] + 90) * k]; }
-      plane.style.left = px[0] + 'px'; plane.style.top = px[1] + 'px'; plane.style.transform = 'translate(-50%,-50%) rotate(' + (Math.atan2(n[1] - n0[1], n[0] - n0[0]) * 180 / Math.PI + 45) + 'deg)';   // the ✈️ emoji points up and right
+      plane.style.left = px[0] + 'px'; plane.style.top = px[1] + 'px'; plane.style.transform = flap ? 'translate(-50%,-50%)' + (n[0] < n0[0] ? ' scaleX(-1)' : '') : 'translate(-50%,-50%) rotate(' + (Math.atan2(n[1] - n0[1], n[0] - n0[0]) * 180 / Math.PI + 45) + 'deg)';   // the ✈️ emoji points up and right
       trail.style.strokeDashoffset = String(1000 * (1 - t)); puff.style.opacity = Math.max(0, 1 - Math.abs(z - SWAP) / .24); puff.style.transform = `scale(${.7 + z})`;
     };
     const run = (ms, f, then) => { let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / ms); f(t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); t < 1 ? requestAnimationFrame(step) : then && then(); }; requestAnimationFrame(step); };
@@ -142,9 +146,12 @@ function farTrip(go) {
     const way = 'M' + Array.from({ length: 121 }, (_, i) => at(i / 120).map(v => v.toFixed(1)).join(',')).join(' L'), svg = `<svg class="worldsvg" viewBox="${X} ${Y} ${W} ${H}">` + lands.map(q => `<path class="shore" d="${q[1]}"/>`).join('') + lands.map(q => `<path class="land ${q[0]}" d="${q[1]}"/>`).join('') + `<path class="trail" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" d="${way}"/>` + [path[0], path[path.length - 1]].map(q => `<circle class="city" cx="${q[0]}" cy="${q[1]}" r="11"/>`).join('') + '</svg>';
     const place = (e, lon, lat) => { const [x, y] = P(lon, lat); e.style.left = (x - X) / W * 100 + '%'; e.style.top = (y - Y) / H * 100 + '%'; return e; };
     const box = h('div', { class: 'farbox', html: svg }), pet = h('div', { class: 'farpet noruby ' + go.icon, html: go.icon === 'plane' ? '✈️' : '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }), cap = h('div', { class: 'tcap' }, go.off), btn = h('button', { class: 'go' }, go.btn), ov = h('div', { id: 'travel', class: 'travel far' }, box, cap, h('div', { class: 'tbtns' }, btn));
-    [[-4, 40, '西班牙', 'Spain'], [20, 6, '非洲', 'Africa'], [104, 35, '中國', 'China'], [126, 26, '台灣', 'Taiwan'], [79, 23, '印度', 'India'], [134, -25, '澳洲', 'Australia'], [76, -24, '印度洋', 'Indian Ocean', 'sea'], [-16, -16, '大西洋', 'Atlantic Ocean', 'sea']].forEach(q => box.append(place(h('span', { class: 'cname ' + (q[4] || '') }, h('b', { class: 'cjk', html: rubyHTML(q[2]) }), h('small', {}, q[3])), q[0], q[1])));
+    [[-4, 40, '西班牙', 'Spain'], [20, 6, '非洲', 'Africa'], [104, 35, '中國', 'China'], [126, 26, '台灣', 'Taiwan'], [79, 23, '印度', 'India'], [134, -25, '澳洲', 'Australia'], [140, 39, '日本', 'Japan'], [76, -24, '印度洋', 'Indian Ocean', 'sea'], [-16, -16, '大西洋', 'Atlantic Ocean', 'sea']].forEach(q => box.append(place(h('span', { class: 'cname ' + (q[4] || '') }, h('b', { class: 'cjk', html: rubyHTML(q[2]) }), h('small', {}, q[3])), q[0], q[1])));
     [[25, 21, '🐪'], [22, -10, '🐘'], [37, -4, '🦁'], [21, -29, '🦒'], [47, -19, '🐒'], [101, 60, '🐻'], [103, 28, '🐼'], [136, -20, '🦘'], [62, -34, '🐋'], [90, -14, '🐢'], [2, -34, '🐧'], [-12, 0, '🐬'], [10, 51, '🏰'], [57, 8, '🐙']].forEach(q => box.append(place(h('i', { class: 'wpic noruby' }, q[2]), q[0], q[1])));
-    box.append(pet); document.body.append(ov); const trail = box.querySelector('.trail'), put = t => { const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004)), q = at(t); pet.style.left = (q[0] - X) / W * 100 + '%'; pet.style.top = (q[1] - Y) / H * 100 + '%'; trail.style.strokeDashoffset = String(1000 * (1 - t)); pet.style.transform = 'translate(-50%,-50%) ' + (go.icon === 'plane' ? `rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 45}deg)` : b[0] < a[0] ? 'scaleX(-1)' : ''); };
+    if (go.icon === 'flap') flapper(pet, go.look || '');
+    // Somebody else on another way, at the same time (阿水 in the sea).
+    let pet2 = null, at2 = null; if (go.also) { const q2 = go.also.map(q => P(...q)); at2 = t => { const f = Math.min(q2.length - 1.0001, t * (q2.length - 1)), i = Math.floor(f), u = f - i; return [0, 1].map(d => q2[i][d] + (q2[i + 1][d] - q2[i][d]) * u); }; pet2 = h('div', { class: 'farpet noruby swim', html: '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }); box.append(pet2); }
+    box.append(pet); document.body.append(ov); const trail = box.querySelector('.trail'), put = t => { const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004)), q = at(t); pet.style.left = (q[0] - X) / W * 100 + '%'; pet.style.top = (q[1] - Y) / H * 100 + '%'; trail.style.strokeDashoffset = String(1000 * (1 - t)); if (pet2) { const c = at2(t), d = at2(Math.min(1, t + .01)); pet2.style.left = (c[0] - X) / W * 100 + '%'; pet2.style.top = (c[1] - Y) / H * 100 + '%'; pet2.style.transform = 'translate(-50%,-50%)' + (d[0] < c[0] ? ' scaleX(-1)' : ''); } pet.style.transform = 'translate(-50%,-50%) ' + (go.icon === 'plane' ? `rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 45}deg)` : b[0] < a[0] ? 'scaleX(-1)' : ''); };
     put(0); btn.onclick = () => { btn.classList.add('hidden'); let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / go.ms); put(t); if (t < 1) return requestAnimationFrame(step); cap.textContent = go.on; btn.textContent = go.stop; btn.classList.remove('hidden'); btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); }; }; requestAnimationFrame(step); };
   });
 }

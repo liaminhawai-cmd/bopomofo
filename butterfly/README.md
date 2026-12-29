@@ -195,6 +195,7 @@ the tablet have separate wallets unless you copy the save across.
   done after a reload. A thing used from the bag needs one go, right or wrong.
 - **Choices:** every `choose` has two or more options, and every option works and moves on in its own way. No failed plans that
   come back to the same menu, no one-button choices. On a map, places left out are fine; when only one is left Butterfly just goes.
+- **The airport:** `airport.js`. `ticket: { to: 'tw', why: '…', with: ['bao'] }` on a scene: she buys the ticket on the big board first, or flies there on her own wings and meets her friends at the airport. A wrong country is a real trip. A new country = one line each in `COUNTRY`, `FLAG` and `SHAPES`.
 - **Flights:** a scene with `travel: 'tw'`, `'au'`, `'cn'` (Taiwan to Beijing) or `'home'` (Beijing to Taiwan) first shows the world map
   (`ROUTES` in travel.js). `noMap: true` on a chapter hides the 🗺️ button when the story is somewhere the maps do not show.
 - **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load. Crop them to 1200 x 700. Nobody's face should be easy to know: pick empty ones, or blur. `spots` = what can be caught in it. `life: true` keeps the drawing's moving things (only if they stand in the right place).

@@ -11,7 +11,7 @@ Object.assign(CAST, {
 Object.assign(BG, {
   plane:    { sky: '#bfe0ff', ground: '#e9eef3', where: 'Next to a plane, over the sea' },
   twstreet: { sky: '#ffeccc', ground: '#c9c1b6', where: '外婆\'s street, Taoyuan' },
-  twair:    { sky: '#e3eefa', ground: '#cfd6de', where: 'Taoyuan Airport, Taiwan' },
+  twair:    { sky: '#e3eefa', ground: '#cfd6de', where: 'The airport' },
   twpark:   { sky: '#e1f5d9', ground: '#b8d99a', where: 'The little park, Taoyuan' }
 });
 ZY_EXTRA['做'] = 'ㄗㄨㄛˋ'; ZY_EXTRA['夜'] = 'ㄧㄝˋ'; ZY_EXTRA['市'] = 'ㄕˋ'; ZY_EXTRA['買'] = 'ㄇㄞˇ'; ZY_EXTRA['杯'] = 'ㄅㄟ'; ZY_EXTRA['兩'] = 'ㄌㄧㄤˇ'; ZY_EXTRA['條'] = 'ㄊㄧㄠˊ';
@@ -20,7 +20,7 @@ EPISODES.push({
   id: 'ep2', title: '外婆\'s Kitchen', zh: '外婆的廚房', flag: '🇹🇼', cover: '🥟', color: '#fde3cf',
   start: 'fly',
   scenes: {
-    fly: { bg: 'sky', cast: ['bf'], lines: [
+    fly: { ticket: { to: 'tw', why: 'The Baron is on his way to Taiwan! I must catch him.', wait: ['The man looks at the ticket. "The next plane to Taiwan goes on FRIDAY," he says.', 'Friday? I can\'t wait until Friday! I have wings. I will fly there on my own!'] }, bg: 'sky', cast: ['bf'], lines: [
       ['_', 'Butterfly flaps and flaps over the sea.'],
       ['_', 'It is a long way to Taiwan. Her wings get sore.'],
       ['bf', 'I need a rest. Look! A plane!'],

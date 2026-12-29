@@ -2,14 +2,14 @@
    ㄅㄆㄇ looks like fish bones, he cannot read his own name (龙 at home, 龍 here), a pineapple is not a 菠蘿, and he claps for the rubbish truck. (The ice cream mix-up is chapter 10.) */
 Object.assign(BG, {
   truck: { sky: '#ffd9a8', ground: '#c9d2bf', where: '外婆\'s street, Taoyuan' },
-  namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport, Taiwan' }
+  namesign: { sign: { t: '小龍', by: 'agong' }, sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport' }
 });
 
 EPISODES.push({
   id: 'ep8', title: '小龍 Goes to Taiwan', zh: '小龍來台灣', flag: '🇹🇼', wear: { bao: 'sticker' }, cover: '🚛', color: '#fbe3bd',
   noMap: true, start: 'land',
   scenes: {
-    land: { travel: 'home', bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    land: { travel: 'home', ticket: { to: 'tw', why: { zh: '小龍要去台灣玩！', en: '小龍 is going on a trip to Taiwan!' }, with: ['bao', 'agong', 'long'] }, bg: 'twair', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', '小龍 has never been on a plane before. He asked for the window. 外公 asked for the pillow.'],
       ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
       ['_', 'That is Butterfly\'s voice! Now all the airports want it. Every man here holds on to his hat.'],

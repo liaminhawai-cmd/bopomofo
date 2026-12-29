@@ -51,7 +51,7 @@ const BG = {
   park:    { sky: '#d6f0ff', ground: '#bfe3a5', where: 'Melbourne' },
   cheese:  { sky: '#fff3c8', ground: '#e9d79b', where: 'Melbourne' },
   taxi:    { sky: '#d9ecfb', ground: '#bbbbbb', where: 'Gaz\'s taxi, Melbourne' },
-  airport: { sky: '#cfe6ff', ground: '#d9d9d9', where: 'Melbourne Airport' },
+  airport: { sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport' },
   sky:     { sky: '#9fd0ff', ground: '#6fb3e8', where: 'Over the sea' },
   amahouse:{ sky: '#fff0e0', ground: '#d8b48e', where: '外婆\'s house, Taoyuan' },
   market:  { sky: '#fff4dc', ground: '#cfb79a', where: 'The morning market, Taoyuan' },
@@ -371,7 +371,12 @@ function playScene(id, from, flown) {
   soundOff(); if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
   paintBackdrop(sc);
   stageNow(sc, true);
-  // A flight: the world map first (only when the scene starts, not on a reload mid-scene).
+  // A flight: first the ticket (airport.js), then the world map. Only when the scene starts, not on a reload mid-scene.
+  if (sc.ticket && !from) {
+    $('talk').innerHTML = ''; const me = cur, way = ROUTE_FROM[sc.travel || sc.ticket.to];
+    return goAbroad(Object.assign({}, sc.ticket, { from: sc.ticket.from || way, fly: !!sc.travel }), stageAt(sc).look.bf).then(air => { if (cur !== me) return; if (sc.travel) delete cur.air; else cur.air = air; save(); nextLine(); });
+  }
+  if (sc.travel && !from && cur.air && ROUTE_FROM[sc.travel]) { $('talk').innerHTML = ''; const me = cur, a = cur.air; delete cur.air; return hop(a, { tw: 'tw', au: 'au', cn: 'cn', home: 'tw' }[sc.travel]).then(() => { if (cur === me) nextLine(); }); }
   if (sc.travel && !from) { $('talk').innerHTML = ''; const me = cur; return flyTo(sc.travel).then(() => { if (cur === me) nextLine(); }); }   // unless she shut the book in the air
   nextLine();
 }

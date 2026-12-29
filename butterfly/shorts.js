@@ -330,7 +330,7 @@ EPISODES.push(...[
         ['bf', { zh: '象棋。', en: 'Chess.' }],
         ['_', 'Grandad says it all the way to Taiwan. He says it a bit wrong. Then he says it a bit more wrong.']
       ], go: 'smell' },
-      smell: { bg: 'twpark', travel: 'tw', cast: ['bf', 'bao', 'grandad', 'chess', 'agong'], lines: [
+      smell: { bg: 'twpark', travel: 'tw', ticket: { to: 'tw', why: 'Grandad wants to play chess with 外公. 外公 is in Taiwan.', with: ['bao', 'grandad'] }, cast: ['bf', 'bao', 'grandad', 'chess', 'agong'], lines: [
         ['grandad', 'There he is! Shh. Do not help me. I will ask him in Chinese.'],
         ['grandad', { zh: '我要香氣！', en: 'I want a nice smell!' }],
         ['agong', { zh: '香氣？好！跟我來！', en: 'A nice smell? OK! Come with me!' }],

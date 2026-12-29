@@ -166,7 +166,7 @@ EPISODES.push({
       ['_', 'Ring, ring! It is the phone on the airport wall. It is 外婆 again. No one knows how she does it.', { call: 'ama' }],
       ['ama', { hok: 'kinlai' }],
       ['ama', { zh: '來吃飯！', en: 'Come and eat!' }],
-      ['bf', 'The plane has gone, and the Baron is on it! I will have to fly there with my own wings. Captain Cocoa, you go back and look after the shop.', { call: '' }],
+      ['bf', 'The plane has gone, and the Baron is on it! I must get the next one! Captain Cocoa, you go back and look after the shop.', { call: '' }],
       ['cocoa', 'Yes! I will guard it with my life! From under the shelf!'],
       ['cocoa', 'But what if a robber comes? I need an alarm. A LOUD one.', { mood: 'scared' }],
       { record: 'alarm', who: 'cocoa', ask: 'Will you be my alarm? Read this in a big, loud voice!' },

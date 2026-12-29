@@ -1,5 +1,9 @@
 /* A town she can walk around in: { kind: 'walk', town: 'bermeo' } (chapter 12). Joystick, or the arrow keys.
    Ama and Bernie walk behind her. Ama can not go past the sea. Bernie can not go past a dog. Then they stay there, until she brings them a coffee or tapas.
+   The town is a small maze. Patxi is right by the sea: Ama always goes in. Maite has a dog on each side of her shop: Bernie always stops. The gate is too heavy for one: she needs them both there.
+   For 30 seconds after a coffee or tapas they have it in their hand, and no dog and no sea can stop them.
+   The best way costs one coffee and one tapas (Patxi, bring Ama back, leave Bernie at the dog on the café street, go round to Maite with Ama, fetch Bernie, go west on the café street). Any other way costs more.
+   Ama and Bernie can both put all three talks in English, because either of them may be the one who is there.
    People in the town speak Spanish: long, with long answers to pick from. With Ama or Bernie next to her it is all in English too. Without them she can still try.
    Too many silly answers and they have had enough: she has to walk away and come back.
    S.walk = where everybody is, so a refresh changes nothing. */
@@ -15,27 +19,27 @@ const TOWN = {
 };
 /* What they say in Bermeo. es: Spanish, en: what it means (only with Ama or Bernie there). a[0] is the right answer. */
 const TOWN_TALK = [
-  { id: 'patxi', by: 'bernie', at: [1450, 806], goal: 'Who has seen the dragon?',
-    es: '¡Buenos días! Esta noche he visto una cosa muy grande en el cielo. Tenía dos alas, y llevaba algo redondo y blanco. ¿Qué buscas tú?', en: 'Good morning! Last night I saw a very big thing in the sky. It had two wings, and it had something round and white. What are you looking for?',
-    a: [{ es: 'Busco a un dragón. Se ha llevado a mi mejor amigo.', en: 'I am looking for a dragon. He has taken my best friend.' },
-      { es: 'Busco un sombrero para mi pez, porque tiene frío en la cabeza.', en: 'I am looking for a hat for my fish. His head is cold.', back: '¿Un sombrero? ¿Para un pez?', ben: 'A hat? For a fish?' },
-      { es: 'Quiero casarme con tu barco, si tu barco me quiere a mí.', en: 'I want to marry your boat, if your boat loves me.', back: '¡Mi barco ya está casado!', ben: 'My boat has a husband!' },
-      { es: 'Soy una patata, y hoy es mi cumpleaños.', en: 'I am a potato, and today is my birthday.', back: 'Pues... feliz cumpleaños, patata.', ben: 'Well... happy birthday, potato.' }],
-    ok: '¡El dragón! Vive en la roca grande, al final del puente. Pero la puerta está cerrada. Maite tiene la llave. Vende latas de pescado.', oken: 'The dragon! He lives on the big rock, at the end of the bridge. But the gate is locked. Maite has the key. She sells fish in tins.', sees: 'He points at a big rock in the sea. Then he points at a shop with fish tins in it.' },
-  { id: 'maite', by: 'bmama', at: [1330, 1316], goal: 'Find Maite. She has the key.',
-    es: '¡Ay, qué desastre! Cada noche alguien se lleva mis latas más bonitas, las de color de oro. ¿Quién puede ser?', en: 'Oh, what a mess! Each night somebody takes my best tins, the gold ones. Who can it be?',
-    a: [{ es: 'Es el dragón. Cree que tus latas son de oro.', en: 'It is the dragon. He thinks your tins are made of gold.' },
-      { es: 'Han sido mis calcetines. Salen por la noche, cuando yo duermo.', en: 'It was my socks. They go out at night, when I am asleep.', back: '¿Tus calcetines? ¡Pero si no tienen manos!', ben: 'Your socks? But they have no hands!' },
-      { es: 'He sido yo. Me como las latas, pero nunca me como el pescado.', en: 'It was me. I eat the tins, but I never eat the fish.', back: '¡Pobres dientes!', ben: 'Your poor teeth!' },
-      { es: 'Ha sido la luna. Tiene mucha hambre y no tiene dinero.', en: 'It was the moon. She is very hungry and she has no money.', back: 'La luna siempre paga.', ben: 'The moon always pays.' }],
-    ok: '¡Claro! ¡Cree que es oro! Toma la llave. Y dile que me debe cuarenta latas.', oken: 'Of course! He thinks it is gold! Take the key. And tell him he owes me forty tins.', sees: 'She gives Butterfly a big old key.', give: '🗝️' },
-  { id: 'inaki', by: 'bmama', at: [590, 770], goal: 'Take the key to the gate.',
-    es: '¡Alto! Nadie cruza el puente sin un buen plan. ¿Qué vas a hacer si el dragón tiene hambre?', en: 'Stop! Nobody goes over the bridge without a good plan. What will you do if the dragon is hungry?',
-    a: [{ es: 'Tengo una espada y no tengo miedo. ¡Quiero a mi amigo!', en: 'I have a sword and I am not scared. I want my friend back!' },
-      { es: 'Me voy a poner mucha salsa, para estar más rica.', en: 'I will put lots of sauce on me, so that I taste better.', back: '¡No, no, no! ¡Eso es un plan muy malo!', ben: 'No, no, no! That is a very bad plan!' },
-      { es: 'Le voy a decir que tú estás más rico que yo.', en: 'I will tell him that you taste better than me.', back: '¡Oye! ¡Yo tengo hijos!', ben: 'Hey! I have children!' },
+  { id: 'patxi', at: [1450, 806], goal: 'Who has seen the dragon?',
+    es: '¡Buenos días! Esta noche he visto una cosa muy grande en el cielo. Tenía dos alas, y llevaba algo redondo y blanco. ¿Qué buscas tú?', en: 'He said he saw a very big thing in the sky last night. It had two wings. And it had something round and white! He wants to know what we are looking for.',
+    a: [{ es: 'Un dragón. Se ha llevado a mi mejor amigo.', en: 'A dragon. He took my best friend.' },
+      { es: 'Un sombrero para mi pez. Tiene frío en la cabeza.', en: 'A hat for my fish. His head is cold.', back: '¿Un sombrero? ¿Para un pez?', ben: 'A hat? For a fish?' },
+      { es: 'Quiero casarme con tu barco.', en: 'I want to marry your boat.', back: '¡Mi barco ya está casado!', ben: 'My boat has a husband!' },
+      { es: 'Soy una patata. Hoy es mi cumpleaños.', en: 'I am a potato. Today is my birthday.', back: 'Pues... feliz cumpleaños, patata.', ben: 'Well... happy birthday, potato.' }],
+    ok: '¡El dragón! Vive en la roca grande, al final del puente. Pero la puerta está cerrada. Maite tiene la llave. Vende latas de pescado.', oken: 'He said the dragon lives on the big rock, at the end of the bridge. But the gate is locked. Maite has the key. She sells fish in tins.', sees: 'He points at the big rock. Then he points at the fish shop.' },
+  { id: 'maite', at: [1330, 1316], goal: 'Find Maite. She has the key.',
+    es: '¡Ay, qué desastre! Cada noche alguien se lleva mis latas más bonitas, las de color de oro. ¿Quién puede ser?', en: 'She said, what a mess! Each night, somebody takes her best tins. The gold ones. She wants to know who it is.',
+    a: [{ es: '¡El dragón! Cree que son de oro.', en: 'The dragon! He thinks they are gold.' },
+      { es: 'Han sido mis calcetines. Salen por la noche.', en: 'It was my socks. They go out at night.', back: '¿Tus calcetines? ¡Pero si no tienen manos!', ben: 'Your socks? But they have no hands!' },
+      { es: 'He sido yo. Solo me como las latas.', en: 'It was me. I just eat the tins.', back: '¡Pobres dientes!', ben: 'Your poor teeth!' },
+      { es: 'Ha sido la luna. No tiene dinero.', en: 'It was the moon. She has no money.', back: 'La luna siempre paga.', ben: 'The moon always pays.' }],
+    ok: '¡Claro! ¡Cree que es oro! Toma la llave. Y dile que me debe cuarenta latas.', oken: 'She said, of course! The dragon thinks the tins are gold! She said to take the key. And tell him he owes her forty tins.', sees: 'She gives Butterfly a big old key.', give: '🗝️' },
+  { id: 'inaki', at: [590, 770], goal: 'Take the key to the gate.',
+    es: '¡Alto! Nadie cruza el puente sin un buen plan. ¿Qué vas a hacer si el dragón tiene hambre?', en: 'He said stop! Nobody goes over the bridge without a good plan. He wants to know what you will do if the dragon is hungry.',
+    a: [{ es: 'Tengo una espada. ¡No tengo miedo!', en: 'I have a sword. I am not scared!' },
+      { es: 'Me voy a poner mucha salsa.', en: 'I will put lots of sauce on me.', back: '¡No, no, no! ¡Eso es un plan muy malo!', ben: 'No, no, no! That is a very bad plan!' },
+      { es: 'Le voy a decir que tú estás más rico.', en: 'I will tell him you taste better.', back: '¡Oye! ¡Yo tengo hijos!', ben: 'Hey! I have children!' },
       { es: 'Voy a cantar hasta que se coma sus propias orejas.', en: 'I will sing until he eats his own ears.', back: 'Eso le puede gustar...', ben: 'He may like that...' }],
-    ok: 'Eres muy valiente. Pasa. Y ten cuidado, por favor.', oken: 'You are very brave. You may go. And please take care.', sees: 'The key goes round. The gate opens.' }
+    ok: 'Eres muy valiente. Pasa. Y ten cuidado, por favor.', oken: 'He said you are very brave. You can go in. And please take care.', sees: 'The key works! But the gate is very heavy. Butterfly pushes. It does not move.' }
 ];
 const OFF_SAY = {
   bernie: ['Ooh, look! A DOG! I will see you later!', 'Look at his little EARS! You go on. I will catch up.', 'Hello, you! Who is a good boy? Is it you? It IS you!'],
@@ -72,14 +76,15 @@ const townArt = () => {
 const SWIM_ART = '<svg viewBox="0 0 330 130"><g stroke="#3b2a3d" stroke-width="5" stroke-linejoin="round"><path d="M292 104 q26 -52 34 -20 q-10 4 -6 20Z" fill="#ff8a4c"/><path d="M210 104 Q218 44 250 44 Q282 44 288 104Z" fill="#35b0a2"/><path d="M118 104 Q126 32 160 32 Q194 32 202 104Z" fill="#35b0a2"/></g><path d="M134 100 q26 -70 52 0 M224 100 q26 -54 50 0" fill="none" stroke="#f7e6a6" stroke-width="7"/><svg x="-6" y="-14" width="124" height="124" viewBox="12 -40 176 200">' + ART.ashui.art + '</svg><path d="M-4 104 H334 V130 H-4Z" fill="#58aecb"/><path d="M4 106 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/></svg>';
 
 const segDist = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return [Math.hypot(x - a[0] - k * dx, y - a[1] - k * dy), a[0] + k * dx, a[1] + k * dy]; };
+const BUFF = 30;   // seconds of walking, not of talking
 const freshWalk = () => ({ x: TOWN.start[0], y: TOWN.start[1], got: 0, bmama: 'with', bernie: 'with', hand: {}, said: 0 });
 TASKS.walk = (t, reward, done) => {
   const st = $('stage'), mark = h('i', { class: 'walkmark hidden' }); st.append(mark); $('talk').innerHTML = '';
   const live = !S.book, w = live && S.walk ? S.walk : freshWalk(); if (live) S.walk = w;
   const roads = TOWN.roads, keep = () => { w.x = Math.round(w.x); w.y = Math.round(w.y); if (live) save(); };
-  const world = h('div', { class: 'tworld', html: townArt() }), view = h('div', { class: 'tview' }, world), hud = h('div', { class: 'thud' }), chips = h('div', { class: 'tchips noruby' }), act = h('button', { class: 'go tact hidden' }), stick = h('div', { class: 'tstick noruby', 'aria-label': 'Joystick' }, h('i')), box = h('div', { class: 'tbox2 hidden' });
-  const el = h('div', { id: 'walk' }, view, hud, chips, stick, act, box); document.body.append(el);
-  world.querySelector('.tgate').classList.toggle('open', w.got > 2);
+  const world = h('div', { class: 'tworld', html: townArt() }), view = h('div', { class: 'tview' }, world), hud = h('div', { class: 'thud' }), chips = h('div', { class: 'tchips noruby' }), act = h('button', { class: 'go tact hidden' }), give2 = h('button', { class: 'go tact tgive hidden' }), stick = h('div', { class: 'tstick noruby', 'aria-label': 'Joystick' }, h('i')), box = h('div', { class: 'tbox2 hidden' });
+  const el = h('div', { id: 'walk' }, view, hud, chips, stick, act, give2, box); document.body.append(el);
+  world.querySelector('.tgate').classList.toggle('open', !!w.open);
   const sprite = (id, x, y, cls = '', size = 1) => { const f = ART[id], s = h('div', { class: 'tman ' + cls, 'data-id': id, 'data-look': '' }, h('span', { class: 'tsh' }), figure(id)); s.style.setProperty('--h', 94 * size + 'px'); put(s, x, y); world.append(s); return s; };
   const put = (s, x, y) => { s.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; s.style.zIndex = Math.round(y); };
   const me = sprite('bf', w.x, w.y, 'me'); wear(me, 'helmet armour shield sword');
@@ -90,23 +95,28 @@ TASKS.walk = (t, reward, done) => {
   const folk = {}; TOWN_TALK.forEach(q => { folk[q.id] = sprite(q.id, q.at[0], q.at[1], 'npc'); }); Object.values(TOWN.shops).forEach(s => sprite(s.who, s.at[0] + 50, s.at[1] - 22, 'npc'));
   const long = h('button', { class: 'tdragon', 'aria-label': '阿水', html: SWIM_ART, onclick: () => { if (!busy) say('ashui', { zh: '水好舒服！我在這裡等你！', en: 'The water is lovely! I will wait for you here!' }); } }); world.append(long);
   let trail = [[w.x, w.y]], busy = false, vx = 0, vy = 0, keys = {}, joy = null, last = 0, near = null, over = false, walked = 0, waved = 0;
-  const ok = (x, y) => (w.got > 2 || x > TOWN.gate + 26 || y > 860) && roads.some(q => segDist(x, y, q[0], q[1])[0] < q[2] - 6);
+  const ok = (x, y) => (w.open || x > TOWN.gate + 26 || y > 860) && roads.some(q => segDist(x, y, q[0], q[1])[0] < q[2] - 6);
   const coastAt = (x, y) => TOWN.coast.slice(1).map((b, i) => segDist(x, y, TOWN.coast[i], b)).reduce((a, b) => b[0] < a[0] ? b : a);
   const dogAt = (x, y) => TOWN.dogs.map(d => [Math.hypot(x - d.at[0], y - d.at[1]), d.at[0], d.at[1]]).reduce((a, b) => b[0] < a[0] ? b : a);
 
   /* ─── Talking ─── */
   const shut = () => { box.className = 'tbox2 hidden'; box.innerHTML = ''; busy = false; stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); keys = {}; };
-  const open = (who, ...kids) => { busy = true; vx = vy = 0; keys = {}; joy = null; stick.firstChild.style.transform = ''; act.classList.add('hidden'); box.className = 'tbox2'; box.replaceChildren(faceOf(who), h('div', { class: 'words' }, h('div', { class: 'who' }, CAST[who].n), ...kids.filter(Boolean))); fitTo && 0; };
+  const open = (who, ...kids) => { busy = true; vx = vy = 0; keys = {}; joy = null; stick.firstChild.style.transform = ''; act.classList.add('hidden'); give2.classList.add('hidden'); box.className = 'tbox2'; box.replaceChildren(faceOf(who), h('div', { class: 'words' }, h('div', { class: 'who' }, CAST[who].n), ...kids.filter(Boolean))); fitTo && 0; };
   const line = (who, x) => x.es ? h('div', { class: 'line tes' }, h('i', {}, x.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(x.es); } }, '🔊')) : x.zh ? h('div', { class: 'line cjk', html: rubyHTML(x.zh) }) : h('div', { class: 'line' }, x);
   const btns = (...b) => h('div', { class: 'btns' }, ...b.map(([t, f, c]) => h('button', { class: c === undefined ? 'go' : c, onclick: f }, t)));
   // Somebody says one thing. Then ▸.
   function say(who, x, then) {
     const mean = x.zh && x.en ? h('div', { class: 'small hidden' }, x.en) : null, hear = x.zh ? h('button', { class: 'mini', onclick: () => { talker = who; zh(x.zh); } }, '🔊') : null;
     open(who, line(who, x), h('div', { class: 'btns' }, hear, mean ? h('button', { class: 'mini', onclick: () => mean.classList.toggle('hidden') }, '💡 English') : null, h('button', { class: 'go nextb', onclick: () => { shut(); if (then) then(); } }, '▸')), mean);
+    if (pals[who] && typeof x === 'string') { talker = who; speak(x, 'en-AU', .88); }   // Ama and Bernie always talk out loud
   }
-  const helper = q => Object.keys(pals).sort((a, b) => (b === q.by) - (a === q.by)).find(id => w[id] === 'with' && Math.hypot(pals[id].x - w.x, pals[id].y - w.y) < 320);
-  const inEn = (id, t) => h('div', { class: 'thelp' }, faceOf(id), h('span', {}, t));
+  // Her footsteps, one for every 6 dots, so they stay just as close behind her on a slow tablet.
+  const steps = (x, y) => { const l = trail[trail.length - 1], d = Math.hypot(x - l[0], y - l[1]), n = Math.floor(d / 6); for (let i = 1; i <= n; i++) trail.push([l[0] + (x - l[0]) * i * 6 / d, l[1] + (y - l[1]) * i * 6 / d]); if (trail.length > 60) trail = trail.slice(-60); return n; };
+  const far = id => Math.hypot(pals[id].x - w.x, pals[id].y - w.y), helper = q => Object.keys(pals).sort((a, b) => far(a) - far(b)).find(id => w[id] === 'with' && far(id) < 320);
 
+  // The cup in their hand. The ring around it goes down as they drink.
+  function hold(id, k) { const e = pals[id].el; e.querySelectorAll('.tcup').forEach(x => x.remove()); if (k) { w.cup = w.cup || {}; w.cup[id] = k; e.append(h('span', { class: 'tcup noruby' }, k === 'coffee' ? '☕' : '🍤')); } }
+  Object.keys(pals).forEach(id => { if (w.buff && w.buff[id] > 0 && w.cup) hold(id, w.cup[id]); });
   /* Somebody wanders off. Everything stops, and they say so. */
   function wander(id, spot) {
     w[id] = spot; pals[id].safe = false; keep(); mood(id); hudNow(); pop(id === 'bernie' ? 520 : 330);
@@ -114,49 +124,70 @@ TASKS.walk = (t, reward, done) => {
   }
   // She has something for them.
   function lure(id) {
-    const k = w.hand.coffee ? 'coffee' : 'tapas'; w.hand[k] = 0; w[id] = 'with'; pals[id].safe = true; mood(id); hudNow(); keep(); say(id, BACK_SAY[k][id]);
+    const k = w.hand.coffee ? 'coffee' : 'tapas'; w.hand[k] = 0; w[id] = 'with'; pals[id].safe = true; (w.buff = w.buff || {})[id] = BUFF; hold(id, k); mood(id); hudNow(); keep(); say(id, BACK_SAY[k][id]);
   }
 
   /* ─── The two shops. Coffee: in English. Tapas: in Chinese. No coins? Then it is free. ─── */
   function shop(k) {
     const what = k === 'cafe' ? 'coffee' : 'tapas', price = 2, poor = S.coins < price, who = TOWN.shops[k].who;
-    if (w.hand[what]) return say(who, k === 'cafe' ? 'You have one cup in your hand. Take it to a friend, before it gets cold!' : { zh: '你手上還有！快拿給朋友吃！', en: 'You still have some! Quick, take it to your friend!' });
+    if (w.hand[what]) return say(who, k === 'cafe' ? 'You have one cup in your hand. Take it to a friend! It will get cold.' : { zh: '你手上還有！快拿給朋友吃！', en: 'You still have some! Quick, take it to your friend!' });
     const give = () => { if (!poor && live) spend(price, k === 'cafe' ? 'A coffee in Bermeo' : 'Tapas in Bermeo'); w.hand[what] = 1; hudNow(); keep(); say(who, k === 'cafe' ? 'Here you go. It is very hot. Mind your wings!' : { zh: '拿去！小心，很燙！', en: 'Here you go! Careful, it is hot!' }); };
     const cost = h('span', { class: 'noruby tprice' }, poor || !live ? '🆓' : '−' + price + ' 🪙');
-    if (k === 'cafe') return open(who, line(who, poor ? 'Hello! No coins? I will give you one. You look like you have had a hard day.' : 'Hello! I am from London. One coffee?'), h('div', { class: 'btns' }, h('button', { onclick: shut }, 'No, thank you'), h('button', { class: 'go', 'data-buy': 1, onclick: give }, 'Yes, please! ', cost)));
+    if (k === 'cafe') return open(who, line(who, poor ? 'Hello! No coins? This one is free. You have had a hard day.' : 'Hello! I am from London. One coffee?'), h('div', { class: 'btns' }, h('button', { onclick: shut }, 'No, thank you'), h('button', { class: 'go', 'data-buy': 1, onclick: give }, 'Yes, please! ', cost)));
     const menu = shuffle([['蝦子', '🍤'], ['魚', '🐟'], ['蛋', '🍳']]), want = pick3(menu);
     open(who, line(who, { zh: '你好！我會說中文！你的朋友想吃' + want[0] + '。哪一個是' + want[0] + '？' }), h('div', { class: 'btns tmenu noruby' }, ...menu.map(m => h('button', { 'data-buy': m === want ? 1 : null, onclick: e => { if (m === want) return give(); e.currentTarget.classList.add('nope'); } }, m[1])), cost), h('div', { class: 'btns' }, h('button', { class: 'mini', onclick: shut }, '✕')));
     box.querySelectorAll('[data-buy=null]').forEach(b => b.removeAttribute('data-buy'));
   }
   const pick3 = l => l[(w.said + l.length) % 3];
 
-  /* ─── Long talks in Spanish ─── */
+  /* ─── Long talks in Spanish ───
+     One thing at a time: they talk (bubble on the left), then Ama or Bernie says it in English (on the right, always out loud, free), then what she can say. */
+  let turn = 0;
+  const bub = (who, right, kids) => h('div', { class: 'tsay' + (right ? ' r' : '') }, faceOf(who), h('div', { class: 'tbub' }, h('div', { class: 'who' }, CAST[who].n), ...kids));
+  const again = f => h('button', { class: 'mini tagain', onclick: f, 'aria-label': 'Say it again' }, '🔊');
+  function panel(cls, ...kids) { busy = true; vx = vy = 0; keys = {}; joy = null; stick.firstChild.style.transform = ''; act.classList.add('hidden'); give2.classList.add('hidden'); box.className = 'tbox2 big talks ' + cls; box.replaceChildren(h('div', { class: 'words' }, ...kids.filter(Boolean))); fitBox(); }
+  const vox = (who, t, lang, end) => { talker = who; speak(t, lang, .88, null, end); };
+  const spanish = (q, t, end) => vox(q.id, t, 'es-ES', end), english = (id, t) => vox(id, t, 'en-AU');
+  // What q says in Spanish, and then what it means. then: ▸ (nothing: the end of the talk). extra: more under it.
+  function tell(q, t, mean, id, then, extra = []) {
+    const me = ++turn, next = h('button', { class: 'go nextb', onclick: () => step2() }, '▸'), bye = then ? h('button', { class: 'mini', onclick: () => { turn++; shut(); } }, 'Bye! 👋') : null, left = bub(q.id, false, [h('div', { class: 'line tes' }, h('i', {}, t + ' '), again(() => spanish(q, t)))]);
+    let on = 1; const last = () => { turn++; if (then) then(); else shut(); };
+    const step2 = () => {
+      if (me !== turn || on > 1) return; on = 2; next.onclick = null;
+      const go = h('button', { class: 'go nextb', onclick: last }, '▸');
+      panel('', left, id ? bub(id, true, [h('div', { class: 'line' }, mean + ' ', again(() => english(id, mean)))]) : bub('bf', true, [h('div', { class: 'line' }, 'I do not know what that means! Where are Ama and Bernie?')]), ...extra, h('div', { class: 'btns' }, bye, go));
+      if (id) english(id, mean); else stopVox();
+    };
+    panel('', left, h('div', { class: 'btns' }, bye, next)); spanish(q, t, () => setTimeout(step2, 350));
+  }
   function talk(q) {
-    const i = TOWN_TALK.indexOf(q);
+    const i = TOWN_TALK.indexOf(q), id = helper(q);
     if (w.fed && w.fed[q.id] > 2) return say(q.id, { es: '¡Basta! Ahora no.' }, null);
-    if (i < w.got) { const id = helper(q); say(q.id, { es: q.ok }); if (id) box.querySelector('.words .line').after(inEn(id, q.oken)); return; }
-    if (i > w.got) { const id = helper(q); say(q.id, { es: i === 2 ? 'La puerta está cerrada. No hay llave, no hay puente.' : '¡Hola! ¿Quieres una lata de pescado?' }); if (id) box.querySelector('.words .line').after(inEn(id, i === 2 ? 'The gate is locked. No key, no bridge.' : 'Hello! Do you want a tin of fish?')); return; }
-    const id = helper(q), fb = h('div', { class: 'tback' });
+    if (i < w.got) return tell(q, q.ok, q.oken, id);
+    if (i > w.got) return i === 2 ? tell(q, 'La puerta está cerrada. No hay llave, no hay puente.', 'He said the gate is locked. No key, no bridge.', id) : tell(q, '¡Hola! ¿Quieres una lata de pescado?', 'She said hello. She wants to know if you would like a tin of fish.', id);
+    tell(q, q.es, q.en, id, () => answers(q, id));
+  }
+  function answers(q, id) {
+    const fb = h('div', { class: 'tback' });
     const list = h('div', { class: 'tlist' }, ...shuffle(q.a).map(o => h('button', { class: 'choice', 'data-ok': o === q.a[0] ? 1 : 0, onclick: e => {
       if (o === q.a[0]) return right(q, id);
-      e.currentTarget.disabled = true; w.fed = w.fed || {}; const n = w.fed[q.id] = (w.fed[q.id] || 0) + 1; keep(); talker = q.id; wear(folk[q.id], n > 1 ? 'cross' : 'shocked');
-      if (n > 2) { say(q.id, { es: '¡Basta! ¡Adiós!' }, () => { hudNow(); }); box.querySelector('.words .line').after(h('div', { class: 'small' }, q.id === 'maite' ? 'She has had enough. She turns away.' : 'He has had enough. He turns away.')); folk[q.id].classList.add('away2'); return; }
-      fb.replaceChildren(h('i', {}, o.back), id ? h('span', { class: 'small' }, ' ' + o.ben) : ''); es(o.back);
-    } }, h('i', {}, o.es), id ? h('span', { class: 'ten' }, o.en) : null)));
-    open(q.id, line(q.id, { es: q.es }), id ? inEn(id, q.en) : h('div', { class: 'thelp no' }, faceOf('bf'), h('span', {}, 'I do not know what that means! Where are Ama and Bernie?')), list, fb, h('div', { class: 'btns' }, h('button', { class: 'mini', onclick: shut }, 'Bye! 👋')));
-    box.classList.add('big', 'long'); talker = q.id; es(q.es); fitBox();
+      e.currentTarget.disabled = true; w.fed = w.fed || {}; const n = w.fed[q.id] = (w.fed[q.id] || 0) + (id ? 1 : 1.5); keep(); talker = q.id; wear(folk[q.id], n > 1 ? 'cross' : 'shocked');
+      if (n > 2) { say(q.id, { es: '¡Basta! ¡Adiós!' }, () => { hudNow(); }); box.querySelector('.words .line').after(h('div', { class: 'small' }, q.id === 'maite' ? 'She is cross. She turns away.' : 'He is cross. He turns away.')); folk[q.id].classList.add('away2'); return; }
+      fb.replaceChildren(h('i', {}, o.back), id ? h('span', {}, ' ' + o.ben) : ''); es(o.back); fitBox();
+    } }, id ? h('span', { class: 'ten' }, o.en) : null, h('i', {}, o.es))));
+    panel('ans', bub('bf', false, [h('div', { class: 'line' }, 'What will I say?'), h('div', { class: 'tagains' }, h('button', { class: 'mini', onclick: () => spanish(q, q.es) }, '🔊 ' + CAST[q.id].n), id ? h('button', { class: 'mini', onclick: () => english(id, q.en) }, '🔊 ' + (id === 'bernie' ? 'Bernie' : 'Ama')) : null, h('button', { class: 'mini', onclick: shut }, 'Bye! 👋'))]), list, fb);
   }
   function right(q, id) {
-    w.got++; if (w.fed) delete w.fed[q.id]; wear(folk[q.id], 'laugh'); pop(880); setTimeout(() => pop(1180), 120); if (q.give) w.key = 1; if (w.got > 2) { w.key = 0; world.querySelector('.tgate').classList.add('open'); }
+    w.got++; if (w.fed) delete w.fed[q.id]; wear(folk[q.id], 'laugh'); pop(880); setTimeout(() => pop(1180), 120); if (q.give) w.key = 1; if (w.got > 2) w.key = 0;
     track(id ? 'en:reply' : 'es:brave', true, q.a[0].en); const g = live ? reward(true, id ? 6 : 9, 'Talked to ' + CAST[q.id].n) : 0; keep(); hudNow();
-    say(q.id, { es: q.ok }); const l = box.querySelector('.words .line'); l.after(...[id ? inEn(id, q.oken) : null, h('div', { class: 'tsees' }, q.sees), h('span', { class: 'noruby tcoin', html: plusCoins(g) })].filter(Boolean)); talker = q.id; es(q.ok); box.classList.add('big'); fitBox();
+    tell(q, q.ok, q.oken, id, null, [h('div', { class: 'tsees' }, q.sees, ' ', h('span', { class: 'noruby tcoin', html: plusCoins(g) }))]);
   }
   const fitBox = () => { box.style.fontSize = ''; for (let k = 100; k > 55 && box.scrollHeight > box.clientHeight + 2; k -= 5) box.style.fontSize = k + '%'; };
 
   /* ─── What to do now, and what is in her hands ─── */
   function hudNow() {
     const q = TOWN_TALK[w.got], cross = q && w.fed && w.fed[q.id] > 2;
-    hud.replaceChildren(h('span', { class: 'tgoal' }, cross ? 'He needs a rest from you. Go and find Ama or Bernie!'.replace('He', q.id === 'maite' ? 'She' : 'He') : q ? q.goal : 'Go over the bridge!'), ...['coffee', 'tapas'].filter(k => w.hand[k]).map(k => h('span', { class: 'thand noruby' }, k === 'coffee' ? '☕' : '🍤')), ...(w.key ? [h('span', { class: 'thand noruby' }, '🗝️')] : []));
+    hud.replaceChildren(h('span', { class: 'tgoal' }, cross ? 'He needs a rest from you. Go and find Ama or Bernie!'.replace('He', q.id === 'maite' ? 'She' : 'He') : q ? q.goal : w.open ? 'Go over the bridge!' : 'The gate is too heavy! Get Ama AND Bernie to help.'), ...['coffee', 'tapas'].filter(k => w.hand[k]).map(k => h('span', { class: 'thand noruby' }, k === 'coffee' ? '☕' : '🍤')), ...(w.key ? [h('span', { class: 'thand noruby' }, '🗝️')] : []));
     TOWN_TALK.forEach((x, i) => { folk[x.id].classList.toggle('want', i === w.got); });
   }
   // Little faces on the edge of the picture: that way.
@@ -176,33 +207,39 @@ TASKS.walk = (t, reward, done) => {
     const kx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0), ky = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0);
     let dx = joy ? joy[0] : kx, dy = joy ? joy[1] : ky; const n = Math.hypot(dx, dy); if (n > 1) { dx /= n; dy /= n; }
     if (busy) dx = dy = 0; const sp = 250 * dt, go = (dx || dy) && moveMe(dx * sp, dy * sp); me.classList.toggle('walking', !!go); if (dx) me.classList.toggle('left', dx < 0);
-    if (go) { put(me, w.x, w.y); const l = trail[trail.length - 1]; if (Math.hypot(w.x - l[0], w.y - l[1]) > 6) { trail.push([w.x, w.y]); if (trail.length > 60) trail.shift(); walked++; if (walked % 40 === 0) keep(); } }
+    if (go) { put(me, w.x, w.y); if (steps(w.x, w.y)) { walked++; if (walked % 40 === 0) keep(); } }
     Object.entries(pals).forEach(([id, p]) => {
       let to; if (w[id] === 'with') { const k = trail[Math.max(0, trail.length - 1 - Math.round(p.back / 6))]; to = trail.length * 6 > p.back ? k : null; } else to = w[id];
       if (to) { const d = Math.hypot(to[0] - p.x, to[1] - p.y), v = Math.min(d, (w[id] === 'with' ? Math.max(260, d * 2.4) : 420) * dt); if (d > 3) { if (Math.abs(to[0] - p.x) > 4) p.el.classList.toggle('left', to[0] < p.x); p.x += (to[0] - p.x) / d * v; p.y += (to[1] - p.y) / d * v; put(p.el, p.x, p.y); } p.el.classList.toggle('walking', d > 4 && !p.el.classList.contains('swim')); }
-      if (busy || over) return;
+      const buff = w.buff && w.buff[id] || 0;
+      if (buff > 0 && !busy) { w.buff[id] = Math.max(0, buff - dt); const c = p.el.querySelector('.tcup'); if (c) c.style.setProperty('--left', w.buff[id] / BUFF * 360 + 'deg'); p.safe = true; if (!w.buff[id]) hold(id); return; }
+      if (busy || over || w.open) return;   // past the gate: the story tells the rest
       if (w[id] === 'with') {
-        const at = id === 'bernie' ? dogAt(p.x, p.y) : coastAt(p.x, p.y), R = id === 'bernie' ? 118 : 84;
+        const at = id === 'bernie' ? dogAt(p.x, p.y) : coastAt(p.x, p.y), R = id === 'bernie' ? 118 : 130;
         if (at[0] > R + 40) p.safe = false; else if (at[0] < R && !p.safe) { const dirx = at[1] - p.x, diry = at[2] - p.y, k = Math.hypot(dirx, diry) || 1; wander(id, id === 'bernie' ? [at[1] + (p.x < at[1] ? -46 : 46), at[2] + 4] : [at[1] + dirx / k * 50, at[2] + diry / k * 50]); }
-      } else if ((w.hand.coffee || w.hand.tapas) && Math.hypot(w.x - w[id][0], w.y - w[id][1]) < 165) lure(id);
-      else if (Math.hypot(w.x - w[id][0], w.y - w[id][1]) < 150 && now - waved > 9000 && !(w.hand.coffee || w.hand.tapas) && p.far) { waved = now; p.far = false; say(id, id === 'bernie' ? 'Not now, Butterfly. Look at this DOG! ... But I would stop for a coffee.' : 'Come in! The water is lovely! ... But I would get out for tapas.'); }
+      } else if (Math.hypot(w.x - w[id][0], w.y - w[id][1]) < 150 && now - waved > 9000 && !(w.hand.coffee || w.hand.tapas) && p.far) { waved = now; p.far = false; say(id, id === 'bernie' ? 'Not now, Butterfly. Look at this DOG! ... But I would stop for a coffee.' : 'Come in! The water is lovely! ... But I would get out for tapas.'); }
       if (w[id] !== 'with' && Math.hypot(w.x - w[id][0], w.y - w[id][1]) > 260) p.far = true;
     });
     if (w.fed) Object.keys(w.fed).forEach(id => { const q = TOWN_TALK.find(x => x.id === id); if (w.fed[id] > 2 && Math.hypot(w.x - q.at[0], w.y - q.at[1]) > 360) { delete w.fed[id]; wear(folk[id], ''); folk[id].classList.remove('away2'); hudNow(); } });
     const a = now / 9000, lx = 1000 + Math.cos(a) * 520, ly = 300 + Math.sin(a * 2) * 90; long.style.transform = `translate(${lx}px, ${ly}px) scaleX(${Math.sin(a) > 0 ? 1 : -1})`;
+    const held = w.hand.coffee ? '☕' : w.hand.tapas ? '🍤' : '', off = held && !busy && Object.keys(pals).find(id => w[id] !== 'with' && Math.hypot(w.x - w[id][0], w.y - w[id][1]) < 175);
+    give2.classList.toggle('hidden', !off); if (off) { give2.dataset.to = off; give2.textContent = held + ' Give it to ' + (off === 'bernie' ? 'Bernie' : 'Ama'); }
     if (!busy) { near = close(); act.classList.toggle('hidden', !near); if (near && act.textContent !== near.t) act.textContent = near.t; }
-    camera(); const q = TOWN_TALK[w.got], T = q ? q.at : TOWN.end, none = !w.hand.coffee && !w.hand.tapas && (w.bmama !== 'with' || w.bernie !== 'with');
+    camera(); const q = TOWN_TALK[w.got], T = q ? q.at : w.open ? TOWN.end : [590, 800], none = !w.hand.coffee && !w.hand.tapas && (w.bmama !== 'with' || w.bernie !== 'with');
     edge('goal', true, T[0], T[1] - 60, () => h('b', {}, '❗')); edge('bmama', w.bmama !== 'with', pals.bmama.x, pals.bmama.y - 50, () => faceOf('bmama')); edge('bernie', w.bernie !== 'with', pals.bernie.x, pals.bernie.y - 50, () => faceOf('bernie')); edge('cafe', none, TOWN.shops.cafe.at[0], TOWN.shops.cafe.at[1] - 60, () => h('b', {}, '☕')); edge('tapas', none, TOWN.shops.tapas.at[0], TOWN.shops.tapas.at[1] - 60, () => h('b', {}, '🍤'));
-    if (!over && w.got > 2 && Math.hypot(w.x - TOWN.end[0], w.y - TOWN.end[1]) < 60) finish();
+    if (!over && !busy && w.got > 2 && !w.open && Math.hypot(w.x - 575, w.y - 800) < 130 && ['bmama', 'bernie'].every(id => w[id] === 'with' && far(id) < 240)) {
+      w.open = 1; keep(); world.querySelector('.tgate').classList.add('open'); pop(300); setTimeout(() => pop(880), 200); hudNow(); say('bf', 'One, two, three... PUSH! It is open!');
+    }
+    if (!over && w.open && Math.hypot(w.x - TOWN.end[0], w.y - TOWN.end[1]) < 60) finish();
   }
   const bye = () => { removeEventListener('keydown', kd); removeEventListener('keyup', ku); el.remove(); window.__walk = null; };
   function finish() { if (over) return; over = true; if (live) delete S.walk; save(); bye(); done(true); }
   const typing = e => /^(INPUT|TEXTAREA)$/.test(e.target.tagName), panelUp = () => !$('panel').classList.contains('hidden');
-  const kd = e => { if (typing(e) || panelUp()) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (/^(Arrow|[wasd]$)/.test(k)) { keys[k] = 1; e.preventDefault(); el.classList.add('keys'); } else if ((k === 'Enter' || k === ' ') && !e.repeat) { if (!busy && near) { e.preventDefault(); near.f(); } else if (busy && document.activeElement && document.activeElement.tagName !== 'BUTTON') { const n = box.querySelector('.nextb'); if (n) { e.preventDefault(); n.click(); } } } }, ku = e => { delete keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; };
-  addEventListener('keydown', kd); addEventListener('keyup', ku); act.onclick = () => { if (near && !busy) near.f(); };
+  const kd = e => { if (typing(e) || panelUp()) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (/^(Arrow|[wasd]$)/.test(k)) { keys[k] = 1; e.preventDefault(); el.classList.add('keys'); } else if ((k === 'Enter' || k === ' ') && !e.repeat) { if (!busy && near) { e.preventDefault(); near.f(); } else if (!busy && !give2.classList.contains('hidden')) { e.preventDefault(); give2.click(); } else if (busy && document.activeElement && document.activeElement.tagName !== 'BUTTON') { const n = box.querySelector('.nextb'); if (n) { e.preventDefault(); n.click(); } } } }, ku = e => { delete keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku); give2.onclick = () => { if (!busy && w[give2.dataset.to] !== 'with') lure(give2.dataset.to); }; act.onclick = () => { if (near && !busy) near.f(); };
   const pull = e => { const r = stick.getBoundingClientRect(), m = r.width / 2, x = (e.clientX - r.left - m) / (m * .7), y = (e.clientY - r.top - m) / (m * .7), n = Math.max(1, Math.hypot(x, y)); joy = busy || Math.hypot(x, y) < .16 ? [0, 0] : [x / n, y / n]; stick.firstChild.style.transform = `translate(${x / n * 34}%, ${y / n * 34}%)`; };
   stick.onpointerdown = e => { e.preventDefault(); try { stick.setPointerCapture(e.pointerId); } catch (x) {} pull(e); }; stick.onpointermove = e => { if (joy) pull(e); }; stick.onpointerup = stick.onpointercancel = () => { joy = null; stick.firstChild.style.transform = ''; };
   const frame = now => { if (!el.isConnected) return; if (!mark.isConnected) return bye(); const top = $('top').getBoundingClientRect().bottom; if (el.dataset.t !== String(Math.round(top))) { el.dataset.t = String(Math.round(top)); el.style.top = top + 4 + 'px'; } const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; if (!panelUp()) step(dt, now); requestAnimationFrame(frame); };
   hudNow(); el.style.top = $('top').getBoundingClientRect().bottom + 4 + 'px'; camera(true); requestAnimationFrame(frame);
-  window.__walk = { w, pals, solve: () => { w.got = 3; finish(); }, to: (x, y) => { w.x = x; w.y = y; trail = [[x, y]]; put(me, x, y); }, step, tick: (x, y, dt, now) => { w.x = x; w.y = y; const l = trail[trail.length - 1]; if (Math.hypot(x - l[0], y - l[1]) > 6) trail.push([x, y]); step(dt, now); }, busy: () => busy, shop, talk: id => talk(TOWN_TALK.find(q => q.id === id)), ok, box };
+  window.__walk = { w, pals, solve: () => { w.got = 3; w.open = 1; finish(); }, to: (x, y) => { w.x = x; w.y = y; trail = [[x, y]]; put(me, x, y); }, step, tick: (x, y, dt, now) => { w.x = x; w.y = y; steps(x, y); step(dt, now); }, busy: () => busy, shop, talk: id => talk(TOWN_TALK.find(q => q.id === id)), ok, box };
 };

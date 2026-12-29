@@ -1,6 +1,6 @@
 /* Episode 7 — 外公 Goes to China (Beijing, the Great Wall, Xi'an), at Chinese New Year.
    The joke is turned round: 外公 talks Taiwanese and now nobody understands HIM. Real mix-ups only:
-   pinyin on doors (NAN, MEN), a sign with only 滑 showing, 面 (noodles there, a face in Taiwan), 爱 with no heart in it, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
+   pinyin on doors (SHENSHI, FUNÜ, MEN), a sign with only 滑 showing, 面 (noodles there, a face in Taiwan), 爱 with no heart in it, 土豆 (peanut in Taiwan, potato in China), 福 upside down.
    Chinese lines stay in full characters with ㄅㄆㄇ. Simplified characters and pinyin only show on signs, as pictures. */
 Object.assign(CAST, {
   ma:    { n: '馬阿姨', zh: '馬阿姨', e: '👩🏻', c: '#f7dcd0', bio: 'She drives a taxi in Beijing. She has seen it all. Not this, though.' },
@@ -36,7 +36,7 @@ EPISODES.push({
       ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.'],
       ['agong', { zh: '不用怕。我會講台語！', en: 'Do not worry. I can speak Taiwanese!' }]
     ], go: 'taxi' },
-    taxi: { travel: 'cn', bg: 'beijing', cast: ['bf', 'bao', 'agong', 'ma'], lines: [
+    taxi: { travel: 'cn', ticket: { to: 'cn', why: { zh: '外公要去中國玩！', en: '外公 is going on a trip to China!' }, with: ['bao', 'agong'] }, bg: 'beijing', cast: ['bf', 'bao', 'agong', 'ma'], lines: [
       ['_', 'They land in Beijing. It is so cold that Butterfly can see her own breath. There are red lanterns in every street.'],
       ['_', '外公 walks up to a taxi. He gives the driver a big smile.', { in: ['ma'] }],
       ['agong', { hok: 'lihoo', to: 'ma', en: 'Hello!', re: '你好！' }],
@@ -57,16 +57,16 @@ EPISODES.push({
     doors: { bg: 'doors', cast: ['bf', 'bao', 'agong'], lines: [
       ['_', 'It is a long drive. They stop so 外公 can go to the toilet. But there is a problem.'],
       ['agong', { zh: '這不是ㄅㄆㄇ！', en: 'This is not ㄅㄆㄇ!' }, { mood: 'shocked' }],
-      ['bf', 'It is ABC! That door says NAN. That one must be for grandmas.'],
-      ['_', '外公 is not a nan. He crosses his legs and waits.'],
+      ['bf', 'It is ABC! That door says SHE. So that one must be for girls.'],
+      ['bf', 'That one says FUN. A toilet is not THAT much fun.'],
       ['bf', 'And that one says MEN!'],
       ['_', '外公 runs in. Then he comes out again. He was in the street.', { out: ['agong'] }],
       ['bao', { zh: '那是拼音！', en: 'That is pinyin!' }, { in: ['agong'], mood: 'shocked' }],
-      ['bf', 'Oh! In China, kids use ABC to write the sounds. So NAN is how you say 男!']
-    ], task: { kind: 'zhpick', c: '男', title: '🚪 Quick! Which door?', ask: 'Stick the right character on each door before 外公 pops!',
-      pics: { '男': ['🚹', 'nán'], '女': ['🚺', 'nǚ'], '門': ['🚪', 'mén'] } }, then: 'doors2' },
+      ['bf', 'Oh! In China, kids use ABC to write the sounds. So MEN is how they say 門. It is just a door!']
+    ], task: { kind: 'zhpick', c: '門', back: true, title: '🚪 Quick! Which door?', ask: 'Stick the words 外公 knows on the doors before he pops!',
+      pics: { '紳士': ['绅士', 'gentlemen'], '婦女': ['妇女', 'ladies'], '門': ['门', 'door'] } }, then: 'doors2' },
     doors2: { bg: 'doors', cast: ['bf', 'bao', 'agong'], lines: [
-      ['_', 'NAN is for boys. NÜ is for girls. And MEN is just a door.'],
+      ['_', 'The SHE door is for men. The FUN door is for ladies. And the MEN door is just a door.'],
       ['agong', { hok: 'tosia', en: 'Thank you!' }],
       ['_', '外公 runs in. He says thank you to Butterfly, to 包包 and to the door.']
     ], go: 'wall' },

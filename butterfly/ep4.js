@@ -19,7 +19,7 @@ EPISODES.push({
   id: 'ep4', title: 'The Ice Cream Van of Doom', zh: '可怕的冰淇淋車', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍦', color: '#d4ecf7',
   start: 'customs',
   scenes: {
-    customs: { travel: 'au', bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
+    customs: { travel: 'au', ticket: { to: 'au', why: { zh: '男爵去澳洲了！', en: 'The Baron has gone to Australia!' }, with: ['bao'] }, bg: 'airport', cast: ['bf', 'officer', 'biscuit'], lines: [
       ['_', 'Butterfly lands back in Melbourne. 包包 hides in her bag. Shh!'],
       ['_', 'Then a beagle trots up to the bag. Sniff, sniff, SNIFF!'],
       ['biscuit', 'Woof! Food! There is FOOD in that bag! I am never wrong!', { mood: 'shocked' }],

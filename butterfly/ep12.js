@@ -19,6 +19,7 @@ Object.assign(BG, {
   kitchennight: { sky: '#33405f', ground: '#6d5a50', where: 'Ama\'s kitchen, at night' },
   castle: { sky: '#a9c4d8', ground: '#8fae6c', where: 'Kryal Castle, near Ballarat' },
   dragonriver: { sky: '#bfe3f2', ground: '#93cf7a', where: 'The river, Taiwan' },
+  dragonawake: { sky: '#bfe3f2', ground: '#93cf7a', where: 'The river, Taiwan' },
   bermeo: { sky: '#a9d8f0', ground: '#d8cbb6', where: 'Bermeo, Spain' },
   rockbridge: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The rock, near Bermeo' },
   rocktop: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The top of the rock' },
@@ -37,7 +38,8 @@ EPISODES.push({
     night: { bg: 'kitchennight', fx: 'storm', cast: ['bf', 'bao'], lines: [
       ['_', 'It is late. The wind howls. Rain hits the window.'],
       ['bao', { zh: '蝴蝶，我怕。', en: 'Butterfly, I am scared.' }, { mood: 'scared' }],
-      ['bf', { zh: '不要怕。我在這裡。', en: 'Don\'t be scared. I am here.' }],
+      { record: 'imhere', who: 'bf', ask: '包包 is shaking. Will you tell him?' },
+      ['bf', { zh: '不要怕。我在這裡。', en: 'Don\'t be scared. I am here.' }, { play: 'imhere' }],
       ['_', 'She tucks him into his basket. She holds his hand until he shuts his eyes.', { look: { bao: 'sleep' } }],
       ['_', 'THUD. Something lands on the roof. Something big.', { act: 'bolt', mood: { bf: 'shocked' } }],
       ['_', 'The lights go out.', { dark: true, mood: { bf: 'scared' } }],
@@ -100,7 +102,7 @@ EPISODES.push({
       ['agong', { zh: '畫上眼睛，龍就會醒來。', en: 'Paint the eyes on, and the dragon wakes up.' }],
       ['bf', 'Good. Then he can answer me.', { mood: 'cross' }]
     ], task: { kind: 'eyes', title: '🖌️ Wake him up', ask: 'Rub the brush round and round in each eye.' }, then: 'wake' },
-    wake: { bg: 'dragonriver', fx: 'gloom', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
+    wake: { bg: 'dragonawake', fx: 'gloom', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['_', 'The sky goes dark. The water starts to spin.', { act: 'bolt', mood: { bf: 'shocked' } }],
       ['_', 'The eyes roll round. They stop on Butterfly.', { mood: { bf: 'scared' } }],
       ['_', 'A real dragon comes up out of the river. He goes on, and on, and on.', { in: ['ashui'], act: 'bolt', mood: { bf: 'shocked', ama: 'shocked' } }],
@@ -109,7 +111,7 @@ EPISODES.push({
       ['ashui', { zh: '你為什麼要打我？', en: 'Why do you want to hit me?' }, { fx: '', mood: 'scared', look: { ashui: 'tears' } }]
     ], task: { kind: 'sameone', title: '🔎 Is it him?', ask: 'Does he match the note?', why: 'It was not him.',
       rows: [{ note: 'I have big wings.', zh: '我沒有翅膀。', same: false, why: '沒有 means "do not have".' }, { note: 'I live in a cave.', zh: '我住在水裡。', same: false, why: '水裡 means "in the water".' }, { note: 'I am a dragon.', zh: '我是龍。', same: true, why: '龍 is a dragon.' }, { note: 'I have sharp teeth.', zh: '我只有兩顆牙齒。', same: false, why: '兩顆 means "two".' }] }, then: 'hurt' },
-    hurt: { bg: 'dragonriver', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword', ashui: 'tears' }, lines: [
+    hurt: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword', ashui: 'tears' }, lines: [
       ['ashui', { zh: '我剛起床。你就要打我。', en: 'I just woke up. And you wanted to hit me.' }, { mood: 'scared' }],
       ['_', 'A tear runs down his nose. It is a very long nose, so it takes some time.'],
       ['bf', 'Oh.', { look: { bf: 'helmet armour shield' } }]
@@ -117,18 +119,18 @@ EPISODES.push({
       { zh: '對不起。你沒有做錯。', ok: true, back: '沒關係。你一定很想你的朋友。', why: 'You said, "Sorry. You did nothing wrong." He says, "That is OK. You must miss your friend a lot."' },
       { zh: '你的鼻子太長了。', back: '我的鼻子？嗚嗚嗚！', why: 'You said, "Your nose is too long." Oh dear.' },
       { zh: '你的鬍子好吃嗎？', back: '不要吃我的鬍子！', why: 'You said, "Is your beard yummy?" He holds on to his beard.' }] }, then: 'clue' },
-    clue: { bg: 'dragonriver', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
+    clue: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
       ['ashui', { zh: '有翅膀，又愛黃金？那是西班牙的龍。', en: 'Wings, and he loves gold? That is a dragon from Spain.' }],
       ['ashui', { zh: '他住在海邊的大石頭上。上面有很多樓梯。', en: 'He lives on a big rock by the sea. It has lots of steps.' }],
       ['bf', 'A rock in the sea, with lots of steps...']
     ], task: { kind: 'readpick', title: '💭 She has seen that rock!', ask: 'Where was it?', options: [{ e: '🧲', label: 'on Ama\'s fridge', ok: true, why: 'Yes! It was on the card from Ama!' }, { e: '🏪', label: 'in the 7-Eleven', why: 'No. That was a rice ball.' }, { e: '⛩️', label: 'at the temple', why: 'No. Those were stone dragons.' }] }, then: 'race0' },
-    race0: { bg: 'dragonriver', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
+    race0: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
       ['bf', 'Ama is in Spain! She can help me! But it is so far away.'],
       ['ashui', { zh: '我帶你去！我會游泳！', en: 'I will take you! I can swim!' }, { mood: 'laugh' }],
       ['ashui', { zh: '可是我們要先比賽。', en: 'But first we have to race.' }],
       ['agong', { zh: '蝴蝶，你來打鼓！', en: 'Butterfly, you hit the drum!' }]
     ], task: { kind: 'drum', title: '🥁 The Dragon Boat race', runs: [{ by: 2, to: 16 }, { by: 5, to: 40 }], won: 'They win by a nose! It is a very long nose.' }, then: 'zongzi' },
-    zongzi: { bg: 'dragonriver', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
+    zongzi: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
       ['ama', { zh: '帶粽子去！路上吃。', en: 'Take some rice dumplings! Eat them on the way.' }],
       ['_', 'Long, long ago, a good man fell in a river. People raced out in boats to find him. They could not.'],
       ['_', 'So they threw in rice. Then the fish ate the rice, and left him alone.'],

@@ -274,3 +274,5 @@ Lines to record can be left out there.
 - Butterfly and the narrator: 外婆, 外公, Ama, Grandad.
 - The Australians (Grandad, Ama, Captain Cocoa ...) say **Anne** (外婆) and **Warren** (外公), to them and about them.
 - The Taiwanese say 奶奶 (Ama) and 爺爺 (Grandad) about them. To their faces they try the real names, written in ㄅㄆㄇ: ㄚ ㄇㄚ and ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ. `ZY_NAMES` in game.js tells the robot voice how to say them.
+
+**Chapter 12 (the dragon).** `ep12.js` is the story, `dragon.js` its light (`fx: 'storm'`, `'gloom'`, `'stars'` on a scene or a line) and four small games (`dress`, `eyes`, `sameone`, `drum`), `walk.js` the town of Bermeo (`TOWN` = the map, `TOWN_TALK` = the long talks in Spanish, `OFF_SAY` and `BACK_SAY` = what Ama and Great Auntie Bernie say). Where everybody is in the town is kept in `S.walk`. The trips to Spain and back are `farTrip` in `travel.js`.

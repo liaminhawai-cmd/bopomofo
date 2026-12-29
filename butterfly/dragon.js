@@ -24,7 +24,7 @@ Object.assign(ACTS, {
   bolt: () => { if (!window.__fast) { pop(70); setTimeout(() => pop(50), 80); setTimeout(() => pop(42), 200); } return h('div', { class: 'boltact' }); },
   toast: st => { if (!window.__fast) [180, 260, 420, 640].forEach((f, i) => setTimeout(() => pop(f), i * 60)); return h('div', { class: 'toastact' }, ...Array.from({ length: 16 }, (_, i) => h('i', { style: `--x:${(i * 53) % 100}%;--d:${(i * .07).toFixed(2)}s;--s:${.6 + (i % 4) * .3}` }))); }
 });
-Object.assign(SCENE_KIND, { kitchennight: 'indoor', castle: 'hills', dragonriver: 'hills', bermeo: 'beach', rockbridge: 'beach', rocktop: 'beach', dragoncave: 'indoor' });
+Object.assign(SCENE_KIND, { kitchennight: 'indoor', castle: 'hills', dragonriver: 'hills', dragonawake: 'hills', bermeo: 'beach', rockbridge: 'beach', rocktop: 'beach', dragoncave: 'indoor' });
 
 /* ─── Dressing up: { kind: 'dress', say: [{ t: 'Pull the helmet on to her head.', on: 'helmet' }, ...], also: ['bucket'] }
    She reads what to do and taps that thing on the rack. */

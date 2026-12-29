@@ -96,6 +96,10 @@ const TALES = {
     ['plate', 2, 'A lady at the temple had a {fish} for lunch. Then it was gone!', 'taxi'],
     ['clues', 1, 'The robber had four soft {feet}.', 'spoons'],
     ['gulp', 1, 'It was the {cat}! The fish tail was still sticking out.', 'toilet']] },
+  blocks: { t: 'Three lunches', e: '🍜', to: ['agong', 'bmama', 'grandad', 'mack'], bits: [
+    ['oranges', 5, 'You can ask a question at the {temple}. You drop two red blocks.', 'taxi'],
+    ['name', 1, '包包 asked for more {food}. The god said NO.', 'socks'],
+    ['help', 1, 'But 外婆 could not eat all her lunch. So 包包 had {three} lunches!', 'undies']] },
   eleven: { t: 'Eleven bubble teas', e: '🧋', to: ['ama', 'agong', 'bmama', 'grandad', 'mack'], bits: [
     ['hop', 3, 'Kenji had eleven cups of {bubble tea}. Then he had to go to the {toilet}!', 'snow,beach'],
     ['line', 5, 'He got in a very long line. It was the line for {bubble tea}!', 'socks'],

@@ -273,6 +273,10 @@ const LOOKS = (() => {
     // A bandage in each hand. Bags for a trip: six for 外婆, one for 外公.
     bandages: [44, 156].map(x => C(x, 192, 15, '#fff') + C(x, 192, 6, '#f3d9c8') + P(`M${x - 13} 200 q-4 14 2 26 h11 q-5 -12 -1 -20Z`, '#fff')).join(''),
     sixbags: [[-6, 222, '#e5484d'], [-2, 190, '#3f8f63'], [-8, 158, '#e0a12f'], [156, 222, '#2f6fb0'], [152, 190, '#d9657a'], [158, 158, '#7a5bb0']].map(([x, y, f]) => P(`M${x + 16} ${y} v-7 h16 v7`, 'none') + P(`M${x} ${y} h48 v28 h-48Z`, f)).join(''),
+    // One very big bowl: noodles, pork on rice, or nothing left.
+    noodlebowl: P('M44 196 Q60 168 100 168 Q140 168 156 196Z', '#f7e2a0') + L('M62 190 q8 -12 16 0 t16 0 t16 0 t16 0 t14 0', 4, '#d9a63f') + P('M112 170 h24 v14 h-24Z', '#8a4b32') + P('M36 194 H164 Q158 246 100 248 Q42 246 36 194Z', '#fff'),
+    ricebowl: P('M44 196 Q60 162 100 162 Q140 162 156 196Z', '#fffdf4') + P('M66 180 Q100 150 134 180 Q100 192 66 180Z', '#8a4b32') + P('M36 194 H164 Q158 246 100 248 Q42 246 36 194Z', '#fff'),
+    emptybowl: P('M36 194 H164 Q158 246 100 248 Q42 246 36 194Z', '#fff') + `<ellipse cx="100" cy="194" rx="64" ry="9" fill="#e6ddd0" stroke="#3b2a3d" stroke-width="4"/>`,
     onebag: P('M160 222 v-7 h12 v7', 'none') + P('M150 222 h32 v26 h-32Z', '#8d6545'),
     hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)

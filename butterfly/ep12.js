@@ -37,7 +37,7 @@ Object.assign(MY_LINES, { imhere: { e: '🫶', at: 'What Butterfly tells 包包 
 Object.assign(NAME_DEFAULTS, { hotstuff: 'hot sauce' });
 
 EPISODES.push({
-  id: 'ep12', needs: ['ep11'], at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, ends: 'mel', title: 'The Dragon in the Night', zh: '龍來了', flag: '🇪🇸', cover: '🐉', color: '#cdd6ea',
+  id: 'ep12', needs: () => ['ep6', 'ep7', 'ep8', 'ep9', 'ep10', 'ep11'].filter(isDone).length > 2, at: { map: 'mel', pin: 'marsh', who: ['grandad'] }, ends: 'mel', title: 'The Dragon in the Night', zh: '龍來了', flag: '🇪🇸', cover: '🐉', color: '#cdd6ea',
   noMap: true, start: 'night',
   scenes: {
     // ── It is taken seriously. No jokes until the castle.

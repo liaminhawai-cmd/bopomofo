@@ -220,11 +220,12 @@ function openWallet() {
 
 /* ─────────── The story ───────────
    The episode files are chapters. Most follow straight on. A chapter with at: { map, pin, who } waits on the map for her (free.js),
-   next to the short adventures (shorts.js). needs: what has to be done first (if not given: the chapter before). */
+   next to the short adventures (shorts.js). needs: what has to be done first, or a test (if not given: the chapter before).
+   Chapters 1 to 5 are one story, in order. Then 6 (7, 8), 9 (10) and 11 start in different places, in any order. 12 opens after any three of those six. */
 const isDone = id => !!((S.story.eps || {})[id] || {}).done;
 function openStories() {
   const all = window.EPISODES || [];
-  return all.filter((e, i) => !isDone(e.id) && (e.needs ? e.needs.every(isDone) : !i || isDone(all[i - 1].id)));
+  return all.filter((e, i) => !isDone(e.id) && (typeof e.needs === 'function' ? e.needs() : e.needs ? e.needs.every(isDone) : !i || isDone(all[i - 1].id)));
 }
 function continueStory() {
   inBook();
@@ -249,7 +250,7 @@ function showHome() {
 
 /* ─────────── Playing ─────────── */
 // Scenes that are gone, for a save that stopped in one.
-const MOVED = { 'ep4:van2': 'van', 'ep5:ask': 'flyup', 'ep6:sing': 'sandwich' };
+const MOVED = { 'ep4:van2': 'van', 'ep5:ask': 'flyup', 'ep6:sing': 'sandwich', 'ep11:gate': 'gate2' };
 function startEpisode(id, fresh) {
   EP = window.EPISODES.find(e => e.id === id);
   const es = epState(id);

@@ -94,7 +94,7 @@ const LIFE = {};
     amahouse: () => cat + puffs(638, 296, '#fff', .55, 3) + puffs(956, 262, '#fff', .6, 3), seven: () => walker(0, 'tea', 486, 1.2, 27, 6) + walker(5, 'bag', 490, 1.2, 34, 16, -1),
     yumcha: () => walker(1, 'trolley', 500, 1.25, 24, 7, 1, { top: '#8e2f3c' }), storm: () => wind, newyear: () => pops, noheart: () => pops, marshbath: () => many(5, i => bit(C(700 + i * 78, 350, 9 + (i % 3) * 5, '#f2fbff', 'opacity=".85" stroke="#9fd0e0" stroke-width="2"'), [676 + i * 78, 326, 48, 48], 'lfpuff', `animation-delay:${-i * .8}s`))
   });
-  LIFE.namesign = LIFE.twair;
+  LIFE.namesign = LIFE.twair; LIFE.landsign = LIFE.airport;
   const MORE = {
     grannies: () => many(10, i => bit(at(120 + i * 106, 474 + (i % 2) * 14, 1, person(i, '', { hair: '#c9c4cf' })), [70 + i * 106, 330 + (i % 2) * 14, 110, 156], 'lfdance', `animation-delay:${i === 6 ? -.45 : 0}s`)),
     fish: () => past(at(0, 590, 2.3, P('M34 -20 Q10 -48 -20 -22 L-36 -38 V-4 L-20 -18 Q10 6 34 -20Z', '#f0925c') + C(21, -24, 4, '#fff') + C(22, -24, 2, '#3b2a3d') + L('M26 -14 q-6 5 -12 1', '#a8433c', 2.4)), [-90, 490, 180, 110], -140, 1340, 11, 1, { cls: 'lfswim', c: '🐟' })

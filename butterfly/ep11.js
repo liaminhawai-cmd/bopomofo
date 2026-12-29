@@ -1,4 +1,4 @@
-/* Episode 11 — Everybody Speaks English. Dusty comes from Texas to stay with Ama and Grandad. Dusty and Grandad both speak English, and still get it wrong:
+/* Episode 11 — Everybody Speaks English. Dusty comes from Texas to stay with Ama and Grandad, and turns up in Mr Mack's shop. Dusty and Grandad both speak English, and still get it wrong:
    restroom, bathroom, jelly, trolley, thongs, torch, bin. Nobody says what a word means before it goes wrong.
    Dusty is one real person's voice (REAL in voices.js). The trolley scenes have no recordings: they are just for reading. Never "he" or "she": just Dusty. */
 Object.assign(CAST, {
@@ -23,19 +23,40 @@ Object.assign(BG, {
 SOUNDS.beep = () => tune([84, 0, 0, 84, 0, 0, 84], 0.2);
 
 EPISODES.push({
-  id: 'ep11', needs: ['ep10'], at: { map: 'mel', pin: 'marsh', who: ['bmama', 'grandad'] }, title: 'Dusty\'s Big Hat', zh: '大帽子', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🤠', color: '#f7e0c4',
-  noMap: true, start: 'gate',
+  id: 'ep11', needs: ['ep5'], at: { map: 'mel', pin: 'shop', who: ['mack'] }, title: 'Dusty\'s Big Hat', zh: '大帽子', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🤠', color: '#f7e0c4',
+  noMap: true, start: 'hat',
   scenes: {
-    gate: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
-      ['_', 'A cousin from Texas is coming to stay. A taxi stops at the gate. A very big hat gets out. Dusty is under it.', { mood: { bf: 'shocked' } }],
+    hat: { bg: 'shop', cast: ['bf', 'bao', 'mack', 'dusty'], lines: [
+      ['mack', 'Butterfly! Shh. There is a HAT in my shop.'],
+      ['bf', 'Did somebody leave it here?'],
+      ['mack', 'No. It is walking.', { mood: 'scared' }],
+      ['_', 'A very big hat goes past the chocs. It goes past the mints. Then it turns round. Dusty is under it.', { in: ['dusty'], mood: { bf: 'shocked', mack: 'shocked' } }],
       ['dusty', 'Howdy! I am Dusty. I\'m from Texas!'],
       ['bao', { zh: '好大的帽子！', en: 'What a big hat!' }, { mood: 'shocked' }],
       ['bf', { zh: '比你還大！', en: 'It is bigger than you!' }],
       ['_', '包包 wants to draw the hat in his book. It will not fit on the page.']
-    ], task: { kind: 'hanzi', c: '大', show: true, title: '✍️ The big hat', ask: 'Write 大 (big) next to his picture.' }, then: 'gate2' },
+    ], task: { kind: 'hanzi', c: '大', show: true, title: '✍️ The big hat', ask: 'Write 大 (big) next to his picture.' }, then: 'lost' },
+    // Why Dusty is here, and why they all go to Bacchus Marsh.
+    lost: { bg: 'shop', cast: ['bf', 'bao', 'mack', 'dusty', 'grandad'], lines: [
+      ['bf', 'Are you lost?'],
+      ['dusty', 'I think so. I came to stay with my cousins. They have ten sheep and an apple tree.'],
+      ['bf', 'That is Ama and Grandad! Do they know you are here?'],
+      ['dusty', 'Yep! I sent a letter. I said I would come in the fall.'],
+      ['_', 'BANG! The door flies open. It is Grandad. He has a bandage in each hand.', { in: ['grandad'], look: { grandad: 'bandages' }, snd: 'bang', mood: { bf: 'shocked', mack: 'shocked' } }],
+      ['grandad', 'Dusty! I got your letter! Are you OK? Which leg is it?', { mood: 'scared' }],
+      ['dusty', 'Which leg is what?', { mood: 'shocked' }],
+      ['grandad', 'You said you had a FALL!'],
+      ['dusty', 'I said I would come IN the fall. When the leaves come down!'],
+      ['grandad', 'That is AUTUMN, mate.'],
+      ['_', 'Grandad looks at his bandages. He looks a bit sad.'],
+      ['grandad', 'Well, hop in the ute. Ama has made lunch.', { look: { grandad: '' } }]
+    ], go: 'ute' },
+    ute: { bg: 'drive', cast: ['bf', 'bao', 'grandad', 'dusty'], ride: { car: 'ute', road: 'bush', seats: ['grandad', 'dusty', 'bao', 'bf'] }, lines: [
+      ['_', 'They drive to Bacchus Marsh. Grandad looks out of the side window. All he can see is hat.'],
+      ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }]
+    ], go: 'gate2' },
     gate2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
-      ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],
       ['dusty', 'That was a long trip. May I please use the restroom?', { look: { dusty: 'wig' } }],
       ['grandad', 'A rest room? Righto. Come with me, mate.']
     ], go: 'rest' },
@@ -209,7 +230,7 @@ EPISODES.push({
     ], go: 'socks' },
     nevstop: { bg: 'icestreet', cast: ['bf', 'bao', 'grandad', 'dusty', 'nev'], sound: 'icecream', lines: [
       ['_', 'Ding-a-ling-a-ling! Nev\'s van comes round the corner. It stops in front of the bin truck.'],
-      ['nev', 'Is it the lady with the fish heads? I have shut the window!', { mood: 'scared' }],
+      () => ['nev', isDone('ep10') ? 'Is it the lady with the fish heads? I have shut the window!' : 'Is it the man with the broccoli? I have shut the window!', { mood: 'scared' }],   // the last bad day he had
       ['bf', 'No! We just need to stop that truck!'],
       ['_', 'The driver of the bin truck gets out. He wants a cone with nuts. The bin tips over.']
     ], go: 'socks' },

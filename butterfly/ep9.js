@@ -9,15 +9,26 @@ Object.assign(CAST, {
 Object.assign(BG, {
   burger:  { sky: '#fdebd0', ground: '#d9c7a8', where: 'The burger shop, Melbourne' },
   yumcha:  { sky: '#f7dfc8', ground: '#b98b62', where: 'A Chinese restaurant, Melbourne' },
+  landsign: { sign: { t: 'ANNE +\nWARREN', cls: 'pair', by: 'grandad' }, sky: '#cfe6ff', ground: '#d9d9d9', where: 'The airport' },
   tapas:   { sky: '#f6d3a8', ground: '#b5764e', where: 'A Spanish restaurant, Melbourne' }
 });
 
 EPISODES.push({
-  id: 'ep9', needs: ['ep6'], at: { map: 'mel', pin: 'marsh', who: ['bmama', 'grandad'] }, title: 'Three Dinners', zh: '三頓晚餐', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍽️', color: '#f9dccb',
-  noMap: true, start: 'meet',
+  id: 'ep9', needs: ['ep5'], at: { map: 'mel', pin: 'airport' }, title: 'Three Dinners', zh: '三頓晚餐', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🍽️', color: '#f9dccb',
+  noMap: true, start: 'wait',
   scenes: {
-    meet: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
-      ['_', '外婆 and 外公 come to Australia. Ama and Grandad give them a big wave.'],
+    wait: { bg: 'landsign', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+      ['_', 'Butterfly and 包包 go to the airport. Look who is here! It is Ama and Grandad.'],
+      ['bf', 'Are you going on a plane?'],
+      ['bmama', 'No, darling. We are here to meet somebody.'],
+      ['bf', 'Who?'],
+      ['grandad', 'I can not tell you. It is a SECRET.'],
+      ['_', 'Butterfly looks at his sign.'],
+      ['bf', 'I think I know who it is.'],
+      ['grandad', 'How? Who told you?', { mood: 'shocked' }]
+    ], go: 'meet' },
+    meet: { bg: 'landsign', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
+      ['_', 'The doors open. Out come 外婆 and 外公! 外公 has one small bag. 外婆 has six big ones.', { in: ['ama', 'agong'], look: { ama: 'sixbags', agong: 'onebag' } }],
       ['grandad', 'G\'day, Butterfly!'],
       ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
       ['grandad', 'Good to see you, Warren! And you, Anne!'],

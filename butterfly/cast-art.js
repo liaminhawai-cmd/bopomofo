@@ -270,6 +270,10 @@ const LOOKS = (() => {
     hatoff: '<g></g>', hatnose: '<g></g>',   // where the hat is: game.css moves it
     reading: '<g fill="#fff" fill-opacity=".35" stroke="#2f2838" stroke-width="4.5"><circle cx="79" cy="90" r="16"/><circle cx="121" cy="90" r="16"/><path d="M95 88 q5 -4 10 0" fill="none"/></g>',
     gethat: '<path d="M134 142 Q176 140 176 96 Q176 66 162 50 L148 58 Q160 78 158 100 Q156 120 132 126Z" fill="#d5665a" stroke="#3b2a3d" stroke-width="5" stroke-linejoin="round"/><circle cx="152" cy="48" r="11" fill="#efbf98" stroke="#3b2a3d" stroke-width="5"/>',   // Grandad's hand, up at his hat
+    // A bandage in each hand. Bags for a trip: six for 外婆, one for 外公.
+    bandages: [44, 156].map(x => C(x, 192, 15, '#fff') + C(x, 192, 6, '#f3d9c8') + P(`M${x - 13} 200 q-4 14 2 26 h11 q-5 -12 -1 -20Z`, '#fff')).join(''),
+    sixbags: [[-6, 222, '#e5484d'], [-2, 190, '#3f8f63'], [-8, 158, '#e0a12f'], [156, 222, '#2f6fb0'], [152, 190, '#d9657a'], [158, 158, '#7a5bb0']].map(([x, y, f]) => P(`M${x + 16} ${y} v-7 h16 v7`, 'none') + P(`M${x} ${y} h48 v28 h-48Z`, f)).join(''),
+    onebag: P('M160 222 v-7 h12 v7', 'none') + P('M150 222 h32 v26 h-32Z', '#8d6545'),
     hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)
     firestick: '<ellipse cx="176" cy="62" rx="110" ry="104" fill="#fff3a0" opacity=".4"/>' + L('M160 204 L176 96', 17) + L('M160 204 L176 96', 10, '#8a5a33') + P('M178 108 Q138 92 150 52 Q160 62 164 46 Q168 16 188 -2 Q188 28 202 38 Q206 30 206 22 Q226 62 210 88 Q200 106 178 108Z', '#ff8a2b') + '<path d="M179 102 Q158 90 168 66 Q174 72 180 44 Q198 66 196 84 Q192 100 179 102Z" fill="#ffe27a"/>',

@@ -14,7 +14,7 @@ function quiet() { if (penStop) penStop(); if (memOff) memOff(); if (cardOff) ca
 function openBook(id) {
   const ep = window.EPISODES.find(e => e.id === id), was = S.book ? S.book.was : JSON.stringify(BOOK_KEEPS()); quiet();
   // Read before the game kept a list of the scenes she had seen: then she has seen them all.
-  const ep = window.EPISODES.find(e => e.id === id), seen = S.seen = S.seen || {}; if (ep && isDone(id) && !Object.keys(ep.scenes).some(k => seen[id + ':' + k])) Object.keys(ep.scenes).forEach(k => { seen[id + ':' + k] = 1; });
+  const chap = window.EPISODES.find(e => e.id === id), seen = S.seen = S.seen || {}; if (chap && isDone(id) && !Object.keys(chap.scenes).some(k => seen[id + ':' + k])) Object.keys(chap.scenes).forEach(k => { seen[id + ':' + k] = 1; });
   S.book = { ep: id, was }; S.story.cur = null; S.story.past = []; S.names = Object.assign({}, S.names); save(); inBook(); rustle();
   startEpisode(id, true);
   if (window.__fast) return;

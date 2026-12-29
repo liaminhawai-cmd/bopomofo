@@ -110,7 +110,7 @@ EPISODES.push({
     ], task: { kind: 'readpick', title: '🛒 The big shops', ask: 'Why did Grandad drive to the big shops?', options: [{ e: '🥛', label: 'to get milk', ok: true, why: 'Yes! Dusty drank all the rest.' },
         { e: '🚋', label: 'to go on a tram', why: 'No. He wants a trolley, not a trip.' }, { e: '👒', label: 'to get a hat', why: 'He has a hat. It has had jelly on it, but he has one.' }] }, then: 'tram' },
     tram: { bg: 'tramstop', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], lines: [
-      ['_', 'Ding ding! A tram stops at the shops. Dusty hops off.', { hot: [455, 440], snd: 'ding', by: '', mood: { grandad: 'shocked', bao: 'shocked' } }],
+      ['_', 'Ding ding! A tram stops at the shops. Dusty hops off.', { hot: [385, 320], snd: 'ding', by: '', mood: { grandad: 'shocked', bao: 'shocked' } }],
       ['dusty', 'I got you a trolley! It is a BIG one!', { mood: 'laugh' }],
       ['grandad', 'That is a TRAM!', { mood: 'shocked' }],
       ['trish', 'Are you the man with no milk?'],
@@ -126,7 +126,7 @@ EPISODES.push({
       ['_', 'Grandad looks at his trolley. There is one bag of peas in it.', { mood: { grandad: 'shocked' } }]
     ], go: 'thongs' },
     belltram: { bg: 'tramfull', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolley' }, lines: [
-      ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { act: 'tramrun', hot: [455, 440], snd: 'ding' }],
+      ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { act: 'tramrun', hot: [385, 320], snd: 'ding' }],
       ['trish', 'But I am not going yet!', { mood: 'shocked' }],
       ['_', 'Now there is nobody in the shop. Grandad gets all the milk. He is very happy.', { mood: { grandad: 'laugh' } }]
     ], go: 'thongs' },

@@ -13,8 +13,10 @@ const MY_LINES = {
   plane:  { e: '📢', at: 'The airport speaker', t: 'This is your plane. Hold on to your hat!' }
 };
 /* Things Butterfly says a lot. TO ADD ONE, ADD A LINE HERE. Nothing else is needed:
-   the first time Butterfly is about to say it, the game asks her to say it. After that, every line of
-   Butterfly's that has it at the start of a sentence uses her voice. No more than three new ones a chapter.
+   the first time Butterfly is about to say it, on whatever way she went through the story, Zoe says it instead (askSaying). After that, every line of
+   Butterfly's that has it at the start of a sentence uses her voice. alone: true = only when it is all there is up to the next stop (a name).
+   The same goes for a line of Butterfly's that is the same as one of MY_LINES: nothing is read in her head first and recorded later.
+   A { record } step that she has already recorded somewhere else does not ask again: Butterfly just says it, in her voice (hadIt).
    She can add her own too (in the bag: Butterfly's voice). What she says when she is tapped: TAPS. */
 const SAYINGS = {
   huh:     { zh: '聽不懂！', en: 'I do not understand!' },   // asked for before the first line in Taiwanese (story.js)
@@ -23,7 +25,13 @@ const SAYINGS = {
   stop:    { t: 'Stop!' },
   ohno:    { t: 'Oh no!' },
   hmm:     { t: 'Hmm...' },
-  waipo:   { zh: '外婆！', en: 'Waipo! (Grandma!)' },
+  wait:    { t: 'Wait!' },
+  quick:   { t: 'Quick!' },
+  fix:     { t: 'I can fix it.' },
+  pocket:  { t: 'Can I earn some pocket money?' },
+  grandad: { t: 'Grandad!', alone: true },
+  waipo:   { zh: '外婆！', en: 'Waipo! (Grandma!)', alone: true },
+  waigong: { zh: '外公！', en: 'Waigong! (Grandpa!)', alone: true },
   xiexie:  { zh: '謝謝！', en: 'Thank you!' },
   nihao:   { zh: '你好！', en: 'Hello!' }
 };
@@ -37,18 +45,28 @@ function sayingIn(what) {
   const bits = text.split(/[.!?,;:。！？，…]+/).map(bareSay).filter(Boolean); let best = null;
   Object.entries(mySayings()).forEach(([id, m]) => {
     const say = bareSay(m.zh || m.t); if (!say) return;
-    const at = bits.findIndex(b => b === say || (HAN.test(say) ? b.startsWith(say) : b.startsWith(say + ' ')));
+    const at = bits.findIndex(b => b === say || !m.alone && (HAN.test(say) ? b.startsWith(say) : b.startsWith(say + ' ')));
     if (at >= 0 && (!best || at < best.at || (at === best.at && say.length > best.len))) best = { id, at, len: say.length, whole: bits.length === 1 && bits[0] === say };
   });
   return best;
 }
-// Butterfly is about to say something she has no voice for yet: ask, at most once a scene and three times a chapter.
+// Is this whole line one of the lines she records for something else in the story (MY_LINES)? → its id
+const lineIn = what => { const text = typeof what === 'string' ? what : what && what.zh, say = text && bareSay(text); return say ? Object.keys(MY_LINES).find(k => bareSay(MY_LINES[k].zh || MY_LINES[k].t) === say) || null : null; };
+/* Butterfly is about to say something she has no voice for yet: Zoe says it now. It goes by what she has recorded, not by where she is.
+   Not in the journal, not for the rest of the day once the microphone has failed (the grown-up has been here once), and never a third one in a row. */
+const REC = { row: 0, lines: 9 };   // how many in a row, and how many lines since the last one
+const micOut = () => S.micOff === today();
+const mayAsk = id => !S.book && !micOut() && !(S.myVoice || {})[id];
 function askSaying(l) {
   if (!Array.isArray(l) || l[0] !== 'bf' || (l[2] && l[2].play)) return null;
-  const s = sayingIn(fillNames(l[1])); if (!s || (S.myVoice || {})[s.id]) return null;
-  const a = cur.asked = cur.asked || { ids: [], scenes: [] };
-  if (a.ids.includes(s.id) || a.ids.length >= 3 || a.scenes.includes(cur.scene)) return null;
-  return { record: s.id, who: 'bf', ask: SAY_ASK[Object.keys(S.myVoice || {}).filter(k => SAYINGS[k]).length % SAY_ASK.length], done: () => { a.ids.push(s.id); a.scenes.push(cur.scene); } };
+  const what = fillNames(l[1]), id = lineIn(what) || (sayingIn(what) || {}).id;
+  return id && mayAsk(id) && !(REC.row > 1 && REC.lines < 2) ? askFor(id) : null;
+}
+const askFor = id => ({ record: id, who: 'bf', ask: myLine(id).ask || SAY_ASK[Object.keys(S.myVoice || {}).filter(k => SAYINGS[k]).length % SAY_ASK.length] });
+// A { record } step for something she has already said: Butterfly says it. null: the next line is that already.
+function hadIt(l, next) {
+  const m = myLine(l.record), what = m.zh ? { zh: m.zh, en: m.en } : m.t;
+  return Array.isArray(next) && next[0] === 'bf' && lineIn(next[1]) === l.record ? null : ['bf', what, { play: l.record }];
 }
 /* Tap Butterfly and she says something back that fits what is going on: the first one here that is true. Never just any phrase.
    Zoe can record them (🎤 in the bag); until then the machine says them. */
@@ -168,8 +186,8 @@ function skipPassword(ok) {
   return box;
 }
 // Kept: it is not on the list any more. Skipped: it is.
-function keptVoice(id) { (S.myVoice = S.myVoice || {})[id] = today(); if (S.toRecord) delete S.toRecord[id]; save(); }
-function skipVoice(id) { (S.toRecord = S.toRecord || {})[id] = today(); log('Could not record: ' + (myLine(id).zh || myLine(id).t), 0); save(); }
+function keptVoice(id) { delete S.micOff; (S.myVoice = S.myVoice || {})[id] = today(); if (S.toRecord) delete S.toRecord[id]; save(); }
+function skipVoice(id) { if (!DEV.on) S.micOff = today(); (S.toRecord = S.toRecord || {})[id] = today(); log('Could not record: ' + (myLine(id).zh || myLine(id).t), 0); save(); }
 
 /* The recorder: one big button, then hear it, do it again or keep it. keep(blob) once she likes it.
    later(): leave it. In the story (must) the way out only shows once the microphone has failed, or has heard nothing twice. */
@@ -224,7 +242,7 @@ function recorder(id, keep, later, must) {
 
 // In the story.
 function recordStep(l, then) {
-  const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = '';
+  const m = myLine(l.record), isZh = !!m.zh, text = m.zh || m.t, t = $('talk'); t.innerHTML = ''; REC.row = REC.lines < 2 ? REC.row + 1 : 1; REC.lines = 0;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === l.who));
   const line = h('div', { class: 'line myline' + (isZh ? ' zhbig cjk' : '') }, h('span', {}, text));
   const pen = penButton(() => line.firstChild, text, isZh, 0, 'Line read aloud', () => true, () => {});   // how to say it is free: she has to say it herself pen.classList.add('mini');

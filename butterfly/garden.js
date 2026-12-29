@@ -142,7 +142,11 @@ function openGarden(bed, ask) {   // ask: she asks for a job first (ASK in peopl
 function gAsk(bed, i) {
   if (i >= ASK[bed].length) { (S.asked = S.asked || {})[bed] = 1; save(); return gStart(bed); }
   const [who, t] = ASK[bed][i], l = BEDS[bed] && BEDS[bed].who || 'grandad'; gClear(); GD.who = l; GD.foot.replaceChildren(gBtn('◂', closeGarden, 'gbye')); gBf(330, 520); gDraw(gWho(l, 640, 570, 400), bed === 'garden' ? LAWN : WIDE(-900, '#f6e6cb') + WIDE(470, '#d9b98a'));
+  // The first time she says it, she says it out loud (myvoice.js). After that it is her voice.
+  const say = who === 'bf' && sayingIn(HAN.test(t) ? { zh: t } : t), m = say && !say.at && mayAsk(say.id) && myLine(say.id), again = () => gAsk(bed, i);
+  if (m) return gSay(m.zh || m.t, [h('div', { class: 'small' }, askFor(say.id).ask), recorder(say.id, async b => { await myDB.put(say.id, b); earn(5, 'Recorded her voice: ' + (m.zh || m.t)); keptVoice(say.id); again(); }, () => { skipVoice(say.id); again(); }, true)], who, true);
   gSay(t, [h('div', { class: 'btns' }, gBtn('▸', () => gAsk(bed, i + 1), 'go nextb'))], who);
+  if (say && !say.at && (S.myVoice || {})[say.id]) myDB.get(say.id).then(b => { if (b && G_box()) myPlay(b); });
 }
 function gStart(bed) {
   BEDS[bed] && BEDS[bed].bye ? gBed(bed) : S.garden.hi ? BEDS[bed] ? gBed(bed) : gCount('grow') ? gHome() : gBed('grow') : gHello(0);
@@ -175,9 +179,9 @@ function gDown(e) {
 const gClear = () => { clearTimeout(GD.t); GD.key = GD.drag = GD.tap = GD.drop = GD.slide = GD.walk = null; GD.busy = false; GD.pic.querySelector('.gsheep').innerHTML = ''; GD.pic.querySelector('.gheld').replaceChildren(); };
 const gDraw = (art, bg = LAWN) => { GD.pic.firstChild.innerHTML = `<svg viewBox="0 0 1000 640">${bg}${art}</svg>`; };
 // Somebody says something, and under it what she can do.
-function gSay(text, ctl = [], who) {
+function gSay(text, ctl = [], who, free) {
   who = who || GD.who || 'grandad'; const zh = CJK.test(text);
-  const line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Garden line read aloud')) { talker = who; penSays(line, text, zh, 1); } } }); penLabel(pen, CFG.readCost);
+  const line = h('div', { class: 'line' }, text), pen = h('button', { class: 'mini', onclick: () => { if (free || spend(CFG.readCost, 'Garden line read aloud')) { talker = who; penSays(line, text, zh, 1); } } }); penLabel(pen, free ? 0 : CFG.readCost);
   GD.inner.replaceChildren(h('div', { class: 'gline' }, who === '_' ? null : faceOf(who), h('div', {}, line, pen)), ...ctl.filter(Boolean)); gFit(); requestAnimationFrame(gFit);
 }
 const gLater = (f, ms) => { clearTimeout(GD.t); GD.t = setTimeout(() => { if (G_box()) f(); }, window.__fast ? 0 : ms); };

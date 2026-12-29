@@ -389,13 +389,16 @@ function nextLine() {
     if (l && l.tap) return tapStep(l, () => { cur.line++; save(); nextLine(); });
     if (l && l.catch) { if (!window.speechSynthesis) { cur.line++; showLine([l.who, HAN.test(l.catch) ? { zh: l.catch } : l.catch]); return; } return catchStep(l, () => { cur.line++; save(); nextLine(); }); }
     // Before the first line in Taiwanese: what Butterfly says when she does not understand, in Zoe's voice.
-    if (l && l[1] && l[1].hok && !(S.myVoice || {}).huh && !(S.toRecord || {}).huh) return recordStep({ record: 'huh', who: 'bf', ask: 'Sometimes 外婆 and 外公 speak Taiwanese. I do not get it! Then I say this. Will you say it for me?' }, () => { save(); nextLine(); });
-    if (l && l.record && S.book) { cur.line++; continue; }
-    if (l && l.record) return recordStep(l, () => { cur.line++; save(); nextLine(); });
+    if (l && l[1] && l[1].hok && mayAsk('huh')) return recordStep({ record: 'huh', who: 'bf', ask: 'Sometimes 外婆 and 外公 speak Taiwanese. I do not get it! Then I say this. Will you say it for me?' }, () => { save(); nextLine(); });
+    if (l && l.record) {
+      if (S.book && !(S.myVoice || {})[l.record]) { cur.line++; continue; }
+      if ((S.myVoice || {})[l.record]) { const had = hadIt(l, lines[cur.line + 1]); cur.line++; save(); if (!had) continue; return showLine(had); }
+      return recordStep(l, () => { cur.line++; save(); nextLine(); });
+    }
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
-    const ask = !sc.visit && askSaying(l);
-    if (ask) return recordStep(ask, () => { ask.done(); save(); nextLine(); });
+    const ask = askSaying(l);   // the first time she says it, she says it out loud
+    if (ask) return recordStep(ask, () => { save(); nextLine(); });
     cur.line++; save();
     showLine(l);
     return;
@@ -447,7 +450,7 @@ function sayLine(host, back, text, isZh, gap, then) {
   wait(8000 + gap, go);
 }
 function showLine(l, again) {
-  const who = l[0], what = fillNames(l[1]), mine = l[2] && l[2].play; myStop(); talker = who;
+  const who = l[0], what = fillNames(l[1]), own = who === 'bf' && lineIn(what), mine = l[2] && l[2].play || own && (S.myVoice || {})[own] && own; myStop(); talker = who; REC.lines++;
   const c = CAST[who] || CAST._;
   document.querySelectorAll('.av').forEach(a => a.classList.toggle('talking', a.dataset.id === who));
   if (!again) keepMemory(who, what);   // again: the same line in English, already in what she remembers
@@ -513,7 +516,9 @@ function showLine(l, again) {
     const answer = h('button', { class: 'choice hokbtn go hidden' + (reZh ? ' cjk' : ''), onclick: () => {
       row.querySelectorAll('button').forEach(b => b.disabled = true);
       if (nextIsMine) return nextLine();
-      talker = 'bf'; sayOut(re, reZh, 300, nextLine);
+      const s = sayingIn(reZh ? { zh: re } : re), say = () => { talker = 'bf'; sayOut(re, reZh, 300, nextLine); };
+      if (s && mayAsk(s.id)) return recordStep(askFor(s.id), nextLine);   // her first time saying it
+      say();
     } }, re);
     const huh = h('button', { class: 'choice hokbtn cjk hidden', onclick: () => {
       huh.remove(); again.disabled = true; answer.classList.add('hidden');
@@ -556,7 +561,7 @@ function showLine(l, again) {
   t.classList.toggle('oncall', !!who && at.call === who);
   document.querySelectorAll('.phonecall').forEach(p => p.classList.toggle('talking', at.call === who));
   t.append(face, body, h('div', { class: 'btns' }, next));
-  if (mine) { placeTail(who); readWait(next, what); playMine(mine, l[2].twice, who, next, body, speakBtn); }
+  if (mine) { placeTail(who); readWait(next, what); playMine(mine, l[2] && l[2].twice, who, next, body, speakBtn); }
   else {
     if (lineEl) decorateLine([who, what], lineEl, next, speakBtn); else placeTail(who);
     const s = who === 'bf' && sayingIn(what);   // Butterfly says this one in her voice

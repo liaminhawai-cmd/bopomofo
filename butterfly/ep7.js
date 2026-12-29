@@ -23,7 +23,7 @@ Object.assign(BG, {
   heart:    { sign: { t: '愛', cls: 'card', by: 'agong' }, sky: '#1f2350', ground: '#4b3f62', where: '小龍\'s street, China', dark: true }
 });
 Object.assign(ZY_EXTRA, { '倒': 'ㄉㄠˋ' });   // upside down
-Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!' } });
+Object.assign(MY_LINES, { wake: { e: '⏰', at: 'What wakes 外公 up', zh: '外公，起床！', en: '外公, wake up!', ask: 'He is fast asleep. Will you yell it with me?' } });
 
 EPISODES.push({
   id: 'ep7', needs: ['ep6'], at: { map: 'tw', pin: 'house', who: ['ama'] }, title: '外公 Goes to China', zh: '外公去中國', flag: '🇨🇳', wear: { bao: 'sticker' }, cover: '🏯', color: '#f6d9cf',

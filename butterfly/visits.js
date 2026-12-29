@@ -64,7 +64,7 @@ function newVisit(m, pin, ctx) {
 }
 /* Play it as a scene of its own. The save stays on the map, so closing the game in the middle is fine. */
 function goVisit(m, pin, found, back) {
-  const keep = cur; keep.asked = keep.asked || { ids: [], scenes: [] }; keep.at = keep.at || {}; setAt(m, pin);
+  const keep = cur; keep.at = keep.at || {}; setAt(m, pin);
   EP.scenes['~visit'] = { bg: found.v.bg, cast: found.v.cast, look: found.v.look, life: found.v.life, lines: found.v.l, visit: () => {
     cur = keep; (S.visits = S.visits || {})[found.key] = today(); earn(1, 'Looked around'); back();
   } };

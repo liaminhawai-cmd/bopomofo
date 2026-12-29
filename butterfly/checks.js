@@ -303,11 +303,11 @@ Object.assign(TASKS, {
       let heard = false;
       const listen = t.text ? h('div', { class: 'btns' }, penButton(() => note, t.text, isZh, CFG.readCost, isZh ? 'Chinese story read aloud' : 'Note read aloud', () => heard, () => { heard = true; })) : null;
       if (t.pics) {
-        const items = Object.entries(t.pics).map(([w, e]) => ({ w, e })), spare = items.length > 1 && decoyFor(Object.keys(t.pics), t.text, isZh);
+        const items = Object.entries(t.pics).map(([w, e]) => ({ w, e })), spare = t.spare ? { w: '-', e: t.spare, spare: true } : items.length > 1 && decoyFor(Object.keys(t.pics), t.text, isZh);
         if (spare) items.push(spare);
         const spots = isZh ? zhSpots(note, t.text, Object.keys(t.pics)) : wordSpots(note, t.text);
-        p.append(h('div', { class: 'dragsay' }, (t.pull ? 'Drag the words onto the pictures. ' : 'Drag the pictures onto the words. ') + (spare ? SPARE_SAY : '')), row, fb, listen || '');
-        matchUp(spots, items, row, { pull: t.pull, keep: t.pull, group: isZh, right: (it, sp) => { if (!t.pull) sp.el.after(h('span', { class: 'gotpic noruby' }, it.e)); }, done: win });
+        p.append(h('div', { class: 'dragsay' }, t.drag || (t.pull ? 'Drag the words onto the pictures. ' : 'Drag the pictures onto the words. ') + (spare ? SPARE_SAY : '')), row, fb, listen || '');
+        matchUp(spots, items, row, { words: t.words, pull: t.pull, keep: t.pull, group: isZh, right: (it, sp) => { if (!t.pull) sp.el.after(h('span', { class: 'gotpic noruby' }, it.e)); }, done: win });
         return;
       }
       const slot = h('span', { class: 'slot' }, '?'), items = t.options.map((o, i) => ({ w: o.ok ? 'yes' : 'no' + i, e: h('span', {}, o.e, o.label ? h('span', { class: 'cap' }, ' ' + o.label) : null), o }));
@@ -319,6 +319,7 @@ Object.assign(TASKS, {
   },
   zhstory(t, reward, done) { TASKS.readpick(Object.assign({ zhText: true }, t), reward, done); },
   /* Signs with one character each: drag every sign onto its picture. pics: { 花: '🌸' }
+     spare: a word with no picture. zy: true = ㄅㄆㄇ on the words (bare: but not on these characters, she writes them next).
      back: true = she drags the China one (龙) onto the Taiwan one (龍, with its ㄅㄆㄇ). */
   zhpick(t, reward, done) {
     openPanel(t.title || '🀄 Put up the signs', p => {
@@ -326,9 +327,10 @@ Object.assign(TASKS, {
       const fb = h('div', { class: 'fb' }), top = h('div', { class: 'wigrow slots noruby' }), row = h('div', { class: 'wigrow noruby' });
       const spots = shuffle(Object.entries(t.pics)).map(([w, e]) => { const el = h('div', { class: 'slot' }, t.back ? h('span', { class: 'cjk', html: rubyHTML(e[0]) }) : typeof e[0] === 'function' ? e[0]() : e[0], h('span', { class: 'cap' }, e[1])); top.append(el); return { el, w }; });
       p.append(top, row, fb);
-      matchUp(spots, Object.keys(t.pics).map(w => ({ w, e: w })), row, { words: true,
+      const chip = w => { if (!t.zy) return w; const el = h('span', { class: 'cjk', html: rubyHTML(w) }); el.querySelectorAll('.zc').forEach(z => { if ((t.bare || '').includes(z.firstChild.textContent)) z.replaceWith(z.firstChild); }); return el; };
+      matchUp(spots, Object.keys(t.pics).concat(t.spare || []).map(w => ({ w, e: chip(w) })), row, { words: true,
         right: (it, sp) => { sp.el.append(h('span', { class: 'got cjk', html: t.back ? it.w : rubyHTML(it.w) })); zh(t.back ? t.pics[it.w][0] : it.w); },
-        wrong: it => { const o = CHAR[it.w]; if (!o) fb.textContent = 'That one means ' + t.pics[it.w][1] + '.'; else fb.innerHTML = '<span class="cjk noruby">' + it.w + ' ' + o.zy + '</span> means ' + esc(o.m) + '.'; },
+        wrong: it => { const o = CHAR[it.w]; if (it.w === t.spare) fb.textContent = 'There is no picture for that one.'; else if (!o) fb.textContent = 'That one means ' + t.pics[it.w][1] + '.'; else fb.innerHTML = '<span class="cjk noruby">' + it.w + ' ' + o.zy + '</span> means ' + esc(o.m) + '.'; },
         done: tries => { track('hz:pick', tries === 0, t.c); fb.innerHTML = 'Yes!' + plusCoins(reward(true, tries ? 3 : 6, 'Matched signs: ' + Object.keys(t.pics).join(''))); contBtn(p, done, true); } });
     });
   },

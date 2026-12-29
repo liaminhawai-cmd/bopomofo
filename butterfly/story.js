@@ -542,10 +542,10 @@ function showLine(l, again) {
   } else if (what.es) {
     // Ama's bits of Spanish. Zoe can say she does not know Spanish, and then Ama says it in English, as a line like any other.
     // Or she goes on: she does not have to ask every time. Nothing in the story hangs on it.
-    const ask = h('button', { class: 'choice hokbtn', onclick: () => {
+    const ask = !what.only && h('button', { class: 'choice hokbtn', onclick: () => {
       ask.disabled = true; talker = 'bf'; sayLine(ask, who, ask.textContent, false, 600, () => showLine([who, what.en], true));
     } }, c.n + ', I don\'t know how to speak Spanish!');
-    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), h('div', { class: 'hokrow' }, ask));
+    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), ...(ask ? [h('div', { class: 'hokrow' }, ask)] : []));
     setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));

@@ -39,6 +39,9 @@ const ROUTES = {
   tw: { from: 'mel', to: 'tpe', bend: GEO(150, -2), off: '飛去台灣！ Off to Taiwan!', on: '到台灣了！ We are in Taiwan!' },
   au: { from: 'tpe', to: 'mel', bend: GEO(150, -2), off: '飛回澳洲！ Back to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
   cn: { from: 'tpe', to: 'pek', bend: GEO(126, 33), off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
+  // The far trips of chapter 12: all on one very wide map (farTrip). path = the way they go.
+  es: { far: 1, icon: 'swim', from: '台灣 Taiwan', to: 'Bermeo', path: [[120.6, 23.4], [114, 17], [109.5, 8], [104.8, 1], [97, 6.4], [88, 4], [70, -6], [54, -24], [38, -35], [18, -38], [4, -28], [-8, -8], [-20, 6], [-21, 20], [-15, 33], [-12, 42], [-8, 45.6], [-2.8, 44.4]], ms: 11000, off: '阿水 can swim all the way!', on: '到西班牙了！ We are in Spain!', btn: 'Swim ▸', stop: 'Get out ▸' },
+  eshome: { far: 1, icon: 'plane', from: 'Bilbao', to: '墨爾本 Melbourne', path: [[-2.9, 43.3], [20, 48], [55, 38], [85, 18], [112, -6], [130, -24], [144.8, -37.7]], ms: 5200, off: 'Time to go home!', on: '到墨爾本了！ We are in Melbourne!', btn: 'Fly ▸', stop: 'Land ▸' },
   home: { from: 'pek', to: 'tpe', bend: GEO(126, 33), off: '飛回台灣！ Back to Taiwan!', on: '到台灣了！ We are in Taiwan!' }
 };
 // [longitude, latitude, Chinese, English, kind]
@@ -85,6 +88,7 @@ function closeUp(id) {
 function flyTo(dest) {
   return new Promise(done => {
     if (window.__fast) return done();
+    if (ROUTES[dest].far) return farTrip(ROUTES[dest]).then(done);
     const go = ROUTES[dest], from = PLACES_W[go.from], to = PLACES_W[go.to], NS = 'http://www.w3.org/2000/svg';
     const ov = h('div', { id: 'travel', class: 'travel' }), { svg, g, names } = worldSVG();
     const mk = (tag, o) => { const e = document.createElementNS(NS, tag); Object.entries(o).forEach(([k, v]) => e.setAttribute(k, v)); g.append(e); return e; };
@@ -120,5 +124,27 @@ function flyTo(dest) {
         btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); };
       })));
     };
+  });
+}
+
+/* The far trips: half the world on one flat map. x = longitude x 10, y = -latitude x 10. */
+const FAR = {
+  europe: [[-9.5,43.5],[-8.8,37],[-6,36],[-2,36.7],[0,38.7],[3.3,42],[6,43],[9,44.4],[12,42],[15.8,38],[16.5,39.8],[18.5,40],[14,43.5],[13.5,45.5],[19,42],[21,37],[23.5,37],[23,40],[30,41],[36,45],[45,47],[60,50],[60,72],[42,67],[28,71],[14,68],[5,61.5],[7,58],[11,59],[13,55.5],[16.5,57],[18,61],[22,65.5],[24,65],[21.5,60.5],[29,60],[22,57],[20,54.5],[12,54.2],[10.5,57.4],[8.2,56.8],[8.5,54],[4.5,52.5],[1.6,50.6],[-1.5,49.4],[-4.6,48.4],[-1.8,46.5],[-1.4,43.4]],
+  britain: [[-5.4,50.1],[1.3,51.2],[1.6,52.8],[-.4,54.2],[-2,57.4],[-3.2,58.6],[-5.2,58.4],[-5.6,56],[-3.2,54.8],[-4.6,53.2],[-3,51.6]], ireland: [[-10,51.7],[-6.3,52.2],[-5.8,54.6],[-8,55.3],[-10,54]], iceland: [[-22.5,64],[-18,63.4],[-13.8,65],[-16,66.4],[-22.4,66]],
+  africabig: [[-6,35.8],[10,37.2],[11,34],[20,31],[32,31.2],[35,27],[37.5,20],[43,11.8],[51.2,11.8],[47,4],[40,-3],[40.5,-14],[35,-20],[32.5,-27.5],[27,-33.8],[19,-34.8],[16,-28],[12,-17],[13.4,-9],[9,-1],[9.4,4],[4,6.4],[-7.5,4.4],[-13,8.6],[-17,14.6],[-16.4,21.5],[-9.8,29.6]],
+  turkey: [[26,39.6],[36,42],[48,42],[60,40],[60,25],[52,24.4],[48,30],[36,36.4],[27.5,36.8]]
+};
+function farTrip(go) {
+  return new Promise(done => {
+    const X = -300, Y = -720, W = 1900, H = 1230, P = (lon, lat) => [lon * 10, -lat * 10], pts = o => softPath(o.map(q => P(...q)));
+    const lands = Object.entries(Object.assign({}, LANDS, { africa: null, hawaii: null, fiji: null, caledonia: null }, FAR)).filter(q => q[1]).map(([k, o]) => [k, pts(o)]);
+    const path = go.path.map(q => P(...q)), at = t => { const n = path.length - 1, f = Math.min(n - .0001, t * n), i = Math.floor(f), u = f - i, p = k => path[Math.max(0, Math.min(n, k))], c = d => .5 * (2 * p(i)[d] + (p(i + 1)[d] - p(i - 1)[d]) * u + (2 * p(i - 1)[d] - 5 * p(i)[d] + 4 * p(i + 1)[d] - p(i + 2)[d]) * u * u + (3 * p(i)[d] - p(i - 1)[d] - 3 * p(i + 1)[d] + p(i + 2)[d]) * u * u * u); return [c(0), c(1)]; };
+    const way = 'M' + Array.from({ length: 121 }, (_, i) => at(i / 120).map(v => v.toFixed(1)).join(',')).join(' L'), svg = `<svg class="worldsvg" viewBox="${X} ${Y} ${W} ${H}">` + lands.map(q => `<path class="shore" d="${q[1]}"/>`).join('') + lands.map(q => `<path class="land ${q[0]}" d="${q[1]}"/>`).join('') + `<path class="trail" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" d="${way}"/>` + [path[0], path[path.length - 1]].map(q => `<circle class="city" cx="${q[0]}" cy="${q[1]}" r="11"/>`).join('') + '</svg>';
+    const place = (e, lon, lat) => { const [x, y] = P(lon, lat); e.style.left = (x - X) / W * 100 + '%'; e.style.top = (y - Y) / H * 100 + '%'; return e; };
+    const box = h('div', { class: 'farbox', html: svg }), pet = h('div', { class: 'farpet noruby ' + go.icon, html: go.icon === 'plane' ? '✈️' : '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }), cap = h('div', { class: 'tcap' }, go.off), btn = h('button', { class: 'go' }, go.btn), ov = h('div', { id: 'travel', class: 'travel far' }, box, cap, h('div', { class: 'tbtns' }, btn));
+    [[-4, 40, '西班牙', 'Spain'], [20, 6, '非洲', 'Africa'], [104, 35, '中國', 'China'], [126, 26, '台灣', 'Taiwan'], [79, 23, '印度', 'India'], [134, -25, '澳洲', 'Australia'], [76, -24, '印度洋', 'Indian Ocean', 'sea'], [-16, -16, '大西洋', 'Atlantic Ocean', 'sea']].forEach(q => box.append(place(h('span', { class: 'cname ' + (q[4] || '') }, h('b', { class: 'cjk', html: rubyHTML(q[2]) }), h('small', {}, q[3])), q[0], q[1])));
+    [[25, 21, '🐪'], [22, -10, '🐘'], [37, -4, '🦁'], [21, -29, '🦒'], [47, -19, '🐒'], [101, 60, '🐻'], [103, 28, '🐼'], [136, -20, '🦘'], [62, -34, '🐋'], [90, -14, '🐢'], [2, -34, '🐧'], [-12, 0, '🐬'], [10, 51, '🏰'], [57, 8, '🐙']].forEach(q => box.append(place(h('i', { class: 'wpic noruby' }, q[2]), q[0], q[1])));
+    box.append(pet); document.body.append(ov); const trail = box.querySelector('.trail'), put = t => { const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004)), q = at(t); pet.style.left = (q[0] - X) / W * 100 + '%'; pet.style.top = (q[1] - Y) / H * 100 + '%'; trail.style.strokeDashoffset = String(1000 * (1 - t)); pet.style.transform = 'translate(-50%,-50%) ' + (go.icon === 'plane' ? `rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 45}deg)` : b[0] < a[0] ? 'scaleX(-1)' : ''); };
+    put(0); btn.onclick = () => { btn.classList.add('hidden'); let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / go.ms); put(t); if (t < 1) return requestAnimationFrame(step); cap.textContent = go.on; btn.textContent = go.stop; btn.classList.remove('hidden'); btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); }; }; requestAnimationFrame(step); };
   });
 }

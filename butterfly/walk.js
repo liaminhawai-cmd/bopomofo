@@ -188,7 +188,7 @@ TASKS.walk = (t, reward, done) => {
       else if (Math.hypot(w.x - w[id][0], w.y - w[id][1]) < 150 && now - waved > 9000 && !(w.hand.coffee || w.hand.tapas) && p.far) { waved = now; p.far = false; say(id, id === 'bernie' ? 'Not now, Butterfly. Look at this DOG! ... But I would stop for a coffee.' : 'Come in! The water is lovely! ... But I would get out for tapas.'); }
       if (w[id] !== 'with' && Math.hypot(w.x - w[id][0], w.y - w[id][1]) > 260) p.far = true;
     });
-    if (w.fed) Object.keys(w.fed).forEach(id => { const q = TOWN_TALK.find(x => x.id === id); if (w.fed[id] > 2 && Math.hypot(w.x - q.at[0], w.y - q.at[1]) > 520) { delete w.fed[id]; wear(folk[id], ''); folk[id].classList.remove('away2'); hudNow(); } });
+    if (w.fed) Object.keys(w.fed).forEach(id => { const q = TOWN_TALK.find(x => x.id === id); if (w.fed[id] > 2 && Math.hypot(w.x - q.at[0], w.y - q.at[1]) > 360) { delete w.fed[id]; wear(folk[id], ''); folk[id].classList.remove('away2'); hudNow(); } });
     const a = now / 9000, lx = 1000 + Math.cos(a) * 520, ly = 300 + Math.sin(a * 2) * 90; long.style.transform = `translate(${lx}px, ${ly}px) scaleX(${Math.sin(a) > 0 ? 1 : -1})`;
     if (!busy) { near = close(); act.classList.toggle('hidden', !near); if (near && act.textContent !== near.t) act.textContent = near.t; }
     camera(); const q = TOWN_TALK[w.got], T = q ? q.at : TOWN.end, none = !w.hand.coffee && !w.hand.tapas && (w.bmama !== 'with' || w.bernie !== 'with');

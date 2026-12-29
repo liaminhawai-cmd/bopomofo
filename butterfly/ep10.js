@@ -19,6 +19,8 @@ EPISODES.push({
       ['_', '外婆 ties up two big bags. Then she stands at the gate with them.', { look: { ama: 'rubbish' } }],
       ['ama', { zh: '我在等垃圾車。', en: 'I am waiting for the rubbish truck.' }],
       ['_', 'She waits all morning. She waits all afternoon. She will not sit down.'],
+      ['bf', { zh: '外婆，今天沒有垃圾車。', en: '外婆, there is no rubbish truck today.' }],
+      ['ama', { zh: '沒關係，我等。', en: 'That is OK. I will wait.' }],
       ['grandad', 'The bin truck comes on Monday, Anne. Today is Friday.']
     ], task: { kind: 'readpick', title: '🗑️ Bin day', ask: 'When can 外婆 put out the rubbish?', options: [{ e: '🗓️', label: 'Monday', ok: true, why: 'Yes. That is a long time to stand at a gate.' },
         { e: '🗓️', label: 'Friday', why: 'Friday is today. No truck comes today.' }, { e: '🌙', label: 'Tonight', why: 'In Taiwan, yes! But not here.' }] }, then: 'nevvan' },
@@ -32,10 +34,14 @@ EPISODES.push({
       ['ama', { zh: '謝謝！你今天好早！', en: 'Thank you! You are early today!' }, { act: 'vanbags' }]
     ], task: { kind: 'reply', who: 'nev', line: 'What did she say to me? 謝謝！你今天好早！', title: '💬 Tell Nev in English',
       options: [{ t: 'She says thank you. You are early today.', ok: true, back: 'Early for WHAT?' },
-        { t: 'She says she wants two big cones, please.', back: 'Two what? Two more BAGS?' },
-        { t: 'She says it is all for your dinner.', back: 'I had a pie. I am OK.' }] }, then: 'nevvan2' },
+        { t: 'She says thank you. You are very late today.', back: 'Late? I drove as fast as I could!' },
+        { t: 'She says sorry. It was a very old fish.', back: 'She does not LOOK sorry. She is waving.' }] }, then: 'tellvan' },
+    tellvan: { bg: 'icestreet', act: 'vanbags', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'nev'], lines: [
+      ['ama', { zh: '等一下！我還有三包！', en: 'Wait! I have three more bags!' }],
+      ['nev', 'Three MORE?', { mood: 'shocked' }]
+    ], task: { kind: 'build', zh: true, title: '🛑 Stop 外婆!', ask: 'Tell 外婆 about the van, in Chinese.', answer: '這 是 冰淇淋車', also: ['這 不是 垃圾車'], decoys: ['不是', '垃圾車'], say: '這是冰淇淋車！',
+        odd: { '這 是 垃圾車': '外婆 nods. She goes to get the three bags.', '這 不是 冰淇淋車': 'Nev looks at his van. He looks at his cones. "It is so!"' } }, then: 'nevvan2' },
     nevvan2: { bg: 'icestreet', act: 'vanbags', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'nev'], lines: [
-      ['bf', { zh: '外婆，這是冰淇淋車！', en: '外婆, this is an ice cream van!' }],
       ['ama', { zh: '可是它會唱歌！', en: 'But it sings!' }, { mood: 'shocked' }],
       ['bf', 'In Taiwan, the rubbish truck plays a song. When you hear it, you run out with your bag.'],
       ['nev', 'A rubbish truck that SINGS? Ha ha ha!', { mood: 'laugh' }],
@@ -69,6 +75,7 @@ EPISODES.push({
       ['ama', { zh: '我少了一個東西。', en: 'One of my things is missing.' }],
       ['ama', { zh: '外公呢？', en: 'Where is 外公?' }, { mood: 'shocked' }],
       ['_', 'They all look at the apple tree. 外公 is under it. He is fast asleep.', { call: '', in: ['agong'], look: { agong: 'sleep' } }],
+      ['bf', { zh: '外婆，他在睡覺。', en: '外婆, he is asleep.' }],
       ['grandad', 'We had better take him back.']
     ], go: 'hot' },
 
@@ -112,8 +119,8 @@ EPISODES.push({
         riddles: '"What sings and smells?" says the card. "Grandad," says Butterfly.',
         library: 'She has a book about a truck. The truck in the book does not sing.',
         voice: 'Butterfly sings the truck song. Six people run out with bags.' } },
-      ['_', 'She draws four trucks in her book, one for each word. Every word ends with 車.']
-    ], task: { kind: 'zhpick', c: '車', title: '🚛 Four trucks for Grandad', ask: 'Drag each word onto the right picture.',
+      ['_', 'She draws four trucks in her book. Then she writes the words. Every word ends with 車.']
+    ], task: { kind: 'zhpick', c: '車', title: '🚛 Four trucks for Grandad', ask: 'Drag each word onto the right picture. One word is not on the page.', zy: true, bare: '車', spare: '火車',
       pics: { '垃圾車': ['🚛', 'rubbish truck'], '冰淇淋車': ['🍦', 'ice cream van'], '消防車': ['🚒', 'fire truck'], '公車': ['🚌', 'bus'] } }, then: 'che' },
     che: { bg: 'truck', cast: ['bf', 'bao', 'grandad', 'ama', 'huang'], lines: [
       ['bao', { zh: '我看不懂這個字。', en: 'I cannot read this word.' }],
@@ -161,6 +168,7 @@ EPISODES.push({
     last: { bg: 'truck', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'huang'], look: { grandad: 'rubbish1', huang: 'icebox' }, lines: [
       ['_', 'Grandad puts his bag in the back. He goes round to the front. He gets a choc one.', { look: { grandad: '' } }],
       ['_', 'There is a {flav} one for Butterfly. 外婆 told him to get it.'],
+      ['bf', { zh: '謝謝！外婆最好了！', en: 'Thank you! 外婆 is the best!' }, { mood: 'laugh' }],
       ['grandad', 'See? I TOLD you it was an ice cream truck.', { mood: 'laugh' }]
     ], end: { coins: 30, text: 'Listen! Is that a song in YOUR street? Better take a bag AND a spoon.' } }
   }

@@ -704,8 +704,8 @@ const TASKS = {
       const check = h('button', { class: 'go', onclick: () => {
         if (!put.length) return;
         tries++;
-        const got = put.join(' ');
-        if ([t.answer, ...(t.also || [])].some(x => same(got, x))) { track(t.hear ? 'en:hear' : 'en:write', tries === 1, t.answer); fb.innerHTML = 'Yes! “' + esc(same(got, t.answer) ? t.say || t.answer : got) + '”' + plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer)); check.remove(); contBtn(p, done, true); return; }
+        const got = put.join(' '), full = x => t.zh ? x.replace(/ /g, '') + '！' : x;   // zh: a Chinese sentence has no gaps
+        if ([t.answer, ...(t.also || [])].some(x => same(got, x))) { track(t.hear ? 'en:hear' : t.zh ? 'zh:write' : 'en:write', tries === 1, t.answer); if (t.zh) { talker = 'bf'; zh(full(got)); } fb.innerHTML = 'Yes! “' + esc(same(got, t.answer) ? t.say || t.answer : full(got)) + '”' + plusCoins(reward(true, tries === 1 ? (t.coins || 8) : 4, 'Built: ' + t.answer)); check.remove(); contBtn(p, done, true); return; }
         if (t.hear && tries < 4) {   // read back what she wrote, then say the real one, so she can hear the difference
           fb.textContent = 'Listen. This is what you wrote...'; talker = null; speak(got, 'en-AU', 0.75); check.disabled = true;
           setTimeout(() => { if (!check.isConnected) return; check.disabled = false; fb.textContent = 'And this is what ' + CAST[t.hear].n + ' said.'; tell(); }, window.__fast ? 0 : 1200 + 420 * put.length); return;
@@ -929,7 +929,7 @@ const SKILL_NAMES = {
   'ma:pat': 'Maths: patterns that repeat', 'ma:tri': 'Maths: triangle tiles', 'ma:sq': 'Maths: make it square', 'ma:round': 'Maths: how long is it all the way round', 'ma:fence': 'Maths: adding and taking away lengths', 'ma:path': 'Maths: rows of tiles', 'ma:carrots': 'Maths: even rows', 'ma:grow': 'Maths: how a pattern grows', 'ma:sit': 'Maths: squares and rows', 'ma:plot': 'Maths: squares and fences', 'ma:shop': 'Maths: money', 'ma:stall': 'Maths: money, in Chinese', 'ma:wok': 'Maths: recipes with 外婆', 'ma:pan': 'Maths: recipes with Ama',
   'en:read': 'Reading notes and clues', 'en:spell': 'Spelling words', 'en:write': 'Building sentences', 'en:aloud': 'Reading out loud',
   'zy:listen': 'Hear it → write ㄅㄆㄇ', 'zy:read': 'See a character → write ㄅㄆㄇ', 'hz:pick': 'Find the character', 'hz:write': 'Write characters', 'hz:order': 'Stroke order', 'en:hear': 'Hear it → find or write the words',
-  'zh:read': 'Chinese picture stories', 'zh:reply': 'Chinese conversations', 'en:reply': 'English conversations',
+  'zh:read': 'Chinese picture stories', 'zh:reply': 'Chinese conversations', 'zh:write': 'Building Chinese sentences', 'en:reply': 'English conversations',
   'listen:ja': 'Japanese listening', 'listen:hok': 'Hokkien listening'
 };
 function skillReport() {

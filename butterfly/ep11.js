@@ -215,9 +215,9 @@ EPISODES.push({
 
     truck: { bg: 'bintruck', cast: ['bf', 'bao', 'grandad', 'dusty'], sound: 'beep', lines: [
       ['_', 'It is the bin truck. A long arm comes out. It grabs the bin. Up, up, up!'],
-      ['dusty', 'STOP! That truck has my PANTS!', { mood: 'shocked' }],
+      ['dusty', 'STOP! That truck has my PANTS!', { mood: 'shocked', auto: true }],
       ['grandad', 'But you put them in the bin!'],
-      ['dusty', 'That is not a bin! That is a TRASH CAN!', { mood: 'shocked' }]
+      ['dusty', 'That is not a bin! That is a TRASH CAN!', { mood: 'shocked', auto: true }]
     ], ask: 'Quick! The bin is going up! What will you do?', choose: [
       { t: '🏃 Run and grab the bin', go: 'grab' },
       { t: '📱 Ring the number on Nev\'s card', go: 'nevstop' }] },

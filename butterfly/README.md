@@ -154,7 +154,7 @@ Grown-ups can listen, record again and delete.
 ## Money
 
 10 coins = 1 real cent (change `coinsPerCent` in `game.js`). A half hour
-earns roughly 100–200 coins, so 10–20c. Prices are in `CFG` (game.js): sounding a word out 1 coin, the whole word 3, a whole line or note 3, the English of a Chinese line 5.
+earns roughly 100–200 coins, so 10–20c. Prices are in `CFG` (game.js): sounding a word out is free (she still blends it herself, so asking is never worse than guessing), the whole word 3, a whole line or note 3, the English of a Chinese line 5.
 
 **Tablet tickets:** 100 coins buy a 15-minute ticket in the piggy bank (`ticketBox` in game.js). The game cannot change the
 tablet's time: a grown-up opens the ticket with the password, adds Bonus time in Family Link, and taps Time added (or gives the coins back).
@@ -207,8 +207,8 @@ the tablet have separate wallets unless you copy the save across.
 
 ## Other parts
 
-- **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen on a word: 1 coin sounds it out bit by bit
-  (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 more coins say the whole word. Tapping a bit again is free. The small
+- **Talking pen 點讀筆** (pen.js): the one thing that reads aloud. The top pen on a word sounds it out bit by bit, free
+  (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 coins say the whole word. A word the sound list cannot split is said whole, for 3. The small
   pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
   English words); the sounds are in `phonics-audio.js` (dad's own recordings from the Phonics repo, `tools/my-sounds.py`). Check them by ear on sounds.html.
 - **Translator 翻譯機** (translate.js, words in trans-words.js): tap it, then a word, and the word flips to the other language for 5 coins;
@@ -238,7 +238,7 @@ the tablet have separate wallets unless you copy the save across.
 - **After a voice, wait for its end** (`sayLine` in story.js), not for a clock: some computers start talking late, or say too soon that they have stopped. Two people in one line: Butterfly gets a speech bubble, then a gap, then the other one talks.
 - **The 37 ㄅㄆㄇ sounds:** `audio/zy-voice.js`, one person's recording cut into clips. One at a time, each to its end, then a second of quiet (`SOUND_GAP`), the same as the English sounds. Only for the sounds: no one in the story has this voice.
 - **Dusty (chapter 11)** is one real person's voice, American. It is recorded, all but the trolley scenes: those are just for reading (the pen reads them, `lg: 'en-US'` in `TALK`). To add more: clips in `audio/dusty/`, words in `REAL.dusty`. The story never says he or she.
-- **Real voices:** `REAL` in voices.js: lines said by the real person. They play by themselves and are never paid for; 🔊 plays them again. If the file is not there, the computer's voice says it.
+- **Real voices:** `REAL` in voices.js: lines said by the real person. Never paid for; 🔊 plays them any time. A line plays by itself only if it is hard for her to sound out or fun in that voice (`playsItself`; `auto: true` or `false` on a line decides it). Chinese always does. Else she reads it first, and ▸ plays it. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see
   and she finds it; `hear: 'bf'` on a `build` task has someone say the sentence and she writes it down.

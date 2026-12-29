@@ -6,7 +6,7 @@
    Both look the same: the pen flies out of the top bar, slides along under the
    words as they are said, and flies home. Coins fly out of the wallet to pay it.
    The top pen switches itself off after each word, so a stray tap costs nothing. */
-const PEN_COST = CFG.soundCost, WORD_COST = CFG.wordCost, COIN_MS = 800;
+const WORD_COST = CFG.wordCost, COIN_MS = 800;
 let penOn = false;
 
 function setPen(on) {
@@ -15,7 +15,7 @@ function setPen(on) {
   document.body.classList.toggle('penmode', on);
   const b = $('penBtn'); if (b) b.classList.toggle('on', on); if (on) { loadZyAudio(); wakeTAC(); }
   let tip = $('pentip');
-  if (on && !tip) document.body.append(tip = h('div', { id: 'pentip' }, 'Now tap a word. ' + PEN_COST + '🪙'));
+  if (on && !tip) document.body.append(tip = h('div', { id: 'pentip' }, 'Now tap a word to sound it out.'));
   if (!on && tip) tip.remove();
 }
 function wordAt(x, y, target) {
@@ -48,11 +48,15 @@ function penRead(x, y, target) {
   const w = wordAt(x, y, target);
   setPen(false);
   if (!w) return;
-  if (S.coins < PEN_COST) return tooPoor(PEN_COST);
+  // The word she has to work out herself, in a puzzle about just that word.
+  if (target.closest && target.closest('.nopen')) return toast('This one is for you to work out.');
   const bits = penBits(w), whole = () => { talker = null; track(w.zh ? 'zh:pen' : 'en:pen', false, w.text); };
-  lastTap = $('penBtn'); spend(PEN_COST, (bits ? 'Sounded out: ' : 'Talking pen: ') + w.text);
-  if (!bits) whole();
-  setTimeout(() => bits ? soundCard(w, bits, whole) : penSwipe([{ at: 0, range: w.range }], w.text, w.zh, true), window.__fast ? 0 : COIN_MS);
+  lastTap = $('penBtn');
+  if (bits) return soundCard(w, bits, whole);   // free
+  // A word the sound list does not have: the pen says all of it, so it costs what a whole word costs.
+  if (!spend(WORD_COST, 'Talking pen: ' + w.text)) return;
+  whole();
+  setTimeout(() => penSwipe([{ at: 0, range: w.range }], w.text, w.zh, true), window.__fast ? 0 : COIN_MS);
 }
 /* ─── Sounding out ───
    The bits of a word: { t: what it looks like, say: its sounds, ranges: where it is on the page }. No say = silent. */

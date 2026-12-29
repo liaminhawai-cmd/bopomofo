@@ -465,7 +465,7 @@ function showLine(l, again) {
   const hot = again ? null : hotOf(l); let gone1 = false; if (hot && hot.phone) ringing(hot.el, hot.f.dial);
   const goOn = () => { if (!hot) return nextLine(); if (gone1) return; gone1 = true; next.disabled = true; doHot(hot, () => { if (next.isConnected) nextLine(); }); };
   const t = $('talk'); t.innerHTML = '';
-  // A line with a real voice: they say it as soon as it comes up (if the browser lets it play), and her reading of the rest comes after. Else when she taps ▸.
+  // A line with a real voice: they say it by themselves if it is hard to read or funny (playsItself in voices.js). Else she reads it first, and ▸ plays it.
   const bao = who === 'bao' && what.zh && baoClip(what.zh), real = bao ? { id: bao } : typeof what === 'string' && realLine(who, what); let heardIt = !real, saying = false, goAfter = null;
   const sayReal1 = async () => {
     const av = document.querySelector('#stage .av[data-id="' + who + '"]'), els = [av, lineEl].filter(Boolean), off = () => { els.forEach(e => e.classList.remove('aloud')); saying = false; if (goAfter) goAfter(); }; els.forEach(e => e.classList.add('aloud'));
@@ -488,7 +488,7 @@ function showLine(l, again) {
     const key = EP.id + ':' + what.slice(0, 40);
     body.append(speakBtn = h('button', { class: 'mini', onclick: () => { if (paid[key] || spend(CFG.readCost, 'Story line read aloud')) { const from = paid[key] ? 0 : 1; paid[key] = 1; save(); setTimeout(() => penLabel(speakBtn), from && !window.__fast ? COIN_MS : 0); penSays(lineEl, what, false, from); heardIt = true; } } }));
     penLabel(speakBtn, paid[key] ? 0 : CFG.readCost);
-    // A real voice is never paid for: it plays by itself, and 🔊 plays it again. The pen only stays if the recording is not the whole line.
+    // A real voice is never paid for: 🔊 plays it, as often as she likes. The pen only stays if the recording is not the whole line.
     if (real) {
       const again = h('button', { class: 'mini voiced', 'aria-label': 'Hear it again', onclick: () => { heardIt = true; if (penStop) penStop(); sayReal1(); } }, '🔊');
       if (!real.from && real.rest >= what.length) { speakBtn.replaceWith(again); speakBtn = again; } else speakBtn.before(again);
@@ -573,7 +573,8 @@ function showLine(l, again) {
     const s = who === 'bf' && sayingIn(what);   // Butterfly says this one in her voice
     if (s && (S.myVoice || {})[s.id]) playMine(s.id, false, 'bf', next, body, speakBtn, !s.whole);
   }
-  if (real && !heardIt) setTimeout(() => { if (next.isConnected && !heardIt) sayReal1().then(ok => {
+  // Hard to sound out, or funny in that voice: it plays by itself. Else she reads it first, and ▸ plays it.
+  if (real && !heardIt && playsItself(real, what, l[2])) setTimeout(() => { if (next.isConnected && !heardIt) sayReal1().then(ok => {
     if (ok) { heardIt = true; return; }
     // The browser wants a tap first (the page was just opened on this line): the next tap anywhere starts it.
     const tap = e => { document.removeEventListener('click', tap, true); if (next.isConnected && !heardIt && !next.contains(e.target) && !e.target.closest('.voiced')) { heardIt = true; sayReal1(); } }; document.addEventListener('click', tap, true);
@@ -755,7 +756,7 @@ const TASKS = {
     let tries = 0;
     openPanel(t.title || '🀄 How do you say it?', p => {
       if (t.ask) p.append(askBox(t));
-      p.append(h('div', { class: 'answer' }, h('div', { class: 'big cjk' }, c.c)));
+      p.append(h('div', { class: 'answer nopen' }, h('div', { class: 'big cjk' }, c.c)));
       const fb = h('div', { class: 'fb' });
       const pad = zyPad(p, got => {
         if (!got) return; tries++;

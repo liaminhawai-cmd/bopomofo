@@ -11,7 +11,7 @@
 const CFG = {
   coinsPerCent: 10,     // 10 coins = 1 real cent, so ~150 coins ≈ 15c for a half hour
   dayGoal: 30,          // minutes; the sun sets after this
-  soundCost: 1,         // coins for the pen to sound a word out
+  soundCost: 0,         // sounding a word out is always free: she still puts the sounds together herself
   wordCost: 3,          // coins for the pen to say the whole word
   readCost: 3,          // coins to have a line, note or page read aloud
   meaningCost: 5,       // coins to see a Chinese line in English (more than hearing it: it gives the answer away)
@@ -639,7 +639,7 @@ function meetHanzi(c, tree, plotIndex, water) {
   let taught = false, misses = 0;
   const ask = () => openPanel(tree, p => {
     const pic = typeof ZH_PICS !== 'undefined' && ZH_PICS[c.c], slot = h('div', { class: 'slot asksign' }, pic || '', h('span', { class: 'cap' }, c.m));
-    const row = h('div', { class: 'wigrow noruby' }), fb = h('div', { class: 'fb' });
+    const row = h('div', { class: 'wigrow noruby nopen' }), fb = h('div', { class: 'fb' });
     const same = x => CHAR[x].m === c.m || (pic && ZH_PICS[x] === pic);
     const signs = [c.c, ...shuffle(C.hanzi.filter(x => x !== c.c && CHAR[x] && !same(x))).slice(0, 3)];
     const no = h('button', { onclick: teach }, '🤷 I don\'t know it yet');

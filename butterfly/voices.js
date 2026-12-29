@@ -97,3 +97,16 @@ const BAO_ZH = {
 };
 Object.keys(BAO_ZH).forEach(k => { VOICES['bao-' + k] = 'audio/bao/' + k + '.m4a'; });
 const baoClip = t => { const k = Object.keys(BAO_ZH).find(k => BAO_ZH[k] === t); return k ? 'bao-' + k : null; };
+
+/* ─── Does a real voice play by itself? ───
+   Yes, if the line is not easy to sound out, or if it is fun to hear (auto: true on the line; auto: false turns it off). Chinese always does.
+   Else she reads it first. ▸ then plays it, and 🔊 plays it whenever she likes.
+   Easy: every word is in SOUND_IT, has under 8 letters, and only has the spellings she has learned (the list at the top of ch1.js). */
+const EASY_WORDS = 'the i a to do go no said was you my put want there they all little'.split(' ');
+const EASY_BITS = 'sh ch th ck ng wh ee oo ai ay oa ar or nk ff ll ss zz'.split(' '), SHORT_VOWELS = { a: 'a', e: 'E', i: 'I', o: 'O', u: 'V' };
+const easyWord = w => {
+  if (EASY_WORDS.includes(w)) return true; const src = SOUND_IT[w]; if (!src || w.replace(/[^a-z]/g, '').length > 7) return false;
+  return src.split(' ').every(x => { const k = x.lastIndexOf('/'), t = x.slice(0, k).toLowerCase(), s = x.slice(k + 1); return t === "'" || s !== '-' && s !== '~' && (EASY_BITS.includes(t) || /^[^aeiouy]$/.test(t) || t === 'y' && s === 'j' || SHORT_VOWELS[t] === s); });
+};
+const hardWords = text => (plainTxt(text).toLowerCase().match(/[a-z']+/g) || []).map(w => w.replace(/^'+|'+$/g, '')).filter(w => w && !easyWord(w));
+const playsItself = (real, what, f) => f && f.auto !== undefined ? !!f.auto : typeof what !== 'string' || hardWords(what.slice(real.from || 0, real.rest)).length > 0;

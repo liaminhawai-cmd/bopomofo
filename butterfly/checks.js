@@ -65,6 +65,9 @@ function isPunch(what) {
 // In these words the character does not mean what its picture shows (麵包 is bread, not noodles).
 const ZH_NOT_PIC = { 麵: /麵包/, 包: /麵包|包起來|紅包|書包/, 龍: /小龍/, 花: /花生/, 車: /冰淇淋車|火車/, 馬: /馬上|馬桶|馬鈴薯|馬阿姨/, 人: /大人|客人|聖誕老人/, 火: /火車/, 門: /門票/, 雪: /雪橇/, 手: /手機/, 熱: /熱鬧/ };
 const okPic = (w, key) => ![NOT_PIC[w], ZH_NOT_PIC[w]].some(no => no && no.test(key));
+const VAN_PIC = '<path d="M8 74 V36 Q8 28 18 28 H66 Q72 28 78 40 L88 54 Q92 58 92 66 V74 Z" fill="#fff6e6"/><path d="M8 58 H90 Q92 62 92 66 V74 H8Z" fill="#ff9ab8"/><path d="M68 36 H72 L82 54 H68Z" fill="#8fd0e6"/><rect x="18" y="38" width="38" height="18" fill="#8fd0e6"/><path d="M14 32 H60 V40 Q56 45 52 40 Q48 45 44 40 Q40 45 36 40 Q32 45 28 40 Q24 45 20 40 Q17 44 14 40Z" fill="#e5484d"/><path d="M28 13 H44 L36 29Z" fill="#e0a15a"/><circle cx="36" cy="11" r="8.5" fill="#fff"/><circle cx="26" cy="76" r="9" fill="#4a4552"/><circle cx="74" cy="76" r="9" fill="#4a4552"/>';
+const DUCK_PIC = '<path d="M10 56 Q22 60 34 52 Q28 44 30 32 Q34 14 52 14 Q72 16 72 36 Q71 46 66 52 Q88 54 90 68 Q84 86 54 86 Q16 86 10 56Z" fill="#ffd43b"/><path d="M32 30 Q14 28 12 36 Q18 44 32 40Z" fill="#ff8a3c"/><circle cx="46" cy="30" r="4" fill="#3b2a3d" stroke="none"/><path d="M52 62 Q66 74 78 62" fill="none"/>';
+const wordPic = d => h('span', { class: 'wpic', html: '<svg viewBox="0 0 100 92" style="width:1.15em;height:1.06em;display:block"><g stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">' + d + '</g></svg>' });
 // Which words in this line get a picture (none, one, or up to three)?
 function pickCheck(who, what) {
   const key = typeof what === 'string' ? what : what && what.zh;
@@ -73,6 +76,9 @@ function pickCheck(who, what) {
   const isZh = typeof what !== 'string', bank = isZh ? ZH_PICS : PICS, seen = new Set(), items = [];
   (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && okPic(w, key) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
   if (cur && EP && (EP.scenes[cur.scene] || {}).bag === 'rubbish') items.forEach(x => { if (x.w === 'bag') x.e = rubbishBag(); });
+  // The picture looks like the one in the story: every van here sells ice cream, and the duck in the bath is a toy.
+  if (!isZh) items.forEach(x => { if (x.w === 'van') x.e = wordPic(EP && EP.id === 'ep4' ? VAN_PIC.replace('#ff9ab8', '#6fbf73') : VAN_PIC);   // the Baron's is green
+    if (x.w === 'duck' && /bath/.test(key)) x.e = wordPic(DUCK_PIC); });
   items.sort((a, b) => COLOURS.has(a.w) - COLOURS.has(b.w));
   if (!items.length || (items.length === 1 && hashStr(key) % 4)) return null;   // mostly two or more
   const some = items.slice(0, 4), spare = some.length > 1 && decoyFor(some.map(x => x.w), key, isZh);
@@ -114,7 +120,7 @@ function matchUp(spots, items, row, o) {
     if (held) drop(held); held = null;
     if (fits(pic.w, spot.w)) {
       pic.gone = true; pop(720 + 90 * (total - left)); left--;
-      if (o.pull) { pic.el.classList.add('ok'); pic.el.append(h('span', { class: 'got noruby' }, pic.w)); } else pic.el.remove();
+      if (o.pull) { pic.el.classList.add('ok'); pic.el.append(h('span', { class: 'got noruby' }, pic.w)); } else pic.el.classList.add('used');   // it leaves its place empty, so the others do not move
       spots.filter(s => s.w === spot.w).forEach(s => { s.el.classList.remove('hint'); if (s === spot || o.group) { s.gone = true; s.el.classList.add('ok'); } });
       o.right(pic.it, spot);
       if (!left) { clean.forEach(f => f()); if (!o.keep) row.remove(); o.done(tries); }
@@ -179,16 +185,17 @@ function decorateLine(l, lineEl, next, speakBtn) {
   let spots = [];
   if (chk.zh) {
     lineEl.innerHTML = rubyHTML(what.zh);
-    [...lineEl.children].forEach((sp, i) => { const ch = [...what.zh][i]; if (/[㐀-鿿]/.test(ch)) spots.push({ el: sp, w: ch, label: ch }); });
+    zhBits(lineEl).forEach((sp, i) => { const ch = [...what.zh][i]; if (/[㐀-鿿]/.test(ch)) spots.push({ el: sp, w: ch, label: ch }); });
   } else spots = wordSpots(lineEl, what);
   next.classList.add('hidden');
   const row = h('div', { class: 'wigrow noruby' + (chk.pull ? ' slots' : '') }), bank = chk.zh ? ZH_PICS : PICS;
   lineEl.closest('.words').append(row);
-  const tell = chk.spare ? h('div', { class: 'small sparesay' }, SPARE_SAY) : null; if (tell) row.after(tell);
-  matchUp(spots, chk.spare ? chk.items.concat(chk.spare) : chk.items, row, { pull: chk.pull, same: (a, b) => !!bank[a] && bank[a] === bank[b],
-    right: (it, spot) => spot.el.after(h('span', { class: 'gotpic noruby' }, it.e)),
+  const many = chk.items.length > 1, tell = h('div', { class: 'small sparesay' }, chk.pull ? 'Pull each word on to its picture.' : many ? 'Put each picture on its word.' : 'Put the picture on its word.', chk.spare ? ' ' + SPARE_SAY : ''); row.after(tell);
+  // Nothing on the screen moves while she reads: a picture sits on the corner of its word, and the row keeps its room to the end.
+  matchUp(spots, chk.spare ? chk.items.concat(chk.spare) : chk.items, row, { pull: chk.pull, keep: true, same: (a, b) => !!bank[a] && bank[a] === bank[b],
+    right: (it, spot) => { if (!chk.pull) spot.el.append(h('span', { class: 'gotpic corner noruby' }, it.e)); },
     done: tries => {
-      next.classList.remove('hidden'); if (tell) tell.remove();
+      next.classList.remove('hidden'); row.classList.add('over'); tell.classList.add('over');
       chk.items.forEach(it => track(chk.zh ? 'zh:read' : 'en:read', tries === 0, it.w));
       if (tries === 0 && !oldNews()) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
       next.focus({ preventScroll: true });
@@ -348,7 +355,7 @@ Object.assign(TASKS, {
 // Chinese text as spots; the words in the list count as one piece (夜市).
 function zhSpots(el, text, words) {
   el.innerHTML = rubyHTML(text);
-  const ch = [...text], kids = [...el.children], w = ch.slice();
+  const ch = [...text], kids = zhBits(el), w = ch.slice();
   words.forEach(k => { for (let i = 0; i <= ch.length - [...k].length; i++) if (ch.slice(i, i + [...k].length).join('') === k) for (let j = 0; j < [...k].length; j++) w[i + j] = k; });
   return kids.map((sp, i) => ({ el: sp, w: w[i], label: w[i] })).filter((x, i) => /[㐀-鿿]/.test(ch[i]));
 }

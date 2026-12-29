@@ -850,16 +850,21 @@ function zyOf(chars, i, extra) {
 const CJK = /[\u3400-\u9fff]/;
 // What to do, above a task. It has its ㄅㄆㄇ, but not on the character she has to write the ㄅㄆㄇ for.
 const askBox = t => h('div', { class: 'q' }, ...(/^zy/.test(t.kind) && t.c ? t.ask.split(t.c).flatMap((x, i) => i ? [h('span', { class: 'cjk noruby' }, t.c), x] : [x]) : [t.ask]));
+// ，！ and 」 stay on the line of the character before them, and 「 goes with the one after it (.keep). So the characters are not always the direct children: use zhBits(el).
+const CLOSER = /[，。！？、；：」』）…,.!?;:)]/, OPENER = /[「『（]/, zhBits = el => [...el.querySelectorAll('.zc, .zp')];
 function rubyHTML(text, extra) {
-  const chars = [...text];
-  return chars.map((ch, i) => {
-    if (!CJK.test(ch)) return '<span class="zp">' + esc(ch) + '</span>';
-    const zy = zyOf(chars, i, extra);
-    if (!zy) return '<span class="zp">' + esc(ch) + '</span>';
-    const p = zyParts(zy), body = p.ini + p.med + p.fin, mark = ['', '', 'ˊ', 'ˇ', 'ˋ', ''][p.tone];
-    const syms = [...body].map((s, i, arr) => '<b>' + esc(s) + (i === arr.length - 1 && mark ? '<i class="tm">' + mark + '</i>' : '') + '</b>').join('');
-    return '<span class="zc"><span class="zh">' + esc(ch) + '</span><span class="zz n' + [...body].length + '">' + (p.tone === 5 ? '<b class="lt">˙</b>' : '') + syms + '</span></span>';
-  }).join('');
+  const chars = [...text], out = [];
+  chars.forEach((ch, i) => {
+    const zy = CJK.test(ch) && zyOf(chars, i, extra); let bit;
+    if (!zy) bit = '<span class="zp' + (/[!-~]/.test(ch) ? ' lat' : '') + '">' + esc(ch) + '</span>';
+    else {
+      const p = zyParts(zy), body = p.ini + p.med + p.fin, mark = ['', '', 'ˊ', 'ˇ', 'ˋ', ''][p.tone];
+      const syms = [...body].map((s, i, arr) => '<b>' + esc(s) + (i === arr.length - 1 && mark ? '<i class="tm">' + mark + '</i>' : '') + '</b>').join('');
+      bit = '<span class="zc"><span class="zh">' + esc(ch) + '</span><span class="zz n' + [...body].length + (mark ? ' t' : '') + '">' + (p.tone === 5 ? '<b class="lt">˙</b>' : '') + syms + '</span></span>';
+    }
+    if (i && (CLOSER.test(ch) || OPENER.test(chars[i - 1]))) out[out.length - 1] += bit; else out.push(bit);
+  });
+  return out.map(x => x.indexOf('<span class="z', 1) < 0 || !/<\/span><span class="z[cp]/.test(x) ? x : '<span class="keep">' + x + '</span>').join('');
 }
 /* Bopomofo beside every Chinese character on screen, wherever it comes from.
    Left off where the character IS the question (say it, type its ㄅㄆㄇ, pick it). */
@@ -872,9 +877,9 @@ function rubyText(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (CJK.test(n.nodeValue) || hasZyn(n.nodeValue)) && !(n.parentElement && n.parentElement.closest(NO_RUBY)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
   const hits = []; while (w.nextNode()) hits.push(w.currentNode);
   hits.forEach(n => {
-    const parts = n.nodeValue.split(/([\u3400-\u9fff\u3000-\u303f\uff01-\uff5e]+)/);
+    const parts = n.nodeValue.split(/([\u3400-\u9fff\u3000-\u303f\uff01-\uff5e]+[,.!?;:)]*)/);
     const span = document.createElement('span'); span.className = 'rb';
-    span.innerHTML = parts.map((p, i) => i % 2 ? '<span class="cjk">' + rubyHTML(p) + '</span>' : zyNames(esc(p))).join('');
+    span.innerHTML = parts.map((p, i) => i % 2 ? '<span class="cjk">' + rubyHTML(p) + '</span>' : zyNames(esc(p))).join('').replace(/(<span class="zyn">(?:<span>[^<]*<\/span> ?)+<\/span>)<span class="cjk"><span class="zp">([，。！？])<\/span>/g, '<span class="keep">$1<span class="zp cjk">$2</span></span><span class="cjk">');
     n.replaceWith(span);
   });
 }

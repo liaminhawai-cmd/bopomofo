@@ -127,7 +127,7 @@ EPISODES.push({
     ], go: 'shop2' },
 
     shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
-      ['_', 'There is a man in the cheese shop. He has a big sack of cheese.'],
+      ['_', 'There is a man in the cheese shop. He has a big sack of cheese.', { hot: 'baron', how: 'unmask', snd: 'swish' }],
       ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
       ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!', { mood: 'laugh' }],

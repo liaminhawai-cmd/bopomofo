@@ -47,8 +47,8 @@ const ART = (() => {
       ? `<g class="wave">${p(s > 0 ? 'M140 150 Q168 140 170 112 L186 116 Q186 156 146 176Z' : 'M60 150 Q32 140 30 112 L14 116 Q14 156 54 176Z', top)}${c(s > 0 ? 178 : 22, 106, 11, sk)}</g>`
       : p(s > 0 ? 'M136 142 Q164 150 164 188 L148 190 Q148 172 134 168Z' : 'M64 142 Q36 150 36 188 L52 190 Q52 172 66 168Z', top) + c(s > 0 ? 156 : 44, 195, 10, sk);
     const body = o.dress ? p('M66 134 Q100 122 134 134 L152 218 Q100 232 48 218Z', top) : p('M64 138 Q100 124 136 138 L142 212 Q100 222 58 212Z', top);
-    const leg = o.dress ? rr(74, 214, 17, 26, 6, sk) + rr(109, 214, 17, 26, 6, sk) : rr(66, 206, 30, 34, 8, legs) + rr(104, 206, 30, 34, 8, legs);
-    return hr[0] + leg + el(78, 243, 19, 9, shoe) + el(122, 243, 19, 9, shoe) + arm(-1, o.wave === -1) + (o.behind || '') + body + (o.on || '') + arm(1, o.wave === 1)
+    const leg = o.dress ? [[74, 78], [109, 122]].map(([x, f], i) => `<g class="lg${i}">` + rr(x, 214, 17, 26, 6, sk) + el(f, 243, 19, 9, shoe) + '</g>').join('') : [[66, 78], [104, 122]].map(([x, f], i) => `<g class="lg${i}">` + rr(x, 206, 30, 34, 8, legs) + el(f, 243, 19, 9, shoe) + '</g>').join('');
+    return hr[0] + leg + arm(-1, o.wave === -1) + (o.behind || '') + body + (o.on || '') + arm(1, o.wave === 1)
       + c(47, 90, 10, sk) + c(153, 90, 10, sk)
       + p('M48 84 Q48 34 100 34 Q152 34 152 84 Q152 138 100 138 Q48 138 48 84Z', sk) + cheeks(100, 106, 33)
       + (o.beard ? p('M49 88 Q56 102 74 98 Q100 88 126 98 Q144 102 151 88 Q156 146 100 150 Q44 146 49 88Z', o.beard) : '')
@@ -236,6 +236,8 @@ const LOOKS = (() => {
     hatglasses: '<g fill="#fff" fill-opacity=".7" stroke="#2f2838" stroke-width="5"><circle cx="78" cy="34" r="14"/><circle cx="122" cy="34" r="14"/><path d="M92 32 q8 -5 16 0" fill="none"/></g>',
     // Dusty's visit (chapter 11)
     firestick: '<ellipse cx="176" cy="62" rx="110" ry="104" fill="#fff3a0" opacity=".4"/>' + L('M160 204 L176 96', 17) + L('M160 204 L176 96', 10, '#8a5a33') + P('M178 108 Q138 92 150 52 Q160 62 164 46 Q168 16 188 -2 Q188 28 202 38 Q206 30 206 22 Q226 62 210 88 Q200 106 178 108Z', '#ff8a2b') + '<path d="M179 102 Q158 90 168 66 Q174 72 180 44 Q198 66 196 84 Q192 100 179 102Z" fill="#ffe27a"/>',
+    // Busting for the toilet (game.css): wiggle, hop, run with crossed legs, stand very still. Drops of sweat fly off.
+    ...Object.fromEntries(['wig', 'hop', 'xrun', 'still'].map(k => [k, '<g class="sweat">' + [[30, 50, -24], [170, 46, 24], [18, 78, -50], [182, 76, 50]].map(q => `<path transform="translate(${q[0]} ${q[1]}) rotate(${q[2]})" d="M0 -11 Q8 2 0 6 Q-8 2 0 -11Z" fill="#8fd0f2" stroke="#3b2a3d" stroke-width="2.5"/>`).join('') + '</g>'])),
     rug: P('M40 176 Q100 160 160 176 L176 246 Q100 262 24 246Z', '#b5485a') + L('M34 206 Q100 192 166 206 M28 230 Q100 218 172 230', 6, '#f3c98a') + L('M70 172 L60 250 M100 168 V254 M130 172 L140 250', 5, '#7f2f45'),
     jellysand: P('M116 176 L204 170 L206 186 L118 192Z', '#f0c88a') + '<path d="M120 190 Q126 214 138 204 Q148 222 162 206 Q174 220 184 204 Q200 210 204 186Z" fill="#7ed957" stroke="#3b2a3d" stroke-width="4" opacity=".95"/>' + P('M118 210 L206 204 L208 220 L120 226Z', '#f0c88a') + L('M212 176 q8 8 0 18 M112 184 q-8 8 0 18', 4, '#fff'),
     jellyhead: '<path d="M50 26 Q44 -22 100 -26 Q156 -22 150 26 Q146 46 136 30 Q126 54 114 32 Q102 60 90 34 Q78 52 68 30 Q56 46 50 26Z" fill="#7ed957" stroke="#3b2a3d" stroke-width="4" opacity=".93"/><ellipse cx="78" cy="-4" rx="12" ry="7" fill="#fff" opacity=".7"/>',
@@ -249,7 +251,8 @@ const LOOKS = (() => {
     blackbag: P('M150 178 Q118 200 122 236 Q132 254 166 252 Q206 254 212 234 Q212 198 176 178Z', '#3c3a4a') + P('M142 162 L160 176 L180 162 L176 184 H148Z', '#3c3a4a') + L('M136 212 Q132 228 142 238', 5, '#8f8da4'),
     monocle: C(226, 238, 13, '#e6f2f8') + '<circle cx="226" cy="238" r="13" fill="none" stroke="#e0b13c" stroke-width="5"/>' + L('M238 244 Q252 252 262 246', 3, '#e0b13c'),
     torch: P('M150 176 L196 160 L202 178 L156 194Z', '#4a4a58') + P('M194 154 L214 142 L226 172 L204 184Z', '#8a94a6') + '<path d="M218 146 L420 40 L440 250 L228 170Z" fill="#fff3a0" opacity=".38"/>',
-    kite: L('M150 140 Q190 60 206 0', 4, '#fff') + P('M206 -70 L262 -10 L206 60 L150 -10Z', '#6cb04e') + C(186, -22, 16, '#4f9d49') + C(212, -34, 18, '#4f9d49') + C(232, -14, 15, '#4f9d49') + P('M200 -6 L202 28 H214 L216 -6Z', '#a9d46f') + L('M206 60 Q236 80 214 104 T226 146', 4, '#fff') + P('M222 74 h14 v16 l10 8 v8 h-24Z', '#e5575d') + P('M208 104 h14 v16 l10 8 v8 h-24Z', '#ffd45e'),
+    west: P('M44 172 L60 156 H140 L156 172 L146 186 H54Z', '#fff7e2') + [0, 1, 2, 3, 4, 5].map(i => '<path d="M' + (60 + i * 13.4 - i * 0) + ' 156 h13.4 l' + ((i - 2) * 2.4).toFixed(1) + ' 16 h-15 z" fill="' + (i % 2 ? '#7fae69' : '#fff7e2') + '"/>').join('') + L('M44 172 L60 156 H140 L156 172 L146 186 H54Z', 4, '#3b2a3d')
+      + P('M58 166 L62 136 H58 V122 H65 V128 H70 V122 H77 V128 H82 V122 H89 V136 H84 L88 166Z', '#7a5bb0') + P('M108 166 Q106 148 118 140 Q106 144 100 138 Q108 128 112 120 L114 110 L122 117 Q142 122 138 166Z', '#fff3dc') + C(118, 126, 2.6, '#3b2a3d'),
     claw: L('M100 -90 V34', 7, '#8a94a6') + P('M80 30 H120 V52 H80 Z', '#c3ccd8') + L('M82 50 Q34 70 38 120 M118 50 Q166 70 162 120', 10, '#8a94a6')
   };
 })();

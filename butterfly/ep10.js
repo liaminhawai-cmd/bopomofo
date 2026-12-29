@@ -19,7 +19,7 @@ EPISODES.push({
       ['_', '外婆 ties up two big bags. Then she stands at the gate with them.', { look: { ama: 'rubbish' } }],
       ['ama', { zh: '我在等垃圾車。', en: 'I am waiting for the rubbish truck.' }],
       ['_', 'She waits all morning. She waits all afternoon. She will not sit down.'],
-      ['grandad', 'The bin truck comes on Monday. Today is Friday.']
+      ['grandad', 'The bin truck comes on Monday, Anne. Today is Friday.']
     ], task: { kind: 'readpick', title: '🗑️ Bin day', ask: 'When can 外婆 put out the rubbish?', options: [{ e: '🗓️', label: 'Monday', ok: true, why: 'Yes. That is a long time to stand at a gate.' },
         { e: '🗓️', label: 'Friday', why: 'Friday is today. No truck comes today.' }, { e: '🌙', label: 'Tonight', why: 'In Taiwan, yes! But not here.' }] }, then: 'nevvan' },
 
@@ -101,7 +101,7 @@ EPISODES.push({
       ['grandad', 'That is NOT choc.', { mood: 'scared' }],
       ['bf', 'Ha! Who would mix up THOSE two?', { mood: 'laugh' }],
       ['_', '外婆 does not laugh. She gives him a pat on the arm.'],
-      ['ama', { zh: '我懂。', en: 'I understand.' }],
+      ['ama', { zh: '我懂，ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ。', en: 'I understand, Grandad.' }],
       { use: 'casebook', now: true, goal: 'Find a book you can draw the trucks in.', hint: 'Pip gave it to you.', ask: 'Poor Grandad! He says he will never know one truck from another.', no: {
         torch: 'She lights up the back of the truck. Grandad did not want to see that again.',
         phone: 'She rings 外婆. 外婆 is right there. The song is on the phone AND in the street.',

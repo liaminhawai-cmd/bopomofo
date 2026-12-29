@@ -176,6 +176,8 @@ function followClip(text, onAt) {
   };
   look();
 }
+// Names written in ㄅㄆㄇ, and words the robot voice says the same way.
+const ZY_NAMES = [['ㄚ ㄇㄚ', '阿媽'], ['ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ', '格蘭代德']];
 function speak(text, lang, rate, onAt, onEnd, noReal) {
   const who = talker, real = !noReal && who && /^(en|es)/.test(lang) && realLine(who, String(text));
   if (real && real.from) return speak(String(text).slice(0, real.from), lang, rate, onAt, () => { talker = who; speak(String(text).slice(real.from), lang, rate, onAt && (i => onAt(real.from + i)), onEnd); }, true);
@@ -202,7 +204,7 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     if (me.lg && lg === 'en-AU') lg = me.lg;   // Dusty is American
-    const u = new SpeechSynthesisUtterance(t);
+    ZY_NAMES.forEach(([zy, s]) => { t = t.replaceAll(zy, s); }); const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
     const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
     // Many tablets only have a woman's voice: a man's part has to go well down, or he sounds like a woman.
@@ -842,7 +844,7 @@ function resetBox() {
     STORE.setItem(BK, JSON.stringify(S)); change(); save(); location.reload();
   };
   const put = fields => { const f = freshState(); fields.forEach(k => { if (k in f) S[k] = f[k]; else delete S[k]; }); };
-  const story = () => put(['story', 'free', 'told', 'items', 'itemSeen', 'names', 'stickers', 'caught', 'garden', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
+  const story = () => put(['story', 'free', 'told', 'items', 'itemSeen', 'names', 'stickers', 'caught', 'garden', 'asked', 'jobTold', 'mode', 'place', 'flags', 'job', 'jobMiss', 'jobStep']);
   const eps = window.EPISODES.filter(e => !e.short);
   return h('div', { class: 'resets' }, h('h3', {}, 'Start again'),
     h('div', { class: 'btns' },

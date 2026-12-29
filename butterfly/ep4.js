@@ -240,7 +240,8 @@ EPISODES.push({
       ['bf', 'Thank you, Grandad!'],
       { give: 'torch' },
       ['bmama', { es: '¡Cuidado, cariño!', en: 'Be careful, darling!' }],
-      ['bmama', 'And say hello to 外婆 and 外公 for us.']
+      ['bmama', 'And say hello to Anne and Warren for us.'],
+      ['bf', 'Anne and Warren? Oh! 外婆 and 外公!']
     ], go: 'utedrive' },
     utedrive: { bg: 'drive', cast: ['bf', 'bao', 'cocoa', 'grandad'], look: { cocoa: 'hat' }, ride: { car: 'ute', road: 'bush', seats: ['grandad', 'cocoa', 'bao', 'bf'] }, lines: [
       { map: 'mel', to: 'airport', ask: 'It is the next day. The Baron has gone to Taiwan. We must get the next plane. To the airport!' },

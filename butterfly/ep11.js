@@ -35,17 +35,17 @@ EPISODES.push({
     gate2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }],
-      ['dusty', 'That was a long trip. May I please use the restroom?'],
+      ['dusty', 'That was a long trip. May I please use the restroom?', { look: { dusty: 'wig' } }],
       ['grandad', 'A rest room? Righto. Come with me, mate.']
     ], go: 'rest' },
 
-    rest: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], lines: [
-      ['_', 'Grandad shows Dusty his best chair. He tucks a rug round Dusty\'s legs.', { look: { dusty: 'rug' } }],
+    rest: { bg: 'marshroom', cast: ['bf', 'grandad', 'dusty'], look: { dusty: 'wig' }, lines: [
+      ['_', 'Grandad shows Dusty his best chair. He tucks a rug round Dusty\'s legs.', { look: { dusty: 'rug wig' } }],
       ['grandad', 'There. Have a good rest.'],
-      ['dusty', 'This is a very nice chair. But I need the BATHROOM.', { mood: 'scared' }],
+      ['dusty', 'This is a very nice chair. But I need the BATHROOM.', { mood: 'scared', look: { dusty: 'hop' } }],
       ['grandad', 'The BATH room! Why did you not say so?']
     ], go: 'bath' },
-    bath: { bg: 'marshbath', cast: ['bf', 'grandad', 'dusty'], lines: [
+    bath: { bg: 'marshbath', cast: ['bf', 'grandad', 'dusty'], look: { dusty: 'hop' }, lines: [
       ['_', 'Grandad runs a hot bath. He puts in lots of bubbles. He puts in a duck.', { hot: [890, 300], snd: 'duck' }],
       ['dusty', 'I do not want a bath! I have to GO!', { mood: 'scared' }],
       ['grandad', 'Go? But you just got here!', { mood: 'shocked' }],
@@ -54,9 +54,9 @@ EPISODES.push({
       options: [{ t: 'Dusty needs the toilet.', ok: true, back: 'The TOILET! It is out the back, mate. RUN!' },
         { t: 'Dusty wants a bigger duck.', back: 'That is the biggest duck I have.' },
         { t: 'Dusty likes to dance.', back: 'Me too! But not next to the bath.' }] }, then: 'loo' },
-    loo: { bg: 'marshdunny', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+    loo: { bg: 'marshdunny', cast: ['bf', 'bao', 'grandad', 'dusty'], look: { dusty: 'xrun' }, lines: [
       ['_', 'Dusty runs. The door goes BANG. Then it is quiet for a long, long time.', { out: ['dusty'], hot: [940, 390], snd: 'bang', by: '' }],
-      ['dusty', 'Phew! But there is a big spider in there. It has a bigger hat than me.', { in: ['dusty'] }],
+      ['dusty', 'Phew! But there is a big spider in there. It has a bigger hat than me.', { in: ['dusty'], look: { dusty: '' } }],
       ['grandad', 'That is just Bruce.'],
       ['_', '包包 makes signs for the whole house. Now nobody will get it wrong.']
     ], task: { kind: 'zhpick', c: '所', title: '🪧 Signs for the house', ask: 'Drag each word onto the right picture.',

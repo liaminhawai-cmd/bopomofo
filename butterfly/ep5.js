@@ -136,39 +136,39 @@ EPISODES.push({
       ['cocoa', 'And it is so dark! I cannot see my own nose! Do I have a nose?', { mood: 'scared' }],
       { use: 'torch', goal: 'Find something that makes light.', hint: 'Grandad gave it to you.', ask: 'Hang on, Captain Cocoa. I will find your nose!', no: { phone: 'The phone lights up one little thing. It is Captain Cocoa\'s nose! But that is all.', map: 'The map blows onto her face. Now it is even darker.', riddles: 'The wind takes the card. The duck brings it back.', casebook: 'She writes in the dark. She writes on 包包.', library: 'She cannot read in the dark. She cannot even find the book.', tea: 'She feels in the dark for his nose. That was his ear.' } },
       ['_', 'Click! Now she can see. Captain Cocoa has a nose. He is very happy.', { look: { bf: 'torch' }, dark: false }],
-      ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.', { in: ['baron'], look: { baron: 'kite' } }],
-      ['_', 'The kite has a long tail. The tail is made of socks. Nine socks.'],
-      ['bf', 'Nine! He lost the last one {sockspot}!'],
-      ['cocoa', 'So he does NOT have ten feet.'],
-      ['baron', 'Mwa ha ha! When the typhoon blows, my kite will fly over ALL of Taiwan!', { mood: 'laugh' }],
-      ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!', { mood: 'laugh' }],
-      ['bao', { zh: '不要！', en: 'No!' }, { mood: 'scared' }]
+      ['_', 'At the top is the Baron. He has a giant broccoli kite, and it is full of seeds.', { in: ['baron'], act: 'kite' }],
+      ['_', 'The kite has a long tail. The tail is made of socks. Nine socks.', { act: 'kite' }],
+      ['bf', 'Nine! He lost the last one {sockspot}!', { act: 'kite' }],
+      ['cocoa', 'So he does NOT have ten feet.', { act: 'kite' }],
+      ['baron', 'Mwa ha ha! When the typhoon blows, my kite will fly over ALL of Taiwan!', { mood: 'laugh', act: 'kite' }],
+      ['baron', 'The seeds will fall everywhere! Broccoli in every street! Broccoli in every bowl! BROCCOLI FOR ALL!', { mood: 'laugh', act: 'kite' }],
+      ['bao', { zh: '不要！', en: 'No!' }, { mood: 'scared', act: 'kite' }]
     ], ask: 'What will you do?', choose: [
       { t: '🦋 Fly up to the kite', go: 'flyup' },
       { t: '🧦 Climb up the sock tail', go: 'climb' }] },
-    flyup: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
+    flyup: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], act: 'kite', look: { cocoa: 'hat' }, lines: [
       ['bf', 'Please stop, typhoon!', { mood: 'scared' }],
-      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then the duck flies past and waves.', { act: 'blowby' }],
-      ['_', 'So Butterfly flies past the duck. She flaps and flaps as hard as she can. She is up at the kite!']
+      ['_', 'The typhoon does not stop. A bucket flies past. Then a chair flies past. Then the duck flies past and waves.', { act: 'kiteblow' }],
+      ['_', 'So Butterfly flies past the duck. She flaps and flaps as hard as she can. She is up at the kite!', { act: 'kiteup' }]
     ], go: 'cut' },
-    climb: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { cocoa: 'hat', baron: 'kite' }, lines: [
-      ['_', 'Butterfly climbs up the socks. One sock. Two socks. Three socks.'],
-      ['_', 'Sock four smells of stinky tofu. After that she climbs much faster.'],
-      ['baron', 'Get off my socks! I have not washed them!', { mood: 'cross' }],
-      ['bf', 'I KNOW!', { mood: 'cross' }],
-      ['_', 'Eight socks. Nine socks. She is up at the kite!']
+    climb: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], act: 'kite', look: { cocoa: 'hat' }, lines: [
+      ['_', 'Butterfly climbs up the socks. One sock. Two socks. Three socks.', { act: 'sock3' }],
+      ['_', 'Sock four smells of stinky tofu. After that she climbs much faster.', { act: 'sock7' }],
+      ['baron', 'Get off my socks! I have not washed them!', { mood: 'cross', act: 'sock7' }],
+      ['bf', 'I KNOW!', { mood: 'cross', act: 'sock7' }],
+      ['_', 'Eight socks. Nine socks. She is up at the kite!', { act: 'sock9' }]
     ], go: 'cut' },
-    cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat', baron: 'kite' }, lines: [
+    cut: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', act: 'kitetop', look: { cocoa: 'hat' }, lines: [
       ['_', 'Captain Cocoa throws her his gnome hat. The pointy bit on top is very sharp!', { look: { cocoa: '', bf: 'hat' } }],
       ['_', 'The Baron\'s kite has three strings. He put a tag on each one, so he would not get mixed up. How kind of him!']
     ], task: { kind: 'tags', title: '✂️ Cut the right string', ask: 'It is dark! Move the torch to read the tags. Then drag the pointy hat to the string that will stop the kite.',
       tags: [{ t: 'This string holds the kite.', ok: true },
         { t: 'This string holds up my pants.', back: 'Snip! His pants fall down. He has broccoli on his undies. But he still has the kite!' },
         { t: 'This string holds my snack.', back: 'Snip! "My SNACK!" yells the Baron. But he still has the kite!' }] }, then: 'cut2' },
-    cut2: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], look: { baron: 'kite' }, lines: [
+    cut2: { bg: 'storm', cast: ['bf', 'bao', 'cocoa', 'baron'], act: 'kitetop', lines: [
       ['baron', 'My kite! Come back!', { mood: 'shocked' }],
-      ['_', 'The kite flies away. With the Baron still holding on! Wheeeee!', { out: ['baron'], up: true }],
-      ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into 外婆\'s back garden.']
+      ['_', 'The kite flies away. With the Baron still holding on! Wheeeee!', { out: ['baron'], up: true, act: 'kiteoff' }],
+      ['_', 'It flies over the hill, over the temple and over the 7-Eleven. Then it drops into 外婆\'s back garden.', { act: '' }]
     ], go: 'ama' },
     ama: { bg: 'amahouse', cast: ['bf', 'bao', 'cocoa', 'ama', 'baron'], lines: [
       { map: 'tw', to: 'house', ask: 'Look where he fell! That is 外婆\'s garden. Run back to 外婆家!' },
@@ -197,7 +197,7 @@ EPISODES.push({
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
       ['_', '外婆 is the only person in the world who is happy about the broccoli. But she is very happy.'],
-      ['cocoa', 'I did it! I saved the day! Well, the hat did. And 外婆.', { mood: 'laugh' }],
+      ['cocoa', 'I did it! I saved the day! Well, the hat did. And Anne.', { mood: 'laugh' }],
       ['bao', { zh: '還有Butterfly！', en: 'And Butterfly!' }],
       ['_', 'Then 外公 wakes up. He looks at the Baron.', { look: { agong: '' } }],
       ['agong', { zh: '我看到一個綠色的人！', en: 'I saw a green man!' }],

@@ -2,7 +2,7 @@
    1. Butterfly flies to where she taps the picture (sky, ground, a shelf). It changes nothing in the story. She stays there until the next
       scene, or until the picture needs her back.
    2. A line can have something to do in the picture:  { hot: [x, y], snd: 'knock' }   x, y as in scene-art.js (1200 × 700)
-                                                       { hot: 'baron', how: 'shake' }  somebody. how: 'poke' 'shake' 'spin' (game.css: .did-…)
+                                                       { hot: 'baron', how: 'shake' }  somebody. how: 'poke' 'shake' 'spin' 'unmask' (game.css: .did-…)
       It glows when she has read the line. Tapping it and ▸ do the same: Butterfly goes there, it happens, and the story goes on.
       by: who goes there (else Butterfly; '' = nobody). dim: true = the light goes out.
    3. Food:  { feed: ['dusty', '🥪🥪', bites] }. She drags it to the mouth, or taps it. bites: how many it takes to eat one thing (1).

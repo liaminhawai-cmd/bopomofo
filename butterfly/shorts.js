@@ -133,35 +133,35 @@ EPISODES.push(...[
   /* Kenji has had eleven bubble teas. */
   SHORT({ id: 'eleven', title: 'Eleven Bubble Teas', zh: '十一杯珍珠奶茶', flag: '🇹🇼', cover: '🚽', color: '#e1eaf9', needs: ['ep3'], at: { map: 'tw', pin: 'mrt', who: ['kenji'] }, start: 'hop',
     scenes: {
-      hop: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      hop: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
         ['_', 'Yuki and Kenji are at the MRT. Kenji hops on one leg. Then he hops on the other leg.'],
         ['bf', 'Is that a dance?'],
         ['kenji', 'No. I had eleven bubble teas.', { mood: 'scared' }],
         ['yuki', 'Wait! I need a photo of that.', { mood: 'laugh' }],
         ['kenji', 'I need the TOILET!', { mood: 'scared' }]
       ], task: { kind: 'zhpick', c: '所', title: '🚽 Quick! Read the signs', ask: 'There are signs all over the place. Which one does Kenji need? Match them all up!', pics: { '廁所': ['🚽', 'toilet'], '出口': ['🚪', 'way out'], '公車': ['🚌', 'bus'], '電話': ['☎️', 'phone'] } }, then: 'line' },
-      line: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      line: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'wig' }, lines: [
         ['_', '廁所 is up the stairs. There is a very long line of people. Kenji gets in it.'],
         ['_', 'He waits for ten minutes. He tries to think of dry things.'],
-        ['kenji', 'Sand. Toast. Sand. Toast. Sand.', { mood: 'scared' }],
+        ['kenji', 'Sand. Toast. Sand. Toast. Sand.', { mood: 'scared', look: { kenji: 'hop' } }],
         ['_', 'At last he gets to the front.'],
         ['lin', { zh: '大杯還是小杯？', en: 'A big cup or a small cup?' }, { in: ['lin'], mood: { kenji: 'shocked' } }],
         ['bf', 'Oh no. This is the line for bubble tea.', { mood: 'shocked' }]
       ], ask: 'What will Kenji do?', choose: [{ t: 'Get a tea. He did wait for it.', go: 'twelve' }, { t: 'RUN!', go: 'run' }] },
-      twelve: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], lines: [
+      twelve: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], look: { kenji: 'wig' }, lines: [
         ['kenji', 'A big one, please.'],
-        ['_', 'That is number twelve. He does not even hop now. He just stands very, very still.', { mood: { kenji: 'scared' } }]
+        ['_', 'That is number twelve. He does not even hop now. He just stands very, very still.', { mood: { kenji: 'scared' }, look: { kenji: 'still' } }]
       ], go: 'door' },
-      run: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      run: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'xrun' }, lines: [
         ['_', 'Kenji runs. But he has to run with his legs crossed.', { mood: { kenji: 'scared' } }],
         ['_', 'He looks like a crab that is late for work.'],
         ['yuki', 'Wait! Do that again!', { mood: 'laugh' }]
       ], go: 'door' },
-      door: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
+      door: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
         ['bf', 'Look! That little door says 廁所! There is no line at all!'],
         ['_', 'ZOOM!', { out: ['kenji'] }],
         ['_', 'One train goes past. Two trains go past. Three trains go past.'],
-        ['_', 'The door opens. Kenji comes out. He looks like a new man.', { in: ['kenji'], mood: { kenji: 'laugh' } }],
+        ['_', 'The door opens. Kenji comes out. He looks like a new man.', { in: ['kenji'], look: { kenji: '' }, mood: { kenji: 'laugh' } }],
         ['kenji', 'Ahhh! Now I am thirsty.']
       ], end: { coins: 10, text: 'Oh no.' } }
     } }),
@@ -326,7 +326,7 @@ EPISODES.push(...[
       nobody: { bg: 'marsh', cast: ['bf', 'bao', 'grandad'], lines: [
         ['grandad', 'I want to play chess. But Ama will not play with me. She says I hum.'],
         ['bf', '外公 plays chess! He plays all day long.'],
-        ['grandad', 'Then take me to 外公! What is chess in Chinese?'],
+        ['grandad', 'Warren plays chess? Take me to Warren! What is chess in Chinese?'],
         ['bf', { zh: '象棋。', en: 'Chess.' }],
         ['_', 'Grandad says it all the way to Taiwan. He says it a bit wrong. Then he says it a bit more wrong.']
       ], go: 'smell' },
@@ -335,7 +335,7 @@ EPISODES.push(...[
         ['grandad', { zh: '我要香氣！', en: 'I want a nice smell!' }],
         ['agong', { zh: '香氣？好！跟我來！', en: 'A nice smell? OK! Come with me!' }],
         ['_', '外公 gets up. He walks away from the chess board.'],
-        ['grandad', 'Where is he going? The chess is right HERE!', { mood: 'shocked' }]
+        ['grandad', 'Where is Warren going? The chess is right HERE!', { mood: 'shocked' }]
       ], go: 'stall' },
       stall: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
         ['_', '外公 takes them to the best smell in Taiwan. It is a long walk. It gets dark. Then he stops and takes a big sniff.'],
@@ -374,14 +374,45 @@ EPISODES.push(...[
         ['_', 'At last! 外公 takes them home and gets out the chess. 外婆 opens all the windows.'],
         ['grandad', 'The words on these are very small. Where are my reading glasses?'],
         ['grandad', { zh: '我的眼睛不見了！', en: 'My eyes are gone!' }],
-        ['ama', { zh: '你的眼睛在這裡！', en: 'Your eyes are here!' }, { mood: 'shocked' }],
+        ['ama', { zh: 'ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ，你的眼睛在這裡！', en: 'Grandad, your eyes are here!' }, { mood: 'shocked' }],
         ['_', '外婆 taps him on the nose. 外公 looks under the table.']
       ], task: { kind: 'tone', who: 'grandad', title: '🗣️ What has he lost?', want: '眼鏡', en: 'glasses', e: '👓', said: '眼睛', saidEn: 'eyes', saidE: '👀', zy: ['ㄧㄢˇ', 'ㄐㄧㄥˋ'], was: ['ㄧㄢˇ', 'ㄐㄧㄥ'],
         still: 'That is still eyes. 外公 looks for them in the soup pot.', huh: '外婆 shakes her head. That is not it.' }, then: 'hat' },
       hat: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
         ['grandad', { zh: '我的眼鏡不見了！', en: 'My glasses are gone!' }],
         ['ama', { zh: '在你的帽子上！', en: 'They are on your hat!' }, { mood: 'laugh' }],
-        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: '' } }],
+        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: '' } }]
+      ], go: 'sets' },
+      sets: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+        ['grandad', 'Now I can see! Wait. This is not MY chess. Where is the horse with the long face?', { mood: 'shocked' }],
+        ['_', 'Grandad gets his own chess out of his hat. 外公 picks up the horse. He looks at the bottom of it.', { look: { chess: 'west' } }],
+        ['agong', { zh: '字呢？', en: 'Where are the words?' }, { mood: 'shocked' }],
+        ['grandad', 'I want to play MY chess, Warren.', { mood: 'cross' }],
+        ['agong', { zh: '我要下我的棋！', en: 'I want to play MY chess!' }, { mood: 'cross' }],
+        ['bf', 'Hang on. Some of them are the same!']
+      ], task: { kind: 'zhpick', c: '馬', title: '♟️ Which ones are the same?', ask: '外公\'s chess has words. Drag each word to the same piece in Grandad\'s chess.', pics: { '馬': [() => chessPic('en', 'horse'), 'horse'], '兵': [() => chessPic('en', 'pawn'), 'soldier'], '車': [() => chessPic('en', 'castle'), 'castle'], '將': [() => chessPic('en', 'king'), 'king'] } }, then: 'west' },
+      west: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west' }, lines: [
+        ['agong', { zh: '好！客人先！', en: 'OK! Guests first!' }],
+        ['_', 'So they play Grandad\'s chess. 外公 does not know how. Butterfly helps him.']
+      ], task: { kind: 'chess', title: '♟️ Help 外公 play', set: 'en', ask: 'You are purple. Get the white piece!', why: 'You got them all!', rounds: [
+        { size: [5, 5], me: ['castle', 1, 4], food: ['pawn', 1, 1], rule: 'A castle goes in a straight line. It can go a long way.', dots: true },
+        { size: [5, 5], me: ['castle', 0, 4], food: ['pawn', 3, 1], rest: [['pawn', 2, 4]], rule: 'A castle goes in a straight line. This time you need two moves.' },
+        { size: [5, 5], me: ['horse', 1, 4], food: ['castle', 2, 2], rest: [['pawn', 1, 3]], rule: 'A horse hops. It goes two steps, then one step to the side.', dots: true }] }, then: 'eatit' },
+      eatit: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { chess: 'west' }, lines: [
+        ['agong', { zh: '吃！', en: 'Eat!' }, { mood: 'laugh' }],
+        ['grandad', 'EAT? Warren is going to eat my castle?', { mood: 'shocked' }],
+        ['bf', 'No! In Chinese, you do not TAKE the other pieces. You EAT them.'],
+        ['_', '包包 gets down off the table.', { mood: { bao: 'scared' } }]
+      ], go: 'east' },
+      east: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+        ['agong', { zh: '換我的棋！', en: 'Now it is time for my chess!' }],
+        ['_', 'Now Grandad does not know how to play. Butterfly helps him, too.']
+      ], task: { kind: 'chess', title: '♟️ Help Grandad play', set: 'zh', ask: 'You are red. Eat the black piece!', why: 'You ate them all!', rounds: [
+        { size: [5, 4], me: ['兵', 2, 3], food: ['卒', 2, 1], rule: '兵 is a soldier. It goes up, one step at a time.', dots: true },
+        { size: [5, 4], me: ['車', 0, 3], food: ['卒', 3, 0], rule: '車 goes just like a castle.' },
+        { size: [5, 4], me: ['馬', 1, 3], food: ['車', 2, 1], rule: '馬 hops just like a horse.', dots: true }] }, then: 'winning' },
+      winning: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], lines: [
+        ['grandad', { zh: '吃！', en: 'Eat!' }, { mood: 'laugh' }],
         ['_', 'They play and play. Grandad hums. 外公 hums, too. Grandad is winning!'],
         ['grandad', 'I can smell dumplings! Shh. I will ask for some.'],
         ['grandad', { zh: '我要睡覺！', en: 'I want to sleep!' }],

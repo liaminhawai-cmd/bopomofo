@@ -190,7 +190,7 @@ function decorateLine(l, lineEl, next, speakBtn) {
     done: tries => {
       next.classList.remove('hidden'); if (tell) tell.remove();
       chk.items.forEach(it => track(chk.zh ? 'zh:read' : 'en:read', tries === 0, it.w));
-      if (tries === 0 && !S.book) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
+      if (tries === 0 && !oldNews()) earn(chk.items.length, 'Matched: ' + chk.items.map(it => it.w).join(', '));
       next.focus({ preventScroll: true });
     }
   });
@@ -324,7 +324,7 @@ Object.assign(TASKS, {
     openPanel(t.title || '🀄 Put up the signs', p => {
       p.append(h('div', { class: 'q' }, t.ask));
       const fb = h('div', { class: 'fb' }), top = h('div', { class: 'wigrow slots noruby' }), row = h('div', { class: 'wigrow noruby' });
-      const spots = shuffle(Object.entries(t.pics)).map(([w, e]) => { const el = h('div', { class: 'slot' }, t.back ? h('span', { class: 'cjk', html: rubyHTML(e[0]) }) : e[0], h('span', { class: 'cap' }, e[1])); top.append(el); return { el, w }; });
+      const spots = shuffle(Object.entries(t.pics)).map(([w, e]) => { const el = h('div', { class: 'slot' }, t.back ? h('span', { class: 'cjk', html: rubyHTML(e[0]) }) : typeof e[0] === 'function' ? e[0]() : e[0], h('span', { class: 'cap' }, e[1])); top.append(el); return { el, w }; });
       p.append(top, row, fb);
       matchUp(spots, Object.keys(t.pics).map(w => ({ w, e: w })), row, { words: true,
         right: (it, sp) => { sp.el.append(h('span', { class: 'got cjk', html: t.back ? it.w : rubyHTML(it.w) })); zh(t.back ? t.pics[it.w][0] : it.w); },

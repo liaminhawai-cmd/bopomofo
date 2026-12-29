@@ -24,12 +24,17 @@ function freeTown() {
     if (who && !(v && F.told === id)) pins[id] = { who, tells: true, go: () => { setAt(map, id); F.told = id; tellTo(who, () => { F.n++; save(); freeTown(); }); } };
     else if (v) pins[id] = { go: () => goVisit(map, id, v, () => { F.n++; F.told = ''; save(); freeTown(); }) };
   });
+  // Somebody with a job for her is always there. It is not one of the three stops.
+  const work = PLACES.filter(x => isDone(x[3]) && PEOPLE_AT[x[0]][0] === map), fresh = work.find(x => !(S.asked || {})[x[0]] && !(S.jobTold || {})[x[0]]);
+  work.forEach(([id]) => { const pin = PEOPLE_AT[id][1], all = work.filter(x => PEOPLE_AT[x[0]][1] === pin); if (!pins[pin] || !pins[pin].wants && !pins[pin].tells) pins[pin] = { who: all.map(x => x[1]), jobs: true, go: () => { setAt(map, pin); meetPeople(all.map(x => ({ who: x[1], map, pin, help: x[0] })), freeTown, true); } }; });
   Object.keys(P).forEach(id => { if (!pins[id] && P[id].n) pins[id] = {}; });
   paintTop();
   const m = drawMap({ map, pins }), night = here.includes('night');
   if (!here.length) mapTalk('bf', 'Nobody needs me here today. Up, up and away!');
   else if (F.n > 1) mapTalk('bf', 'Somebody is waiting for me!');
   else mapTalk('bf', night ? here.length > 1 ? 'The night market opens when it gets dark. Who can I help first?' : 'It is dark now. Time for the night market!' : 'Who needs me today?', 'Drag Butterfly to a place on the map.');
+  if (fresh && here.length && F.n < 2) { (S.jobTold = S.jobTold || {})[fresh[0]] = 1; save(); mapTalk('bf', 'Who needs me today? I want some pocket money, too. Does ' + nameOf(fresh[1]) + ' have a job?'); }
+  if (canEarn()) $('talk').querySelector('.btns').append(h('button', { class: 'telltown earnmore', onclick: goEarn }, '🪙 Earn some pocket money'));
   if (peopleJobs().length) $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => seePeople() }, '👋 Go and see somebody'));
   (here.length ? F.n > 1 || here.length === 1 ? here : [] : ['airport']).forEach(id => glow(m, map, id, 2));
   window.__map = { solve: () => m.goTo(here[0] || 'airport'), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };

@@ -33,14 +33,14 @@ const CAST = {
   mack:   { n: 'Mr Mack', e: '🧔🏻', c: '#e2e6ef', bio: 'He has a choc shop. Please do not touch the chocs.' },
   gaz:    { n: 'Gaz', e: '👨🏼‍🦲', c: '#f6edc5', bio: 'Drives a taxi. No worries.' },
   baron:  { n: 'Baron von Broccoli', e: '🥦', c: '#d4ecc8', bio: 'He wants to turn every choc into broccoli.' },
-  ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. You are too thin.' },
-  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Butterfly\'s grandpa in Taiwan. He plays chess and then he... Zzzzz.' },
+  ama:    { n: '外婆', zh: '外婆', e: '👵🏻', c: '#f8dfd0', bio: 'Butterfly\'s grandma in Taiwan. Her name is Anne. You are too thin.' },
+  agong:  { n: '外公', zh: '外公', e: '👴🏻', c: '#e5e0f2', bio: 'Butterfly\'s grandpa in Taiwan. His name is Warren. He plays chess and then he... Zzzzz.' },
   bao:    { n: '包包', zh: '包包', e: '🥟', c: '#f4eee2', bio: 'A soup dumpling. He is NOT a bun.' },
   lin:    { n: '林阿姨', zh: '林阿姨', e: '👩🏻‍🍳', c: '#e3f1e3', bio: 'She makes bubble tea. She knows what you had last time.' },
   chen:   { n: '陳先生', zh: '陳先生', e: '🧑🏻‍💼', c: '#e0ecf6', bio: 'He works at the 7-Eleven. He sings. Sorry.' },
   chou:   { n: '周老闆', zh: '周老闆', e: '👨🏻‍🍳', c: '#f2e4d0', bio: 'He sells stinky tofu. What smell?' },
   yuki:   { n: 'Yuki', e: '👩🏻', c: '#f9e1ea', bio: 'She is on holiday from Japan. Wait! She needs a photo of that.' },
-  kenji:  { n: 'Kenji', e: '👦🏻', c: '#e1eaf9', bio: 'Yuki\'s little brother. He has had eleven bubble teas today.' },
+  kenji:  { n: 'Kenji', e: '👦🏻', c: '#e1eaf9', bio: 'Yuki\'s little brother. He likes bubble tea. He likes it a LOT.' },
   mochi:  { n: '麻糬', zh: '麻糬', e: '🐈', c: '#f1ece4', bio: 'The temple cat. 麻糬 knows.' }
 };
 
@@ -214,7 +214,7 @@ function openWallet() {
         h('div', {}, h('div', { class: 'small' }, 'DETECTIVE ID'), h('b', {}, 'Butterfly'),
           h('div', {}, 'Lives in: Melbourne 🇦🇺 and Taoyuan 🇹🇼'), h('div', {}, 'Talks: English, 中文, a bit of 台語'))),
       h('div', { class: 'cash' }, h('div', { class: 'bigpig', html: PIG_ART }), h('div', {}, h('b', { class: 'big' }, S.coins + ' 🪙')), h('div', {}, '= ' + cents(S.coins) + ' in real money'), h('div', { class: 'small' }, '10 coins = 1 cent. Ask a grown-up to cash it in.')),
-      ticketBox());
+      canEarn() ? h('div', { class: 'btns' }, h('button', { class: 'go earnmore', onclick: () => { closePanel(); goEarn(); } }, '🪙 Earn some pocket money')) : null, ticketBox());
   });
 }
 
@@ -243,7 +243,8 @@ function showHome() {
   // Things to do, not things to look for: one tap starts each one.
   const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Ring the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
   if (peopleJobs().length) todo.push(['people', '👋', 'Go and see somebody']);
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
+  if (canEarn()) todo.unshift(['jobs', '🪙', 'Earn some pocket money']);
+  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'jobs' ? goEarn() : id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
 
@@ -293,11 +294,14 @@ async function sayReal(id, el) {
   if (await playClip(id + '-' + k, gone)) return true;
   bub.remove(); return false;
 }
+// Somebody under a cloth: nobody knows yet who it is, so no card, name or sticker may say it.
+const hidden = el => !!el && /(^| )sack\b/.test(el.dataset.look || '');
 function bio(id) {
-  const c = CAST[id]; if (!c || !c.bio) return;
+  const who = hidden(castAv(id)), c = who ? { n: '???', bio: 'Who could this be?' } : CAST[id]; if (!c || !c.bio) return;
   const st = $('stage'), was = st.querySelector('.biocard'); if (was) { was.remove(); if (was.dataset.id === id) return; }
-  const card = h('button', { class: 'biocard', 'data-id': id, onclick: () => card.remove() }, faceOf(id), h('span', {}, h('b', {}, c.n), h('span', { class: 'biot' }, c.bio)));
-  st.append(card); setTimeout(() => card.remove(), 7000);
+  const work = !who && jobsOf(id).length;   // somebody with jobs: she can ask, at any time (people.js)
+  const card = h('div', { class: 'biocard', role: 'button', 'data-id': id, onclick: () => card.remove() }, who ? h('div', { class: 'face emoji noruby' }, '❓') : faceOf(id), h('span', {}, h('b', {}, c.n), h('span', { class: 'biot' }, c.bio), work ? h('button', { class: 'jobask', onclick: e => { e.stopPropagation(); card.remove(); askJobs(id); } }, '🪙 Ask for some pocket money') : null));
+  st.append(card); setTimeout(() => card.remove(), work ? 12000 : 7000);
 }
 
 /* ---------- The picture keeps up with the words ----------
@@ -323,7 +327,7 @@ function stageAt(sc) {
   // The face for the line on screen now.
   const l = (sc.lines || [])[cur.line - 1], f = Array.isArray(l) && l[2] || {}, m = f.mood || sc.mood || {}, mood = typeof m === 'string' ? { [l[0]]: m } : m;
   Object.keys(mood).forEach(id => { look[id] = ((look[id] || '') + ' ' + mood[id]).trim(); });
-  return { away, look, up, call, dark, bare, go, act: f.act || sc.act };
+  return { away, look, up, call, dark, bare, go, act: f.act !== undefined ? f.act : sc.act };
 }
 // A phone call: a big phone on the picture with the other person on its screen. It rings when it starts.
 function onPhone(id, quiet) {
@@ -353,10 +357,13 @@ function wear(box, look) {
   look.split(' ').forEach(k => MOODS[k] ? putMood(box, svg, k) : LOOKS[k] && svg.insertAdjacentHTML('beforeend', '<g class="look">' + LOOKS[k] + '</g>'));
 }
 
+// In the journal, in a scene she has been in before: its small jobs do not pay again. (A way she did not go the first time does pay, and so does a sticker she missed.)
+const oldNews = () => !!(S.book && cur && S.book.fresh !== cur.scene);
 function playScene(id, from) {
   const sc = sceneOf(id);
   mustDo = ''; if (cur.did && cur.did[0] !== id) delete cur.did;
   bagWant = null; $('bagBtn').classList.remove('askbag'); myStop();
+  if (S.book && !from) S.book.fresh = (S.seen || {})[EP.id + ':' + id] ? '' : id;
   cur.scene = id; cur.line = from || 0; (S.seen = S.seen || {})[EP.id + ':' + id] = 1; save();
   if (sc.flag) G.flag(sc.flag);
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
@@ -636,9 +643,9 @@ function pickLine(l) {
 
 /* ─────────── Tasks ─────────── */
 function pay(key, base, what) {
-  if (S.book) return 0;   // a memory: she was paid the first time
   const es = epState(EP ? EP.id : 'free');
   const k = (EP ? EP.id : '') + ':' + key;
+  if (S.book && es.paid[k]) return 0;   // a memory: she was paid the first time
   const n = es.paid[k] ? Math.max(1, Math.floor(base / 4)) : base;
   es.paid[k] = 1; save();
   return earn(n, what);
@@ -876,7 +883,7 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
 /* ─────────── Skill tracking (shown on the Grown-ups page) ─────────── */
 const DAILY = { en: 8, zh: 8, bonus: 15 };
 function dailyTick(skill) {
-  if (S.book) return;   // old chapters do not fill the daily goal, or they would pay its bonus
+  if (oldNews()) return;   // old chapters do not fill the daily goal, or they would pay its bonus
   const k = /^(en:|sound:)/.test(skill) ? 'en' : /^(zy:|hz:|zh:)/.test(skill) ? 'zh' : null;
   if (!k || skill.startsWith('sound:')) return;
   const d = day(); d.do = d.do || { en: 0, zh: 0 };

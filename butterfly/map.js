@@ -50,7 +50,7 @@ function drawMap(o) {
   const els = {};
   Object.entries(M.pins).forEach(([id, p]) => {
     const x = o.pins[id]; if (!x) return;
-    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : '') + (x.wants ? ' wants' : '') + (x.tells ? ' wants tells' : ''), 'data-pin': id },
+    const b = at(h('button', { class: 'pin' + (x.go ? ' live' : '') + (x.done ? ' done' : '') + (x.main ? ' main' : '') + (x.wants ? ' wants' : '') + (x.tells ? ' wants tells' : '') + (x.jobs ? ' wants jobs' : ''), 'data-pin': id },
       h('span', { class: 'spot' }), x.who ? h('span', { class: 'pinwho' }, ...[].concat(x.who).map(w => figure(w))) : null, h('span', { class: 'pinsign' }, (x.done ? '✓ ' : '') + (x.n || p.n))), p);
     els[id] = b; bx.append(b);
   });
@@ -96,7 +96,7 @@ function mapStep(l, then) {
   cur.map = l.map; save(); paintTop();
   const text = fillNames(l.ask), P = MAPS[l.map].pins, n = roam(), ctx = { ep: EP.id, to: l.to, rain: l.rain }, pins = {}; let open = 0;
   Object.keys(P).forEach(id => {
-    if (id === l.to) return pins[id] = { go: () => { if (!n) { track('en:map', true, l.to); if (!S.book) earn(2, 'Found the way: ' + l.to); } setAt(l.map, id); setTimeout(then, window.__fast ? 0 : 500); } };
+    if (id === l.to) return pins[id] = { go: () => { if (!n) { track('en:map', true, l.to); if (!oldNews()) earn(2, 'Found the way: ' + l.to); } setAt(l.map, id); setTimeout(then, window.__fast ? 0 : 500); } };
     const v = n < 4 && id !== mapAt(l.map) && newVisit(l.map, id, ctx);
     if (v) { open++; pins[id] = { go: () => goVisit(l.map, id, v, () => { roam(true); mapStep(l, then); }) }; } else if (P[id].n) pins[id] = {};
   });
@@ -112,7 +112,7 @@ function guessStep(l, then) {
   let tries = 0, held = false; const pins = {}, P = MAPS[l.map].pins, ask = fillNames(l.ask), again = fillNames(l.again || l.ask);
   Object.keys(l.wrong).forEach(id => { if (P[id]) pins[id] = { go: back => { tries++; held = true; pop(260); mapTalk('_', fillNames(l.wrong[id])); m.els[id].classList.add('nothere');
     setTimeout(() => { if (!m.els[id].isConnected) return; held = false; back(); const t = $('talk').querySelector('.words'); if (t) t.append(h('div', { class: 'line small' }, tries > 2 ? again : ask)); if (tries > 2) glow(m, l.map, l.to, tries > 4 ? 3 : 2); }, window.__fast ? 0 : 2200); } }; });
-  pins[l.to] = { go: () => { track('en:map', !tries, l.to); if (!S.book) earn(tries ? 2 : 5, 'Worked it out: ' + l.to); setAt(l.map, l.to); setTimeout(then, window.__fast ? 0 : 500); } };
+  pins[l.to] = { go: () => { track('en:map', !tries, l.to); if (!oldNews()) earn(tries ? 2 : 5, 'Worked it out: ' + l.to); setAt(l.map, l.to); setTimeout(then, window.__fast ? 0 : 500); } };
   const m = drawMap({ map: l.map, pins, rain: l.rain, hold: () => held }); mapTalk('bf', ask);
   window.__map = { solve: () => m.goTo(l.to), visit: id => m.goTo(id), open: () => Object.keys(pins) };
 }
@@ -164,6 +164,7 @@ function lookMap() {
 }
 
 /* ─── The drawings: little buildings with a front, a side and a roof ─── */
+const MAP_KIT = {};   // the drawings, for the flight map too (flymaps.js)
 const MAP_ART = (() => {
   const P = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`, R = (x, y, w, hh, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="${f}"/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, E = (x, y, a, b, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
   const L = (d, c, w, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
@@ -222,6 +223,7 @@ const MAP_ART = (() => {
   const skylantern = (x, y, c = '#ffb14a', s = 1) => at(x, y, E(0, -16, 26, 28, 'rgba(255,200,90,.3)') + P('M-13 0 L-17 -30 Q0 -46 17 -30 L13 0Z', c) + P('M-6 0 L-7 -34 Q0 -39 7 -34 L6 0Z', 'rgba(255,240,180,.75)') + E(0, 1, 12, 3, '#a8433c'), s);
   const tearows = (x, y, s = 1) => at(x, y, many(5, i => L(`M${-150 + i * 20} ${-16 - i * 24} Q${-20} ${-34 - i * 28} ${140 - i * 22} ${-16 - i * 24}`, '#5a9a62', 8) + L(`M${-150 + i * 20} ${-19 - i * 24} Q${-20} ${-37 - i * 28} ${140 - i * 22} ${-19 - i * 24}`, '#a3d68c', 3)), s);
   const scooter2 = c => E(0, 2, 22, 4, 'rgba(0,0,0,.2)') + C(-13, -4, 6, '#3b2a3d') + C(14, -4, 6, '#3b2a3d') + P('M-20 -10 Q-18 -22 -4 -20 L4 -10 L10 -26 H15 L18 -8 H-14Z', c) + R(-10, -36, 13, 17, '#4f8fe0', 5) + C(-3, -43, 8, '#e5484d') + R(-1, -43, 7, 5, '#f3cda9', 2);
+  Object.assign(MAP_KIT, { P, R, C, E, L, T, at, many, sh, box, house, door, win, sign, tree, palm, hill, plane, airport, lantern, bob, go, pavilion, stall, flinders, city, mcg, spire, luna, bigapple, sheep, roo, balloon, tramcar, rower, sail, wave, penguin, pier, apostles, t101, oldstreet, hsr });
   return {
     mel: o => land('#a9d88c', '#b7e09c') + P('M0 610 Q300 560 600 596 T1200 570 V700 H0Z', '#f3dfae') + P('M0 660 Q300 620 620 668 T1200 630 V700 H0Z', '#6fbfe6') + L('M1210 340 Q900 310 760 350 T420 372 T-10 330', '#8ecdec', 40)
       + hill(250, 262, .95, '#8fc974', '#a4d98a') + hill(60, 420, .7, '#c9cf86', '#d8dc9c')

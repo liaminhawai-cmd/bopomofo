@@ -2,7 +2,7 @@
    It is the real chapter (the same scenes, choices and jobs), played inside the book. ✕ shuts the book at any time, and she is back where she was.
    S.book = { ep, was }: was = everything the chapter could change (her place in the real story, what she remembers, the names she picked).
    What is not the same as the first time: names are the ones she picked, nothing is recorded again, a job can be left out ("Turn the page"),
-   and nothing in the chapter pays (pay in story.js, listen.js, map.js). It does not count for the daily goal. */
+   and nothing pays twice (pay and oldNews in story.js): only a job or a way she missed, or a sticker she had not found. */
 const BOOK_KEEPS = () => ({ cur: S.story.cur, past: S.story.past, heard: S.story.heard, free: S.free, names: S.names, mode: S.mode, place: S.place });
 const chaptersDone = () => (window.EPISODES || []).filter(e => isDone(e.id));
 const bookCards = (list, tap, more) => h('div', { class: 'bookgrid' }, ...list.map(e => h('button', { class: 'bookcard', 'data-ep': e.id, style: '--c:' + e.color, onclick: () => tap(e) }, h('span', { class: 'ie' }, e.cover), h('b', {}, e.title), more ? more(e) : null)));
@@ -13,6 +13,8 @@ const inBook = () => document.documentElement.classList.toggle('inbook', !!S.boo
 function quiet() { if (penStop) penStop(); if (memOff) memOff(); if (cardOff) cardOff(); stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); clearHot(); tellCloud(); closeBag(); closeGarden(); panelClose = null; mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); closePanel(); }
 function openBook(id) {
   const ep = window.EPISODES.find(e => e.id === id), was = S.book ? S.book.was : JSON.stringify(BOOK_KEEPS()); quiet();
+  // Read before the game kept a list of the scenes she had seen: then she has seen them all.
+  const ep = window.EPISODES.find(e => e.id === id), seen = S.seen = S.seen || {}; if (ep && isDone(id) && !Object.keys(ep.scenes).some(k => seen[id + ':' + k])) Object.keys(ep.scenes).forEach(k => { seen[id + ':' + k] = 1; });
   S.book = { ep: id, was }; S.story.cur = null; S.story.past = []; S.names = Object.assign({}, S.names); save(); inBook(); rustle();
   startEpisode(id, true);
   if (window.__fast) return;

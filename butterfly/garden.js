@@ -128,13 +128,23 @@ const cellArt = (k, x, y, u, bit) => k === 'p' ? gR(x + 2, y + 2, u - 4, u - 4, 
 const WIDE = (y, f) => gR(-900, y, 2800, 2600, f), LAWN = WIDE(-900, '#a8d67f') + [[60, 90], [930, 60], [500, 610], [70, 560], [940, 520], [700, 30]].map(([x, y]) => `<path d="M${x} ${y} l-8 -18 M${x} ${y} l0 -22 M${x} ${y} l8 -18" stroke="#7fb45c" stroke-width="5" stroke-linecap="round"/>`).join('');
 
 /* ---------- The page ---------- */
-function openGarden(bed) {
+function openGarden(bed, ask) {   // ask: she asks for a job first (ASK in people.js), the first time
   if (G_box()) return; closeBag(); closePanel(); if (memOff) memOff(); if (penStop) penStop(); stopVox(); gSave();
   const pic = h('div', { class: 'gpic noruby' }), inner = h('div', { class: 'gin' }), side = h('div', { class: 'gside' }, inner), foot = h('div', { class: 'gfoot' });
   const box = h('div', { id: 'garden', role: 'dialog', 'aria-label': 'Grandad\'s garden' }, pic, side, foot); GD = { pic, inner, side, foot };
   document.documentElement.classList.add('ingarden'); document.body.append(box); gFit(); addEventListener('resize', gFit); document.addEventListener('keydown', gKey);
   pic.append(h('div', { class: 'glay' }), h('div', { class: 'gover', html: `<svg viewBox="0 0 1000 640"><g class="gsheep"></g><g class="gheld"></g><g class="gbf"><svg x="-48" y="-128" width="96" height="128" viewBox="${ART.bf.v}">${ART.bf.art}</svg><g class="gcarry"></g></g></svg>` }));
   pic.addEventListener('pointerdown', gDown); gBf(90, 600);
+  if (ask && ASK[bed] && !(S.asked || {})[bed]) return gAsk(bed, 0);
+  gStart(bed);
+}
+// "Can I earn some pocket money?"
+function gAsk(bed, i) {
+  if (i >= ASK[bed].length) { (S.asked = S.asked || {})[bed] = 1; save(); return gStart(bed); }
+  const [who, t] = ASK[bed][i], l = BEDS[bed] && BEDS[bed].who || 'grandad'; gClear(); GD.who = l; GD.foot.replaceChildren(gBtn('◂', closeGarden, 'gbye')); gBf(330, 520); gDraw(gWho(l, 640, 570, 400), bed === 'garden' ? LAWN : WIDE(-900, '#f6e6cb') + WIDE(470, '#d9b98a'));
+  gSay(t, [h('div', { class: 'btns' }, gBtn('▸', () => gAsk(bed, i + 1), 'go nextb'))], who);
+}
+function gStart(bed) {
   BEDS[bed] && BEDS[bed].bye ? gBed(bed) : S.garden.hi ? BEDS[bed] ? gBed(bed) : gCount('grow') ? gHome() : gBed('grow') : gHello(0);
 }
 let GD = {};

@@ -19,7 +19,7 @@ const TELL_WORDS = {
   bones: ['骨頭', '🦴'], pineapple: ['鳳梨', '🍍'], bun: ['麵包', '🍞'], bowls: ['碗', '🥣'], truck: ['車', '🚛'], flower: ['花', '🌸'], card: ['卡片', '💌'], heart: ['心', '❤️'],
   burger: ['漢堡', '🍔'], soup: ['湯', '🍲'], sugar: ['糖', '🍬'], four: ['四', '4️⃣'], plates: ['盤子', '🍽️'], tree: ['樹', '🌳'], dinners: ['晚餐', '🍛'],
   bags: ['行李', '🧳'], neighbours: ['鄰居', '👨‍👩‍👧'], spoons: ['湯匙', '🥄'], bath: ['浴缸', '🛁'], jelly: ['果凍', '🍮'], undies: ['內褲', '🩲'], jeans: ['牛仔褲', '👖'], clothes: ['衣服', '👕'], bin: ['垃圾桶', '🗑️'], shirt: ['襯衫', '👔'],
-  asleep: ['睡著了', '😴'], chess: ['象棋', '♟️'], bum: ['屁股', '🍑'], horse: ['馬', '🐴'], feet: ['腳', '🐾'], cat: ['貓', '🐈'], shoes: ['鞋子', '👟'], stick: ['棍子', '🪵'], water: ['水', '💧'], sheep: ['羊', '🐑'], grass: ['草地', '🌱'], three: ['三', '3️⃣'] };
+  asleep: ['睡著了', '😴'], chess: ['象棋', '♟️'], bum: ['屁股', '🍑'], horse: ['馬', '🐴'], feet: ['腳', '🐾'], cat: ['貓', '🐈'], shoes: ['鞋子', '👟'], stick: ['棍子', '🪵'], water: ['水', '💧'], sheep: ['羊', '🐑'], grass: ['草地', '🌿'], three: ['三', '3️⃣'] };
 const TALES = {
   ep1: { t: 'The choc robber', e: '🍫', to: ['ama', 'agong', 'bmama', 'grandad'], bits: [
     ['open', 5, 'A {robber} took all the {chocs} in the shop!', 'dog,socks'],

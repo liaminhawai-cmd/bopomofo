@@ -49,13 +49,16 @@ const STICKERS_TW = ['🐸', '🐢', '🦗', '🐞', '🦎', '🐛', '🐌', '�
 /* Where an animal can sit: on a branch, a roof, a bush, a fence. x, y of its feet in the picture (scene-art.js). Never in mid-air. */
 const PERCH = { park: [[300, 262], [480, 392], [930, 392]], twpark: [[565, 392], [958, 262], [340, 262]], marsh: [[700, 452], [556, 300], [480, 474]], beach: [[330, 520], [860, 545], [600, 600]], van: [[760, 305], [330, 520], [560, 600]],
   street: [[385, 316], [850, 306], [500, 206]], twstreet: [[500, 256], [700, 256], [300, 256]], temple: [[480, 160], [700, 160], [600, 208]], market: [[500, 200], [690, 200], [1000, 200]], rainy: [[500, 256], [700, 256], [300, 256]] };
+// What lives where. A sticker she has already found stays the one she found.
+const LIVES = { park: ['🐞', '🦜', '🐛', '🐌', '🐝', '🐜'], marsh: ['🦘', '🐨', '🦜', '🐇', '🐝', '🐛', '🐌'], beach: ['🦀', '🐢', '🦎', '🐜'], van: ['🦀', '🐢', '🦎', '🐜'], street: ['🐈', '🐌', '🐜', '🐞', '🦜', '🐭'],
+  twpark: STICKERS_TW, twstreet: ['🐈', '🦎', '🐌', '🐦', '🐭'], market: ['🐈', '🐌', '🐦', '🐭', '🦀'], temple: ['🐈', '🐦', '🦎', '🦋'], rainy: ['🐸', '🐌', '🐢', '🦎'] };
 function hashKey(s) { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x; }
 function stickerFor(epId, scId) {
   const ep = (window.EPISODES || []).find(e => e.id === epId); if (!ep) return null;
   const k = hashKey(epId + ':' + scId), bg = ep.scenes[scId] && ep.scenes[scId].bg;
   if (k % 2 || !['park', 'twpark', 'marsh', 'beach', 'van', 'street', 'twstreet', 'temple', 'market', 'rainy'].includes(bg)) return null;
-  const set = ep.flag === '🇹🇼' ? STICKERS_TW : STICKERS_AU;
-  return { key: epId + ':' + scId, e: set[(k >>> 3) % set.length], at: PERCH[bg], n: k >>> 5 };
+  const old = ep.flag === '🇹🇼' ? STICKERS_TW : STICKERS_AU, got = (S.stickers || {})[epId + ':' + scId], set = got && !got.includes(' ') ? old : LIVES[bg];
+  return { key: epId + ':' + scId, e: got && got.split(' ')[1] || set[(k >>> 3) % set.length], at: PERCH[bg], n: k >>> 5 };
 }
 function allStickers() {
   const out = [];
@@ -65,7 +68,7 @@ function allStickers() {
 ITEMS.stickers = { e: '📘', n: 'Sticker book', d: 'When she sees a good thing, she makes a sticker of it. People, too!', look: () => showStickers() };
 // She has found it: into the book.
 function foundSticker(st, s, e) {
-  S.stickers = S.stickers || {}; if (S.stickers[s.key]) return; S.stickers[s.key] = today();
+  S.stickers = S.stickers || {}; if (S.stickers[s.key]) return; S.stickers[s.key] = today() + ' ' + s.e;
   const first = !S.items.stickers; if (first) S.items.stickers = today(); save();
   const [x, y] = localXY(st, e); burst(st, x, y, '⭐', 10); chime();
   earn(2, 'Found a hidden ' + s.e);
@@ -82,7 +85,7 @@ function placeSticker(st, sc) {
   if (!EP || !cur) return;
   const s = stickerFor(EP.id, cur.scene);
   if (!s || (S.stickers || {})[s.key]) return;
-  const el = h('button', { class: 'sticker', 'aria-label': 'Something is hiding' }, s.e);
+  const el = h('button', { class: 'sticker', 'aria-label': 'Something is hiding' }, h('span', {}, s.e), /^(park|twpark|marsh)$/.test(sc.bg) ? h('i', { html: '<svg viewBox="0 0 60 26"><g fill="#5fa05a"><ellipse cx="12" cy="16" rx="12" ry="7" transform="rotate(-24 12 16)"/><ellipse cx="47" cy="15" rx="13" ry="7" transform="rotate(22 47 15)"/></g><g fill="#7bb96b"><ellipse cx="24" cy="18" rx="12" ry="6.5" transform="rotate(16 24 18)"/><ellipse cx="37" cy="19" rx="12" ry="6.5" transform="rotate(-14 37 19)"/></g></svg>' }) : null);
   el.onclick = e => {
     e.stopPropagation(); foundSticker(st, s, e);
     const bag = $('bagBtn').getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -135,7 +138,7 @@ paintBackdrop = function (sc, other) {
   _paintBackdrop(sc);
   const st = $('stage');
   st.querySelectorAll('.castrow .av').forEach(a => {
-    a.addEventListener('pointerup', e => { catchIt('@' + a.dataset.id, e); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
+    a.addEventListener('pointerup', e => { if (!hidden(a)) catchIt('@' + a.dataset.id, e); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); pop(600); });
   });
   placeHiders(st, sc); gotHere = new Set();
   if (st._wired) { wireDone(); return; }

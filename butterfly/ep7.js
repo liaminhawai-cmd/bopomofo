@@ -4,15 +4,15 @@
    Chinese lines stay in full characters with ㄅㄆㄇ. Simplified characters and pinyin only show on signs, as pictures. */
 Object.assign(CAST, {
   ma:    { n: '馬阿姨', zh: '馬阿姨', e: '👩🏻', c: '#f7dcd0', bio: 'She drives a taxi in Beijing. She has seen it all. Not this, though.' },
-  long:  { n: '小龍', zh: '小龍', e: '👦🏻', c: '#dcefe0', bio: 'He is seven. There is a very long wall behind his house.' },
-  liu:   { n: '劉先生', zh: '劉先生', e: '🧑🏻‍🍳', c: '#e6e2f3', bio: 'A waiter. You want it? You get it. All of it.' },
+  long:  { n: '小龍', zh: '小龍', e: '👦🏻', c: '#dcefe0', bio: 'He is seven. He likes to write letters.' },
+  liu:   { n: '劉先生', zh: '劉先生', e: '🧑🏻‍🍳', c: '#e6e2f3', bio: 'He is a waiter. He is very fast.' },
   guide: { n: '高小姐', zh: '高小姐', e: '👩🏻', c: '#e8e4d2', bio: 'She counts the clay soldiers. Every day. All of them.' }
 });
 Object.assign(BG, {
   bjdrive:  { sky: '#dfeaf2', ground: '#c9c2b8', where: '馬阿姨\'s taxi, Beijing' },
   beijing:  { sky: '#dfeaf2', ground: '#c9c2b8', where: 'Beijing, China' },
   doors:    { sky: '#f4ead8', ground: '#cfc3b0', where: 'Beijing, China' },
-  wallview: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
+  wallview: { sky: '#cfe6f5', ground: '#b9b59a', where: '小龍\'s house, China' },
   wallpiles: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
   wallsnow: { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },
   wall:     { sky: '#cfe6f5', ground: '#b9b59a', where: 'The Great Wall, China' },

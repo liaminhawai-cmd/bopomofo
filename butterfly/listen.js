@@ -14,7 +14,7 @@ function catchStep(l, then) {
     b.onclick = () => {
       if (row.classList.contains('locked')) return;
       if (!back) {
-        track('en:hear', tries === 0, l.catch); if (!S.book) earn(tries ? 1 : 3, 'Heard: ' + l.catch);
+        track('en:hear', tries === 0, l.catch); if (!oldNews()) earn(tries ? 1 : 3, 'Heard: ' + l.catch);
         row.classList.add('locked'); row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x !== b) x.remove(); }); b.classList.add('caught');
         msg.textContent = l.yes || 'Yes! That is it.'; return setTimeout(then, window.__fast ? 0 : 1600);
       }

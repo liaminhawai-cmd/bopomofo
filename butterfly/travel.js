@@ -1,12 +1,13 @@
 /* World map flights. A scene with travel: 'tw', 'au', 'cn' or 'home' (see ROUTES) first shows the map:
-   the plane flies there, then the map zooms in on where she lands. Drawn by hand, roughly to scale:
-   x = (longitude − 88) × 10, y = (36 − latitude) × 10. */
+   first close up, where she is now (flymaps.js: every landmark can be tapped), then the map zooms out to the big world,
+   the plane flies, and it zooms in again on where she lands. The world is drawn by hand, roughly to scale:
+   x = (longitude − 88) × 10, y = (36 − latitude) × 10. It goes on past the sides, so it fills any screen. */
 
 const GEO = (lon, lat) => [(lon - 88) * 10, (36 - lat) * 10];
 const LANDS = {
   australia: [[114,-22],[113.5,-26],[115,-34],[118,-35],[123,-34],[129,-31.5],[135,-34.5],[138,-35.5],[140,-38],[141.5,-38.4],[143.5,-38.8],[144.0,-38.45],[144.6,-38.29],[144.45,-38.2],[144.36,-38.1],[144.5,-38.05],[144.65,-37.92],[144.9,-37.83],[145.0,-37.9],[145.1,-38.05],[145.12,-38.18],[145.0,-38.3],[144.75,-38.36],[144.9,-38.5],[145.25,-38.4],[145.5,-38.6],[146.3,-39.1],[147.5,-38.3],[150,-37.5],[151,-34],[153,-31],[153.5,-28],[153,-25],[150,-22],[146,-19],[145,-15],[143.5,-11],[142,-13],[141.5,-17],[140,-17.5],[137,-16],[136.5,-12],[132,-11.5],[130,-13],[129,-15],[126,-14],[123,-17],[121,-19],[117,-20.5]],
   tassie: [[144.6,-40.7],[148.3,-40.9],[148,-43.2],[146,-43.6],[145,-42]],
-  asia: [[88,22],[91,22.5],[94,18],[97,16.5],[98,8],[100.5,7],[101.5,2.5],[103.5,1.3],[104.2,3],[103,6],[100.5,13.5],[103,12.5],[105,8.6],[106,10.5],[109,12],[108.5,16],[106,19],[108,21.5],[110.5,21],[113,22.3],[117,23.5],[119.5,26],[121.5,28.5],[122,31],[121,32.5],[120.5,34.5],[119.5,36],[122.5,37],[121,37.8],[119,37.3],[117.8,38.7],[119.5,39.8],[121,40.8],[121.6,39],[124.3,40],[125,38],[126.4,37],[126.4,34.5],[129,35.2],[129.3,37],[127.5,39.6],[130.5,42.4],[134,44],[140,50],[141,60],[88,60]],
+  asia: [[141,60],[155,59],[156,51],[162,57],[180,65],[190,66],[185,80],[0,80],[0,58],[10,54],[8,44],[14,40],[18,40],[23,37],[27,40],[36,36.5],[35,31],[35,28],[39,21],[42.5,15],[45,12.8],[55,17],[59.5,22.5],[56,26],[51.5,25],[50,28],[48.5,30],[51,28],[57,26.8],[61.5,25.1],[67,24.8],[70,21],[72.7,21],[73,17],[76,11],[77.5,8.1],[80,12],[80.3,15.5],[82.5,17],[86.5,20],[88,22],[91,22.5],[94,18],[97,16.5],[98,8],[100.5,7],[101.5,2.5],[103.5,1.3],[104.2,3],[103,6],[100.5,13.5],[103,12.5],[105,8.6],[106,10.5],[109,12],[108.5,16],[106,19],[108,21.5],[110.5,21],[113,22.3],[117,23.5],[119.5,26],[121.5,28.5],[122,31],[121,32.5],[120.5,34.5],[119.5,36],[122.5,37],[121,37.8],[119,37.3],[117.8,38.7],[119.5,39.8],[121,40.8],[121.6,39],[124.3,40],[125,38],[126.4,37],[126.4,34.5],[129,35.2],[129.3,37],[127.5,39.6],[130.5,42.4],[134,44],[140,50],[141,58]],
   japan: [[129.6,33.2],[131,31.2],[131.8,32.5],[133,33.3],[135,33.6],[136.9,34.3],[139,34.7],[140.8,35.5],[141,38],[142,39.6],[141.3,41.3],[140,40.6],[139.6,38.5],[137,37.2],[133,35.6],[130.5,34.5]],
   taiwan: [[121.55,25.3],[121.9,25.0],[121.85,24.6],[121.6,24.0],[121.45,23.3],[121.0,22.6],[120.85,21.9],[120.7,22.3],[120.3,22.55],[120.15,23.0],[120.1,23.6],[120.3,24.2],[120.7,24.6],[121.0,25.0]],
   luzon: [[120.5,18.5],[122.3,18.4],[122,16],[124,13.5],[121.8,14],[120.5,14.5],[120,16.3]],
@@ -15,21 +16,35 @@ const LANDS = {
   sumatra: [[95.3,5.6],[98,4],[103.8,-1],[106,-5.8],[104.5,-5.8],[101,-2.5],[97.5,1.5]],
   java: [[105.2,-6.8],[110,-6.9],[114.5,-7.8],[114.4,-8.7],[108,-7.8],[105.5,-7]],
   sulawesi: [[119,-5.5],[120.5,-5.5],[121,-2],[123,-1],[124.5,1.3],[120.5,1],[119.5,-0.5]],
-  newguinea: [[131,-1.3],[135,-3.3],[138,-1.6],[141,-2.6],[145.8,-5],[147.5,-6.2],[150.2,-10.5],[146,-8.2],[143.5,-9],[141,-9.2],[138,-8.2],[137.8,-5],[133,-4],[132,-2.8]]
+  newguinea: [[131,-1.3],[135,-3.3],[138,-1.6],[141,-2.6],[145.8,-5],[147.5,-6.2],[150.2,-10.5],[146,-8.2],[143.5,-9],[141,-9.2],[138,-8.2],[137.8,-5],[133,-4],[132,-2.8]],
+  africa: [[10,37],[20,31],[32,31],[37,21],[43,12],[51,11.5],[40,-3],[40,-15],[34,-24],[27,-34],[18,-34],[10,-5],[8,4],[-10,5],[-15,30]],
+  madagascar: [[49,-12],[50.3,-16],[47,-25],[44,-24],[44,-17]],
+  lanka: [[80,9.6],[81.8,7.5],[80.6,5.9],[79.8,8]],
+  hokkaido: [[140,41.6],[141.6,45.4],[145.3,43.3],[143,42]],
+  visayas: [[122,11.8],[125.5,12.3],[125,10],[123,9.2]],
+  nznorth: [[172.8,-34.5],[175.5,-36.6],[178.4,-37.7],[177,-39.4],[175.3,-41.6],[173.8,-39.3],[174.8,-38]],
+  nzsouth: [[172.7,-40.6],[174.2,-41.8],[172.8,-43.8],[170.6,-46],[168.4,-46.6],[166.5,-45.8],[170,-43.2]],
+  caledonia: [[164,-20.2],[167,-22.2],[165.5,-21.8]],
+  fiji: [[177.3,-17.4],[178.7,-17.7],[178,-18.4]],
+  hawaii: [[204,20.2],[205.2,19.5],[204.2,19]]
 };
 const PLACES_W = {
-  mel: { at: GEO(144.84, -37.67), zh: '墨爾本', en: 'Melbourne', pin: '墨爾本機場 Melbourne Airport' },
-  tpe: { at: GEO(121.23, 25.08), zh: '桃園', en: 'Taoyuan', pin: '桃園機場 Taoyuan Airport' },
-  pek: { at: GEO(116.6, 40.08), zh: '北京', en: 'Beijing', pin: '北京 Beijing' }
+  mel: { at: GEO(144.84, -37.67), pin: '墨爾本機場 Melbourne Airport' },
+  tpe: { at: GEO(121.23, 25.08), pin: '桃園機場 Taoyuan Airport' },
+  pek: { at: GEO(116.6, 40.08), pin: '北京 Beijing' }
 };
 
-// dest → from, to, how far the path bends, how much to zoom in, what it says
+// dest → from, to, how far the path bends, what it says
 const ROUTES = {
-  tw: { from: 'mel', to: 'tpe', bend: GEO(150, -2), k: 5, off: '飛去台灣！ Off to Taiwan!', on: '到台灣了！ We are in Taiwan!' },
-  au: { from: 'tpe', to: 'mel', bend: GEO(150, -2), k: 8, off: '飛回澳洲！ Back to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
-  cn: { from: 'tpe', to: 'pek', bend: GEO(126, 33), k: 4, off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
-  home: { from: 'pek', to: 'tpe', bend: GEO(126, 33), k: 5, off: '飛回台灣！ Back to Taiwan!', on: '到台灣了！ We are in Taiwan!' }
+  tw: { from: 'mel', to: 'tpe', bend: GEO(150, -2), off: '飛去台灣！ Off to Taiwan!', on: '到台灣了！ We are in Taiwan!' },
+  au: { from: 'tpe', to: 'mel', bend: GEO(150, -2), off: '飛回澳洲！ Back to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
+  cn: { from: 'tpe', to: 'pek', bend: GEO(126, 33), off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
+  home: { from: 'pek', to: 'tpe', bend: GEO(126, 33), off: '飛回台灣！ Back to Taiwan!', on: '到台灣了！ We are in Taiwan!' }
 };
+// [longitude, latitude, Chinese, English, kind]
+const WORLD_NAMES = [[106, 31, '中國', 'China'], [101, 46.5, '蒙古', 'Mongolia'], [146, 35, '日本', 'Japan'], [124.4, 41.4, '韓國', 'Korea'], [125.6, 25.8, '台灣', 'Taiwan'], [79, 23.5, '印度', 'India'], [97.4, 19.6, '泰國', 'Thailand'], [111, 12.6, '越南', 'Vietnam'], [127.2, 14.6, '菲律賓', 'Philippines'], [113.5, -11.6, '印尼', 'Indonesia'], [134, -26, '澳洲', 'Australia'], [183, -36, '紐西蘭', 'New Zealand'], [47, 25, '沙烏地', 'Saudi Arabia'], [24, 12, '非洲', 'Africa'],
+  [150, 14, '太平洋', 'Pacific Ocean', 'sea'], [86, -16, '印度洋', 'Indian Ocean', 'sea'], [115.4, 7.2, '南海', 'South China Sea', 'sea small'], [122, -40.6, '南冰洋', 'Southern Ocean', 'sea'], [160, -39, '塔斯曼海', 'Tasman Sea', 'sea small']];
+const WORLD_PICS = [[122, -21, '🐪', 34], [139, -21, '🦘', 40], [148.5, -31.5, '🐨', 32], [151.5, -15.5, '🐠', 28], [156, -21, '🐢', 28], [104, -26, '🐋', 44], [134, -42, '🐧', 28], [113.8, .5, '🦧', 32], [102, -.4, '🐅', 28], [141.5, -5.5, '🦜', 28], [101, 13, '🐘', 28], [98, 36, '🐼', 36], [138.6, 35.6, '🗻', 26], [139, 7, '🐳', 40], [96, -5, '🐬', 34], [90, 11, '⛵', 28], [150, 28, '🐙', 34], [156, 2, '🦈', 30], [77, 16, '🐅', 28], [58, -2, '🐠', 28], [28, -8, '🦒', 40], [22, 25, '🐪', 34], [172, -28, '🐬', 34], [176, 12, '🐋', 44], [196, 26, '⛵', 32], [204, 21.5, '🌋', 26], [120, 55, '🐻', 34], [63, -28, '🐙', 34]];
 
 function worldSVG() {
   const NS = 'http://www.w3.org/2000/svg';
@@ -39,76 +54,71 @@ function worldSVG() {
   const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'zoomer'); svg.append(g);
   Object.entries(LANDS).forEach(([k, pts]) => {
     // Round the corners off: from the middle of one side to the middle of the next.
-    const c = pts.map(q => GEO(...q)), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = c.length, d = 'M' + mid(c[n - 1], c[0]) + c.map((q, i) => ' Q' + q + ' ' + mid(q, c[(i + 1) % n])).join('') + 'Z';
+    const d = softPath(pts.map(q => GEO(...q)));
     ['shore', 'land ' + k].forEach((cls, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); i ? g.append(p) : g.prepend(p); });
   });
   // Names sit on top of the map as ordinary text, so they get their ㄅㄆㄇ like everything else.
-  const names = h('div', { class: 'wnames' });
-  const label = (x, y, t, cls) => { const e = h('span', { class: cls, style: 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%' }, t); names.append(e); return e; };
-  label(...GEO(124, -28.6), '澳洲 Australia', 'cname');
-  label(...GEO(99, 26.5), '亞洲 Asia', 'cname');
-  label(...GEO(122.8, 19.6), '台灣', 'cname small');
-  // What lives there, and what to see. Only a picture: it fades out with the names.
-  [[122, -24, '🐪', 34], [132, -20, '🦘', 40], [148.5, -32.5, '🐨', 32], [151.5, -15.5, '🐠', 28], [148.8, -12.6, '🐢', 26], [108, -22, '🐋', 44], [140, -42.6, '🐧', 30], [156, -37, '⛵', 32], [113.8, .5, '🦧', 32], [102, -.4, '🐅', 28], [110, -7.4, '🌋', 26], [141.5, -5.5, '🦜', 28], [121.6, 12.5, '🥭', 26], [101, 16, '🐘', 34], [105, 33.5, '🐼', 36], [138.6, 36.6, '🗻', 30], [139, 14, '🐳', 40], [94, -12, '🐬', 34], [128, 23.8, '🧋', 28], [92, 9, '⛵', 28], [150, 27, '🐙', 34], [143, 3, '🦈', 30]].filter(q => q[3]).forEach(([lon, lat, e, size]) => { const [x, y] = GEO(lon, lat), m = h('i', { class: 'wpic noruby', style: 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%;font-size:' + size / 7.6 + 'cqw' }, e); names.append(m); });
-  label(...GEO(133.6, 41.2), '日本 Japan', 'cname small');
-  return { svg, g, label, names };
+  const names = h('div', { class: 'wnames' }), pct = (lon, lat) => { const [x, y] = GEO(lon, lat); return 'left:' + x / 7.6 + '%;top:' + (y + 90) / 9.1 + '%'; };
+  WORLD_PICS.forEach(([lon, lat, e, size]) => names.append(h('i', { class: 'wpic noruby', style: pct(lon, lat) + ';font-size:' + size / 7.6 + 'cqw' }, e)));
+  WORLD_NAMES.forEach(([lon, lat, zh, en, cls]) => names.append(h('span', { class: 'cname ' + (cls || ''), style: pct(lon, lat) }, h('b', { class: 'cjk', html: rubyHTML(zh) }), h('small', {}, en))));
+  return { svg, g, names };
 }
 
 // The plane's path: a curve from a to b, bending out over the sea.
 function bez(a, b, c, t) { const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
 
+// The close-up of one place. Its middle, 1200 x 800, always fits on the screen. The land and the sea go on past the edges.
+function closeUp(id) {
+  const D = FLYMAPS[id], core = h('div', { class: 'fcore', html: `<svg viewBox="0 0 1200 800" class="noruby" aria-hidden="true">${D.art()}</svg>` }), el = h('div', { class: 'fmap' }, core), at = (e, x, y) => { e.style.left = x / 12 + '%'; e.style.top = y / 8 + '%'; return e; };
+  D.names.forEach(([x, y, zh, en, cls]) => core.append(at(h('span', { class: 'fname ' + (cls || '') }, zh ? h('b', { class: 'cjk', html: rubyHTML(zh) }) : null, h('small', {}, en)), x, y)));
+  D.spots.forEach(q => {
+    const b = at(h('button', { class: 'landmark', 'aria-label': q[4], onclick: () => {
+      core.querySelectorAll('.maptag').forEach(x => x.remove()); pop(700);
+      const t = at(h('div', { class: 'maptag' }, q[5] ? h('span', { class: 'cjk', html: rubyHTML(q[5]) }) : null, h('span', { class: q[5] ? 'small' : '' }, q[4])), q[0], q[1] - q[3] / 2); core.append(t);
+      const r = t.getBoundingClientRect(), k = r.width / t.offsetWidth || 1, dx = Math.max(8 - r.left, 0) + Math.min(innerWidth - 8 - r.right, 0); if (dx) t.style.marginLeft = dx / k + 'px';
+      if (r.top < 70) { t.classList.add('under'); at(t, q[0], q[1] + q[3] / 2); } setTimeout(() => t.remove(), 3200);
+    } }), q[0], q[1]); b.style.width = q[2] / 12 + '%'; b.style.height = q[3] / 8 + '%'; core.append(b);
+  });
+  return el;
+}
+
 function flyTo(dest) {
   return new Promise(done => {
     if (window.__fast) return done();
-    const go = ROUTES[dest], from = PLACES_W[go.from], to = PLACES_W[go.to];
-    const ctrl = go.bend;
-    const ov = h('div', { id: 'travel', class: 'travel' });
-    const { svg, g, label, names } = worldSVG();
-    const NS = 'http://www.w3.org/2000/svg';
-    // dotted trail behind the plane
-    const trail = document.createElementNS(NS, 'path');
-    const pts = []; for (let i = 0; i <= 40; i++) pts.push(bez(from.at, to.at, ctrl, i / 40));
-    trail.setAttribute('d', 'M' + pts.map(p => p.join(',')).join(' L'));
-    trail.setAttribute('class', 'trail'); g.append(trail);
-    [from, to].forEach(p => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p.at[0]); c.setAttribute('cy', p.at[1]); c.setAttribute('r', 7); c.setAttribute('class', 'city'); g.append(c); });
-    const left = from.at[0] > 500;   // near the edge: the name goes on the other side
-    label(from.at[0] + (left ? -18 : 18), from.at[1], from.zh + ' ' + from.en, 'city-l' + (left ? ' left' : ''));
-    const plane = h('div', { class: 'wplane' }, '✈️');
-    const cap = h('div', { class: 'tcap' }, go.off);
-    const btn = h('button', { class: 'go hidden', onclick: () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); } }, 'Land ▸');
-    const box = h('div', { class: 'tbox' }, svg, names, plane);
-    ov.append(cap, box, h('div', { class: 'tbtns' }, btn));
-    document.body.append(ov);
-    const place = (x, y, ang) => {
-      const r = svg.getBoundingClientRect(), bx = box.getBoundingClientRect(), s = r.width / 760;
-      plane.style.left = (r.left - bx.left + x * s) + 'px'; plane.style.top = (r.top - bx.top + (y + 90) * s) + 'px';
-      plane.style.transform = 'translate(-50%,-50%) rotate(' + ang + 'deg)';
+    const go = ROUTES[dest], from = PLACES_W[go.from], to = PLACES_W[go.to], NS = 'http://www.w3.org/2000/svg';
+    const ov = h('div', { id: 'travel', class: 'travel' }), { svg, g, names } = worldSVG();
+    const mk = (tag, o) => { const e = document.createElementNS(NS, tag); Object.entries(o).forEach(([k, v]) => e.setAttribute(k, v)); g.append(e); return e; };
+    const pts = []; for (let i = 0; i <= 40; i++) pts.push(bez(from.at, to.at, go.bend, i / 40));
+    const trail = mk('path', { d: 'M' + pts.map(p => p.join(',')).join(' L'), class: 'trail', pathLength: '1000' }); trail.style.strokeDasharray = '1000';
+    [from, to].forEach(p => mk('circle', { cx: p.at[0], cy: p.at[1], r: 7, class: 'city' }));
+    const plane = h('div', { class: 'wplane noruby' }, '✈️'), cap = h('div', { class: 'tcap' }, go.off), box = h('div', { class: 'tbox' }, svg, names);
+    const btn = h('button', { class: 'go' }, 'Fly ▸'), puff = h('div', { class: 'tpuff' }, ...Array.from({ length: 9 }, () => h('i')));
+    const pinOn = (el, id, t) => { const [x, y] = FLYMAPS[id].air, pin = h('div', { class: 'tpin' }, h('b', {}, t), '📍'); pin.style.left = x / 12 + '%'; pin.style.top = y / 8 + '%'; el.firstChild.append(pin); };
+    const A = closeUp(go.from), B = closeUp(go.to); B.classList.add('hidden'); pinOn(A, go.from, from.pin);
+    ov.append(box, A, B, plane, puff, cap, h('div', { class: 'tbtns' }, btn)); document.body.append(ov);
+    // The camera. z: 0 = the whole world, 1 = close up. The close-up takes over inside a cloud, at SWAP.
+    const K = 26, SWAP = .7;
+    let last = [0, 0, 0];
+    const draw = (z, spot, map, t) => {
+      last = [z, spot, map, t]; const s = Math.pow(K, z), m = [380 * z + spot[0] * (1 - z), 365 * z + spot[1] * (1 - z)], put = p => [(p[0] - spot[0]) * s + m[0], (p[1] - spot[1]) * s + m[1]];
+      g.setAttribute('transform', `translate(${m[0] - spot[0] * s} ${m[1] - spot[1] * s}) scale(${s})`); names.style.opacity = Math.max(0, 1 - z * 5); g.classList.toggle('zoom', z > .1);
+      const r = svg.getBoundingClientRect(), k = r.width / 760, q = t === undefined ? null : bez(from.at, to.at, go.bend, t), n = t === undefined ? null : bez(from.at, to.at, go.bend, Math.min(1, t + .01)), n0 = q && bez(from.at, to.at, go.bend, Math.max(0, t - .01));
+      const near = z >= SWAP; map.classList.toggle('hidden', !near); map.firstChild.style.transform = near ? `scale(${.62 + .38 * (z - SWAP) / (1 - SWAP)})` : '';
+      let px;
+      if (near) { const c = map.firstChild.getBoundingClientRect(), a = FLYMAPS[map === A ? go.from : go.to].air; px = [c.left + a[0] / 1200 * c.width, c.top + a[1] / 800 * c.height]; }
+      else { const p = put(q); px = [r.left + p[0] * k, r.top + (p[1] + 90) * k]; }
+      plane.style.left = px[0] + 'px'; plane.style.top = px[1] + 'px'; plane.style.transform = 'translate(-50%,-50%) rotate(' + (Math.atan2(n[1] - n0[1], n[0] - n0[0]) * 180 / Math.PI + 45) + 'deg)';   // the ✈️ emoji points up and right
+      trail.style.strokeDashoffset = String(1000 * (1 - t)); puff.style.opacity = Math.max(0, 1 - Math.abs(z - SWAP) / .24); puff.style.transform = `scale(${.7 + z})`;
     };
-    const T = 4200; let t0 = null;
-    const step = now => {
-      if (!ov.isConnected) return;
-      t0 = t0 || now;
-      const t = Math.min(1, (now - t0) / T), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const [x, y] = bez(from.at, to.at, ctrl, e), [x2, y2] = bez(from.at, to.at, ctrl, Math.min(1, e + .01));
-      const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + 45;   // the ✈️ emoji points up and right
-      place(x, y, ang);
-      trail.style.strokeDashoffset = String(1000 * (1 - e));
-      if (t < 1) return requestAnimationFrame(step);
-      // landed: zoom in on the airport
-      plane.classList.add('landed'); trail.style.strokeDasharray = 'none';
-      const k = go.k;   // zoom in, with the airport in the middle
-      g.style.transform = 'translate(' + (380 - to.at[0] * k) + 'px,' + (365 - to.at[1] * k) + 'px) scale(' + k + ')';
-      g.classList.add('zoom'); names.classList.add('zoom');
-      setTimeout(() => {
-        const pin = h('div', { class: 'tpin' }, h('b', {}, to.pin), '📍');
-        box.append(pin);
-        pin.style.left = '50%'; pin.style.top = '50%';
-        cap.textContent = go.on;
-        btn.classList.remove('hidden'); btn.focus();
-      }, 1700);
+    const run = (ms, f, then) => { let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / ms); f(t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); t < 1 ? requestAnimationFrame(step) : then && then(); }; requestAnimationFrame(step); };
+    draw(1, from.at, A, 0); plane.classList.add('landed');
+    const again = () => { if (!ov.isConnected) return removeEventListener('resize', again); draw(...last); }; addEventListener('resize', again);
+    btn.onclick = () => {
+      btn.classList.add('hidden'); A.querySelectorAll('.tpin, .maptag').forEach(x => x.remove()); plane.classList.remove('landed');
+      run(2300, z => draw(1 - z, from.at, A, 0), () => run(3800, t => draw(0, to.at, B, t), () => run(2500, z => draw(z, to.at, B, 1), () => {
+        A.remove(); plane.classList.add('landed'); pinOn(B, go.to, to.pin); cap.textContent = go.on; btn.textContent = 'Land ▸'; btn.classList.remove('hidden');
+        btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); };
+      })));
     };
-    trail.style.strokeDasharray = '1000'; trail.setAttribute('pathLength', '1000'); trail.style.strokeDashoffset = '1000';
-    requestAnimationFrame(step);
   });
 }
-

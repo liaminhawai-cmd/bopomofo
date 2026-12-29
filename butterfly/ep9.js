@@ -2,8 +2,8 @@
    外婆 at a burger shop, Grandad at a Chinese restaurant, 外公 at a Spanish one. Each mix-up is a real one:
    beetroot and "the lot"; 湯 / 糖, and the full bowl and the empty bowl; sí / 四. */
 Object.assign(CAST, {
-  shane:  { n: 'Shane', e: '🧑🏼‍🍳', c: '#f9e3c8', bio: 'He makes burgers. He has never been told off by a customer. Until today.' },
-  zhang:  { n: '張小姐', zh: '張小姐', e: '👩🏻', c: '#fbdede', bio: 'She brings what you say. So say it right.' },
+  shane:  { n: 'Shane', e: '🧑🏼‍🍳', c: '#f9e3c8', bio: 'He makes burgers. He puts everything in them.' },
+  zhang:  { n: '張小姐', zh: '張小姐', e: '👩🏻', c: '#fbdede', bio: 'She never gets an order wrong.' },
   carmen: { n: 'Carmen', e: '💃🏽', c: '#fbd7cf', bio: 'She has a very small restaurant with very small plates.' }
 });
 Object.assign(BG, {
@@ -20,7 +20,12 @@ EPISODES.push({
       ['_', '外婆 and 外公 come to Australia. Ama and Grandad give them a big wave.'],
       ['grandad', 'G\'day, Butterfly!'],
       ['agong', { hok: 'lihoo', to: 'grandad', en: 'Hello!', re: 'He says g\'day, Grandad.' }],
+      ['grandad', 'Good to see you, Warren! And you, Anne!'],
       ['bmama', { es: '¡Hola! ¡Qué alegría!', en: 'Hello! What joy!' }],
+      ['agong', { zh: 'ㄍㄜˊ ㄌㄢˊ ㄉㄞˋ ㄉㄜˊ！', en: 'Grandad!' }, { mood: 'laugh' }],
+      ['grandad', 'What did he say? Is that a kind of soup?'],
+      ['bf', 'No! He said GRANDAD!', { mood: 'laugh' }],
+      ['ama', { zh: 'ㄚ ㄇㄚ！', en: 'Ama!' }, { mood: 'laugh' }],
       ['ama', { hok: 'jiapa', to: 'bmama', en: 'Have you eaten yet?' }],
       ['_', 'They all look at each other. Then they all look at Butterfly.'],
       ['bf', 'Oh no. I am going to be very busy.', { mood: 'scared' }]
@@ -87,7 +92,7 @@ EPISODES.push({
     leave: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['bf', 'Grandad! Leave a bit in the bowl! Then she knows you are full.'],
       ['_', 'Grandad leaves one noodle. It is the hardest thing he has ever done.'],
-      ['ama', { zh: '啊，他吃飽了！', en: 'Ah, he is full!' }]
+      ['ama', { zh: '啊，爺爺吃飽了！', en: 'Ah, Grandad is full!' }]
     ], go: 'bill' },
     hatbowl: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['_', 'Butterfly puts a hat over the bowl. 外婆 looks at the hat. She lifts up one side.'],

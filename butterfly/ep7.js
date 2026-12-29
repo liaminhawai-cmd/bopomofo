@@ -91,7 +91,7 @@ EPISODES.push({
       ['bf', 'Slide? Up here?'],
       ['_', '外公 loves a slide. He sits down on his pillow.'],
       ['agong', { hok: 'laikhi', en: 'Let\'s go!' }],
-      ['_', 'Wheeee! 外公 slides away down the Great Wall of China.', { out: ['agong'] }],
+      ['_', 'Wheeee! 外公 slides away down the Great Wall of China.', { out: ['agong'], act: 'wallslide' }],
       ['_', 'Butterfly wipes the snow off the sign.']
     ], task: { kind: 'zhstory', title: '⚠️ The whole sign', text: '小心！地很滑！', ask: 'What does it really say?',
       options: [{ e: '🚶', label: 'be careful', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },
@@ -105,8 +105,8 @@ EPISODES.push({
       { t: '🦋 Fly after him', go: 'chase' }] },
     slide: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
       ['_', 'Butterfly runs. One step. Two steps. Whoops! The sign was right.'],
-      ['_', 'She lands on 包包, and off they go. 包包 is very good at sliding. He is round and a bit greasy.'],
-      ['bao', { zh: '我不是雪橇！', en: 'I am not a sled!' }, { mood: 'cross' }],
+      ['_', 'She lands on 包包, and off they go. 包包 is very good at sliding. He is round and a bit greasy.', { act: 'baoslide' }],
+      ['bao', { zh: '我不是雪橇！', en: 'I am not a sled!' }, { mood: 'cross', act: 'baoslide' }],
       ['_', 'They pass a man with a flag. They pass his whole tour group. The tour group claps.']
     ], go: 'wall3' },
     chase: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [

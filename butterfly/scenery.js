@@ -33,6 +33,9 @@ function marketSteam(at) {
 
 /* ---------- Something moves in the picture, for one line: { act: 'clawsock' } ---------- */
 const ACTS = {
+  // Down the Great Wall on a pillow (外公), or on 包包 (Butterfly). The camera goes with them: the wall, the towers and the hills rush past.
+  wallslide: st => wallRide(['agong'], 'pillow'),
+  baoslide: st => wallRide(['bf', 'bao'], ''),
   // 包包 and the flowers.
   sneeze: st => {
     const el = st.querySelector('.av[data-id=bao]'); if (!el) return null; el.classList.remove('did-sneeze'); void el.offsetWidth; el.classList.add('did-sneeze'); setTimeout(() => el.classList.remove('did-sneeze'), 1900);
@@ -89,3 +92,18 @@ function goldieAct(st, how) {
   return box;
 }
 [['goldready', 'ready'], ['goldreadybig', 'readybig'], ['goldbonk', 'bonk'], ['goldbigbonk', 'bigbonk'], ['goldturn', 'turn'], ['goldpush', 'push'], ['goldhug', 'hug'], ['goldball', 'throw']].forEach(([n, how]) => { ACTS[n] = st => goldieAct(st, how); });
+
+function wallRide(who, seat) {
+  const R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const hills = f => `<path d="M0 260 Q150 90 300 210 T600 180 T900 230 T1200 260 V900 H0Z" fill="${f}"/>`, twice = (w, a) => a + `<g transform="translate(${w} 0)">${a}</g>`;
+  // One piece of wall, 600 long: the back edge with its teeth, the path with snow on it, and a tower.
+  const wall = R(0, 330, 600, 44, '#a99875') + many(8, i => R(i * 75, 300, 46, 34, '#b8a684', 3)) + R(0, 372, 600, 150, '#ddd0b4') + many(10, i => R(i * 60, 372 + (i % 3) * 46, 3, 50, '#c4b48f')) + many(5, i => `<ellipse cx="${60 + i * 126}" cy="${402 + (i * 37) % 90}" rx="62" ry="11" fill="#fff"/>`)
+    + `<g transform="translate(330 330)">` + R(-70, -170, 140, 200, '#b8a684', 4) + R(-82, -190, 164, 24, '#a39070', 4) + many(4, i => R(-82 + i * 46, -214, 26, 28, '#a39070', 3)) + many(2, i => R(-44 + i * 52, -130, 30, 44, '#5e5040', 14)) + '</g>';
+  const front = R(0, 522, 600, 260, '#9c8b69') + many(8, i => R(i * 75 + 20, 494, 46, 34, '#ad9b78', 3)) + many(16, i => R((i * 75) % 600 + (i > 7 ? 30 : 0), 545 + (i > 7 ? 44 : 0), 60, 34, '#a69471', 3)) + many(8, i => `<ellipse cx="${i * 75 + 43}" cy="494" rx="25" ry="6" fill="#fff"/>`);
+  const el = h('div', { class: 'wallride' }, h('div', { class: 'wrpic', html: `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="700" fill="#cfe6f2"/><g class="wrfar">${twice(1200, hills('#b3c4b4'))}</g><g class="wrmid"><g transform="translate(0 90)">${twice(1200, hills('#93a688'))}</g></g><g transform="rotate(17 600 400)"><g transform="translate(-300 0)"><g class="wrwall">${many(4, i => `<g transform="translate(${i * 600} 0)">${wall}</g>`)}</g></g></g></svg>` }));
+  const men = h('div', { class: 'wrider ' + (seat || 'onbao') }, h('div', { class: 'wrsnow' }, ...Array.from({ length: 10 }, (_, i) => h('i', { style: `--d:-${(i * .09).toFixed(2)}s;--y:${(i * 37) % 60 - 20}%;--s:${.6 + (i % 4) * .3}` }))), ...who.map(id => { const a = h('div', { class: 'av wr-' + id }, figure(id)); wear(a, id === 'bao' ? 'cross' : 'laugh'); return a; }),
+    seat ? h('div', { class: 'wrseat', html: '<svg viewBox="0 0 220 90"><path d="M16 26 Q110 4 204 26 Q214 52 202 78 Q110 92 18 78 Q6 52 16 26Z" fill="#fff" stroke="#3b2a3d" stroke-width="5"/><path d="M34 40 Q110 24 186 40" fill="none" stroke="#a9c4e8" stroke-width="6"/><path d="M64 34 q-12 -26 12 -28 q20 2 14 28Z M130 34 q-6 -26 14 -28 q24 2 12 28Z" fill="#5b3b35" stroke="#3b2a3d" stroke-width="4"/></svg>' }) : null);
+  el.append(men, h('div', { class: 'wrpic wrfront', html: `<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><g transform="rotate(17 600 400)"><g transform="translate(-300 0)"><g class="wrwall">${many(4, i => `<g transform="translate(${i * 600} 0)">${front}</g>`)}</g></g></g></svg>` }));
+  if (!window.__fast) [900, 700, 520, 400].forEach((f, i) => setTimeout(() => { if (el.isConnected) pop(f); }, i * 130));
+  return el;
+}

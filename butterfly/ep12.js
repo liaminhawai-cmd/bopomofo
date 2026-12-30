@@ -255,6 +255,7 @@ EPISODES.push({
       ['_', 'Butterfly holds up her sword. She thinks of his little hand. She takes one more step.'],
       ['_', 'Then she hears 包包. He is SCREAMING.', { mood: { bf: 'shocked', ashui: 'shocked' } }],
       ['bf', 'LET HIM GO!', { mood: 'cross' }],
+      { use: 'torch', now: true, goal: 'Find something that makes light.', hint: 'Grandad gave it to you.', ask: 'It is too dark! I cannot see 包包. I cannot see ANYTHING!', no: { phone: 'She rings 外婆. 外婆 can hear screaming. Now there is more screaming.', map: 'The map says, "Here be dragons." She knew that.', sandwich: 'She holds up a sandwich. Something big sniffs. It says no more, but it does say "Mmm."', library: 'She reads him a book. It is too dark to read him a book.', riddles: '"What is big and has a lot of teeth?" says the riddle book. "Not NOW!" says Butterfly.', tea: 'It gets her a free tea in Taiwan. She is in a cave in Spain.', casebook: 'She writes, "It is dark." She thinks that is what she writes.' } },
       ['bao', { zh: '哈哈哈！不要抓我的腳！好癢！', en: 'Ha ha ha! Don\'t tickle my feet!' }, { dark: false, fx: '', in: ['bao', 'fuego'], mood: { bao: 'laugh', bf: 'shocked', fuego: 'laugh' } }],
       ['_', 'He was not screaming. He was laughing. They are playing cards.'],
       ['bao', { zh: '蝴蝶！你來了！', en: 'Butterfly! You came!' }, { mood: 'laugh' }],

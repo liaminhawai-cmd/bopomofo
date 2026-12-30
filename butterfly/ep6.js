@@ -150,6 +150,7 @@ EPISODES.push({
       ['bmama', 'New Year? But we just had New Year!'],
       ['bf', 'Not that one. Chinese New Year! It has dumplings and red packets and LOTS of bangs.'],
       ['bao', { zh: '我不喜歡餃子那一段。', en: 'I do not like the bit about the dumplings.' }],
+      { use: 'phone', now: true, goal: 'Find something that can show him the note.', hint: 'It was 外婆\'s.', ask: 'But where does 小龍 live? 外公 may know. He is all the way in Taiwan!', no: { map: 'She looks for 小龍 on the map. He is not in Melbourne. He is not on the back, either.', torch: 'Click! She lights up the note. It is a very bright note. It still does not say where.', sandwich: 'Kev looks at the sandwich. Kev does not know where 小龍 lives. He takes the sandwich.', library: 'She looks for a book about him. He is just a kid. Nobody has written it yet.', casebook: 'She writes, "Where is 小龍?" That is a good question. The book does not know.' } },
       ['_', 'Butterfly sends a photo of the note to 外公 in Taiwan. He rings her back.', { call: 'agong' }],
       ['agong', { zh: '誰把這個字吃掉了？', en: 'Who ate this character?' }, { mood: 'shocked' }],
       ['_', '外公 turns his phone upside down. It does not help.'],

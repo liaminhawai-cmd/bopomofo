@@ -14,7 +14,7 @@ EPISODES.push({
   id: 'ep10', ends: 'tw', title: 'The Song in the Street', zh: '街上的歌', flag: '🎵', wear: { bao: 'sticker' }, cover: '🍦', color: '#fde3ee',
   noMap: true, start: 'bins',
   scenes: {
-    bins: { bg: 'marsh', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
+    bins: { later: 'nextday', bg: 'marsh', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
       ['_', 'It is the next day. Four dinners make a lot of rubbish.'],
       ['_', '外婆 ties up two big bags. Then she stands at the gate with them.', { look: { ama: 'rubbish' } }],
       ['ama', { zh: '我在等垃圾車。', en: 'I am waiting for the rubbish truck.' }],
@@ -51,7 +51,7 @@ EPISODES.push({
       { t: '🍦 Buy an ice cream to say sorry', go: 'cone' }] },
     clean: { bg: 'icestreet', cast: ['bf', 'bao', 'grandad', 'ama', 'nev'], lines: [
       ['_', '外婆 cleans the window. She cleans the van. She cleans all the cones.'],
-      ['_', 'Then there is nothing left to clean. So she cleans Nev.'],
+      ['_', 'Then there is nothing left to clean. So she cleans Nev.', { hot: 'nev', by: 'ama', how: 'shake', snd: 'swish' }],
       ['nev', 'I have never been this clean. Here. Have a cone.']
     ], go: 'nevcard' },
     cone: { bg: 'icestreet', cast: ['bf', 'bao', 'grandad', 'ama', 'nev'], lines: [
@@ -69,12 +69,12 @@ EPISODES.push({
       ['nev', 'Next time, ring me first. I will shut the window.'],
     ], go: 'left' },
     // Why they all go to Taiwan: somebody was left behind.
-    left: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    left: { later: 'nextday', bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'The next day, 外婆 flies home. She has six bags and a pie. When she lands, she counts them. Six bags. One pie.'],
       ['_', 'Ring, ring! It is 外婆.', { call: 'ama' }],
       ['ama', { zh: '我少了一個東西。', en: 'One of my things is missing.' }],
       ['ama', { zh: '外公呢？', en: 'Where is 外公?' }, { mood: 'shocked' }],
-      ['_', 'They all look at the apple tree. 外公 is under it. He is fast asleep.', { call: '', in: ['agong'], look: { agong: 'sleep' } }],
+      ['_', 'They all look at the apple tree. 外公 is under it. He is fast asleep.', { hot: 'agong', how: 'shake', snd: 'boing', call: '', in: ['agong'], look: { agong: 'sleep' } }],
       ['bf', { zh: '外婆，他在睡覺。', en: '外婆, he is asleep.' }],
       ['grandad', 'We had better take him back.'],
       ['bmama', 'We will ALL take him back. I want to see Anne.']
@@ -85,7 +85,8 @@ EPISODES.push({
       ['ama', { zh: '才兩天，你就變瘦了！', en: 'Only two days, and you got thinner!' }],
       ['_', 'It is very, very hot in Taiwan. Drip, drip, goes Grandad\'s beard.'],
       ['bmama', { es: '¡Qué calor!', en: 'It is so hot!' }],
-      ['grandad', 'I could eat ten ice creams. I could SIT on ten ice creams.']
+      ['grandad', 'I could eat ten ice creams. I could SIT on ten ice creams.'],
+      ['_', 'Grandad goes out to sit in the shade. Butterfly and 包包 go with him.']
     ], go: 'song' },
     song: { bg: 'twstreet', bag: 'rubbish', cast: ['bf', 'bao', 'grandad'], sound: 'maiden', lines: [
       ['_', 'Then a song comes down the street. Da-da-da-da-da!'],
@@ -108,7 +109,7 @@ EPISODES.push({
       ['_', 'He takes his head out of the back of the truck.', { mood: { grandad: 'shocked' } }],
       ['grandad', 'That is NOT choc.', { mood: 'scared' }],
       ['bf', 'Ha! Who would mix up THOSE two?', { mood: 'laugh' }],
-      ['_', '外婆 does not laugh. She gives him a pat on the arm.'],
+      ['_', '外婆 does not laugh. She gives him a pat on the arm.', { hot: 'grandad', by: 'ama', snd: 'pop' }],
       ['ama', { zh: '我懂，ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ。', en: 'I understand, Grandad.' }],
       { use: 'casebook', now: true, goal: 'Find a book you can draw the trucks in.', hint: 'Pip gave it to you.', ask: 'Poor Grandad! He says he will never know one truck from another.', no: {
         torch: 'She lights up the back of the truck. Grandad did not want to see that again.',
@@ -128,7 +129,7 @@ EPISODES.push({
       ['_', '包包 has his finger on 車. He has choc on his finger. Now 車 has choc on it, too.']
     ], task: { kind: 'zy', c: '車', zy: 'ㄔㄜ', w: '火車', m: 'car, truck', title: '✍️ Help 包包 read it', ask: 'Write the ㄅㄆㄇ for 車 next to it.' }, then: 'ready' },
 
-    ready: { bg: 'amahouse', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
+    ready: { later: 'night', bg: 'amahouse', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
       ['_', 'The next night, Grandad is ready. He has a big bag of rubbish. He has been holding it since lunch.', { look: { grandad: 'rubbish1' } }],
       ['grandad', 'When it comes, I want to yell it to the whole street. How do I say it?'],
       { record: 'truckyell', who: 'grandad', ask: 'You yell it first. Then I will yell it just like you!' },
@@ -160,7 +161,7 @@ EPISODES.push({
       ['bf', 'I should have thought about that.'],
       ['_', '黃大哥 fills up his truck. Then he goes to the shop and gets twenty ice creams. He needs one, too.']
     ], go: 'icebox' },
-    icebox: { bg: 'truck', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'huang'], look: { grandad: 'rubbish1', huang: 'icebox' }, lines: [
+    icebox: { later: 'nextnight', bg: 'truck', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'huang'], look: { grandad: 'rubbish1', huang: 'icebox' }, lines: [
       ['_', 'The next night, 黃大哥 has a big blue icebox next to him in the truck.'],
       ['huang', { zh: '垃圾丟後面，冰淇淋在前面！', en: 'Rubbish goes in the back. Ice cream is in the front!' }, { mood: 'laugh' }],
       ['bf', 'I will make a sign for Grandad. In English. We do not want him to look in the back again.']

@@ -34,7 +34,7 @@ EPISODES.push({
       ['agong', { zh: '小龍請我們去過年！', en: '小龍 has asked us to come for New Year!' }],
       ['agong', { zh: '這是我的枕頭。', en: 'This is my pillow.' }],
       ['ama', { zh: '中國很冷！多穿一點！', en: 'China is cold! Put more clothes on!' }],
-      ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.'],
+      ['_', '外婆 puts two coats on 外公. Then she puts a coat on 包包. He looks like a bun in a bun.', { hot: 'bao', by: 'ama', how: 'spin', snd: 'swish' }],
       ['agong', { zh: '不用怕。我會講台語！', en: 'Do not worry. I can speak Taiwanese!' }]
     ], go: 'taxi' },
     taxi: { travel: 'cn', ticket: { to: 'cn', why: { zh: '外公要去中國玩！', en: '外公 is going on a trip to China!' }, with: ['bao', 'agong'] }, bg: 'beijing', cast: ['bf', 'bao', 'agong', 'ma'], lines: [
@@ -73,7 +73,7 @@ EPISODES.push({
     ], go: 'wall' },
 
     // The first look is a real photo (summer!), the snowy walk is drawn.
-    wall: { bg: 'wallview', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    wall: { trip: { map: 'cn', from: 'city', to: 'long', by: 'mataxi', who: ['ma', 'agong', 'bao', 'bf'], say: 'Off to see 小龍!' }, bg: 'wallview', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They get to 小龍\'s house. He is waiting for them at the door.', { in: ['long'] }],
       ['long', { zh: '你看到我的信了！', en: 'You got my note!' }],
       ['bf', { zh: '你的信到澳洲了！你把它丟到海裡嗎？', en: 'Your letter went all the way to Australia! Did you put it in the sea?' }],
@@ -83,10 +83,11 @@ EPISODES.push({
       ['_', 'It goes up a hill and down a hill. It goes on and on until it is too small to see.'],
       ['bf', 'That is not a wall! That is the GREAT WALL!', { mood: 'shocked' }],
       ['long', { zh: '很長吧？', en: 'It is long, right?' }],
-      ['bf', 'It is longer than Grandad\'s fence.']
+      ['bf', 'It is longer than Grandad\'s fence.'],
+      ['_', '小龍 wants to show them the top. It is a lot of steps.']
     ], go: 'walltop' },
     // Snow hides all of the sign but 滑, so that is all 外公 reads. She finds out what it really says after he has gone.
-    walltop: { bg: 'wallsnow', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    walltop: { way: 'up', bg: 'wallsnow', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They walk along the top. There is snow on the steps. There is snow on a sign, too. They can only see one character.'],
       ['agong', { zh: '滑！', en: 'Slide!' }],
       ['bf', 'Slide? Up here?'],
@@ -98,7 +99,7 @@ EPISODES.push({
       options: [{ e: '🚶', label: 'be careful', ok: true, why: '小心 means "be careful!" 地很滑 means "the ground is slippery."' },
         { e: '🛝', label: 'have a slide', why: 'That is what 外公 did! But look at 小心 at the start.' },
         { e: '🏃', label: 'run fast', why: 'Not on this ground! Look at 小心 at the start.' }] }, then: 'wall2' },
-    wall2: { bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
+    wall2: { way: 'fade', bg: 'wall', cast: ['bf', 'bao', 'long'], lines: [
       ['bf', { zh: '外公，停！要小心！', en: '外公, STOP! Be careful!' }, { mood: 'scared' }],
       ['_', '外公 cannot hear her. He is a very small dot now.']
     ], ask: 'How will you catch him?', choose: [
@@ -115,17 +116,17 @@ EPISODES.push({
       ['_', 'They think he is their guide. They all sit down and slide after him.', { act: 'redhats' }],
       ['bf', { zh: '停！他不認識路！', en: 'Stop! He does not know the way!' }, { mood: 'scared' }]
     ], go: 'wall3' },
-    wall3: { bg: 'wallpiles', cast: ['bf', 'bao', 'long', 'agong'], look: { agong: 'sleep snow' }, lines: [
+    wall3: { way: 'down', bg: 'wallpiles', cast: ['bf', 'bao', 'long', 'agong'], look: { agong: 'sleep snow' }, lines: [
       ['_', 'At the bottom there are six big piles of snow. 外公 is in one of them. But which one?'],
       { use: 'phone', now: true, goal: 'Find something you can ring 外公 with.', hint: 'It was 外婆\'s.', ask: 'They all look the same! 外公, where ARE you?', no: { torch: 'Click! Now she can see six piles of snow very well.', map: 'This is a map of Melbourne. 外公 is not in Melbourne.', riddles: '"What is white and has a grandpa in it?" says the card. That does not help.', sandwich: 'She holds up a sandwich. The man with the flag says thank you and eats it.', seed: 'The seed falls in the snow. Now they look for 外公 AND a seed. 小龍 finds the seed.', voice: 'Butterfly shouts. The hill shouts back. The hill is not 外公.', tea: 'She holds up a hot tea. Now there are five piles of snow and a puddle.', casebook: 'She writes, "I lost 外公." She will not show that to 外婆.' } },
       ['_', 'She rings 外公. He has the same ring on HIS phone.'],
       ['ringer', { zh: '外婆來了！', en: '外婆 is here!' }, { play: 'ringer' }],
-      ['_', 'It comes from pile number four! 外公 is in there. He is fast asleep.', { in: ['agong'] }],
+      ['_', 'It comes from pile number four! 外公 is in there. He is fast asleep.', { hot: 'agong', how: 'shake', snd: 'knock', in: ['agong'] }],
       ['long', { zh: '你外公好厲害！', en: 'Your grandpa is amazing!' }]
     ], go: 'lunch' },
 
     // The sign over the kitchen says 牛肉面. 外公 reads it the Taiwan way: 面 is a face.
-    lunch: { bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
+    lunch: { trip: { map: 'cn', from: 'wall', to: 'noodles', by: 'bus', who: ['long', 'agong', 'bao', 'bf'], say: 'Time for lunch!' }, bg: 'noodles', cast: ['bf', 'bao', 'agong', 'long', 'liu'], lines: [
       ['_', '小龍 takes them to lunch. The waiter looks at 包包 and gets out a plate.'],
       ['bao', { zh: '我是客人！', en: 'I am a customer!' }, { mood: 'cross' }],
       ['_', '外公 reads the big red sign. Then he holds on to his own face.'],
@@ -163,7 +164,7 @@ EPISODES.push({
       ['long', { zh: '我們帶去火車上吃！', en: 'Let us take it to eat on the train!' }]
     ], go: 'army' },
 
-    army: { bg: 'soldiers', cast: ['bf', 'bao', 'long', 'guide'], lines: [
+    army: { trip: { map: 'cn', from: 'noodles', to: 'soldiers', by: 'train', who: ['long', 'bao', 'bf', 'agong'], say: 'The very fast train!' }, bg: 'soldiers', cast: ['bf', 'bao', 'long', 'guide'], lines: [
       ['_', 'The train is very fast. When they get off, there is no potato left and nobody can do up their coat.'],
       ['_', 'They have come to see the clay army. Thousands of clay soldiers stand in rows. They are more than two thousand years old.'],
       ['guide', { zh: '每個人的臉都不一樣。', en: 'Every one of them has a different face.' }],
@@ -190,7 +191,7 @@ EPISODES.push({
       ['bf', { zh: '不行，外公。你家在台灣。', en: 'No, 外公. Your home is in Taiwan.' }]
     ], go: 'eve' },
 
-    eve: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    eve: { trip: { map: 'cn', from: 'soldiers', to: 'long', by: 'train', who: ['long', 'bao', 'bf', 'agong'], say: 'Back to 小龍!', dark: true }, bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', 'They go back to 小龍\'s house. It is the night before Chinese New Year. All of 小龍\'s family is there.'],
       ['_', 'There are dumplings for dinner. 包包 sits with his back to them.'],
       // The grandpa knows why. The kids do not.
@@ -206,17 +207,17 @@ EPISODES.push({
         { t: 'For the man who sleeps.', back: 'That one is for 外公. There is a tiny pillow in it.' },
         { t: 'For the dumpling. Sorry about dinner.', back: 'That one is for 包包. He says he will think about it.' }] }, then: 'card' },
     // The card is in the picture: 爱, with no 心 in the middle.
-    card: { bg: 'noheart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    card: { way: 'fade', bg: 'noheart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', '小龍 has made a big card for 外公. He wrote on it all by himself.'],
       ['agong', { zh: '這個愛沒有心！', en: 'This love has no heart!' }, { mood: 'shocked' }],
       ['long', { zh: '我們都這樣寫。', en: 'We all write it like this.' }],
       ['bf', '外公 writes it like this: 愛. Look in the middle. That bit is 心, a heart!']
     ], task: { kind: 'hanzi', c: '心', show: true, ask: 'Put the heart back in! Write 心 on the card.' }, then: 'card2' },
-    card2: { bg: 'heart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
-      ['_', '外公 looks at the card for a long time. Then he blows his nose on 包包.'],
+    card2: { way: 'fade', bg: 'heart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+      ['_', '外公 looks at the card for a long time. Then he blows his nose on 包包.', { hot: 'bao', by: 'agong', how: 'shake', snd: 'duck' }],
       ['bao', { zh: '我不是衛生紙！', en: 'I am not a tissue!' }, { mood: 'cross' }]
     ], go: 'eve2' },
-    eve2: { bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
+    eve2: { way: 'fade', bg: 'newyear', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['bf', { zh: '新年快樂！', en: 'Happy New Year!' }],
       ['_', 'BANG! BANG! BANG! The sky goes red and gold and green. It is so loud that the cars all beep.'],
       ['_', '外公 is asleep.', { look: { agong: 'sleep' } }],

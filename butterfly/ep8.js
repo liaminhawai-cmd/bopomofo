@@ -39,10 +39,11 @@ EPISODES.push({
     ], task: { kind: 'zhpick', c: '龍', back: true, title: '🐉 Too many lines', ask: '小龍 cannot read the words here. Drag the one he knows onto each word.',
       pics: { '龙': ['龍', 'dragon'], '车': ['車', 'car'], '门': ['門', 'door'], '飞': ['飛', 'fly'] } }, then: 'name2' },
     name2: { bg: 'namesign', cast: ['bf', 'bao', 'long', 'agong'], lines: [
-      ['_', '小龍 writes his name the Taiwan way. He starts before lunch. He ends after lunch.']
+      ['_', '小龍 writes his name the Taiwan way. He starts before lunch. He ends after lunch.'],
+      ['_', '外公 goes home first. He must tell 外婆 to cook a lot.', { out: ['agong'] }]
     ], go: 'fruit' },
 
-    fruit: { bg: 'market', goods: 'pine', cast: ['bf', 'bao', 'long', 'cai'], lines: [
+    fruit: { trip: { map: 'tw', from: 'airport', to: 'market', by: 'bus', who: ['long', 'bao', 'bf'], say: 'Off to the market!' }, bg: 'market', goods: 'pine', cast: ['bf', 'bao', 'long', 'cai'], lines: [
       ['_', 'They go to the market. 小龍 wants some pineapple.'],
       ['long', { zh: '我要菠蘿！', en: 'I want pineapple!' }],
       ['cai', { zh: '菠蘿？去麵包店買！', en: 'Pineapple? Go to the bread shop!' }, { mood: 'shocked' }],
@@ -109,10 +110,11 @@ EPISODES.push({
     dance: { bg: 'truck', bag: 'rubbish', cast: ['bf', 'bao', 'long', 'ama'], lines: [
       ['_', 'Butterfly holds up a bag. She spins. She throws it. She misses.', { hot: 'bf', how: 'spin', snd: 'swish' }],
       ['long', { zh: '我也要跳！', en: 'I want to dance, too!' }],
-      ['_', 'The next night, all the neighbours do it. The rubbish man says it is the best street in Taiwan.']
+      { later: 'night' },
+      ['_', 'The next night, all the neighbours do it. The rubbish man says it is the best street in Taiwan.', { dark: 'dusk' }]
     ], go: 'post' },
 
-    post: { bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
+    post: { later: 'nextday', bg: 'amahouse', cast: ['bf', 'bao', 'agong', 'long', 'ama'], lines: [
       ['_', 'Then it is time for 小龍 to go home. He has a pineapple, six buns and a bag of 外婆\'s fish.'],
       ['long', { zh: '我會再寫信給你！', en: 'I will write to you again!' }],
       ['bf', { zh: '好，可是不要丟馬桶喔！', en: 'OK. But NOT in the toilet!' }, { mood: 'cross' }],

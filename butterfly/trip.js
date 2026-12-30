@@ -2,6 +2,7 @@
    On a scene:  trip: { map: 'mel', from: 'shop', to: 'marsh', by: 'ute', who: ['grandad', 'dusty', 'bao', 'bf'], say: 'Off to Bacchus Marsh!' }
      map: mel, tw, vic (all of Victoria), cn (Beijing and the soldiers)    from, to: pins (MAPS)    by: ute taxi mataxi bus train truck scooter walk run fly
      say: a few words, never a line she needs. Nothing to press: it goes by itself. She can tap things on the map on the way, and the car. ▸ is there if she is in a hurry.
+     dark: true: night comes while they go. dark: 'dawn': they go by night, and the sun comes up.
      via: ['street']: the long way round.    leg: only as far as this much of the road (.5), for a stop on the way.
    ROADS = every road, from pin to pin, the same lines as in the drawings. A new pin needs a road here. */
 Object.assign(MAPS, {
@@ -75,7 +76,7 @@ function roadWay(map, stops) {
 const RIDES = (() => {
   const w = (x, y = 50) => `<g class="tripwheel"><circle cx="${x}" cy="${y}" r="9" fill="#3b2a3d"/><circle cx="${x}" cy="${y}" r="3.6" fill="#cfd8e2"/><path d="M${x} ${y - 7} V${y + 7}" stroke="#8a94a6" stroke-width="2"/></g>`, S = 'stroke="#3b2a3d" stroke-width="3" stroke-linejoin="round"', car = (c, top = '') => `<path d="M4 48 V34 Q6 28 20 27 L32 12 Q34 9 40 9 H64 Q70 9 73 13 L82 27 Q97 29 98 38 V48Z" fill="${c}" ${S}/><path d="M36 14 H50 V27 H27Z M54 14 H65 L74 27 H54Z" fill="#d6eef7" ${S}/>${top}${w(24)}${w(78)}`;
   return {
-    ute: { v: '0 -14 104 76', art: `<path d="M3 26 H46 V48 H3Z" fill="#6f9cc4" ${S}/><path d="M46 48 V12 Q48 8 54 8 H70 Q75 8 78 13 L85 27 Q98 29 99 38 V48Z" fill="#6f9cc4" ${S}/><path d="M55 14 H69 L77 27 H55Z" fill="#d6eef7" ${S}/>` + w(22) + w(80), heads: [[62, 20], [14, 14], [28, 14], [41, 14]] },
+    ute: { v: '0 -14 104 76', art: `<path d="M3 26 H46 V48 H3Z" fill="#6f9cc4" ${S}/><path d="M46 48 V12 Q48 8 54 8 H70 Q75 8 78 13 L85 27 Q98 29 99 38 V48Z" fill="#6f9cc4" ${S}/><path d="M55 14 H69 L77 27 H55Z" fill="#d6eef7" ${S}/>` + w(22) + w(80), heads: [[62, 20], [14, 14], [28, 14], [41, 14], [21, 5], [35, 5]] },
     taxi: { v: '0 -14 104 76', art: car('#ffcf3f', `<path d="M44 9 V1 H60 V9Z" fill="#fff" ${S}/>`), heads: [[66, 20], [44, 20], [34, 20], [55, 20]] },
     mataxi: { v: '0 -14 104 76', art: car('#f2c230', `<path d="M4 40 H98 V48 H4Z" fill="#3f6fb0" ${S}/><path d="M44 9 V1 H60 V9Z" fill="#fff" ${S}/>`), heads: [[66, 20], [44, 20], [34, 20], [55, 20]] },
     bus: { v: '0 -14 104 76', w: 1.25, art: `<rect x="3" y="2" width="96" height="46" rx="8" fill="#e5575d" ${S}/><rect x="9" y="10" width="68" height="17" rx="3" fill="#d6eef7" ${S}/><rect x="82" y="10" width="13" height="24" rx="3" fill="#d6eef7" ${S}/>` + w(24) + w(78), heads: [[18, 18], [32, 18], [47, 18], [62, 18]] },
@@ -92,11 +93,12 @@ function tripRider(t) {
 }
 let tripN = 0;
 function tripOn(t) {
-  const st = $('stage'), old = $('talk'); return new Promise(done => {
+  const st = $('stage'), pic = leaving || grabStage(); leaving = null; return new Promise(done => {
     if (window.__fast || !MAPS[t.map] || !MAP_ART[t.map]) return done();
     const P = MAPS[t.map].pins, pins = {}, me = ++tripN; Object.keys(P).forEach(id => { if (P[id].n) pins[id] = {}; });
-    cur.at = cur.at || {}; cur.at[t.map] = t.from; drawMap({ map: t.map, pins, look: true, rain: t.rain }); st.classList.add('tripping'); st.querySelector('.mapfly').remove();
-    const bx = st.querySelector('.mapbox'), rider = tripRider(t), all = roadWay(t.map, [t.from, ...(t.via || []), t.to]), way = t.leg ? all.slice(0, Math.max(2, Math.round(all.length * t.leg))) : all; bx.append(rider);
+    cur.at = cur.at || {}; cur.at[t.map] = t.from; drawMap({ map: t.map, pins, look: true, rain: t.rain, trip: true }); st.classList.add('tripping'); st.querySelector('.mapfly').remove();
+    const bx = st.querySelector('.mapbox'), rider = tripRider(t), all = roadWay(t.map, [t.from, ...(t.via || []), t.to]), way = t.leg ? all.slice(0, Math.max(2, Math.round(all.length * t.leg))) : all; bx.append(rider); if (pic && !pic.map) melt(pic, 400);
+    if (t.dark && !calm()) { const d = h('div', { class: 'tripdark' }); st.append(d); move(d, t.dark === 'dawn' ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], 5000, { delay: 1200 }); }
     [t.from, t.to].forEach(id => { const el = bx.querySelector('[data-pin=' + id + ']'); if (el) el.classList.add(id === t.to ? 'tripto' : 'tripfrom'); });
     const len = [0]; way.forEach((q, i) => { if (i) len.push(len[i - 1] + Math.hypot(q[0] - way[i - 1][0], q[1] - way[i - 1][1])); });
     const total = len[len.length - 1], pt = d => { let i = 1; while (i < len.length - 1 && len[i] < d) i++; const k = (d - len[i - 1]) / Math.max(.01, len[i] - len[i - 1]); return [way[i - 1][0] + (way[i][0] - way[i - 1][0]) * k, way[i - 1][1] + (way[i][1] - way[i - 1][1]) * k]; };
@@ -104,7 +106,7 @@ function tripOn(t) {
     rider.onclick = () => { if (RIDES[t.by]) hotSound('beep'); else pop(520); rider.classList.remove('hopping'); void rider.offsetWidth; rider.classList.add('hopping'); };
     let over = false; const end = () => { if (over) return; over = true; if (me !== tripN || !rider.isConnected) return; if (t.map === 'mel' || t.map === 'tw') setAt(t.map, t.to); done(); };
     // Slow out, along, slow in. The car keeps moving while the map zooms.
-    const go = Math.max(2600, Math.min(6500, total * 7)), IN = 1500, all2 = go + IN * 2, Z = 2.1, ease = k => k * k * (3 - 2 * k); let t0 = null, flip = false;
+    const go = Math.max(2600, Math.min(6500, total * 7)), IN = 1500, all2 = go + IN * 2, Z = calm() ? 1 : 2.1, ease = k => k * k * (3 - 2 * k); let t0 = null, flip = false;
     const frame = now => {
       if (over || !rider.isConnected) return; t0 = t0 || now; const ms = Math.min(all2, now - t0), k = Math.max(0, Math.min(1, (ms - IN * .55) / (go + IN * .9))), d = ease(k) * total, q = pt(d), a = pt(Math.min(total, d + 6)), b = pt(Math.max(0, d - 6));
       rider.style.left = q[0] / 12 + '%'; rider.style.top = q[1] / 7 + '%'; if (Math.abs(a[0] - b[0]) > 1.5) flip = a[0] < b[0]; rider.classList.toggle('flip', flip); rider.classList.toggle('rolling', k > 0 && k < 1);
@@ -113,4 +115,113 @@ function tripOn(t) {
     };
     requestAnimationFrame(frame);
   });
+}
+/* ─── From one picture to the next ───
+   Nothing jumps. Whenever a scene has another picture (bg) than the one before, there is a short move, by itself (playScene in story.js):
+     the world slides past while the people walk along. Who is in both pictures walks all the way. Back to the picture before that: the other way round.
+   On the new scene, only if it needs something else:
+     way: 'up' | 'down' | 'back' | 'fade'          the world slides that way ('fade': the same place, or a thing close up)
+     drive: { by: 'ute', who: ['grandad', 'bf'] }  a short drive: the old picture goes, the car goes along a road (road: 'street', 'bush', 'twstreet'), the new picture comes (RIDES). A long one is a trip.
+     later: 'night' | 'morning' | 'nextday' | 'nextnight' | 'late'   time goes by: the sun and the moon go round ('late': still night, much later). A line can be { later: 'nextnight' }, too.
+     at: ['mel', 'cheese']                         where Butterfly is on that map now, for the next time she flies
+   Not on a reload, not with __fast. From a map the map zooms in; to a map it zooms out. */
+let shown = null, leaving = null, passN = 0;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The picture on the stage now, with its people and where they stand. null: nothing to move from.
+function grabStage() {
+  const st = $('stage'); if (window.__fast || !st.classList.contains('story') || !st.children.length) return null;
+  const fig = {}; st.querySelectorAll('.castrow:not(.riding) .av:not(.away)').forEach(a => { const f = a.querySelector('.fig, .ae'); if (f && a.dataset.id) fig[a.dataset.id] = f.getBoundingClientRect(); });
+  return { cls: st.className, css: st.style.cssText, act: st.dataset.act, kids: [...st.childNodes], map: st.classList.contains('storymap'), fig, bg: shown && shown.bg, ride: !!st.querySelector('.castrow.riding') };
+}
+function overStage(old) {
+  const o = h('div', { class: 'memstage ' + old.cls + ' passold', 'aria-hidden': 'true' }); o.style.cssText = old.css; if (old.act) o.dataset.act = old.act;
+  o.append(...old.kids); $('stage').append(o); return o;
+}
+const move = (el, frames, ms, o) => el.animate(frames, Object.assign({ duration: ms, easing: 'ease-in-out', fill: 'both' }, o));
+// The old picture goes away on top of the new one. A map goes on zooming in on where she is.
+function melt(old, ms = 550) {
+  const o = overStage(old), at = old.map && !calm() && o.querySelector('.triprider, .mapfly'); if (at) o.style.transformOrigin = at.style.left + ' ' + at.style.top;
+  move(o, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: at ? 'scale(1.9)' : 'none' }], ms, { easing: 'ease-in' }); setTimeout(() => o.remove(), ms);
+}
+// Off to a map: it starts close to where she is, and zooms out. She can play on at once.
+const drawMapPlain = drawMap;
+drawMap = function (o) {
+  const old = !o.trip && (leaving || grabStage()), st = $('stage'), m = drawMapPlain(o); if (old && !old.map) mapIn(st, old); if (!o.trip) leaving = null; return m;
+};
+function mapIn(st, old) {
+  const bx = st.querySelector('.mapbox'), fly = st.querySelector('.mapfly'); if (!bx) return; melt(old, 400); if (!fly || calm()) return;
+  const a = move(bx, [{ transform: 'scale(2.1)', transformOrigin: fly.style.left + ' ' + fly.style.top }, { transform: 'none', transformOrigin: fly.style.left + ' ' + fly.style.top }], 1000, { fill: 'none' });
+  st.addEventListener('pointerdown', () => a.finish(), { capture: true, once: true });
+}
+// The words wait, but their box stays as big as it was, so the picture does not jump.
+function hush() { const t = $('talk'); t.style.minHeight = t.offsetHeight + 'px'; t.innerHTML = ''; return () => { t.style.minHeight = ''; }; }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// The same picture, other people: they come in and go out, and the rest make room.
+function mingle(old) {
+  const st = $('stage'), W = st.clientWidth, now = {};
+  st.querySelectorAll('.castrow:not(.riding) .av:not(.away)').forEach(a => { const id = now[a.dataset.id] = a.dataset.id, from = old.fig[id]; if (from) stepOver(a, from, 500); else if (!old.ride) move(a, [{ transform: `translateX(${W * .6}px)` }, { transform: 'none' }], 650, { easing: 'cubic-bezier(.2,1.2,.5,1)', fill: 'none' }); });
+  const gone = old.ride ? [] : old.kids.filter(k => k.classList && k.classList.contains('castrow')).flatMap(c => [...c.children]).filter(a => old.fig[a.dataset.id] && !now[a.dataset.id]); if (!gone.length || calm()) return;
+  const box = st.getBoundingClientRect(), o = h('div', { class: 'passgone', 'aria-hidden': 'true' }); st.append(o);
+  gone.forEach(a => { const r = old.fig[a.dataset.id], f = a.querySelector('.fig, .ae'); f.style.cssText += `;position:absolute;left:${r.left - box.left - st.clientLeft}px;top:${r.top - box.top - st.clientTop}px;width:${r.width}px;height:${r.height}px`; o.append(f); });
+  move(o, [{ transform: 'none' }, { transform: `translateX(${W}px)` }], 850, { easing: 'ease-in' }); setTimeout(() => o.remove(), 850);
+}
+// From where they stood in the old picture to where they stand now.
+function stepOver(a, r, ms) {
+  const f = a.querySelector('.fig, .ae'), n = f && f.getBoundingClientRect(); if (!n || !n.height || calm()) return;
+  const dx = r.left + r.width / 2 - n.left - n.width / 2, dy = r.bottom - n.bottom; if (Math.abs(dx) + Math.abs(dy) < 3) return;
+  move(a, [{ transform: `translate(${dx}px, ${dy}px) scale(${Math.max(.4, Math.min(2.5, r.height / n.height))})` }, { transform: 'none' }], ms, { fill: 'none' });
+}
+function passTo(old, sc) {
+  const st = $('stage'), W = st.clientWidth, H = st.clientHeight, freed = hush(), back = sc.way === 'back' || !sc.way && shown.back, over = () => { freed(); };
+  if (sc.way === 'fade' || calm()) { melt(old, 600); return wait(600).then(over); }
+  const o = overStage(old), way = sc.way || (old.bg === 'sky' ? 'down' : ''), d = back ? -1 : 1, ms = sc.drive ? 3200 : 1150;
+  const off = way === 'up' ? `translateY(${H}px)` : way === 'down' ? `translateY(${-H}px)` : `translateX(${-W * d}px)`, on = way === 'up' ? `translateY(${-H}px)` : way === 'down' ? `translateY(${H}px)` : `translateX(${W * d}px)`;
+  st.classList.add('passing'); st.style.setProperty('--pass', ms + 'ms');
+  // A drive has a road between the two pictures: the old one goes, the car goes along the road, the new one comes.
+  move(o, sc.drive ? [{ transform: 'none' }, { transform: off, offset: .24 }, { transform: off }] : [{ transform: 'none' }, { transform: off }], ms);
+  [...st.children].forEach(el => { if (el !== o && !el.classList.contains('castrow') && !el.classList.contains('where')) move(el, sc.drive ? [{ transform: on }, { transform: on, offset: .76 }, { transform: 'none' }] : [{ transform: on }, { transform: 'none' }], ms, { fill: 'none' }); });
+  const row = st.querySelector('.castrow:not(.passold *)'), olds = [...o.querySelectorAll('.castrow .av')], news = [...row.querySelectorAll('.av:not(.away)')];
+  if (sc.drive) {   // everybody is in the car, then they get out
+    const car = tripRider(sc.drive), road = h('div', { class: 'passroad', 'aria-hidden': 'true' }, sc.drive.road === 'bush' ? rideRoad('bush') : scenery(sc.drive.road || 'street'), car); car.classList.add('passcar', 'rolling'); st.append(road);
+    move(road, [{ transform: on }, { transform: 'none', offset: .24 }, { transform: 'none', offset: .76 }, { transform: off }], ms);
+    olds.forEach(a => move(a, [{ opacity: 1 }, { opacity: 0 }], 250)); news.forEach(a => move(a, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(.6)', offset: .8 }, { opacity: 1, transform: 'none' }], ms, { fill: 'none' }));
+    move(car, [{ transform: `translateX(${-W * .75}px)` }, { transform: `translateX(${-W * .75}px)`, offset: .1 }, { transform: `translateX(${W * .75}px)`, offset: .82 }, { transform: `translateX(${W * .75}px)` }], ms, { easing: 'linear' }); setTimeout(() => road.remove(), ms);
+  } else if (old.ride || sc.ride) {   // the car drives off, or drives in
+    if (old.ride) { const c = o.querySelector('.castrow'); if (c) move(c, [{ transform: 'none' }, { transform: `translateX(${2 * W}px)` }], ms, { easing: 'ease-in' }); }
+    else olds.forEach(a => move(a, [{ opacity: 1 }, { opacity: 0 }], 250));
+    move(row, [{ transform: `translateX(${sc.ride ? -W : W * d}px)` }, { transform: 'none' }], ms, { easing: 'ease-out', fill: 'none' });
+  } else {
+    olds.forEach(a => { if (old.fig[a.dataset.id] && news.some(n => n.dataset.id === a.dataset.id)) a.style.visibility = 'hidden'; });
+    news.forEach(a => { const from = old.fig[a.dataset.id]; if (from) { a.classList.add('striding'); stepOver(a, from, ms); } else move(a, [{ transform: on }, { transform: 'none' }], ms, { fill: 'none' }); });
+  }
+  return wait(ms).then(() => { o.remove(); if (st.classList.contains('passing') && row.isConnected) { st.classList.remove('passing'); row.querySelectorAll('.striding').forEach(a => a.classList.remove('striding')); } over(); });
+}
+/* Time goes by. One big wheel with the sun on it and the moon across from it; it turns behind the hills. Half a turn: day to night. [from, to] in turns; night is .5 */
+const TURNS = { night: [0, .5], morning: [.5, 1], nextday: [0, 1], nextnight: [.5, 1.5], late: [.36, .64] };
+function skyPass(old, kind) {
+  const [a, b] = TURNS[kind], ms = kind === 'late' ? 1500 : 700 + (b - a) * 1500, IN = 280, st = $('stage'), freed = hush(), o = overStage(old);
+  const dark = t => Math.max(0, Math.min(1, .5 - Math.cos(t * 2 * Math.PI) * .9)), steps = Array.from({ length: 21 }, (_, i) => a + (b - a) * i / 20), night = steps.map(t => ({ opacity: dark(t) }));
+  const HILLS = c => `<svg viewBox="0 0 1200 260" preserveAspectRatio="none"><path d="M0 150 Q180 20 400 110 T800 90 T1200 120 V260 H0Z" fill="${c[0]}"/><path d="M0 210 Q260 110 560 190 T1200 180 V260 H0Z" fill="${c[1]}"/></svg>`;
+  const stars = h('div', { class: 'skynight' }, ...Array.from({ length: 34 }, (_, i) => h('i', { style: `left:${(i * 61.8 + 5) % 100}%;top:${(i * i * 7.3 + i * 13 + 4) % 60}%;scale:${.6 + i % 4 * .3}` })));
+  const ray = Array.from({ length: 12 }, (_, i) => `<path d="M100 8 V26" stroke="#ffb52e" stroke-width="9" stroke-linecap="round" transform="rotate(${i * 30} 100 100)"/>`).join('');
+  const wheel = h('div', { class: 'skywheel' }, h('div', { class: 'skysun', html: `<svg viewBox="0 0 200 200">${ray}<circle cx="100" cy="100" r="58" fill="#ffd84d" stroke="#ffb52e" stroke-width="7"/></svg>` }), h('div', { class: 'skymoon', html: '<svg viewBox="0 0 200 200"><path d="M122 30 A74 74 0 1 0 170 132 A62 62 0 1 1 122 30Z" fill="#fff3c4" stroke="#e9d48c" stroke-width="6" stroke-linejoin="round"/></svg>' }));
+  const darkhill = h('div', { class: 'skyhill', html: HILLS(['#2f3a63', '#232a4d']) }), sky = h('div', { class: 'skypass noruby', 'aria-hidden': 'true' }, stars, wheel, h('div', { class: 'skyhill', html: HILLS(['#8cc47a', '#6fb062']) }), darkhill); st.append(sky);
+  move(sky, [{ opacity: 0 }, { opacity: 1 }], IN); setTimeout(() => o.remove(), IN);
+  if (calm()) { [stars, darkhill].forEach(e => { e.style.opacity = dark(b); }); wheel.style.transform = `rotate(${b}turn)`; }
+  else { [stars, darkhill].forEach(e => move(e, night, ms, { easing: 'ease-in-out' })); move(wheel, [{ transform: `rotate(${a}turn)` }, { transform: `rotate(${b}turn)` }], ms); }
+  setTimeout(() => move(sky, [{ opacity: 1 }, { opacity: 0 }], 350), ms); return wait(ms + 350).then(() => { sky.remove(); freed(); });
+}
+// Will this scene show a map before anything else?
+function mapFirst(sc) { const l = (sc.lines || []).slice(cur.line).find(x => x && !x.flag); return l ? !!(l.map && l.to) : !!sc.leads; }
+/* From the picture on the stage (old) to the scene that is painted now. go(): the scene starts. ok(): are we still here? */
+function passOn(old, sc, was, from, ok, go) {
+  const run = () => { if (ok()) go(); }, far = sc.travel || sc.ticket || sc.trip; leaving = null;
+  if (!old || was && (was.book !== shown.book || S.book && was.ep !== shown.ep)) return go();
+  if (mapFirst(sc)) { leaving = old; if (!sc.later || from) return go(); }
+  if (from) return go();
+  if (sc.later) return skyPass(old, sc.later).then(() => { leaving = null; run(); });
+  if (far) { if (sc.trip) leaving = old; return go(); }
+  if (old.map || !was) { melt(old); return go(); }
+  if (was.bg === sc.bg) { mingle(old); return go(); }
+  return passTo(old, sc).then(run);
 }

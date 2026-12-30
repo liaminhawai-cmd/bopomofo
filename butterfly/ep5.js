@@ -21,7 +21,7 @@ EPISODES.push({
       ['pa', 'This is your plane. Hold on to your hat!', { play: 'plane' }],
       ['cocoa', 'How do they know about my hat?']
     ], go: 'bumps' },
-    bumps: { bg: 'cabinstorm', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
+    bumps: { way: 'fade', bg: 'cabinstorm', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'The plane bumps and shakes. The sky gets dark.'],
       ['cocoa', 'Is this plane meant to go up and down like this?', { mood: 'scared' }],
       ['pa', 'This is your plane. Hold on to your hat! This is your plane. Hold on to your hat!', { play: 'plane', twice: true }],
@@ -49,7 +49,7 @@ EPISODES.push({
       list: [{ id: 'seven', pin: 'seven', t: 'The 7-Eleven', go: 'seven' }, { id: 'temple', must: true, pin: 'temple', t: 'The temple', go: 'temple' }, { id: 'agong', pin: 'agong', who: 'agong', t: 'Help 外公', go: 'agong' }, { id: 'cocoa', pin: 'lesson', who: 'cocoa', t: 'Captain Cocoa wants a lesson', go: 'lesson' }, { id: 'note', pin: 'window', t: 'Something hits the window', go: 'note' }] } },
 
     note: { bg: 'rainy', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'They run out into the rain. Splat! A wet note sticks to Captain Cocoa\'s face. It has a green thumb print.', { look: { cocoa: 'hat note' } }],
+      ['_', 'They run out into the rain. Splat! A wet note sticks to Captain Cocoa\'s face. It has a green thumb print.', { hot: 'cocoa', how: 'shake', snd: 'swish', look: { cocoa: 'hat note' } }],
       ['cocoa', 'Get it off! Get it off!', { mood: 'shocked' }],
       ['_', 'The rain has broken it into little bits.', { look: { cocoa: 'hat' } }]
     ], task: { kind: 'radicals', title: '🧩 The wet note', intro: 'Drag each piece to its place.',
@@ -85,7 +85,7 @@ EPISODES.push({
         { zh: '我不要。', back: '蛤？你不要小心？', why: '我不要 means "I don\'t want to." She says, "Huh? You don\'t want to be careful?"' }] },
       then: 'temple2' },
     temple2: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
-      ['_', '麻糬 gets up. 麻糬 walks to the roof. 麻糬 looks at the hill. Then 麻糬 looks at Butterfly.'],
+      ['_', '麻糬 gets up. 麻糬 walks to the roof. 麻糬 looks at the hill. Then 麻糬 looks at Butterfly.', { hot: 'mochi', snd: 'boing' }],
       ['bf', '麻糬 wants us to look at the hill!'],
       ['_', 'Up on the hill, there is something big and green. It looks like a kite.'],
       ['keeper', { zh: '那隻貓很聰明。', en: 'That cat is very clever.' }]

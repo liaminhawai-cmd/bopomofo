@@ -27,12 +27,12 @@ EPISODES.push({
       ['grandad', 'It is a long drive. It takes more than four hours.'],
       ['_', 'Ama packs one bag of clothes. Then she packs six bags of food.']
     ], go: 'avenue' },
-    avenue: { bg: 'avenue', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    avenue: { trip: { map: 'vic', from: 'marsh', to: 'avenue', by: 'ute', who: ['grandad', 'bmama', 'bao', 'bf'], say: 'Off to Lakes Entrance!' }, bg: 'avenue', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'They stop on a long road with big old trees. The trees make a green tunnel.'],
       ['bmama', 'They planted these trees after a big war. There is one tree for everybody from here who went to it.'],
       ['_', 'Nobody says a thing. Even Grandad.']
     ], go: 'apple' },
-    apple: { bg: 'bigapple', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    apple: { drive: { by: 'ute', road: 'bush', who: ['grandad', 'bmama', 'bao', 'bf'] }, bg: 'bigapple', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'Then they stop at an apple. It is as big as a house.'],
       ['_', '包包 opens his mouth as wide as he can.'],
       ['grandad', 'You cannot eat that one, mate. I have tried.']
@@ -57,14 +57,14 @@ EPISODES.push({
       ['_', 'That is one bag of food gone. There are five to go.']
     ], go: 'lookout' },
     // The view first, then down to the sand.
-    lookout: { bg: 'lookout', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    lookout: { trip: { map: 'vic', from: 'apple', to: 'lookout', by: 'ute', who: ['grandad', 'bmama', 'bao', 'bf'], say: 'More than four hours later...' }, bg: 'lookout', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'At last! They stop at the top of a hill. There is a lake on this side and the sea on that side.'],
       ['grandad', 'Are we there yet?'],
       ['bmama', 'YES!', { mood: 'laugh' }],
       ['grandad', 'Good. Then I can have a nap.']
     ], go: 'town' },
     // The beach is on the other side of the water: you walk over the footbridge.
-    town: { bg: 'laketown', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
+    town: { drive: { by: 'ute', road: 'bush', who: ['grandad', 'bmama', 'bao', 'bf'] }, bg: 'laketown', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [
       ['_', 'They drive down into the town. It has boats. It has more boats. It has fish and chips.']
     ], go: 'jetty' },
     jetty: { bg: 'pelicans', cast: ['bf', 'bao', 'bmama', 'grandad'], lines: [

@@ -107,7 +107,7 @@ EPISODES.push({
     ], ask: 'How will you get to the cheese shop?', choose: [
       { t: '🦋 Fly there with Captain Cocoa', go: 'fly' },
       { t: '🚕 Hop in Gaz\'s taxi', go: 'taxi' }] },
-    fly: { bg: 'sky', cast: ['bf', 'cocoa'], lines: [
+    fly: { way: 'up', bg: 'sky', cast: ['bf', 'cocoa'], lines: [
       ['_', 'Butterfly flaps up high. Captain Cocoa hangs on to her feet.'],
       ['cocoa', 'This is fine. This is FINE. I am a hero. Heroes fly.', { mood: 'scared' }],
       ['_', 'But the sun is hot. It is very, very hot.'],
@@ -126,13 +126,13 @@ EPISODES.push({
       ['_', 'They get there in one minute. They are very clean.', { go: 'stop' }]
     ], go: 'shop2' },
 
-    shop2: { bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
+    shop2: { at: ['mel', 'cheese'], bg: 'cheese', cast: ['bf', 'cocoa', 'baron'], look: { baron: 'sack' }, lines: [
       ['_', 'There is a man in the cheese shop. He has a big sack of cheese.', { hot: 'baron', how: 'unmask', snd: 'swish' }],
       ['baron', 'Mwa ha ha! I am BARON VON BROCCOLI!', { look: { baron: '' } }],
       ['_', 'He is not a man. He is a big broccoli with a monocle on his eye.'],
       ['baron', 'I will turn every choc in the land into BROCCOLI! And the cheese! And the DOGS!', { mood: 'laugh' }],
       ['cocoa', 'Not the chocs! Not ME!', { mood: 'scared' }],
-      ['_', 'Captain Cocoa faints.', { look: { cocoa: 'faint' } }],
+      ['_', 'Captain Cocoa faints.', { hot: 'cocoa', how: 'shake', snd: 'swish', look: { cocoa: 'faint' } }],
       ['bf', 'Stop right there, Baron!', { mood: 'cross' }],
       ['baron', 'Never! I have a plane to catch!', { mood: 'cross' }],
       ['_', 'The Baron runs. He drops a bag tag on the floor.', { out: ['baron'], look: { cocoa: '' } }]

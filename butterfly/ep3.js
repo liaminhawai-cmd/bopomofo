@@ -17,6 +17,7 @@ EPISODES.push({
   scenes: {
     mrt: { bg: 'mrt', cast: ['bf', 'bao'], lines: [
       { map: 'tw', from: 'house', to: 'mrt', ask: 'The Baron is at the night market! It is far away. Take the train. Go to the 捷運!' },
+      { later: 'night' },
       ['_', 'At night, Butterfly and 包包 take the MRT. It is a fast train to Taipei.'],
       ['_', 'The train is clean and quiet. There is a line on the floor, and everyone stands on the line.'],
       ['_', 'You must not shout on the train. So 包包 whispers.'],
@@ -34,7 +35,7 @@ EPISODES.push({
       ['bf', { zh: '我們到了！出口在哪裡？', en: 'This is our stop! Which way is out?' }]
     ], task: { kind: 'zhpick', c: '出', pics: { '出': ['🚶', 'way OUT'], '入': ['🚉', 'way IN'] }, ask: 'Two signs: 出口 and 入口. Which way is out?' }, then: 'arrive' },
 
-    arrive: { bg: 'nightgate', cast: ['bf', 'bao'], lines: [
+    arrive: { way: 'up', bg: 'nightgate', cast: ['bf', 'bao'], lines: [
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
       ['bao', { zh: '哇！好香喔！', en: 'Wow! It smells so good!' }],
       ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
@@ -144,7 +145,7 @@ EPISODES.push({
         { t: '🪶 Tickle him', go: 'tickle' }] },
     teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
       { use: 'tea', goal: 'Find something that gets you a free tea.', hint: '林阿姨 gave it to you.', ask: 'I need a tea for the Baron. But I am NOT going to pay for it!', no: { phone: 'She rings 外婆. 外婆 can make him soup. It will take three hours.', seed: 'A mango tea! It will be ready when the tree is big. That is five years.', library: 'You can borrow a book. You cannot borrow a tea.', casebook: 'She writes, "Buy the Baron a tea." Then she rubs it out.' } },
-      ['_', 'Butterfly gives the Baron a bubble tea.', { look: { baron: 'drink' } }],
+      ['_', 'Butterfly gives the Baron a bubble tea.', { hot: 'baron', snd: 'pop', look: { baron: 'drink' } }],
       ['baron', 'Oh. Thank you. That is very kind.'],
       ['_', 'He had ten green teas before. This is number eleven. His tummy goes slosh.'],
       ['baron', 'Oh no. I need a wee. I need a WEE!', { mood: 'scared' }],
@@ -163,11 +164,11 @@ EPISODES.push({
       ['_', 'The Baron goes white. Then yellow. Then green again. Then he faints into a bucket of fish balls.', { look: { baron: 'bucket' } }],
       ['chou', { zh: '哈哈！我的豆腐最臭！', en: 'Ha ha! My tofu is the stinkiest!' }, { in: ['chou'], mood: 'laugh' }]
     ], go: 'sorry' },
-    sorry: { bg: 'stall', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
+    sorry: { way: 'fade', bg: 'stall', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
       ['bf', 'Now, Baron. You must say sorry.', { mood: 'cross' }]
     ], task: { kind: 'build', title: '✏️ The Baron says sorry', ask: 'Make the Baron say sorry.', answer: 'I am sorry I took the chocs', also: ['sorry I took the chocs', 'I am sorry I took chocs', 'sorry I took chocs', 'I took the chocs I am sorry'],
       odd: { not: '"I am NOT sorry!" says the Baron. That will not do.', cheese: 'He did not take any cheese. The cheese is cross with you.', 'I am sorry': '"Sorry for WHAT?" says Butterfly.', sorry: 'So far so good. Can he say a bit more?' }, decoys: ['not', 'cheese'] }, then: 'escape' },
-    escape: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
+    escape: { way: 'fade', bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'bucket' }, lines: [
       ['baron', 'I am sorry I took the chocs. There. I said it.', { mood: 'cross' }],
       ['_', 'Then he jumps out of the bucket and onto a scooter. A fish ball is stuck on his monocle.', { look: { baron: 'scooter fishball' } }],
       ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!', { mood: 'laugh' }],

@@ -41,12 +41,12 @@ EPISODES.push({
   noMap: true, start: 'night',
   scenes: {
     // ── It is taken seriously. No jokes until the castle.
-    night: { bg: 'kitchennight', fx: 'storm', cast: ['bf', 'bao'], lines: [
+    night: { later: 'night', bg: 'kitchennight', fx: 'storm', cast: ['bf', 'bao'], lines: [
       ['_', 'It is late. The wind howls. Rain hits the window.'],
       ['bao', { zh: '蝴蝶，我怕。', en: 'Butterfly, I am scared.' }, { mood: 'scared' }],
       { record: 'imhere', who: 'bf', ask: '包包 is shaking. Will you tell him?' },
       ['bf', { zh: '不要怕。我在這裡。', en: 'Don\'t be scared. I am here.' }, { play: 'imhere' }],
-      ['_', 'She tucks him into his basket. She holds his hand until he shuts his eyes.', { look: { bao: 'sleep' } }],
+      ['_', 'She tucks him into his basket. She holds his hand until he shuts his eyes.', { hot: 'bao', snd: 'pop', look: { bao: 'sleep' } }],
       ['_', 'THUD. Something lands on the roof. Something big.', { act: 'bolt', mood: { bf: 'shocked' } }],
       ['_', 'The lights go out.', { dark: true, mood: { bf: 'scared' } }],
       ['_', 'A long, black shadow slides across the wall. It has wings.', { act: 'shadow', dark: 'dusk', mood: { bf: 'scared' } }],
@@ -71,7 +71,7 @@ EPISODES.push({
       ['grandad', 'Me too. She is on a trip with Great Auntie Bernie. They sent me a card.'],
       ['_', 'The card is on the fridge. It shows a big rock in the sea. The rock has a LOT of steps.']
     ], ask: '包包 likes his dinner hot. What will Butterfly take for him?', choose: [{ t: 'A bottle of hot sauce', go: 'castle', set: { hotstuff: 'hot sauce' } }, { t: 'A bag of hot chillies', go: 'castle', set: { hotstuff: 'hot chillies' } }] },
-    castle: { bg: 'castle', cast: ['bf', 'grandad', 'barry'], lines: [
+    castle: { trip: { map: 'vic', from: 'marsh', to: 'castle', by: 'ute', who: ['grandad', 'bf'], say: 'Off to get a sword!', dark: 'dawn' }, bg: 'castle', cast: ['bf', 'grandad', 'barry'], lines: [
       ['_', 'They drive all night. When the sun comes up, there is a castle.'],
       ['barry', 'Halt! Who goes there? Kids are half price.'],
       ['bf', 'I need to fight a dragon.'],
@@ -91,7 +91,7 @@ EPISODES.push({
       ['grandad', 'So where do dragons live?'],
       ['bf', 'Taiwan. They have one on every roof.', { mood: 'cross' }],
       ['grandad', 'Then go and find him. I will stay by the phone, in case 包包 rings.'],
-      ['_', 'Grandad gives her a very long hug. The sword gets in the way a bit.']
+      ['_', 'Grandad gives her a very long hug. The sword gets in the way a bit.', { hot: 'bf', by: 'grandad', snd: 'clang' }]
     ], go: 'temple' },
 
     // ── The wrong dragon
@@ -160,7 +160,7 @@ EPISODES.push({
       ['agong', { zh: '畫上眼睛，龍就會醒來。', en: 'Paint the eyes on, and the dragon wakes up.' }],
       ['bf', 'Good. Then he can answer me.', { mood: 'cross' }]
     ], task: { kind: 'eyes', title: '🖌️ Wake him up', ask: 'Rub the brush round and round in each eye.' }, then: 'wake' },
-    wake: { bg: 'dragonawake', fx: 'gloom', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
+    wake: { way: 'fade', bg: 'dragonawake', fx: 'gloom', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['_', 'The sky goes dark. The water starts to spin.', { act: 'bolt', mood: { bf: 'shocked' } }],
       ['_', 'The eyes roll round. They stop on Butterfly.', { mood: { bf: 'scared' } }],
       ['_', 'A real dragon comes up out of the river. He goes on, and on, and on.', { in: ['ashui'], act: 'bolt', mood: { bf: 'shocked', ama: 'shocked' } }],
@@ -242,7 +242,7 @@ EPISODES.push({
       ['ashui', { zh: '等等我！我的尾巴打結了！', en: 'Wait for me! My tail is in a knot!' }, { mood: 'shocked' }],
       ['_', 'It is. It takes both of them to undo it.']
     ], go: 'top' },
-    top: { bg: 'rocktop', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
+    top: { way: 'up', bg: 'rocktop', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['_', 'There is a bell at the top. Ring it three times. Then make a wish.'],
       ['_', 'DING. DING. DING.', { hot: [870, 252], snd: 'ding' }],
       ['bf', 'I wish that 包包 is OK.'],
@@ -250,7 +250,7 @@ EPISODES.push({
     ], go: 'cave' },
 
     // ── The cave
-    cave: { bg: 'dragoncave', fx: 'gloom', dark: true, cast: ['bf', 'ashui', 'bao', 'fuego'], look: { bf: 'helmet armour shield swordup', fuego: 'cold' }, lines: [
+    cave: { way: 'down', bg: 'dragoncave', fx: 'gloom', dark: true, cast: ['bf', 'ashui', 'bao', 'fuego'], look: { bf: 'helmet armour shield swordup', fuego: 'cold' }, lines: [
       ['_', 'It is black in the cave. Water drips. Something big breathes in, and out.', { mood: { bf: 'scared' } }],
       ['_', 'Butterfly holds up her sword. She thinks of his little hand. She takes one more step.'],
       ['_', 'Then she hears 包包. He is SCREAMING.', { mood: { bf: 'shocked', ashui: 'shocked' } }],
@@ -258,7 +258,7 @@ EPISODES.push({
       ['bao', { zh: '哈哈哈！不要抓我的腳！好癢！', en: 'Ha ha ha! Don\'t tickle my feet!' }, { dark: false, fx: '', in: ['bao', 'fuego'], mood: { bao: 'laugh', bf: 'shocked', fuego: 'laugh' } }],
       ['_', 'He was not screaming. He was laughing. They are playing cards.'],
       ['bao', { zh: '蝴蝶！你來了！', en: 'Butterfly! You came!' }, { mood: 'laugh' }],
-      ['_', 'CLANG. The sword falls on the floor. Butterfly hugs him so hard that he squeaks.', { look: { bf: 'helmet armour shield', bao: 'squash' }, snd: 'bang', mood: { bf: 'laugh' } }],
+      ['_', 'CLANG. The sword falls on the floor. Butterfly hugs him so hard that he squeaks.', { hot: 'bao', how: 'shake', snd: 'boing', look: { bf: 'helmet armour shield', bao: 'squash' }, snd: 'bang', mood: { bf: 'laugh' } }],
       ['bf', { zh: '對不起。我放開了你的手。', en: 'I am sorry. I let go of your hand.' }, { look: { bao: '' } }],
       ['bao', { zh: '我知道你會來。', en: 'I knew you would come.' }]
     ], go: 'scared' },
@@ -304,7 +304,7 @@ EPISODES.push({
       ['bmama', 'There you are! See? We never left your side.', { in: ['bmama', 'bernie'], look: { bmama: 'towel wet', fuego: '' } }],
       ['bernie', 'Not for one second. This is Paco. This is Luna. This is Paco Two.']
     ], go: 'last' },
-    last: { bg: 'bermeo', fx: 'stars', dark: 'dusk', cast: ['bf', 'bao', 'fuego', 'ashui'], look: { bf: 'armour' }, lines: [
+    last: { later: 'night', bg: 'bermeo', fx: 'stars', dark: 'dusk', cast: ['bf', 'bao', 'fuego', 'ashui'], look: { bf: 'armour' }, lines: [
       ['_', 'That night, the two dragons sit by the sea. One is hot and one is wet. There is a lot of steam.'],
       ['ashui', { zh: '你可以來台灣找我。', en: 'You can come and see me in Taiwan.' }],
       ['bao', { zh: '蝴蝶，我怕黑。', en: 'Butterfly, I am scared of the dark.' }],

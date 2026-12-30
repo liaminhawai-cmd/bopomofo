@@ -27,7 +27,7 @@ EPISODES.push(...[
         ['_', '外婆 has two big bags of food for them. She thinks they may be too thin.'],
         ['_', 'They get on the bus.']
       ], go: 'old' },
-      old: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], lines: [
+      old: { drive: { by: 'bus', road: 'twstreet', who: ['ama', 'bao', 'bf'] }, bg: 'sanxia', cast: ['bf', 'bao', 'ama'], lines: [
         ['_', 'This is the old street. The shops are made of red bricks. They are more than a hundred years old.'],
         ['_', 'All of 外婆\'s family comes out to say hello. They look at Butterfly from top to toe.'],
         ['family', { zh: '太瘦了！', en: 'Too thin!' }],
@@ -47,7 +47,7 @@ EPISODES.push(...[
       ], ask: 'What will you do with them?', choose: [{ t: '🐂 Put them on 包包', go: 'bull' }, { t: '😋 Eat them', go: 'eat' }] },
       bull: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], look: { bao: 'horns' }, lines: [
         ['bao', { zh: '我是牛！', en: 'I am a bull!' }],
-        ['_', '包包 stamps his foot. He puts his head down. He runs at 外婆 as fast as he can.'],
+        ['_', '包包 stamps his foot. He puts his head down. He runs at 外婆 as fast as he can.', { hot: 'ama', by: 'bao', snd: 'boing' }],
         ['_', 'Boing! 外婆 did not feel a thing. 包包 is on his back in a flower pot.']
       ], go: 'home' },
       eat: { bg: 'sanxia', cast: ['bf', 'bao', 'ama'], lines: [
@@ -75,7 +75,7 @@ EPISODES.push(...[
         ['bf', { zh: '外公，起床！', en: '外公, wake up!' }],
         ['_', 'He does not wake up. Butterfly claps. A dog barks. A band goes past with a drum.', { act: 'band' }],
         ['_', '外公 smiles in his sleep. He likes the drum.'],
-        ['_', '包包 climbs up on the table to yell in his ear. The table is wet.']
+        ['_', '包包 climbs up on the table to yell in his ear. The table is wet.', { hot: 'agong', by: 'bao', how: 'shake', snd: 'splash' }]
       ], go: 'squelch' },
       play: { bg: 'twpark', cast: ['bf', 'bao', 'wang', 'chess', 'agong'], look: { agong: 'sleep' }, lines: [
         ['bf', { zh: '我不會下這種棋。', en: 'I do not know how to play this kind of chess.' }],
@@ -123,7 +123,7 @@ EPISODES.push(...[
       ], task: { kind: 'readpick', title: '📒 Who took the fish?', text: 'The robber has soft feet. The robber can jump up on a table. The robber has a long tail. The robber is not sorry.',
         ask: 'Who is it?', options: [{ e: '🐈', ok: true, why: 'It was 麻糬 all along!' }, { e: '🐟', why: 'The fish did not eat the fish.' }, { e: '🥟', why: '包包 has no tail. He turns round to show you.' }] }, then: 'gulp' },
       gulp: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
-        ['_', 'They all look at 麻糬. 麻糬 looks at the sky. There is a tail in the wrong place.', { look: { mochi: 'fishtail' } }],
+        ['_', 'They all look at 麻糬. 麻糬 looks at the sky. There is a tail in the wrong place.', { hot: 'mochi', snd: 'duck', look: { mochi: 'fishtail' } }],
         ['keeper', { zh: '麻糬！', en: '麻糬!' }, { mood: 'cross' }],
         ['_', 'Slurp. There is no tail now.', { look: { mochi: '' } }],
         ['bf', 'Well, I did ask who ate the fish. And 麻糬 DID know.', { mood: 'laugh' }]
@@ -198,7 +198,7 @@ EPISODES.push(...[
         ['bf', 'I can paint one! I am a very good speller.']
       ], task: { kind: 'build', title: '✏️ A new sign for Mr Mack', ask: 'Tell them what he has got. It is hot, and you drink it.', answer: 'hot chocs to drink on a cold day', also: ['hot chocs to drink', 'hot chocs on a cold day', 'hot chocs', 'drink hot chocs on a cold day', 'on a cold day drink hot chocs', 'drink hot chocs'],
         odd: { socks: 'Drink SOCKS? Mr Mack puts his head in his hands.', shop: 'Mr Mack has one shop. He does not want to sell it.' }, decoys: ['socks', 'shop'] }, then: 'last' },
-      last: { bg: 'hotchocs', cast: ['bf', 'mack', 'gaz'], lines: [
+      last: { way: 'fade', bg: 'hotchocs', cast: ['bf', 'mack', 'gaz'], lines: [
         ['_', 'Now the line is twice as long. They all want a hot choc.'],
         ['mack', 'That is more like it.'],
         ['gaz', 'Can I have mine in a sock?']
@@ -265,7 +265,7 @@ EPISODES.push(...[
       ring: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep' }, lines: [
         ['_', 'Butterfly rings 外公. She tells him it is about sheep.', { call: 'agong', dial: true }],
         ['_', 'He is asleep before she can say how many.'],
-        ['_', 'She turns round to tell 包包. Zzzzz.', { call: '', look: { bao: 'sleep' } }]
+        ['_', 'She turns round to tell 包包. Zzzzz.', { hot: 'bao', how: 'shake', snd: 'boing', call: '', look: { bao: 'sleep' } }]
       ], go: 'baa' },
       baa: { bg: 'sheep', cast: ['bf', 'bao', 'grandad'], look: { grandad: 'sleep', bao: 'sleep' }, lines: [
         ['bf', 'I will do it on my own! One. Two. Thr...'],
@@ -284,7 +284,7 @@ EPISODES.push(...[
         ['_', 'Ding! 外公 has sent a message to Grandad\'s phone.'],
         ['grandad', 'Is it Chinese?'],
         ['bao', { zh: '這不是中文！', en: 'This is not Chinese!' }],
-        ['_', 'Grandad turns the phone upside down. It does not help.'],
+        ['_', 'Grandad turns the phone upside down. It does not help.', { hot: 'grandad', how: 'shake', snd: 'swish' }],
         ['bf', 'Wait. It is in ㄅㄆㄇ. But the words are ENGLISH! We have to say it out loud.']
       ], task: { kind: 'code', from: 'agong', title: '🕵️ 外公\'s code', intro: 'Say it out loud. What English words can you hear?', skill: 'en:read',
         words: [['ㄏㄜ ㄌㄡ', 'Hello'], ['ㄇㄞ', 'my'], ['ㄇㄤ ㄍㄡ', 'mango'], ['ㄍㄡ', 'go'], ['ㄅㄞ ㄅㄞ', 'bye bye']], decoys: ['me', 'monkey', 'boy'], say: 'Hello! My mango go bye bye!' }, then: 'gone' },
@@ -347,7 +347,7 @@ EPISODES.push(...[
         ['_', '外公 gets up. He walks away from the chess board.'],
         ['grandad', 'Where is Warren going? The chess is right HERE!', { mood: 'shocked' }]
       ], go: 'stall' },
-      stall: { bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
+      stall: { trip: { map: 'tw', from: 'agong', to: 'night', by: 'walk', who: ['agong', 'grandad', 'bao', 'bf'], say: 'Sniff, sniff!', dark: true }, bg: 'stall', cast: ['bf', 'bao', 'grandad', 'agong', 'chou'], lines: [
         ['_', '外公 takes them to the best smell in Taiwan. It is a long walk. It gets dark. Then he stops and takes a big sniff.'],
         ['agong', { zh: '好香喔！', en: 'It smells so good!' }, { mood: 'laugh' }],
         ['_', 'Grandad takes a big sniff, too. His hat falls off.', { mood: { grandad: 'shocked' }, look: { grandad: 'hatoff' } }],
@@ -381,18 +381,18 @@ EPISODES.push(...[
         ['bf', 'You asked for a nice smell! Let me help you.', { mood: 'laugh' }]
       ], task: { kind: 'tone', who: 'grandad', title: '🗣️ Now ask for chess', want: '象棋', en: 'chess', e: '♟️', said: '香氣', saidEn: 'nice smell', saidE: '👃', zy: ['ㄒㄧㄤˋ', 'ㄑㄧˊ'], was: ['ㄒㄧㄤ', 'ㄑㄧˋ'],
         still: 'That is still a nice smell. 周老闆 gets a fifth plate.', huh: '外公 does not know that word. He takes one more sniff.' }, then: 'board' },
-      board: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
+      board: { trip: { map: 'tw', from: 'night', to: 'house', by: 'walk', who: ['agong', 'grandad', 'bao', 'bf'], say: 'Home to 外婆!' }, bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
         ['_', 'At last! 外公 takes them home and gets out the chess. 外婆 opens all the windows.'],
         ['grandad', 'The words on these are very small. Where are my reading glasses?'],
         ['grandad', { zh: '我的眼睛不見了！', en: 'My eyes are gone!' }],
         ['ama', { zh: 'ㄍㄜˊ ㄖㄢˊ ㄉㄞˋ ㄉㄜˊ，你的眼睛在這裡！', en: 'Grandad, your eyes are here!' }, { mood: 'shocked' }],
-        ['_', '外婆 taps him on the nose. 外公 looks under the table.']
+        ['_', '外婆 taps him on the nose. 外公 looks under the table.', { hot: 'agong', by: 'ama', snd: 'pop' }]
       ], task: { kind: 'tone', who: 'grandad', title: '🗣️ What has he lost?', want: '眼鏡', en: 'glasses', e: '👓', said: '眼睛', saidEn: 'eyes', saidE: '👀', zy: ['ㄧㄢˇ', 'ㄐㄧㄥˋ'], was: ['ㄧㄢˇ', 'ㄐㄧㄥ'],
         still: 'That is still eyes. 外公 looks for them in the soup pot.', huh: '外婆 shakes her head. That is not it.' }, then: 'hat' },
       hat: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'hatglasses' }, lines: [
         ['grandad', { zh: '我的眼鏡不見了！', en: 'My glasses are gone!' }],
         ['ama', { zh: '在你的帽子上！', en: 'They are on your hat!' }, { mood: 'laugh' }],
-        ['_', 'Grandad puts his hand up. So they are.', { look: { grandad: 'hatglasses gethat' } }]
+        ['_', 'Grandad puts his hand up. So they are.', { hot: 'grandad', snd: 'pop', look: { grandad: 'hatglasses gethat' } }]
       ], go: 'sets' },
       sets: { bg: 'amahouse', cast: ['bf', 'bao', 'grandad', 'chess', 'agong', 'ama'], look: { grandad: 'reading' }, lines: [
         ['grandad', 'Now I can see! Wait. This is not MY chess. Where is the horse with the long face?', { mood: 'shocked' }],
@@ -439,7 +439,7 @@ EPISODES.push(...[
         ['_', 'Grandad eats twenty dumplings. He asks for more, just so he can say it again.'],
         ['bao', { zh: '別看我！我不是水餃！', en: 'Do not look at me! I am not that sort of dumpling!' }, { mood: 'scared' }]
       ], go: 'night' },
-      night: { bg: 'amahouse', dark: 'dusk', cast: ['bf', 'bao', 'grandad', 'agong', 'ama'], look: { agong: 'sleep' }, lines: [
+      night: { later: 'late', bg: 'amahouse', dark: 'dusk', cast: ['bf', 'bao', 'grandad', 'agong', 'ama'], look: { agong: 'sleep' }, lines: [
         ['_', 'Now it is late. Grandad is very full. This time, he DOES want to go to bed.'],
         ['grandad', 'I know this one. I do not need any help at all.'],
         ['grandad', { zh: '我要水餃！', en: 'I want dumplings!' }, { play: 'wantdumplings' }],

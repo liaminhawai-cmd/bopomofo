@@ -162,7 +162,7 @@ EPISODES.push({
       ['agong', { zh: '讚喔！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
       ['bf', { zh: '外公，你有看到綠色的人嗎？', en: '外公, did you see a green man?' }],
       ['agong', { zh: '綠色的人？我看到……', en: 'A green man? I saw...' }],
-      ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.', { look: { agong: 'sleep mango' } }],
+      ['_', '外公 is asleep again. A mango falls on his head. He does not wake up.', { hot: 'agong', snd: 'boing', look: { agong: 'sleep mango' } }],
       ['_', 'Butterfly eats the mango. It is so sweet! She keeps the seed in her bag.', { look: { agong: 'sleep' }, feed: ['bf', '🥭', 3] }],
       { give: 'seed' },
       ['bao', { zh: '種下去，會長大喔！', en: 'Plant it and it will grow!' }]

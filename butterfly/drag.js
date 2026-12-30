@@ -9,7 +9,6 @@ const DRAGS = [
   { from: '.dressbit', to: '.dressme' },
   { from: '.mtile', to: '.morph .note' },
   { from: '.reply', to: '.chat' },
-  { from: '#stage .pickspot', to: '#stage .castrow .av[data-id=bf]' },
   // The story wants something: out of the bag and into the picture, or on to Butterfly.
   { from: '#bagview.wants .icard', to: (x, y) => { const c = document.querySelector('.bagcard').getBoundingClientRect(), f = document.querySelector('.bagface'), r = f && f.getBoundingClientRect(); return r && x > r.left && x < r.right && y > r.top && y < r.bottom ? f : x < c.left || x > c.right || y < c.top || y > c.bottom ? $('stage') : null; } }
 ];
@@ -40,5 +39,15 @@ document.addEventListener('pointerdown', e => {
       const p = place(v.clientX, v.clientY); if (p) D.drop ? D.drop(b, p, v.clientX, v.clientY) : b.click(); else if (D.away) D.away(b);
     }, 0);
   };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+
+// A choice in the picture (afterScene in story.js): she picks Butterfly up and flies her there.
+document.addEventListener('pointerdown', e => {
+  const a = e.target.closest && e.target.closest('#stage.picking .castrow .av[data-id=bf]'); if (!a || penOn || transOn) return; e.preventDefault();
+  const sx = e.clientX, sy = e.clientY, st = $('stage'), z = st.getBoundingClientRect().width / st.offsetWidth || 1; let on = false, over = null;
+  const near = (x, y) => [...st.querySelectorAll('.pickspot')].find(b => { const r = b.getBoundingClientRect(), f = a.querySelector('.fig').getBoundingClientRect(); return x > r.left - 10 && x < r.right + 10 && y > r.top - 10 && y < r.bottom + 10 || f.top < r.bottom && f.bottom > r.top && f.left + f.width / 2 > r.left && f.left + f.width / 2 < r.right; }) || null;
+  const move = v => { if (!on && Math.hypot(v.clientX - sx, v.clientY - sy) < 8) return; on = true; a.classList.add('carried'); a.style.translate = `${(v.clientX - sx) / z}px ${(v.clientY - sy) / z}px`; const b = near(v.clientX, v.clientY); if (b !== over) { if (over) over.classList.remove('dropover'); if (b) b.classList.add('dropover'); over = b; } };
+  const up = v => { ['pointermove', 'pointerup', 'pointercancel'].forEach(k => removeEventListener(k, k === 'pointermove' ? move : up)); a.classList.remove('carried'); if (over) over.classList.remove('dropover'); if (!on) return; if (over && v.type === 'pointerup') { a.classList.add('landed'); over.click(); } else { a.style.transition = 'translate .3s'; a.style.translate = ''; setTimeout(() => { a.style.transition = ''; }, 320); } };
   addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
 });

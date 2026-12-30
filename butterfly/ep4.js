@@ -34,7 +34,7 @@ EPISODES.push({
       ['officer', 'A talking dumpling. Well. That is a first.'],
       ['biscuit', 'I knew it! I am NEVER wrong!', { mood: 'laugh' }],
       ['officer', 'He can come in. But he gets a sticker. Every food gets a sticker.'],
-      ['_', '包包 gets a big sticker that says CHECKED. He is very proud of it.', { look: { bao: 'sticker' } }]
+      ['_', '包包 gets a big sticker that says CHECKED. He is very proud of it.', { hot: 'bao', snd: 'pop', look: { bao: 'sticker' } }]
     ], go: 'shop' },
 
     shop: { bg: 'shop', bare: true, cast: ['bf', 'bao', 'cocoa', 'mack'], lines: [
@@ -171,7 +171,7 @@ EPISODES.push({
       ['_', 'Swish, swish! Now there is choc on ALL of the window.'],
       ['_', 'The Baron drives in a circle. Then another circle. Then into a big pile of sand.'],
       ['cocoa', '(puddle) I meant to do that.'],
-      ['_', 'Butterfly scoops him up. He needs a freezer, quick! There is one in the van.']
+      ['_', 'Butterfly scoops him up. He needs a freezer, quick! There is one in the van.', { hot: 'cocoa', snd: 'swish' }]
     ], go: 'freezer' },
     steam: { bg: 'van', cast: ['bf', 'bao', 'cocoa', 'baron'], sound: 'ta', look: { cocoa: 'hat' }, lines: [
       ['bao', { zh: '看我的！', en: 'Watch me!' }],
@@ -243,14 +243,14 @@ EPISODES.push({
       ['bmama', 'And say hello to Anne and Warren for us.'],
       ['bf', 'Anne and Warren? Oh! 外婆 and 外公!']
     ], go: 'utedrive' },
-    utedrive: { bg: 'drive', cast: ['bf', 'bao', 'cocoa', 'grandad'], look: { cocoa: 'hat' }, ride: { car: 'ute', road: 'bush', seats: ['grandad', 'cocoa', 'bao', 'bf'] }, lines: [
-      { map: 'mel', to: 'airport', ask: 'It is the next day. The Baron has gone to Taiwan. We must get the next plane. To the airport!' },
+    utedrive: { later: 'nextday', bg: 'drive', cast: ['bf', 'bao', 'cocoa', 'grandad'], look: { cocoa: 'hat' }, ride: { car: 'ute', road: 'bush', seats: ['grandad', 'cocoa', 'bao', 'bf'] }, lines: [
+      ['bf', 'It is the next day. The Baron has gone to Taiwan. We must get the next plane!'],
       ['_', 'Grandad drives them to the airport in his old ute. Captain Cocoa sits in front of the air con the whole way.'],
       ['cocoa', 'Are we there yet? Are we there yet? Are we there yet?'],
       { use: 'riddles', goal: 'Find something that will make him think.', hint: 'Granny Smith gave it to you.', ask: 'He has said it ninety times! He needs something else to think about.', no: { map: '"We are HERE," says Butterfly. "Is here there?" says Captain Cocoa.', phone: 'She rings 外婆. Captain Cocoa asks 外婆 if we are there yet.', torch: 'Click! Now he can SEE that we are not there yet.', library: 'He reads a book. It takes him one minute. "Are we there yet?"', tea: 'A hot tea, next to a choc? No. NO.', seed: 'He looks at the seed. "Is IT there yet?"', casebook: 'He writes in the case book. He writes, "Are we there yet?"' } },
       ['cocoa', 'That was fun! ... Are we there yet?']
     ], go: 'depart' },
-    depart: { bg: 'airport', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
+    depart: { trip: { map: 'mel', from: 'marsh', to: 'airport', by: 'ute', who: ['grandad', 'cocoa', 'bao', 'bf'], say: 'To the airport!' }, bg: 'airport', cast: ['bf', 'bao', 'cocoa'], look: { cocoa: 'hat' }, lines: [
       ['_', 'They are there. But the airport is very quiet. The airport speaker has lost her voice! She says everything twice, so it ran out twice as fast.'],
       ['bf', 'Then how will people know which plane to get on?'],
       { record: 'plane', who: 'bf', ask: 'I can help! I will read it in my best airport voice.' },

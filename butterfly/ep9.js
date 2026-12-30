@@ -47,7 +47,7 @@ EPISODES.push({
       ['_', 'So they do. Butterfly takes 外婆 to get a burger first.']
     ], go: 'burger' },
 
-    burger: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
+    burger: { trip: { map: 'mel', from: 'airport', to: 'street', by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'], say: 'Off to dinner one!' }, bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
       ['_', 'Dinner one is at the burger shop. 外婆 has never had a burger. She lifts up the top and looks in.'],
       ['ama', { zh: '麵包裡面有肉。這是包子！', en: 'There is meat inside bread. This is a bun!' }],
       ['bao', { zh: '這不是包子！我也不是包子！', en: 'It is not a bun! And I am not a bun!' }, { mood: 'cross' }],
@@ -82,7 +82,7 @@ EPISODES.push({
       ['shane', 'OK.']
     ], go: 'tang' },
 
-    tang: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
+    tang: { drive: { by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'] }, bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['_', 'Dinner two is at a Chinese restaurant. Grandad wants to order in Chinese. He has been practising in the ute.'],
       ['grandad', 'I want the soup. Soup is 湯. Watch this. Ahem. 糖!'],
       ['zhang', { zh: '糖？好！', en: 'Sugar? OK!' }],
@@ -119,12 +119,12 @@ EPISODES.push({
       ['_', 'Then the bill comes. 外公 wakes up at once. He grabs one end of it. Grandad grabs the other end.'],
       ['agong', { zh: '我請客！', en: 'This is my treat!' }, { mood: 'cross' }],
       ['grandad', 'No, no, mate. I will pay!', { mood: 'cross' }],
-      ['_', 'They pull. They pull harder. Rip!', { mood: { agong: 'cross', grandad: 'cross' } }],
+      ['_', 'They pull. They pull harder. Rip!', { hot: 'grandad', by: '', how: 'shake', snd: 'swish', mood: { agong: 'cross', grandad: 'cross' } }],
       ['_', 'Ama paid ten minutes ago.'],
       ['grandad', 'I do not want any more sugar soup. Can you write 湯 on my hand?']
     ], task: { kind: 'zy', c: '湯', zy: 'ㄊㄤ', w: '熱湯', m: 'soup', title: '✍️ Grandad\'s hand', ask: 'Write 湯 in ㄅㄆㄇ on Grandad\'s hand.' }, then: 'tapas' },
 
-    tapas: { bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'carmen'], lines: [
+    tapas: { drive: { by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'] }, bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'carmen'], lines: [
       ['_', 'Dinner three is at a Spanish restaurant. Ama is so happy. She can talk Spanish all night!'],
       ['carmen', { es: '¡Hola! ¿Tienen hambre?', en: 'Hello! Are you hungry?' }],
       ['bmama', { es: '¡Sí, sí, sí!', en: 'Yes, yes, yes!' }],
@@ -146,13 +146,14 @@ EPISODES.push({
       ['carmen', { es: '¡Sí!', en: 'Yes!' }],
       ['agong', { zh: '四！', en: 'Four!' }],
       ['_', '外公 winks. He was joking that time.', { mood: { agong: 'laugh' } }],
-      ['_', 'Carmen puts all the food in a box. She puts 包包 in the box, too.', { mood: { bao: 'shocked' } }]
+      ['_', 'Carmen puts all the food in a box. She puts 包包 in the box, too.', { hot: 'bao', by: 'carmen', snd: 'pop', mood: { bao: 'shocked' } }]
     ], task: { kind: 'build', title: '✏️ A sign for 包包', ask: '包包 wants a sign on him. Quick!', answer: 'I am not food. Do not eat me.', also: ['Do not eat me. I am not food.'], decoys: ['hungry'],
         odd: { hungry: 'He IS hungry. But that is not the problem.' } }, then: 'home' },
 
-    home: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
+    home: { trip: { map: 'mel', from: 'street', to: 'marsh', by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'], say: 'Home to Bacchus Marsh!' }, bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], lines: [
       ['_', 'They take it all back to Bacchus Marsh. They put out one long table under the apple tree.'],
       ['_', 'There are tiny Spanish plates. There is rice. There are two bowls of sugar.'],
+      { later: 'night' },
       ['_', 'Then the sun goes down. It is very dark under the tree.', { dark: true }],
       ['ama', { zh: '太暗了！我看不到誰太瘦！', en: 'It is too dark! I cannot see who is too thin!' }],
       ['_', 'She puts some rice in front of Grandad. Then she puts some rice in front of the tree.'],

@@ -198,6 +198,8 @@ the tablet have separate wallets unless you copy the save across.
 - **The airport:** `airport.js`. `ticket: { to: 'tw', why: '…', with: ['bao'] }` on a scene: she buys the ticket on the big board first, or flies there on her own wings and meets her friends at the airport. A wrong country is a real trip. A new country = one line each in `COUNTRY`, `FLAG` and `SHAPES`.
 - **Flights:** a scene with `travel: 'tw'`, `'au'`, `'cn'` (Taiwan to Beijing) or `'home'` (Beijing to Taiwan) first shows the world map
   (`ROUTES` in travel.js). `noMap: true` on a chapter hides the 🗺️ button when the story is somewhere the maps do not show.
+- **Nothing jumps (`trip.js`).** A new picture (`bg`) slides in by itself while the people walk along. A scene can say more: `trip` (a long way, on a map), `drive` (a short drive),
+  `later: 'night'` and so on (time goes by), `way` (up, down, back, or `'fade'` for the same place). The words before or after must say where they go and why. Not two long trips in a row.
 - **Photos (`photos.js`):** real places from Wikimedia Commons behind a scene, with the drawing underneath in case one does not load. Crop them to 1200 x 700. Nobody's face should be easy to know: pick empty ones, or blur. `spots` = what can be caught in it. `life: true` keeps the drawing's moving things (only if they stand in the right place).
   Only free licences, credit on screen and in ../THIRD-PARTY.md, and the photo must match the words (no summer photo when it snows).
 - **China (ep6 note, ep7):** simplified characters and pinyin only show on signs and in matching tasks, never as lines to read. Everything she reads is

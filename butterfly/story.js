@@ -370,8 +370,15 @@ function playScene(id, from, flown) {
   if (sc.set) { S.names = Object.assign(S.names || {}, sc.set); save(); }
   if (sc.count) { cur.count[sc.count] = (cur.count[sc.count] || 0) + 1; }
   soundOff(); if (sc.sound && SOUNDS[sc.sound]) SOUNDS[sc.sound]();
+  const old = grabStage(), before = shown, me = cur, n = ++passN; shown = { ep: EP.id, id, bg: sc.bg, book: !!S.book, was: before && (before.bg === sc.bg ? before.was : before.bg), back: !!before && before.ep === EP.id && before.was === sc.bg && before.bg !== sc.bg };
+  if (sc.at && !from) setAt(...sc.at);
   paintBackdrop(sc);
   stageNow(sc, true);
+  passOn(old, sc, before, from, () => cur === me && cur.scene === id && passN === n, () => sceneStarts(sc, from));   // how we get from the old picture to this one (trip.js)
+}
+// Off the map and into the picture.
+function arrive(sc) { const old = grabStage(), l = (sc.lines || [])[cur.line]; if (old && !l && sc.go) return; paintBackdrop(sc); stageNow(sc, true); if (old) { if (l && l.later) leaving = old; else melt(old); } }
+function sceneStarts(sc, from) {
   // A flight: first the ticket (airport.js), then the world map. Only when the scene starts, not on a reload mid-scene.
   if (sc.ticket && !from) {
     $('talk').innerHTML = ''; const me = cur, way = ROUTE_FROM[sc.travel || sc.ticket.to];
@@ -379,7 +386,7 @@ function playScene(id, from, flown) {
   }
   if (sc.travel && !from && cur.air && ROUTE_FROM[sc.travel]) { $('talk').innerHTML = ''; const me = cur, a = cur.air; delete cur.air; return hop(a, { tw: 'tw', au: 'au', cn: 'cn', home: 'tw' }[sc.travel]).then(() => { if (cur === me) nextLine(); }); }
   if (sc.travel && !from) { $('talk').innerHTML = ''; const me = cur; return flyTo(sc.travel).then(() => { if (cur === me) nextLine(); }); }   // unless she shut the book in the air
-  if (sc.trip && !from && !window.__fast) { const me = cur, was = cur.scene, on = () => { if (cur !== me || cur.scene !== was) return; paintBackdrop(sc); stageNow(sc, true); nextLine(); }; soundOff(); return tripOn(sc.trip).then(on); }   // along the road first (trip.js)
+  if (sc.trip && !from && !window.__fast) { const me = cur, was = cur.scene, n = passN, on = () => { if (cur !== me || cur.scene !== was || passN !== n) return; arrive(sc); nextLine(); }; soundOff(); return tripOn(sc.trip).then(on); }   // along the road first (trip.js)
   nextLine();
 }
 function nextLine() {
@@ -390,7 +397,8 @@ function nextLine() {
     if (typeof l === 'function') l = l(G);
     if (l && l.flag) { G.flag(l.flag); cur.line++; continue; }
     if (l && l.pick) { cur.line++; save(); if (S.book && S.names && S.names[l.pick]) continue; return pickLine(l); }   // in the journal it has its name already
-    if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); paintBackdrop(sc); stageNow(sc, true); nextLine(); });
+    if (l && l.map && l.to) return mapStep(l, () => { cur.line++; save(); arrive(sc); nextLine(); });
+    if (l && l.later) { cur.line++; save(); const old = leaving || grabStage(), me = cur, n = passN; leaving = null; if (!old) continue; paintBackdrop(sc); if (Array.isArray(lines[cur.line])) { cur.line++; stageNow(sc, true); cur.line--; } else stageNow(sc, true); return skyPass(old, l.later).then(() => { if (cur === me && passN === n) nextLine(); }); }
     if (l && l.use) { if (!hasItem(l.use)) { cur.line++; continue; } return useStep(l, () => { cur.line++; save(); nextLine(); }); }
     if (l && l[2] && l[2].ifMine && !(S.myVoice || {})[l[2].ifMine]) { cur.line++; continue; }   // only makes sense if she recorded it
     if (l && l.tap) return tapStep(l, () => { cur.line++; save(); nextLine(); });
@@ -429,9 +437,9 @@ function tapStep(l, then) {
   el.addEventListener('click', go, true); window.__tap = go;
 }
 // Does 外婆 tease this time? The first time yes, then half the time, but never the same three times in a row.
-function teaseNow() {
-  const last = S.story.teases = S.story.teases || [], yes = !last.length || (last.length > 1 && last[0] === last[1] ? !last[0] : Math.random() < .5);
-  S.story.teases = [last[last.length - 1], yes].filter(x => x !== undefined); save(); return yes;
+function teaseNow(key = 'teases') {
+  const last = S.story[key] = S.story[key] || [], yes = !last.length || (last.length > 1 && last[0] === last[1] ? !last[0] : Math.random() < .5);
+  S.story[key] = [last[last.length - 1], yes].filter(x => x !== undefined); save(); return yes;
 }
 /* The talker says it all, there is a little gap, and only then somebody else talks (then). For two people talking in one line.
    Butterfly gets a speech bubble, and Zoe's own voice if she has recorded it. host: stop if this is gone. back: who talks after her.
@@ -552,12 +560,20 @@ function showLine(l, again) {
     next.classList.add('hidden');
     hokSay(ph); huh.classList.remove('hidden'); answer.classList.remove('hidden');
   } else if (what.es) {
-    // Ama's bits of Spanish. Zoe can say she does not know Spanish, and then Ama says it in English, as a line like any other.
-    // Or she goes on: she does not have to ask every time. Nothing in the story hangs on it.
-    const ask = !what.only && h('button', { class: 'choice hokbtn', onclick: () => {
-      ask.disabled = true; talker = 'bf'; sayLine(ask, who, ask.textContent, false, 600, () => showLine([who, what.en], true));
+    // Ama's bits of Spanish. When she says it to Butterfly, Zoe chooses, as with 外婆: she answers (ES_REPLY: she can guess from what is going on),
+    // or she says that she does not know Spanish. Then Ama sometimes tries it again, only LOUDER (teaseNow), and then she says it in English.
+    // To somebody else (Carmen), or a line that is not in ES_REPLY: she can ask, or go on.
+    const re = who === 'bmama' && !what.only && !what.to && ES_REPLY[what.es], ear = h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊'), said = h('i', {}, what.es + ' ');
+    const huh = !what.only && h('button', { class: 'choice hokbtn', onclick: () => {
+      huh.disabled = true; if (answer) answer.classList.add('hidden'); const english = () => showLine([who, what.en], true);
+      talker = 'bf'; sayLine(huh, who, huh.textContent, false, 600, () => {
+        if (!re || !teaseNow('esLoud') || window.__fast) return english();
+        said.textContent = what.es.toUpperCase() + ' '; said.classList.add('louder'); talker = who; es(what.es); setTimeout(() => { if (huh.isConnected) english(); }, 3800);
+      });
     } }, c.n + ', I don\'t know how to speak Spanish!');
-    body.append(h('div', { class: 'line' }, h('i', {}, what.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊')), ...(ask ? [h('div', { class: 'hokrow' }, ask)] : []));
+    const answer = re && h('button', { class: 'choice hokbtn go', onclick: () => { huh.disabled = answer.disabled = true; talker = 'bf'; sayLine(answer, who, re, false, 300, goOn); } }, re);
+    if (re) next.classList.add('hidden');
+    body.append(h('div', { class: 'line' }, said, ear), ...(huh ? [h('div', { class: 'hokrow esrow' }, huh, answer || '')] : []));
     setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));
@@ -591,9 +607,20 @@ function afterScene(sc) {
   if (sc.go) return playScene(sc.go);
   if (sc.back) return playScene(cur.hub, (sceneOf(cur.hub).lines || []).length);   // to the map, not through its opening lines again
   if (sc.choose) {
-    t.innerHTML = '';
-    t.append(h('div', { class: 'face' }, '🤔'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')),
-      h('div', { class: 'btns choices' }, ...sc.choose.map(o => h('button', { class: 'choice', onclick: () => { keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); } }, o.pic === 'rubbish' ? rubbishBag() : '', o.pic ? ' ' + o.t : o.t))));
+    // The choices are in the picture. She flies Butterfly to one, or taps it. at: 'dusty' or [x, y] (1200 x 700) = where it is; else they are side by side at the top.
+    t.innerHTML = ''; clearHot(); stageAct('');
+    t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')));
+    const st = $('stage'), n = sc.choose.length, old = st.querySelector('.picks'); if (old) old.remove(); let took = false;
+    const take = (o, b) => {
+      if (took) return; took = true; b.classList.add('on'); pop(760); const r = b.getBoundingClientRect(), f = castAv('bf');
+      if (f && !window.__fast && !f.classList.contains('landed')) flit(f, r.left + r.width / 2, r.bottom);
+      setTimeout(() => { if (!b.isConnected) return; box.remove(); st.classList.remove('picking'); keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); }, window.__fast ? 0 : 850);
+    };
+    const box = h('div', { class: 'picks n' + n }, ...sc.choose.map(o => {
+      const m = /^(\p{Extended_Pictographic}\S*)\s+(.*)$/u.exec(o.t), b = h('button', { class: 'choice pickspot', onclick: () => take(o, b) }, o.pic === 'rubbish' ? h('span', { class: 'pickpic noruby' }, rubbishBag()) : m ? h('span', { class: 'pickpic noruby' }, m[1]) : '', h('span', {}, m ? m[2] : o.t)); return b;
+    }));
+    st.append(box); st.classList.add('picking');
+    sc.choose.forEach((o, i) => { const b = box.children[i], a = typeof o.at === 'string' && castAv(o.at), p = Array.isArray(o.at) && artPoint(o.at); if (a) { const r = a.querySelector('.fig, .ae').getBoundingClientRect(), s = st.getBoundingClientRect(); b.classList.add('atone'); b.style.left = Math.max(16, Math.min(84, (r.left + r.width / 2 - s.left) / s.width * 100)) + '%'; b.style.bottom = Math.min(62, (s.bottom - r.top) / s.height * 100 + 2) + '%'; } else if (p && p[0] > 12 && p[0] < 88) { b.classList.add('atone'); b.style.left = p[0] + '%'; b.style.bottom = Math.max(40, 100 - p[1]) + '%'; } });
     return;
   }
   if (sc.leads) {
@@ -638,6 +665,8 @@ function fillNames(w) {
   return w;
 }
 // What Butterfly can answer when the grandparents speak Taiwanese.
+// What Butterfly can say back when Ama says this to her.
+const ES_REPLY = { '¡Hola, cariño!': '¡Hola, Ama!', '¡Qué calor!': 'Yes! I am so hot!', '¡A comer!': 'Yum! I am coming!', '¡Muy bien!': 'Thank you, Ama!', '¡Cuidado, cariño!': 'I will, Ama! I will take care!', '¡Qué fría!': 'Ha ha! Is it cold?', '¡Come más!': 'No, thank you! I am full!' };
 const HOK_REPLY = { jiapa: '還沒！', kinlai: '來了！', suiah: '謝謝！', hoo: '很好吃！', ketsiah: '我吃飽了！', kuaisun: '謝謝外婆！', siosim: '好！',
   mthang: '好啦！', siunn: '我也想你！', khun: '晚安！', lihoo: '外公好！', khiau: '謝謝外公！', lohhoo: '好大的雨！', tosia: '不客氣！', behkhun: '晚安！' };
 function pickLine(l) {

@@ -55,7 +55,7 @@ EPISODES.push({
       ['_', 'They drive to Bacchus Marsh. Grandad looks out of the side window. All he can see is hat.'],
       ['bf', 'Dusty speaks English. Grandad speaks English. So I can have a day off!', { mood: 'laugh' }]
     ], go: 'gate2' },
-    gate2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+    gate2: { trip: { map: 'mel', from: 'shop', to: 'marsh', by: 'ute', who: ['grandad', 'dusty', 'bao', 'bf'], say: 'Off to Bacchus Marsh!' }, bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bmama', { es: '¡Hola, cariño!', en: 'Hello, darling!' }],
       ['dusty', 'That was a long trip. May I please use the restroom?', { look: { dusty: 'wig' } }],
       ['grandad', 'A rest room? Righto. Come with me, mate.']
@@ -114,17 +114,19 @@ EPISODES.push({
       ['bmama', 'That is jam, darling.'],
       ['_', 'Dusty eats four jam sandwiches. Dusty calls every one of them jelly.', { feed: ['dusty', '🥪🥪🥪🥪'] }],
       ['bao', { zh: '這是果醬！', en: 'This is jam!' }]
-    ], task: { kind: 'type', title: '✏️ The jar', ask: 'There is no word on the jar. What is in it? Write it on.', a: ['jam'], coins: 5 }, then: 'shops' },
+    ], task: { kind: 'type', title: '✏️ The jar', ask: 'There is no word on the jar. What is in it? Write it on.', a: ['jam'], coins: 5 }, then: 'milk' },
     spoon: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], look: { grandad: 'jellyhead' }, lines: [
       ['_', 'Dusty gets the spoon. There is no jelly left on the plate.'],
       ['_', 'So Dusty eats it off Grandad.', { look: { grandad: '' }, mood: { grandad: 'shocked' } }],
       ['dusty', 'It is not bad! It just needs salt.'],
       ['grandad', 'That is my hat you can taste.']
-    ], go: 'shops' },
+    ], go: 'milk' },
 
-    shops: { bg: 'tramshops', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
+    milk: { bg: 'marshkitchen', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'After lunch, Dusty drinks all the milk in the house. Then Dusty drinks all the milk in the shop.'],
-      ['_', 'So Grandad drives them to the BIG shops, in Melbourne.'],
+      ['_', 'So Grandad drives them to the BIG shops, in Melbourne.']
+    ], go: 'shops' },
+    shops: { trip: { map: 'mel', from: 'marsh', to: 'street', by: 'ute', who: ['grandad', 'dusty', 'bao', 'bf'], say: 'Off to the big shops!' }, bg: 'tramshops', cast: ['bf', 'bao', 'grandad', 'dusty'], lines: [
       ['grandad', 'We need a lot of milk. Can you get me a trolley, mate?'],
       ['dusty', 'A trolley? To get milk? Yes, sir!'],
       ['_', 'Dusty runs off. Dusty is gone for a long time.', { out: ['dusty'] }]
@@ -141,18 +143,20 @@ EPISODES.push({
     ], ask: 'Now they have a trolley and a tram. What will you do?', choose: [
       { t: '🥛 Fill the tram with milk', go: 'milktram' },
       { t: '🔔 Ring the bell on the tram', go: 'belltram' }] },
-    milktram: { bg: 'trammilk', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolleypeas' }, lines: [
+    milktram: { way: 'fade', bg: 'trammilk', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolleypeas' }, lines: [
       ['_', 'They get all the milk in the shop. It all fits in the tram.'],
       ['trish', 'Who is going to pay for the milk\'s tickets?'],
-      ['_', 'Grandad looks at his trolley. There is one bag of peas in it.', { mood: { grandad: 'shocked' } }]
+      ['_', 'Grandad looks at his trolley. There is one bag of peas in it.', { mood: { grandad: 'shocked' } }],
+      ['_', 'Then it is time to go home. All the milk goes in the ute.']
     ], go: 'thongs' },
-    belltram: { bg: 'tramfull', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolley' }, lines: [
+    belltram: { way: 'fade', bg: 'tramfull', cast: ['bf', 'bao', 'grandad', 'dusty', 'trish'], look: { grandad: 'trolley' }, lines: [
       ['_', 'Ding ding! Everybody runs out of the shop. They all get on the tram.', { act: 'tramrun', hot: [385, 320], snd: 'ding' }],
       ['trish', 'But I am not going yet!', { mood: 'shocked' }],
-      ['_', 'Now there is nobody in the shop. Grandad gets all the milk. He is very happy.', { mood: { grandad: 'laugh' } }]
+      ['_', 'Now there is nobody in the shop. Grandad gets all the milk. He is very happy.', { mood: { grandad: 'laugh' } }],
+      ['_', 'Then it is time to go home. All the milk goes in the ute.']
     ], go: 'thongs' },
 
-    thongs: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+    thongs: { trip: { map: 'mel', from: 'street', to: 'marsh', by: 'ute', who: ['grandad', 'dusty', 'bao', 'bf'], say: 'Home to Bacchus Marsh!' }, bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['grandad', 'We are off to the beach tomorrow. You will need your thongs, mate.'],
       ['dusty', 'My... my THONGS? At the BEACH?', { mood: 'shocked' }],
       ['grandad', 'Too right. The sand gets hot. I wear mine to the shops!'],
@@ -169,7 +173,7 @@ EPISODES.push({
     ], task: { kind: 'build', zh: true, title: '🩴 Help 包包', ask: 'Tell 包包 where thongs go, in Chinese.', answer: '拖鞋 穿 在 腳 上', also: ['拖鞋 在 腳 上', '拖鞋 在 腳 上 穿', '拖鞋 腳 上 穿', '拖鞋 穿 腳 上', '在 腳 上 穿 拖鞋', '腳 上 穿 拖鞋', '穿 拖鞋 在 腳 上', '在 腳 上 拖鞋 穿', '腳 上 拖鞋 穿', '穿 在 腳 上 拖鞋', '穿 在 腳 上'], decoys: ['頭', '手'], say: '拖鞋穿在腳上！',
         odd: { '頭': 'He pats his head. "Yes! It is on my head!"', '手': 'He puts it on his hand. Now it is a very small bat.' } }, then: 'bin' },
 
-    bin: { bg: 'marshroom', cast: ['grandad', 'dusty'], look: { dusty: 'clothes' }, dark: 'dusk', lines: [
+    bin: { later: 'night', bg: 'marshroom', cast: ['grandad', 'dusty'], look: { dusty: 'clothes' }, dark: 'dusk', lines: [
       ['_', 'That night, Butterfly is in bed. Dusty is still up. Dusty has a LOT of clothes.'],
       ['dusty', 'Do you have a bin for my clothes?'],
       ['grandad', 'A BIN? For your CLOTHES?', { mood: 'shocked' }],
@@ -181,12 +185,12 @@ EPISODES.push({
       ['_', 'They go out to the big bin by the gate. In go the socks. In go the shirts. In go the jeans.'],
       ['_', 'Grandad wants to help. So in goes his old banana skin.']
     ], go: 'banana' },
-    banana: { bg: 'binbanana', cast: ['grandad', 'dusty'], dark: 'dusk', lines: [
+    banana: { way: 'fade', bg: 'binbanana', cast: ['grandad', 'dusty'], dark: 'dusk', lines: [
       ['dusty', 'Why is there a banana on my pants?', { mood: 'shocked' }],
       ['grandad', 'Where else would I put it?']
     ], go: 'dark' },
 
-    dark: { bg: 'marshlamp', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
+    dark: { later: 'late', bg: 'marshlamp', cast: ['bf', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Dusty gets up very early to feed the sheep. It is still dark. Grandad puts the outside light on. Pop! It goes out.', { hot: [300, 362], by: '', dim: true, snd: 'pop' }],
       ['grandad', 'Bother. Can you get me a torch, mate?', { dark: true }],
       ['dusty', 'A torch? Yes, sir! I will go and make one!'],
@@ -234,7 +238,7 @@ EPISODES.push({
       ['bf', 'No! We just need to stop that truck!'],
       ['_', 'The driver of the bin truck gets out. He wants a cone with nuts. The bin tips over.']
     ], go: 'socks' },
-    socks: { bg: 'sockday', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
+    socks: { way: 'fade', bg: 'sockday', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['bao', { zh: '下襪子了！', en: 'It is raining socks!' }, { mood: 'laugh' }],
       ['bf', { zh: '我們要雨傘！', en: 'We need an umbrella!' }, { mood: 'laugh' }],
       ['_', 'There are socks in the apple tree. There is a sock on Grandad. A shirt lands on a sheep.', { look: { grandad: 'sockhead' } }],

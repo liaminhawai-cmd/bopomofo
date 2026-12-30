@@ -240,6 +240,7 @@ the tablet have separate wallets unless you copy the save across.
 - **After a voice, wait for its end** (`sayLine` in story.js), not for a clock: some computers start talking late, or say too soon that they have stopped. Two people in one line: Butterfly gets a speech bubble, then a gap, then the other one talks.
 - **The 37 ㄅㄆㄇ sounds:** `audio/zy-voice.js`, one person's recording cut into clips. One at a time, each to its end, then a second of quiet (`SOUND_GAP`), the same as the English sounds. Only for the sounds: no one in the story has this voice.
 - **Dusty (chapter 11)** is one real person's voice, American. It is recorded, all but the trolley scenes: those are just for reading (the pen reads them, `lg: 'en-US'` in `TALK`). To add more: clips in `audio/dusty/`, words in `REAL.dusty`. The story never says he or she.
+- **Fuego (chapter 12)** is one real person's voice, from Spain: four lines in `audio/fuego/`, words in `REAL.fuego`.
 - **Real voices:** `REAL` in voices.js: lines said by the real person. Never paid for; 🔊 plays them any time. A line plays by itself only if it is hard for her to sound out or fun in that voice (`playsItself`; `auto: true` or `false` on a line decides it). Chinese always does. Else she reads it first, and ▸ plays it. If the file is not there, the computer's voice says it.
 - **Voices:** each character has a pitch, a speed and a man's or woman's voice (`TALK` in game.js).
 - **Hearing, not reading** (listen.js): `{ catch: '...', who, ask, not: [[wrong, what happens]] }` in a scene's lines says a line she can't see

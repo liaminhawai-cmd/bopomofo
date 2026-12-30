@@ -32,7 +32,7 @@ const DEV = {
     const REAL = KEY.replace(/-test$/, ''), old = localStorage.getItem(REAL); if (!DEV.on || REAL === KEY) return;
     const R = Object.assign(freshState(), JSON.parse(old || '{}')), at = S.book ? JSON.parse(S.book.was) : Object.assign(BOOK_KEEPS(), {}), RS = R.story = R.story || { eps: {}, cur: null };
     if (old) localStorage.setItem(REAL + '-backup', old);
-    delete R.book;
+    delete R.book; delete R.walk;
     Object.entries(S.story.eps).forEach(([id, t]) => { const r = RS.eps[id] = RS.eps[id] || { done: 0, flags: {}, paid: {} }; r.done = Math.max(r.done || 0, t.done || 0); r.flags = Object.assign({}, r.flags, t.flags); });
     RS.cur = at.cur || null; RS.past = at.past || []; RS.heard = Object.assign({}, RS.heard, at.heard);
     if (at.free) R.free = at.free; else delete R.free;
@@ -64,7 +64,7 @@ const DEV = {
   jump(epId, id) {
     const eps = window.EPISODES, at = eps.findIndex(e => e.id === epId);
     eps.forEach((e, i) => { epState(e.id).done = i < at ? 1 : 0; });
-    catchUpItems();
+    catchUpItems(); delete S.walk;
     S.story.cur = { ep: epId, scene: id, line: 0, flags: {}, count: {}, leads: {}, hub: DEV.hubOf(eps[at], id) };
     closePanel(); startEpisode(epId, false);
   },

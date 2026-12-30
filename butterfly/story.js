@@ -361,6 +361,8 @@ function wear(box, look) {
 // In the journal, in a scene she has been in before: its small jobs do not pay again. (A way she did not go the first time does pay, and so does a sticker she missed.)
 const oldNews = () => !!(S.book && cur && S.book.fresh !== cur.scene);
 function playScene(id, from, flown) {
+  // The town in Spain (walk.js) is kept only while she is in it. In any other scene of that story, or if she starts it again, it is new: gate shut, no key.
+  if (!S.book && S.walk && EP && Object.values(EP.scenes).some(x => x.task && x.task.kind === 'walk') && ((EP.scenes[id] || {}).task || {}).kind !== 'walk') delete S.walk;
   const sc = sceneOf(id);
   mustDo = ''; if (cur.did && cur.did[0] !== id) delete cur.did;
   bagWant = null; $('bagBtn').classList.remove('askbag'); myStop();

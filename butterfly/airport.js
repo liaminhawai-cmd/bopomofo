@@ -41,7 +41,7 @@ function hop(a, b, flap, also, look) {
   if (CLOSE[a + '-' + b]) return flyTo(CLOSE[a + '-' + b], flap && (look || ' '));
   if (window.__fast) return Promise.resolve();
   const p = COUNTRY[a].at, q = COUNTRY[b].at, B = COUNTRY[b], m = (k, up) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k + up], up = Math.min(14, Math.hypot(q[0] - p[0], q[1] - p[1]) * .12);
-  return farTrip({ icon: flap ? 'flap' : 'plane', look, also: also && ROUTES[b].path, path: [p, m(.33, up), m(.67, up), q], ms: 4600, off: 'Off to ' + B.n + '!', on: '到' + B.zh + '了！ We are in ' + B.n + '!', btn: 'Fly ▸', stop: 'Land ▸' });
+  return farTrip({ icon: flap ? 'flap' : 'plane', look, also: also && ROUTES[b].path, path: [p, m(.33, up), m(.67, up), q], ms: 4600, off: 'Off to ' + B.n + '!', on: '到' + B.zh + '了！ We are in ' + B.n + '!' });
 }
 // The words of a line, with the pen. say = 'text' or { zh, en }.
 function airLine(say) {

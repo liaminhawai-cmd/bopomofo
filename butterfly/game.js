@@ -13,9 +13,9 @@ const CFG = {
   dayGoal: 30,          // minutes; the sun sets after this
   soundCost: 0,         // sounding a word out is always free: she still puts the sounds together herself
   wordCost: 3,          // coins for the pen to say the whole word
-  readCost: 3,          // coins to have a line, note or page read aloud
+  readCost: 5,          // coins to have a line, note or page read aloud
   meaningCost: 5,       // coins to see a Chinese line in English (more than hearing it: it gives the answer away)
-  transCost: 5,         // coins to flip one word into the other language
+  transCost: 2,         // coins to flip one word into the other language
   ticketCost: 100,      // coins for a tablet-time ticket
   ticketMin: 15,        // minutes on one ticket
   hintCost: 2,          // coins for a bopomofo hint

@@ -81,9 +81,9 @@ EPISODES.push({
       ['barry', 'Then you had better come with me.']
     ], go: 'dress' },
     dress: { bg: 'castle', cast: ['bf', 'grandad', 'barry'], lines: [
-      ['barry', 'This is what a knight wears. Do just what I say.']
+      ['barry', 'Here you go. Pick out what a knight needs.']
     ], task: { kind: 'dress', title: '🛡️ Get ready to fight', done: 'Butterfly is a knight.', also: ['bucket', 'mop'], no: { bucket: 'That is for the mop.', mop: 'That is for the floor.' },
-      say: [{ t: 'First, strap the metal plate to her chest.', on: 'armour' }, { t: 'Next, pull the helmet down on to her head.', on: 'helmet' }, { t: 'The shield goes on her left arm.', on: 'shield' }, { t: 'Last of all, she lifts up the sword.', on: 'sword' }] }, then: 'sword' },
+      ask: 'What does a knight need? Put it on her.', say: [{ t: 'The metal plate is on her chest.', on: 'armour' }, { t: 'The helmet is on her head.', on: 'helmet' }, { t: 'The shield is on her arm.', on: 'shield' }, { t: 'The sword is in her hand.', on: 'sword' }] }, then: 'sword' },
     sword: { bg: 'castle', cast: ['bf', 'grandad', 'barry'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['barry', 'That is my own sword. No one else has ever held it.'],
       ['bf', 'It is heavy.'],

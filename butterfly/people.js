@@ -1,5 +1,5 @@
 /* Going to see people. She never jumps to a place: she flies there on the map, like everything else.
-   From the map between chapters, or the last page: "Go and see somebody". Everybody who wants a story (LISTENERS in retell.js) or a hand (PLACES in help.js)
+   They are on the map between chapters (free.js). When every chapter is read: "Open the map" on the last page. Everybody who wants a story (LISTENERS in retell.js) or a hand (PLACES in help.js)
    stands where they live. In the other country? Then the airport. When she is done she is back on the map, next to them. */
 const PEOPLE_AT = { garden: ['mel', 'marsh'], pan: ['mel', 'marsh'], shop: ['mel', 'shop'], wok: ['tw', 'house'], stall: ['tw', 'night'] };
 // Everything there is to do with people: [{ who, map, pin, tell } or { who, map, pin, help, n }]
@@ -35,7 +35,7 @@ function seePeople(back = freeTown, jobs) {   // jobs: only the people who have 
   Object.keys(MAPS[map].pins).forEach(id => { if (!pins[id] && MAPS[map].pins[id].n) pins[id] = {}; });
   const m = drawMap({ map, pins });
   mapTalk('bf', jobs ? here.length ? 'I want to earn some pocket money. Who has a job for me?' : 'Nobody here has a job for me. Off to the airport!' : here.length ? 'Who will I go and see?' : 'I do not know anybody here!');
-  $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => back() }, '◂ Not now'));
+  if (back === showHome) $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => back() }, '✕ Close the map'));   // the last page
   window.__map = { solve: () => m.goTo(Object.keys(pins).find(id => pins[id].go)), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }
 const quietMap = () => { if (penStop) penStop(); closeBag(); closePanel(); };

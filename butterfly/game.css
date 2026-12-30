@@ -298,7 +298,7 @@ button.choice { text-align: left; font-size: 20px; }
 .zb.bad { border-color: #d65; color: #c33; background: #ffecec; }
 
 /* ─── The bag ─── */
-.bagbtn { margin-left: auto; font-size: 38px; width: 64px; height: 64px; border-radius: 50%; padding: 0; background: #fff7e6; border: 3px solid #f0c27a; box-shadow: 0 3px 0 #e0a955; position: relative; }
+.bagbtn { margin-left: auto; font-size: 46px; width: 74px; height: 74px; border-radius: 50%; padding: 0; background: #fff7e6; border: 3px solid #f0c27a; box-shadow: 0 3px 0 #e0a955; position: relative; }
 .bagbtn.shake, .pill.shake { animation: bagshake .6s ease; }
 @keyframes bagshake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg) scale(1.1); } 40% { transform: rotate(12deg) scale(1.15); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 #bagview { position: fixed; inset: 0; z-index: 50; background: rgba(60,40,30,.45); display: grid; place-items: center; padding: 16px; animation: fadein .25s; }
@@ -704,7 +704,7 @@ textarea.ownline { width: 100%; font: 400 30px/1.5 'Story Emoji', 'Andika', sans
 .flycoin { left: 0; top: 0; z-index: 95; } .flycoin i { display: block; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd23d 45%, #e8a51e); border: 3px solid var(--ink); box-shadow: inset 0 0 0 3px #f5bd2e; }
 .coinslot { display: inline-flex; align-items: center; gap: 6px; background: #ffd45e; border: 2.5px solid var(--ink); border-radius: 9px; padding: 0 8px; margin-left: 8px; font-size: .92em; line-height: 1.5; } .coinslot i { width: 20px; height: 6px; border-radius: 3px; background: var(--ink); box-shadow: inset 0 2px 0 #000; }
 button.fed { animation: gulp .35s ease; }
-.bagbtn.askbag { animation: wiggle .8s infinite; } #talk .bagask { font-size: 24px; min-height: 68px; } .clue { padding: 4px 0; font-size: 20px; }
+.bagbtn.askbag { animation: bagwob 1.5s infinite; background: #ffe27a; box-shadow: 0 0 0 6px rgba(255, 210, 74, .55); z-index: 6; } @keyframes bagwob { 0%, 55%, 100% { transform: scale(1.12); } 8%, 24%, 40% { transform: scale(1.16) rotate(-15deg); } 16%, 32%, 48% { transform: scale(1.16) rotate(15deg); } } .clue { padding: 4px 0; font-size: 20px; }
 #talk button.mini.penread, #talk .linebtns button.mini { font-size: 18px; min-height: 42px; padding: 2px 14px; }
 
 .storymap .world, .storymap .world svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; animation: none; }
@@ -978,7 +978,7 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
    The frame is 600 high and a phone is about 375, so 70 here is 44 on the glass. */
 .phone #top { padding: 6px 14px; gap: 12px; }
 .phone #top .penbtn, .phone #top .bagbtn, .phone #top .avatar { width: 72px; height: 72px; flex: none; }
-.phone #top .penbtn { padding: 11px; } .phone #top .bagbtn { font-size: 44px; }
+.phone #top .penbtn { padding: 11px; } .phone #top .bagbtn { font-size: 52px; width: 82px; height: 82px; }
 .phone #top .pill { min-height: 70px; font-size: 26px; padding-left: 20px; padding-right: 20px; } .phone #top #wallet { padding-left: 12px; } .phone #pig { width: 62px; height: 53px; }
 .phone #talk .btns { gap: 14px; } .phone #talk .btns > button { min-height: 70px; font-size: 25px; padding: 8px 22px; border-radius: 22px; }
 .phone #talk > .choices { flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: center; width: 100%; gap: 16px; }
@@ -1192,7 +1192,7 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 .toastact { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; } .toastact i { position: absolute; left: var(--x); bottom: -8%; width: calc(4cqw * var(--s)); aspect-ratio: .7; border-radius: 60% 60% 50% 50%; background: radial-gradient(circle at 50% 75%, #fff3b0 20%, #ff9a3c 55%, #e5484d); animation: toastup 1.3s ease-out var(--d) both; } @keyframes toastup { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-90cqh) scale(.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fxbolt, .boltact { animation: none; opacity: 0; } }
 /* dress, eyes, sameone, drum */
-.dressrow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: center; } .dressme { width: 100%; max-width: 230px; margin: 0 auto; } .dressme svg { width: 100%; height: auto; max-height: 48vh; overflow: visible; } .dressin { animation: dressin .5s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 50%; } @keyframes dressin { from { transform: translateY(-40px) scale(1.3); opacity: 0; } }
+.dressrow { padding-top: 34px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: center; } .dressme { width: 100%; max-width: 230px; margin: 0 auto; } .dressme svg { width: 100%; height: auto; max-height: 48vh; overflow: visible; } .dressin { animation: dressin .5s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 50%; } @keyframes dressin { from { transform: translateY(-40px) scale(1.3); opacity: 0; } }
 .dressrack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } #panel .dressrack .dressbit { min-height: 0; padding: 8px; height: min(150px, 24vh); background: #efe6d6; border: 3px solid #b39b78; border-radius: 16px; } .dressbit svg { width: 100%; height: 100%; } .dressbit.gone { opacity: .16; } .dresssay { font-size: 1.25em; }
 .nope { animation: nopeshake .35s; } @keyframes nopeshake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 .eyeboard svg { display: block; width: 100%; max-height: 56vh; touch-action: none; cursor: crosshair; } .eyeboard .awake { animation: awake .7s ease-in-out 2; } @keyframes awake { 50% { transform: scale(1.05) rotate(-2deg); } } .eyelook { animation: eyelook 2.4s ease-in-out infinite; } @keyframes eyelook { 0%, 30% { transform: none; } 45%, 60% { transform: translateX(-13px); } 75%, 90% { transform: translateX(13px); } }
@@ -1278,3 +1278,18 @@ html.phone #talk .tellrow .wig { font-size: 22px; padding: 5px 12px; }
 .jsay { display: flex; gap: 10px; justify-content: center; min-height: 62px; } .jsay .choice { min-height: 58px; padding: 6px 20px; font-size: 24px; } .jnext { margin-left: 12px; } .q small { display: block; font-size: 17px; opacity: .75; font-weight: 500; }
 .jact { position: absolute; right: 0; bottom: 0; width: 44cqw; height: 62cqh; z-index: 6; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .jhop { animation: none; } }
+
+/* Dragging what can be tapped (drag.js) */
+.buildtask .tile, .codebank .tile, .dressbit, .mtile, .reply, #stage .pickspot, #bagview.wants .icard { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.lifted { opacity: .3; } .dropover { outline: 5px dashed #f2a03c; outline-offset: 4px; border-radius: 18px; } #stage.dropover { outline-offset: -8px; }
+.jellywait .look { opacity: 0; } .jellyact { position: absolute; inset: 0; z-index: 5; pointer-events: none; } .jellyfly { position: absolute; left: 0; top: 0; } .jellyfly svg { width: 100%; height: 100%; overflow: visible; }
+.jellyact i { position: absolute; width: 14px; height: 12px; margin: -6px; border-radius: 50%; background: #7ed957; border: 2px solid var(--ink); opacity: 0; } .jellyact.splat i { animation: petalsplat .7s ease-out both; } @keyframes petalsplat { from { opacity: 1; transform: none; } 45% { opacity: 1; transform: translate(var(--x), var(--y)); } to { opacity: 0; transform: translate(calc(var(--x) * 1.5), 40px); } }
+
+/* On the road (trip.js) */
+.storymap.tripping { overflow: hidden; } .tripping .pin { opacity: .85; } .tripping .tripto .pinsign { background: var(--go); color: #fff; } .tripping .tripto .zz { color: #fff; } .tripping .mapbox { will-change: transform; }
+.triprider { position: absolute; z-index: 6; width: 8%; translate: -50% -86%; cursor: pointer; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25)); } .tripbody { position: relative; } .triprider.flip .tripbody { scale: -1 1; } .triprider svg { display: block; width: 100%; height: auto; overflow: visible; }
+.triprider .triphead { position: absolute; width: 27%; translate: -50% -62%; } .triprider.scooter .triphead { width: 34%; } .rolling .tripbody { animation: triproll .34s ease-in-out infinite alternate; } @keyframes triproll { to { transform: translateY(-3%) rotate(-1deg); } }
+.triprider.walk, .triprider.run, .triprider.fly { width: auto; } .triprider.walk .tripbody, .triprider.run .tripbody, .triprider.fly .tripbody { display: flex; animation: none; } .tripwalk { display: block; width: 4.4cqw; margin: 0 -.6cqw; } .tripwalk .fig::before { display: none; } .rolling .tripwalk { animation: tripstep .42s ease-in-out infinite alternate; } .rolling.run .tripwalk { animation-duration: .2s; } @keyframes tripstep { from { transform: rotate(-5deg); } to { transform: translateY(-9%) rotate(5deg); } } .triprider.fly { translate: -50% -130%; }
+.hopping .tripbody { animation: triphop .5s ease-out; } @keyframes triphop { 40% { transform: translateY(-40%) rotate(-8deg); } } .millspin { animation: millspin 7s linear infinite; } @keyframes millspin { to { transform: rotate(360deg); } }
+.travel .tskip { position: fixed; right: 14px; bottom: 14px; z-index: 6; width: 58px; height: 58px; min-height: 0; padding: 0; border-radius: 50%; font-size: 24px; opacity: .75; } .farbox.zoomed .cname { opacity: 0; } .farbox .cname { transition: opacity .5s; } .travel .wpic, .travel .wnames > .wpic { pointer-events: auto; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .millspin, .rolling .tripbody, .rolling .tripwalk { animation: none; } }

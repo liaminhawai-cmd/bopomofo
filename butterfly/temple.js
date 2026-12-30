@@ -73,7 +73,7 @@ EPISODES.push(shortWear(SHORT({ id: 'blocks', title: 'Two Red Blocks', zh: '擲�
       ['ama', { zh: '沒關係。我不餓。', en: 'It is OK. I am not hungry.' }, { mood: 'laugh' }],
       ['_', 'GRRRRRR.'],
       ['bao', { zh: '我要再問一次。最後一次！', en: 'I will ask one more time. The last time!' }]
-    ], task: { kind: 'build', zh: true, title: '🙏 The last time', ask: 'What will 包包 ask the god?', answer: '外婆 可以 吃 午餐 嗎', decoys: ['我', '早餐'], say: '外婆可以吃午餐嗎？',
+    ], task: { kind: 'build', zh: true, title: '🙏 The last time', ask: 'What will 包包 ask the god?', answer: '外婆 可以 吃 午餐 嗎', also: ['午餐 外婆 可以 吃 嗎', '外婆 午餐 可以 吃 嗎', '外婆 吃 午餐 可以 嗎', '可以 吃 午餐 嗎 外婆'], decoys: ['我', '早餐'], say: '外婆可以吃午餐嗎？',
       odd: { '我': 'He has asked that. The god laughed.', '早餐': 'It is two o\'clock. That is a bit late for breakfast.' } }, then: 'last' },
     last: { bg: 'temple', cast: ['bf', 'bao', 'ama', 'keeper'], lines: [
       ['_', '包包 holds the blocks. He shuts his eyes.']

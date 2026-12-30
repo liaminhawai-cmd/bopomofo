@@ -75,7 +75,7 @@ Chapters with no `at` follow straight on (7 to 8, 9 to 10). She can not get stuc
 A short adventure changes nothing in the big story, takes a few minutes and has at least one real choice.
 
 ### Telling the story again (`retell.js`)
-Between chapters, 外婆, 外公, Ama, Grandad or Mr Mack may have a 💭 on the map: they want to hear about an adventure they were not in. ("Go and see somebody" on the map: people.js.)
+Between chapters, 外婆, 外公, Ama, Grandad or Mr Mack may have a 💭 on the map: they want to hear about an adventure they were not in. She flies to them, like everywhere else (people.js).
 Butterfly tells it in four or five short bits, and the old picture comes back in a thought cloud. The listener gets stuck on a word (外婆 and 外公 on an English one,
 the others on a Chinese one), and she drags the right word onto it. A wrong word costs nothing: the listener says it back with a picture. "The end!" is always there, and next time it goes on from that bit.
 Only scenes she played are told. It is never needed for the story. Everything is in `TALES`, `TELL_WORDS` and `LISTENERS`; the picture must match the words (`line` = how many lines of the scene have been said).
@@ -154,7 +154,7 @@ Grown-ups can listen, record again and delete.
 ## Money
 
 10 coins = 1 real cent (change `coinsPerCent` in `game.js`). A half hour
-earns roughly 100–200 coins, so 10–20c. Prices are in `CFG` (game.js): sounding a word out is free (she still blends it herself, so asking is never worse than guessing), the whole word 3, a whole line or note 3, the English of a Chinese line 5.
+earns roughly 100–200 coins, so 10–20c. Prices are in `CFG` (game.js): sounding a word out is free (she still blends it herself, so asking is never worse than guessing), the whole word 3, translating a word 2, a whole line or note 5, the English of a Chinese line 5.
 
 **Tablet tickets:** 100 coins buy a 15-minute ticket in the piggy bank (`ticketBox` in game.js). The game cannot change the
 tablet's time: a grown-up opens the ticket with the password, adds Bonus time in Family Link, and taps Time added (or gives the coins back).
@@ -211,7 +211,7 @@ the tablet have separate wallets unless you copy the save across.
   (sh·i·p, or ㄅ·ㄚ·ˋ), lighting up each bit on the page; 3 coins say the whole word. A word the sound list cannot split is said whole, for 3. The small
   pen by a line, note or page reads all of it. Which letters make which sound is in `phonics.js` (run `tools/phonics.py` after adding
   English words); the sounds are in `phonics-audio.js` (dad's own recordings from the Phonics repo, `tools/my-sounds.py`). Check them by ear on sounds.html.
-- **Translator 翻譯機** (translate.js, words in trans-words.js): tap it, then a word, and the word flips to the other language for 5 coins;
+- **Translator 翻譯機** (translate.js, words in trans-words.js): tap it, then a word, and the word flips to the other language for 2 coins;
   tapping it again flips it back for free. Names stay as they are. New words in the story need a line in trans-words.js. The pen and the
   translator both take a whole Chinese word (明天), split by the same list.
 - **Icons:** every emoji is drawn by our own font (`fonts/story-emoji.woff2`), so none are missing on older devices. After using a new emoji run `tools/emoji.py`.

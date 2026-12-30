@@ -26,8 +26,8 @@ Object.assign(ACTS, {
 });
 Object.assign(SCENE_KIND, { kitchennight: 'indoor', castle: 'hills', dragonriver: 'hills', dragonawake: 'hills', bermeo: 'beach', rockbridge: 'beach', rocktop: 'beach', dragoncave: 'indoor' });
 
-/* ─── Dressing up: { kind: 'dress', say: [{ t: 'Pull the helmet on to her head.', on: 'helmet' }, ...], also: ['bucket'] }
-   She reads what to do and taps that thing on the rack. */
+/* ─── Dressing up: { kind: 'dress', ask, say: [{ t: 'The helmet is on her head.', on: 'helmet' }, ...], also: ['bucket'] }
+   Everything she needs is on the rack, with some things she does not. Any order. She drags it on to her, or taps it. t: what it says when it is on. */
 const RACK = {
   helmet: ['20 -30 170 124', LOOKS.helmet], armour: ['52 122 96 78', LOOKS.armour], shield: ['0 126 96 106', LOOKS.shield], sword: ['130 30 74 200', LOOKS.sword],
   bucket: ['0 0 100 100', '<path d="M18 34 H82 L74 90 H26Z" fill="#9fb4c6" stroke="#3b2a3d" stroke-width="4"/><path d="M12 24 H88 V38 H12Z" fill="#c3d2de" stroke="#3b2a3d" stroke-width="4"/><path d="M20 24 Q50 -10 80 24" fill="none" stroke="#3b2a3d" stroke-width="4"/>'],
@@ -35,16 +35,15 @@ const RACK = {
 };
 TASKS.dress = (t, reward, done) => {
   openPanel(t.title, p => {
-    let i = 0, tries = 0; const line = h('div', { class: 'q dresssay' }), fb = h('div', { class: 'fb' }), me = h('div', { class: 'av dressme', 'data-id': 'bf' }, figure('bf')), rack = h('div', { class: 'dressrack noruby' });
-    const show = () => { line.textContent = t.say[i].t; };
+    let left = t.say.length, tries = 0; const line = h('div', { class: 'q dresssay' }, t.ask), fb = h('div', { class: 'fb' }), me = h('div', { class: 'av dressme', 'data-id': 'bf' }, figure('bf')), rack = h('div', { class: 'dressrack noruby' });
     shuffle(t.say.map(x => x.on).concat(t.also || [])).forEach(k => rack.append(h('button', { class: 'dressbit', 'data-k': k, html: `<svg viewBox="${RACK[k][0]}">${RACK[k][1]}</svg>`, onclick: e => {
-      const b = e.currentTarget; if (i >= t.say.length) return;
-      if (k !== t.say[i].on) { tries++; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); fb.textContent = (t.no || {})[k] || 'Not that one yet. Read it again.'; return; }
-      pop([700, 520, 430, 900][i] || 600); b.classList.add('gone'); b.disabled = true; fb.textContent = ''; me.querySelector('svg').insertAdjacentHTML('beforeend', '<g class="look dressin">' + LOOKS[k] + '</g>');
-      if (++i < t.say.length) return show();
+      const b = e.currentTarget, it = t.say.find(x => x.on === k); if (!left || b.disabled) return;
+      if (!it) { tries++; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); fb.textContent = t.no[k]; return; }
+      pop([900, 700, 520, 430][left - 1] || 600); b.classList.add('gone'); b.disabled = true; me.querySelector('svg').insertAdjacentHTML('beforeend', '<g class="look dressin">' + LOOKS[k] + '</g>');
+      if (--left) { fb.textContent = it.t; return; }
       track('en:read', !tries, t.title); line.textContent = t.done; fb.innerHTML = plusCoins(reward(true, tries ? 4 : 7, 'Read: ' + t.title)); contBtn(p, done, true);
     } })));
-    p.append(line, h('div', { class: 'dressrow' }, me, rack), fb); show(); window.__match = { solve: () => t.say.forEach(x => rack.querySelector(`[data-k=${x.on}]`).click()) };
+    p.append(line, h('div', { class: 'dressrow' }, me, rack), fb); window.__match = { solve: () => t.say.forEach(x => rack.querySelector(`[data-k=${x.on}]`).click()) };
   });
 };
 

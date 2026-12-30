@@ -138,16 +138,16 @@ function useStep(l, then) {
   const reader = (line, w) => { const b = h('button', { class: 'mini', onclick: () => { if (spend(CFG.readCost, 'Line read aloud')) penSays(line, w, false, 1); } }); penLabel(b, CFG.readCost); return b; };
   // What is wrong, and under it what to look for. The goal says what the thing must do, never what it is.
   const line = h('div', { class: 'line' }, text), aim = w => h('div', { class: 'line goalline' }, w);
-  t.append(faceOf('bf'), h('div', { class: 'words' }, line, aim(goal), reader(line, text + ' ' + goal)), h('div', { class: 'btns' }, h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Look in the bag')));
+  t.append(faceOf('bf'), h('div', { class: 'words' }, line, aim(goal), reader(line, text + ' ' + goal)));
   $('bagBtn').classList.add('askbag');
   let miss = 0;
   // The wrong thing: it falls out over the picture and something silly happens. Then she gets a hint, and after two the right thing glows.
   const flop = id => {
     miss++; closeBag(); const st = $('stage'), old = st.querySelector('.flop'); if (old) old.remove();
     const f = h('div', { class: 'flop noruby', 'aria-hidden': 'true' }, ITEMS[id].e); st.append(f); setTimeout(() => f.remove(), 2600); pop(300);
-    const joke = fillNames((l.no || {})[id] || FLOP[id] || FLOP.map), said = h('div', { class: 'line caption' }, joke), again = h('button', { class: 'go bagask', onclick: () => openBag() }, '🎒 Look again');
+    const joke = fillNames((l.no || {})[id] || FLOP[id] || FLOP.map), said = h('div', { class: 'line caption' }, joke);
     bagWant.aim = goal + (l.hint ? ' ' + fillNames(l.hint) : ''); bagWant.glow = miss > 1;
-    t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, said, aim(bagWant.aim), reader(said, joke + ' ' + bagWant.aim)), h('div', { class: 'btns' }, again)); readWait(again, joke);
+    t.innerHTML = ''; t.append(faceOf('bf'), h('div', { class: 'words' }, said, aim(bagWant.aim), reader(said, joke + ' ' + bagWant.aim)));
   };
   bagWant = { id: l.use, flop, aim: goal, run: () => {
     const it = ITEMS[l.use], end = () => { mustDo = ''; bagWant = null; $('bagBtn').classList.remove('askbag'); then(); };
@@ -243,7 +243,7 @@ function showHome() {
   st.style.removeProperty('--bg');
   // Things to do, not things to look for: one tap starts each one.
   const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Ring the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
-  if (peopleJobs().length) todo.push(['people', '👋', 'Go and see somebody']);
+  if (peopleJobs().length) todo.push(['people', '🗺️', 'Open the map']);
   st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
   say(BF, 'I need a nap! What will YOU do?');
 }
@@ -379,6 +379,7 @@ function playScene(id, from, flown) {
   }
   if (sc.travel && !from && cur.air && ROUTE_FROM[sc.travel]) { $('talk').innerHTML = ''; const me = cur, a = cur.air; delete cur.air; return hop(a, { tw: 'tw', au: 'au', cn: 'cn', home: 'tw' }[sc.travel]).then(() => { if (cur === me) nextLine(); }); }
   if (sc.travel && !from) { $('talk').innerHTML = ''; const me = cur; return flyTo(sc.travel).then(() => { if (cur === me) nextLine(); }); }   // unless she shut the book in the air
+  if (sc.trip && !from && !window.__fast) { const me = cur, was = cur.scene, on = () => { if (cur !== me || cur.scene !== was) return; paintBackdrop(sc); stageNow(sc, true); nextLine(); }; soundOff(); return tripOn(sc.trip).then(on); }   // along the road first (trip.js)
   nextLine();
 }
 function nextLine() {
@@ -706,8 +707,14 @@ const TASKS = {
       const line = h('div', { class: 'buildline' }), bank = h('div', { class: 'bank' }), fb = h('div', { class: 'fb' });
       let tries = 0;
       const put = [];
-      const paint = () => { line.innerHTML = ''; put.forEach((w, i) => line.append(h('button', { class: 'tile in', onclick: () => { put.splice(i, 1); paint(); } }, w))); bank.querySelectorAll('.tile').forEach(b => b.disabled = put.filter(x => x === b.dataset.w).length >= tiles.filter(x => x === b.dataset.w).length); };
+      const paint = () => { line.innerHTML = ''; put.forEach((w, i) => line.append(h('button', { class: 'tile in', 'data-i': i, onclick: () => { put.splice(i, 1); paint(); } }, w))); bank.querySelectorAll('.tile').forEach(b => b.disabled = put.filter(x => x === b.dataset.w).length >= tiles.filter(x => x === b.dataset.w).length); };
       tiles.forEach(w => bank.append(h('button', { class: 'tile', 'data-w': w, onclick: () => { put.push(w); bank.querySelectorAll('.hint').forEach(b => b.classList.remove('hint')); paint(); } }, w)));
+      // Dropped on the line (drag.js): it goes in where she drops it. A tap puts it at the end.
+      line._drop = (b, x, y) => {
+        const w = b.classList.contains('in') ? put.splice(+b.dataset.i, 1)[0] : b.dataset.w, rest = [...line.children].filter(c => c !== b);
+        let n = rest.findIndex(c => { const r = c.getBoundingClientRect(); return y < r.top || y < r.bottom && x < r.left + r.width / 2; }); if (n < 0) n = rest.length;
+        put.splice(n, 0, w); bank.querySelectorAll('.hint').forEach(q => q.classList.remove('hint')); paint();
+      };
       const check = h('button', { class: 'go', onclick: () => {
         if (!put.length) return;
         tries++;
@@ -724,7 +731,7 @@ const TASKS = {
         fb.textContent = odd ? odd[1] : short ? 'Good so far! What comes next?' : n ? 'Good start! What comes next?' : 'Hmm. What is a good word to start with?';
         if (tries > 1) bank.querySelectorAll('.tile').forEach(b => b.classList.toggle('hint', !b.disabled && b.dataset.w === want[n]));
       } }, 'Check');
-      p.append(line, bank, h('div', { class: 'btns' }, check, h('button', { onclick: () => { put.length = 0; paint(); } }, 'Clear')), fb);
+      p.append(h('div', { class: 'buildtask' }, line, bank), h('div', { class: 'btns' }, check, h('button', { onclick: () => { put.length = 0; paint(); } }, 'Clear')), fb);
     });
   },
   /* Hear a Chinese word, write it in bopomofo. c: a character in CHARACTERS (or give zy, w, m). */

@@ -102,7 +102,7 @@ EPISODES.push({
       ['bao', { zh: '它在動！', en: 'It is moving!' }, { mood: 'scared' }],
       ['bf', { zh: '不要怕，這是果凍。', en: 'Don\'t be scared. This is jelly.' }],
       ['grandad', 'Tuck in!'],
-      ['_', 'Dusty takes one bite. The jelly shoots out of the back. It lands on Grandad.', { look: { dusty: '', grandad: 'jellyhead' }, mood: { grandad: 'shocked', dusty: 'shocked' } }],
+      ['_', 'Dusty takes one bite. The jelly shoots out of the back. It lands on Grandad.', { act: 'jellyshot', look: { dusty: '', grandad: 'jellyhead' }, mood: { grandad: 'shocked', dusty: 'shocked' } }],
       ['dusty', 'That is not jelly! That\'s JELL-O!'],
       ['grandad', 'Jell-WHO?', { mood: 'cross' }]
     ], ask: 'Dusty is still hungry. What will you give Dusty?', choose: [
@@ -166,7 +166,7 @@ EPISODES.push({
       ['bao', { zh: '這是拖鞋！', en: 'These are thongs!' }],
       ['_', '包包 has seen where Dusty puts undies. So he puts a thong on his head.', { look: { bao: 'thonghead', bf: '' } }],
       ['bao', { zh: '是這樣嗎？', en: 'Like this?' }]
-    ], task: { kind: 'build', zh: true, title: '🩴 Help 包包', ask: 'Tell 包包 where thongs go, in Chinese.', answer: '拖鞋 穿 在 腳 上', decoys: ['頭', '手'], say: '拖鞋穿在腳上！',
+    ], task: { kind: 'build', zh: true, title: '🩴 Help 包包', ask: 'Tell 包包 where thongs go, in Chinese.', answer: '拖鞋 穿 在 腳 上', also: ['拖鞋 在 腳 上', '拖鞋 在 腳 上 穿', '拖鞋 腳 上 穿', '拖鞋 穿 腳 上', '在 腳 上 穿 拖鞋', '腳 上 穿 拖鞋', '穿 拖鞋 在 腳 上', '在 腳 上 拖鞋 穿', '腳 上 拖鞋 穿', '穿 在 腳 上 拖鞋', '穿 在 腳 上'], decoys: ['頭', '手'], say: '拖鞋穿在腳上！',
         odd: { '頭': 'He pats his head. "Yes! It is on my head!"', '手': 'He puts it on his hand. Now it is a very small bat.' } }, then: 'bin' },
 
     bin: { bg: 'marshroom', cast: ['grandad', 'dusty'], look: { dusty: 'clothes' }, dark: 'dusk', lines: [
@@ -194,7 +194,7 @@ EPISODES.push({
       ['dusty', 'Here is your torch!', { in: ['dusty'], look: { dusty: 'firestick' }, dark: 'dusk', mood: { dusty: 'laugh', grandad: 'shocked', bf: 'shocked' } }],
       ['grandad', 'That is a STICK! It is on FIRE!', { mood: 'scared' }],
       ['_', 'Ama runs out with a bucket. SPLASH! She gets the fire. She gets Grandad, too.', { in: ['bmama'], look: { dusty: '', grandad: 'wet' }, dark: true, mood: { grandad: 'shocked' } }],
-      { use: 'torch', goal: 'Find something that makes light.', hint: 'It was Grandad\'s.', ask: 'I cannot see a thing. I can just hear Grandad drip.', no: {
+      { use: 'torch', goal: 'Find something that makes light.', hint: 'It was Grandad\'s.', ask: 'I cannot see a thing. But I can hear Grandad. Drip. Drip. Drip.', no: {
         phone: 'The phone lights up one wet eyebrow. It is not a happy eyebrow.',
         map: 'She holds up the map in the dark. It could be a map. It could be a sock.',
         casebook: 'She writes, "It is dark." She thinks she writes it. She cannot see.',

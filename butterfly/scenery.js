@@ -36,6 +36,21 @@ const ACTS = {
   // Down the Great Wall on a pillow (外公), or on 包包 (Butterfly). The camera goes with them: the wall, the towers and the hills rush past.
   wallslide: st => wallRide(['agong'], 'pillow'),
   baoslide: st => wallRide(['bf', 'bao'], ''),
+  // Dusty bites the sandwich. The jelly shoots out of the back, up and over, and lands on Grandad's head. Only then does he wear it.
+  jellyshot: st => {
+    const from = st.querySelector('.av[data-id=dusty] .fig'), to = st.querySelector('.av[data-id=grandad]'); if (!from || !to || window.__fast) return null;
+    const z = st.getBoundingClientRect().width / st.offsetWidth || 1, s = st.getBoundingClientRect(), f = from.getBoundingClientRect(), g = to.querySelector('.fig').getBoundingClientRect(), size = f.width / z * .5;
+    const p = (x, y) => [(x - s.left) / z, (y - s.top) / z], a = p(f.left + f.width * .72, f.top + f.height * .74), b = p(g.left + g.width * .5, g.top + g.height * .06), top = Math.min(a[1], b[1]) - s.height / z * .2;
+    const blob = h('div', { class: 'jellyfly', style: `width:${size}px;height:${size * .7}px;margin:${-size * .35}px ${-size / 2}px`, html: '<svg viewBox="0 0 100 70"><path d="M8 58 Q0 30 24 20 Q40 2 64 12 Q92 14 94 42 Q98 64 74 60 Q60 70 44 61 Q24 70 8 58Z" fill="#7ed957" stroke="#3b2a3d" stroke-width="4"/><ellipse cx="38" cy="24" rx="12" ry="6" fill="#fff" opacity=".7"/></svg>' });
+    const box = h('div', { class: 'jellyact' }, blob, ...Array.from({ length: 7 }, (_, i) => h('i', { style: `left:${b[0]}px;top:${b[1]}px;--x:${(i - 3) * 26}px;--y:${-34 - (i * 17) % 40}px` })));
+    to.classList.add('jellywait');
+    const pts = Array.from({ length: 13 }, (_, i) => { const k = i / 12, u = 1 - k; return { transform: `translate(${u * u * a[0] + 2 * u * k * (a[0] + b[0]) / 2 + k * k * b[0]}px, ${u * u * a[1] + 2 * u * k * (top * 2 - (a[1] + b[1]) / 2) + k * k * b[1]}px) rotate(${k * 420}deg) scale(${.3 + .7 * Math.min(1, k * 4)}, ${(.3 + .7 * Math.min(1, k * 4)) * (i % 2 ? .82 : 1.12)})` }; });
+    const chomp = from.animate([{}, { transform: 'scale(1.06, .92)' }, {}], { duration: 260, delay: 250 }), fly = blob.animate(pts, { duration: 1100, delay: 450, fill: 'both' });
+    const late = [setTimeout(() => pop(190), 280), setTimeout(() => hotSound('swish'), 450)], land = () => to.classList.remove('jellywait');
+    fly.onfinish = () => { if (!box.isConnected) return; blob.remove(); land(); box.classList.add('splat'); hotSound('splash'); to.querySelector('.fig').animate([{}, { transform: 'scale(1.12, .84)' }, { transform: 'scale(.95, 1.06)' }, {}], { duration: 420 }); };
+    box.stop = () => { late.forEach(clearTimeout); fly.cancel(); chomp.cancel(); land(); };
+    return box;
+  },
   // 包包 and the flowers.
   sneeze: st => {
     const el = st.querySelector('.av[data-id=bao]'); if (!el) return null; el.classList.remove('did-sneeze'); void el.offsetWidth; el.classList.add('did-sneeze'); setTimeout(() => el.classList.remove('did-sneeze'), 1900);

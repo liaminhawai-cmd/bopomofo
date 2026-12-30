@@ -18,7 +18,7 @@ function freeTown() {
     if (pins[e.at.pin]) return; here.push(e.at.pin);
     pins[e.at.pin] = { who: e.at.who, wants: true, go: () => { setAt(map, e.at.pin); startEpisode(e.id, true); } };
   });
-  if (away && !pins.airport) pins.airport = { main: !here.length, go: () => freeFlight(map).then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
+  if ((away || peopleJobs().some(j => j.help && j.map !== map)) && !pins.airport) pins.airport = { main: !here.length, go: () => freeFlight(map).then(() => { S.free = { map: other, at: { [other]: 'airport' }, n: 0 }; save(); freeTown(); }) };
   if (here.length && F.n < 3) Object.keys(P).forEach(id => {
     if (pins[id] || !P[id].n || id === mapAt(map)) return;
     const who = tellerAt(map, id), v = newVisit(map, id, { ep: 'free' });   // somebody who wants a story (retell.js), or something to see
@@ -35,7 +35,6 @@ function freeTown() {
   else if (F.n > 1) mapTalk('bf', 'Somebody is waiting for me!');
   else mapTalk('bf', night ? here.length > 1 ? 'The night market opens when it gets dark. Who can I help first?' : 'It is dark now. Time for the night market!' : 'Who needs me today?', 'Drag Butterfly to a place on the map.');
   if (fresh && here.length && F.n < 2) { (S.jobTold = S.jobTold || {})[fresh[0]] = 1; save(); mapTalk('bf', 'Who needs me today? I want some pocket money, too. Does ' + nameOf(fresh[1]) + ' have a job?'); }
-  if (peopleJobs().length) $('talk').querySelector('.btns').append(h('button', { class: 'telltown', onclick: () => seePeople() }, '👋 Go and see somebody'));
   (here.length ? F.n > 1 || here.length === 1 ? here : [] : ['airport']).forEach(id => glow(m, map, id, 2));
   window.__map = { solve: () => m.goTo(here[0] || 'airport'), visit: id => m.goTo(id), open: () => Object.keys(pins).filter(id => pins[id].go) };
 }

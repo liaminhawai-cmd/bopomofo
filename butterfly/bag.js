@@ -36,7 +36,7 @@ function openBag() {
   const ids = bagThings();
   const big = h('div', { class: 'bigbag' }, '🎒');
   const grid = h('div', { class: 'igrid' }, ...ids.map((id, i) => itemCard(id, i, pickItem)));
-  const view = h('div', { id: 'bagview', class: 'opening' },
+  const view = h('div', { id: 'bagview', class: 'opening' + (bagWant ? ' wants' : '') },
     h('div', { class: 'bagcard' },
       h('button', { class: 'bagx', onclick: closeBag, 'aria-label': 'Close' }, '✕'),
       h('div', { class: 'baghead' }, ...(bagWant ? [h('div', { class: 'bagface' }, portrait('bf')), h('h2', { class: 'bagaim' }, bagWant.aim)] : [big, h('div', {}, h('h2', {}, 'Butterfly\'s bag'), dailyBars())])),

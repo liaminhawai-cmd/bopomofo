@@ -1,6 +1,6 @@
 /* World map flights. A scene with travel: 'tw', 'au', 'cn' or 'home' (see ROUTES) first shows the map:
    first close up, where she is now (flymaps.js: every landmark can be tapped), then the map zooms out to the big world,
-   the plane flies, and it zooms in again on where she lands. The world is drawn by hand, roughly to scale:
+   the plane flies, and it zooms in again on where she lands. It goes by itself, slowly, and everything can be tapped on the way. The world is drawn by hand, roughly to scale:
    x = (longitude − 88) × 10, y = (36 − latitude) × 10. It goes on past the sides, so it fills any screen. */
 
 const GEO = (lon, lat) => [(lon - 88) * 10, (36 - lat) * 10];
@@ -42,8 +42,8 @@ const ROUTES = {
   aucn: { from: 'mel', to: 'pek', bend: GEO(146, 6), off: '飛去中國！ Off to China!', on: '到北京了！ We are in Beijing!' },
   cnau: { from: 'pek', to: 'mel', bend: GEO(146, 6), off: '飛去澳洲！ Off to Australia!', on: '到墨爾本了！ We are in Melbourne!' },
   // The far trips of chapter 12: all on one very wide map (farTrip). path = the way they go.
-  es: { far: 1, icon: 'swim', from: '台灣 Taiwan', to: 'Bermeo', path: [[120.6, 23.4], [114, 17], [109.5, 8], [104.8, 1], [97, 6.4], [88, 4], [70, -6], [54, -24], [38, -35], [18, -38], [4, -28], [-8, -8], [-20, 6], [-21, 20], [-15, 33], [-12, 42], [-8, 45.6], [-2.8, 44.4]], ms: 11000, off: '阿水 can swim all the way!', on: '到西班牙了！ We are in Spain!', btn: 'Swim ▸', stop: 'Get out ▸' },
-  eshome: { far: 1, icon: 'plane', from: 'Bilbao', to: '墨爾本 Melbourne', path: [[-2.9, 43.3], [20, 48], [55, 38], [85, 18], [112, -6], [130, -24], [144.8, -37.7]], ms: 5200, off: 'Time to go home!', on: '到墨爾本了！ We are in Melbourne!', btn: 'Fly ▸', stop: 'Land ▸' },
+  es: { far: 1, icon: 'swim', from: '台灣 Taiwan', to: 'Bermeo', path: [[120.6, 23.4], [114, 17], [109.5, 8], [104.8, 1], [97, 6.4], [88, 4], [70, -6], [54, -24], [38, -35], [18, -38], [4, -28], [-8, -8], [-20, 6], [-21, 20], [-15, 33], [-12, 42], [-8, 45.6], [-2.8, 44.4]], ms: 11000, off: '阿水 can swim all the way!', on: '到西班牙了！ We are in Spain!' },
+  eshome: { far: 1, icon: 'plane', from: 'Bilbao', to: '墨爾本 Melbourne', path: [[-2.9, 43.3], [20, 48], [55, 38], [85, 18], [112, -6], [130, -24], [144.8, -37.7]], ms: 5200, off: 'Time to go home!', on: '到墨爾本了！ We are in Melbourne!' },
   home: { from: 'pek', to: 'tpe', bend: GEO(126, 33), off: '飛回台灣！ Back to Taiwan!', on: '到台灣了！ We are in Taiwan!' }
 };
 // [longitude, latitude, Chinese, English, kind]
@@ -88,6 +88,9 @@ function closeUp(id) {
 }
 
 const flapper = (el, look) => { const f = figure('bf'); el.innerHTML = ''; el.classList.add('bfly'); el.dataset.id = 'bf'; el.append(f); wear(el, look.trim ? look.trim() : ''); };
+// Tap the plane, or whoever is flying: a somersault. Tap an animal on the way: it jumps.
+const pet = el => { el.style.pointerEvents = 'auto'; el.addEventListener('click', () => { pop(620); setTimeout(() => pop(820), 120); const k = el.firstElementChild || el; k.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 900, easing: 'ease-in-out' }); }); };
+document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.travel .wpic'); if (!p) return; pop(500 + Math.random() * 400); p.animate([{ scale: 1 }, { scale: 1.7, rotate: '-14deg' }, { scale: 1.5, rotate: '14deg' }, { scale: 1 }], { duration: 700 }); }, true);
 function flyTo(dest, flap) {   // flap: she uses her own wings (what she has on, or ' ')
   return new Promise(done => {
     if (window.__fast) return done();
@@ -99,7 +102,7 @@ function flyTo(dest, flap) {   // flap: she uses her own wings (what she has on,
     const trail = mk('path', { d: 'M' + pts.map(p => p.join(',')).join(' L'), class: 'trail', pathLength: '1000' }); trail.style.strokeDasharray = '1000';
     [from, to].forEach(p => mk('circle', { cx: p.at[0], cy: p.at[1], r: 7, class: 'city' }));
     const plane = h('div', { class: 'wplane noruby' }, '✈️'), cap = h('div', { class: 'tcap' }, go.off), box = h('div', { class: 'tbox' }, svg, names);
-    const btn = h('button', { class: 'go' }, 'Fly ▸'), puff = h('div', { class: 'tpuff' }, ...Array.from({ length: 9 }, () => h('i')));
+    const btn = h('button', { class: 'tskip', 'aria-label': 'Land now', onclick: () => end() }, '⏩'), puff = h('div', { class: 'tpuff' }, ...Array.from({ length: 9 }, () => h('i')));
     const pinOn = (el, id, t) => { const [x, y] = FLYMAPS[id].air, pin = h('div', { class: 'tpin' }, h('b', {}, t), '📍'); pin.style.left = x / 12 + '%'; pin.style.top = y / 8 + '%'; el.firstChild.append(pin); };
     const A = closeUp(go.from), B = closeUp(go.to); B.classList.add('hidden'); pinOn(A, go.from, from.pin);
     ov.append(box, A, B, plane, puff, cap, h('div', { class: 'tbtns' }, btn)); document.body.append(ov);
@@ -118,16 +121,20 @@ function flyTo(dest, flap) {   // flap: she uses her own wings (what she has on,
       plane.style.left = px[0] + 'px'; plane.style.top = px[1] + 'px'; plane.style.transform = flap ? 'translate(-50%,-50%)' + (n[0] < n0[0] ? ' scaleX(-1)' : '') : 'translate(-50%,-50%) rotate(' + (Math.atan2(n[1] - n0[1], n[0] - n0[0]) * 180 / Math.PI + 45) + 'deg)';   // the ✈️ emoji points up and right
       trail.style.strokeDashoffset = String(1000 * (1 - t)); puff.style.opacity = Math.max(0, 1 - Math.abs(z - SWAP) / .24); puff.style.transform = `scale(${.7 + z})`;
     };
-    const run = (ms, f, then) => { let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / ms); f(t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); t < 1 ? requestAnimationFrame(step) : then && then(); }; requestAnimationFrame(step); };
     draw(1, from.at, A, 0); plane.classList.add('landed');
     const again = () => { if (!ov.isConnected) return removeEventListener('resize', again); draw(...last); }; addEventListener('resize', again);
-    btn.onclick = () => {
-      btn.classList.add('hidden'); A.querySelectorAll('.tpin, .maptag').forEach(x => x.remove()); plane.classList.remove('landed');
-      run(2300, z => draw(1 - z, from.at, A, 0), () => run(3800, t => draw(0, to.at, B, t), () => run(2500, z => draw(z, to.at, B, 1), () => {
-        A.remove(); plane.classList.add('landed'); pinOn(B, go.to, to.pin); cap.textContent = go.on; btn.textContent = 'Land ▸'; btn.classList.remove('hidden');
-        btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); };
-      })));
-    };
+    // One slow, smooth trip: out, over, in. Nothing to press. She can tap what she sees on the way. The plane is already moving while the map zooms.
+    const T = 17000, ease = k => k * k * (3 - 2 * k), part = (u, a, b) => ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); let t0 = null, over = false;
+    const end = () => { if (over) return; over = true; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); };
+    pet(plane);
+    const step = now => {
+      if (over || !ov.isConnected) return; t0 = t0 || now; const u = Math.min(1, (now - t0) / T), first = u < .5;
+      if (u > .04) { plane.classList.remove('landed'); A.querySelectorAll('.tpin').forEach(x => x.remove()); }
+      if (u > .93 && !plane.classList.contains('landed')) { plane.classList.add('landed'); pinOn(B, go.to, to.pin); cap.textContent = go.on; }
+      if (first) B.classList.add('hidden'); else A.classList.add('hidden');
+      draw(first ? 1 - part(u, .05, .4) : part(u, .6, .92), first ? from.at : to.at, first ? A : B, part(u, .28, .72));
+      u < 1 ? requestAnimationFrame(step) : end();
+    }; requestAnimationFrame(step);
   });
 }
 
@@ -145,13 +152,18 @@ function farTrip(go) {
     const path = go.path.map(q => P(...q)), at = t => { const n = path.length - 1, f = Math.min(n - .0001, t * n), i = Math.floor(f), u = f - i, p = k => path[Math.max(0, Math.min(n, k))], c = d => .5 * (2 * p(i)[d] + (p(i + 1)[d] - p(i - 1)[d]) * u + (2 * p(i - 1)[d] - 5 * p(i)[d] + 4 * p(i + 1)[d] - p(i + 2)[d]) * u * u + (3 * p(i)[d] - p(i - 1)[d] - 3 * p(i + 1)[d] + p(i + 2)[d]) * u * u * u); return [c(0), c(1)]; };
     const way = 'M' + Array.from({ length: 121 }, (_, i) => at(i / 120).map(v => v.toFixed(1)).join(',')).join(' L'), svg = `<svg class="worldsvg" viewBox="${X} ${Y} ${W} ${H}">` + lands.map(q => `<path class="shore" d="${q[1]}"/>`).join('') + lands.map(q => `<path class="land ${q[0]}" d="${q[1]}"/>`).join('') + `<path class="trail" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" d="${way}"/>` + [path[0], path[path.length - 1]].map(q => `<circle class="city" cx="${q[0]}" cy="${q[1]}" r="11"/>`).join('') + '</svg>';
     const place = (e, lon, lat) => { const [x, y] = P(lon, lat); e.style.left = (x - X) / W * 100 + '%'; e.style.top = (y - Y) / H * 100 + '%'; return e; };
-    const box = h('div', { class: 'farbox', html: svg }), pet = h('div', { class: 'farpet noruby ' + go.icon, html: go.icon === 'plane' ? '✈️' : '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }), cap = h('div', { class: 'tcap' }, go.off), btn = h('button', { class: 'go' }, go.btn), ov = h('div', { id: 'travel', class: 'travel far' }, box, cap, h('div', { class: 'tbtns' }, btn));
+    const box = h('div', { class: 'farbox', html: svg }), pet0 = h('div', { class: 'farpet noruby ' + go.icon, html: go.icon === 'plane' ? '✈️' : '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }), cap = h('div', { class: 'tcap' }, go.off), btn = h('button', { class: 'tskip', 'aria-label': 'Land now' }, '⏩'), ov = h('div', { id: 'travel', class: 'travel far' }, box, cap, h('div', { class: 'tbtns' }, btn));
     [[-4, 40, '西班牙', 'Spain'], [20, 6, '非洲', 'Africa'], [104, 35, '中國', 'China'], [126, 26, '台灣', 'Taiwan'], [79, 23, '印度', 'India'], [134, -25, '澳洲', 'Australia'], [140, 39, '日本', 'Japan'], [76, -24, '印度洋', 'Indian Ocean', 'sea'], [-16, -16, '大西洋', 'Atlantic Ocean', 'sea']].forEach(q => box.append(place(h('span', { class: 'cname ' + (q[4] || '') }, h('b', { class: 'cjk', html: rubyHTML(q[2]) }), h('small', {}, q[3])), q[0], q[1])));
     [[25, 21, '🐪'], [22, -10, '🐘'], [37, -4, '🦁'], [21, -29, '🦒'], [47, -19, '🐒'], [101, 60, '🐻'], [103, 28, '🐼'], [136, -20, '🦘'], [62, -34, '🐋'], [90, -14, '🐢'], [2, -34, '🐧'], [-12, 0, '🐬'], [10, 51, '🏰'], [57, 8, '🐙']].forEach(q => box.append(place(h('i', { class: 'wpic noruby' }, q[2]), q[0], q[1])));
-    if (go.icon === 'flap') flapper(pet, go.look || '');
+    if (go.icon === 'flap') flapper(pet0, go.look || '');
     // Somebody else on another way, at the same time (阿水 in the sea).
     let pet2 = null, at2 = null; if (go.also) { const q2 = go.also.map(q => P(...q)); at2 = t => { const f = Math.min(q2.length - 1.0001, t * (q2.length - 1)), i = Math.floor(f), u = f - i; return [0, 1].map(d => q2[i][d] + (q2[i + 1][d] - q2[i][d]) * u); }; pet2 = h('div', { class: 'farpet noruby swim', html: '<svg viewBox="0 0 200 200">' + ART.ashui.art + '</svg>' }); box.append(pet2); }
-    box.append(pet); document.body.append(ov); const trail = box.querySelector('.trail'), put = t => { const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004)), q = at(t); pet.style.left = (q[0] - X) / W * 100 + '%'; pet.style.top = (q[1] - Y) / H * 100 + '%'; trail.style.strokeDashoffset = String(1000 * (1 - t)); if (pet2) { const c = at2(t), d = at2(Math.min(1, t + .01)); pet2.style.left = (c[0] - X) / W * 100 + '%'; pet2.style.top = (c[1] - Y) / H * 100 + '%'; pet2.style.transform = 'translate(-50%,-50%)' + (d[0] < c[0] ? ' scaleX(-1)' : ''); } pet.style.transform = 'translate(-50%,-50%) ' + (go.icon === 'plane' ? `rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 45}deg)` : b[0] < a[0] ? 'scaleX(-1)' : ''); };
-    put(0); btn.onclick = () => { btn.classList.add('hidden'); let t0 = null; const step = now => { if (!ov.isConnected) return; t0 = t0 || now; const t = Math.min(1, (now - t0) / go.ms); put(t); if (t < 1) return requestAnimationFrame(step); cap.textContent = go.on; btn.textContent = go.stop; btn.classList.remove('hidden'); btn.onclick = () => { btn.onclick = null; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); }; }; requestAnimationFrame(step); };
+    box.append(pet0); document.body.append(ov); const trail = box.querySelector('.trail'), put = t => { const a = at(Math.max(0, t - .004)), b = at(Math.min(1, t + .004)), q = at(t); pet0.style.left = (q[0] - X) / W * 100 + '%'; pet0.style.top = (q[1] - Y) / H * 100 + '%'; trail.style.strokeDashoffset = String(1000 * (1 - t)); if (pet2) { const c = at2(t), d = at2(Math.min(1, t + .01)); pet2.style.left = (c[0] - X) / W * 100 + '%'; pet2.style.top = (c[1] - Y) / H * 100 + '%'; pet2.style.transform = 'translate(-50%,-50%)' + (d[0] < c[0] ? ' scaleX(-1)' : ''); } pet0.style.transform = 'translate(-50%,-50%) ' + (go.icon === 'plane' ? `rotate(${Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 45}deg)` : b[0] < a[0] ? 'scaleX(-1)' : ''); };
+    pet(pet0); let t0 = null, over = false; const T = go.ms + 7000, ease = k => k * k * (3 - 2 * k), end = () => { if (over) return; over = true; ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 350); }; btn.onclick = end;
+    const step = now => {
+      if (over || !ov.isConnected) return; t0 = t0 || now; const ms = Math.min(T, now - t0), k = Math.max(0, Math.min(1, (ms - 1800) / (T - 3800))), z = ms < 3500 ? 1 - ease(ms / 3500) : ms > T - 3500 ? ease((ms - T + 3500) / 3500) : 0, q = ms < T / 2 ? path[0] : path[path.length - 1];
+      put(ease(k)); const fx = (q[0] - X) / W * 100, fy = (q[1] - Y) / H * 100, s = 1 + 4 * z; box.style.transformOrigin = fx + '% ' + fy + '%'; box.style.transform = z ? `translate(${(50 - fx) * z}%, ${(50 - fy) * z}%) scale(${s})` : ''; box.classList.toggle('zoomed', z > .12); if (ms > T - 1800) cap.textContent = go.on;
+      ms < T ? requestAnimationFrame(step) : end();
+    }; put(0); requestAnimationFrame(step);
   });
 }

@@ -1350,3 +1350,7 @@ html:not(.phone) #panel .writewrap > .square { width: min(380px, 48dvh); }
 #top #memBtn.on { background: #5d3e96; } .phone #top #memBtn { font-size: 27px; padding: 0 24px 0 12px; } .phone #memBtn svg { width: 46px; height: 46px; }
 .gbye { background: #8a63c9; color: #fff; } .gbye * { color: #fff; }
 button.go .zc .zz, .go .zc .zz, .hokbtn.go .zz { color: #fff; } .go .zc .zz .lt::before, .gbye .zc .zz .lt::before { background: #fff; }
+/* The card from Ama (ep12) */
+.rockcard { position: absolute; left: 50%; top: 5cqh; z-index: 9; height: 74cqh; max-width: 88cqw; aspect-ratio: 1.42; translate: -50% 0; rotate: -2deg; box-sizing: border-box; background: #fffdf6; padding: 1.6cqh; border-radius: 6px; box-shadow: 0 12px 34px rgba(0,0,0,.5); pointer-events: none; animation: cardup .6s cubic-bezier(.3,1.3,.6,1); }
+.rockcard img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; } .rockcard b { position: absolute; left: 0; right: 0; top: 7%; text-align: center; font: 600 clamp(20px, 8cqh, 44px) 'Fredoka', sans-serif; color: #fff; text-shadow: 0 2px 5px #1d3a5c, 0 0 12px #1d3a5c; } .rockcard small { position: absolute; right: 3.5%; bottom: 4.5%; font-size: 10px; color: #fff; text-shadow: 0 1px 2px #000; }
+@keyframes cardup { from { transform: translate(38cqw, 4cqh) scale(.12) rotate(-9deg); } } @media (prefers-reduced-motion: reduce) { .rockcard { animation: none; } }

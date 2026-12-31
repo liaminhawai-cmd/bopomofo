@@ -72,12 +72,14 @@ const wordPic = d => h('span', { class: 'wpic', html: '<svg viewBox="0 0 100 92"
 function pickCheck(who, what) {
   const key = typeof what === 'string' ? what : what && what.zh;
   if (!key || isPunch(what)) return null;
+  const at = cur && EP && ((EP.scenes[cur.scene] || {}).lines || [])[cur.line - 1]; if (Array.isArray(at) && at[2] && at[2].plain) return null;   // plain: just the thing to tap
   if (cur && cur.lastCheck === cur.scene + ':' + (cur.line - 2)) return null;
   const isZh = typeof what !== 'string', bank = isZh ? ZH_PICS : PICS, seen = new Set(), items = [];
   (isZh ? [...key] : wordsOf(key).map(w => w.toLowerCase())).forEach(w => { if (bank[w] && okPic(w, key) && !seen.has(bank[w])) { seen.add(bank[w]); items.push({ w, e: bank[w] }); } });
   if (cur && EP && (EP.scenes[cur.scene] || {}).bag === 'rubbish') items.forEach(x => { if (x.w === 'bag') x.e = rubbishBag(); });
   // The picture looks like the one in the story: every van here sells ice cream, and the duck in the bath is a toy.
   if (!isZh) items.forEach(x => { if (x.w === 'van') x.e = wordPic(EP && EP.id === 'ep4' ? VAN_PIC.replace('#ff9ab8', '#6fbf73') : VAN_PIC);   // the Baron's is green
+    if (x.w === 'card' && /rock/.test(key) && EP && EP.id === 'ep12') x.e = h('img', { src: PHOTOS.rockbridge.src, alt: '', style: 'width:1.45em;height:1em;object-fit:cover;display:block;border:3px solid #fff;border-radius:4px;box-sizing:border-box' });   // the one from Ama
     if (x.w === 'duck' && /bath/.test(key)) x.e = wordPic(DUCK_PIC); });
   items.sort((a, b) => COLOURS.has(a.w) - COLOURS.has(b.w));
   if (!items.length || (items.length === 1 && hashStr(key) % 4)) return null;   // mostly two or more

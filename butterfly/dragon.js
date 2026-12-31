@@ -20,6 +20,8 @@ stageNow = function (sc, quiet) { stageNowPlain(sc, quiet); fxNow(sc); };
 const rumble = (n = 3) => { if (!window.__fast) for (let i = 0; i < n; i++) setTimeout(() => { pop(52); setTimeout(() => pop(44), 90); }, i * 520); };
 const WING_SHADOW = '<svg viewBox="0 0 600 300"><path d="M300 90 Q330 40 372 34 L366 62 Q386 66 398 84 L352 104 Q340 128 346 150 Q440 40 590 30 Q548 82 560 130 Q500 118 486 166 Q440 146 414 192 Q376 176 350 214 Q420 250 470 236 L452 262 Q380 284 300 246 Q240 226 214 190 Q180 150 140 172 Q120 122 70 134 Q76 82 10 40 Q180 40 258 140 Q272 110 300 90Z" fill="#0b0716"/></svg>';
 Object.assign(ACTS, {
+  // Ama's card, big enough to look at. It is the same photo as the rock she gets to in the end.
+  rockcard: () => { const c = PHOTOS.rockbridge; return h('div', { class: 'rockcard noruby' }, h('img', { src: c.src, alt: 'A big rock in the sea, with lots of steps' }), h('b', {}, 'Wish you were here!'), h('small', {}, '📷 ' + c.by + ', ' + c.lic)); },
   shadow: () => { rumble(3); return h('div', { class: 'wingglow' }, h('div', { class: 'wingshadow', html: WING_SHADOW })); },
   bolt: () => { if (!window.__fast) { pop(70); setTimeout(() => pop(50), 80); setTimeout(() => pop(42), 200); } return h('div', { class: 'boltact' }); },
   toast: st => { if (!window.__fast) [180, 260, 420, 640].forEach((f, i) => setTimeout(() => pop(f), i * 60)); return h('div', { class: 'toastact' }, ...Array.from({ length: 16 }, (_, i) => h('i', { style: `--x:${(i * 53) % 100}%;--d:${(i * .07).toFixed(2)}s;--s:${.6 + (i % 4) * .3}` }))); }

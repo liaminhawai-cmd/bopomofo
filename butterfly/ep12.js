@@ -71,7 +71,8 @@ EPISODES.push({
       ['grandad', 'Then you need a sword. I know a castle.'],
       ['bf', 'I wish Ama was here.'],
       ['grandad', 'Me too. She is on a trip with Great Auntie Bernie. They sent me a card.'],
-      ['_', 'The card is on the fridge. It shows a big rock in the sea. The rock has a LOT of steps.']
+      ['_', 'The card is on the fridge.', { hot: [920, 250], by: 'bf', snd: 'pop', plain: true }],
+      ['_', 'It shows a big rock in the sea. The rock has a LOT of steps.', { act: 'rockcard' }]
     ], ask: '包包 likes his dinner hot. What will Butterfly take for him?', choose: [{ t: 'A bottle of hot sauce', go: 'castle', set: { hotstuff: 'hot sauce' } }, { t: 'A bag of hot chillies', go: 'castle', set: { hotstuff: 'hot chillies' } }] },
     castle: { trip: { map: 'vic', from: 'marsh', to: 'castle', by: 'ute', who: ['grandad', 'bf'], say: 'Off to get a sword!', dark: 'dawn' }, bg: 'castle', cast: ['bf', 'grandad', 'barry'], lines: [
       ['_', 'They drive all night. When the sun comes up, there is a castle.'],
@@ -186,7 +187,7 @@ EPISODES.push({
       ['bf', 'A rock in the sea, with lots of steps...']
     ], task: { kind: 'readpick', title: '💭 She has seen that rock!', ask: 'Where was it?', options: [{ e: '🧲', label: 'on Ama\'s fridge', ok: true, why: 'Yes! It was on the card from Ama!' }, { e: '🏪', label: 'in the 7-Eleven', why: 'No. That was a rice ball.' }, { e: '⛩️', label: 'at the temple', why: 'No. Those were stone dragons.' }] }, then: 'race0' },
     race0: { bg: 'dragonawake', cast: ['bf', 'ama', 'agong', 'ashui'], look: { bf: 'helmet armour shield' }, lines: [
-      ['bf', 'Ama is in Spain! She can help me! But it is so far away.'],
+      ['bf', 'Ama is in Spain! She can help me! But it is so far away.', { act: 'rockcard' }],
       ['ashui', { zh: '我也要去！我會游泳！', en: 'I am coming, too! I can swim!' }, { mood: 'laugh' }],
       ['ashui', { zh: '可是我們要先比賽。', en: 'But first we have to race.' }],
       ['agong', { zh: '蝴蝶，你來打鼓！', en: 'Butterfly, you hit the drum!' }]

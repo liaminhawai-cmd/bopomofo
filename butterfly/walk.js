@@ -44,7 +44,7 @@ const TOWN_TALK = [
 ];
 const OFF_SAY = {
   bernie: ['Ooh, look! A DOG! I will see you later!', 'Look at his little EARS! You go on. I will catch up.', 'Hello, you! Who is a good boy? Is it you? It IS you!'],
-  bmama: ['¡Ay! Look at that water! I will just have a quick swim!', 'The SEA! I have my swimsuit on under this. ¡Adiós!', 'Just one toe. I will just put in ONE toe!']
+  bmama: ['¡Ay! Look at the water! I will just have a quick swim!', 'The SEA! I have my swimsuit on under this. ¡Adiós!', 'Just one toe. I will just put in ONE toe!']
 };
 const BACK_SAY = { coffee: { bernie: 'Is that coffee? For ME? Bye bye, dog. Let\'s go!', bmama: 'Coffee! ¡Gracias, cariño! Pass me a towel!' }, tapas: { bernie: 'Tapas! The dog can have one, too. Let\'s go!', bmama: 'Tapas! For ME? I\'m coming, I\'m coming!' } };
 

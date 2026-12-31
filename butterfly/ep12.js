@@ -28,6 +28,8 @@ Object.assign(BG, {
   fruitstall: { sign: { t: '火龍果', by: 'cai' }, sky: '#ffe9bd', ground: '#d3b896', where: 'The morning market, Taoyuan' },
   dragonsigns: { sky: '#c9ecf5', ground: '#cfc6b8', where: 'The train station, Taiwan' },
   rockbridge: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The rock, near Bermeo' },
+  rocksteps: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The rock, near Bermeo' },
+  rockair: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The rock, near Bermeo' },
   rocktop: { sky: '#9fc8dc', ground: '#cfc2ab', where: 'The top of the rock' },
   dragoncave: { sky: '#4a3f52', ground: '#6d6072', where: 'The dragon\'s cave' }
 });
@@ -232,12 +234,12 @@ EPISODES.push({
       ['_', 'Then her hand slips. But two big wet feet grab her, just in time.', { in: ['ashui'], mood: { bf: '' } }],
       ['ashui', { zh: '你不是一個人。我跟你去。', en: 'You are not on your own. I will go with you.' }]
     ], ask: 'There are 241 steps. How will they get to the top?', choose: [{ t: 'Walk up the steps', go: 'steps' }, { t: 'Fly', go: 'flyup' }] },
-    steps: { bg: 'rockbridge', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
+    steps: { bg: 'rocksteps', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['ashui', { zh: '一、二、三……我累了。', en: 'One, two, three... I am tired.' }],
       ['_', 'His front legs get to step one hundred. His back legs are still on step nine.'],
       ['bf', 'Keep going! We are nearly there! ... One of you is nearly there!']
     ], go: 'top' },
-    flyup: { bg: 'rockbridge', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
+    flyup: { bg: 'rockair', cast: ['bf', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['_', 'It is hard to fly with a sword. Butterfly goes round and round and up.'],
       ['ashui', { zh: '等等我！我的尾巴打結了！', en: 'Wait for me! My tail is in a knot!' }, { mood: 'shocked' }],
       ['_', 'It is. It takes both of them to undo it.']

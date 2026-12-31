@@ -1,5 +1,6 @@
 /* Real photos behind the story, from Wikimedia Commons. PHOTOS[bg] = { src, by, lic, page, y }.
    y: which part of a tall photo to keep, 0 = top, 1 = bottom. The credit shows in the corner of the picture (the licences ask for it).
+   floor: how far down the photo goes (0.7 = 70%). Under it is the drawn ground, for a photo with nothing to stand on.
    If a photo does not load, the drawing in scene-art.js is there instead. To add one: put it in photos/, add a line here and in ../THIRD-PARTY.md. */
 const PHOTOS = {
   lookout:  { src: 'photos/lookout.jpg', by: 'Phil Whitehouse', lic: 'CC BY 2.0', page: 'File:Entrance (3114224949).jpg' },
@@ -17,7 +18,12 @@ const PHOTOS = {
   pelicans: { src: 'photos/pelicans.jpg', y: 0.08, by: 'Sheba_Also', lic: 'CC BY-SA 2.0', page: 'File:Pelicans at the end of Jetty-1 (8531542585).jpg' },
   lakebridge: { src: 'photos/footbridge.jpg', y: 0.3, by: 'gérard', lic: 'CC BY-SA 2.0', page: 'File:Walking Bridge (24407455881).jpg' },
   wallview: { src: 'photos/wall.jpg', by: 'Severin.stalder', lic: 'CC BY-SA 3.0', page: 'File:The Great Wall of China at Jinshanling-edit.jpg' },
-  soldiers: { src: 'photos/soldiers.jpg', by: 'xiquinhosilva', lic: 'CC BY 2.0', page: 'File:51714-Terracota-Army.jpg' }
+  soldiers: { src: 'photos/soldiers.jpg', by: 'xiquinhosilva', lic: 'CC BY 2.0', page: 'File:51714-Terracota-Army.jpg' },
+  mrt: { src: 'photos/mrt.jpg', y: 0.8, by: 'Mx. Granger', lic: 'CC0', page: 'File:C321 1120 interior on Bannan Line 20191226.jpg', spots: [['💺', 445, 245, 660, 350], ['💺', 850, 245, 1060, 350]] },
+  bermeo: { src: 'photos/bermeo.jpg', floor: 0.69, y: 0.5, by: 'Alberto-g-rovi', lic: 'CC BY 3.0', page: 'File:Bermeo (1).jpg' },
+  rockbridge: { src: 'photos/rock.jpg', floor: 0.86, y: 1, by: 'Kumarmp82', lic: 'CC BY-SA 4.0', page: 'File:San Juan de Gaztelugatxe structure.jpg' },
+  rocksteps: { src: 'photos/rock-steps.jpg', y: 0.75, by: 'Andrés Basurto', lic: 'CC BY-SA 3.0', page: 'File:Escaleras de San Juan de Gaztelugatxe.JPG' },
+  rockair: { src: 'photos/rock-air.jpg', y: 0.5, by: 'Clementp.fr', lic: 'CC BY-SA 4.0', page: 'File:Gaztelugatxe vue du ciel avec ces escaliers.jpg' }
 };
 // The tram at the shops (chapter 11) is cut out of a photo and stands in the drawing: only the credit is needed here.
 const TRAM = { cut: true, by: 'S5A-0043', lic: 'CC BY 4.0', page: 'File:(AUS-Victoria) Yarra Trams No.959 City Circle 35 2025-12-07.jpg' };
@@ -28,6 +34,7 @@ world = function (bg) {
   const w = drawnWorld(bg), f = PHOTOS[bg]; if (!f || f.cut) return w;
   const pic = h('img', { class: 'photo', src: f.src, alt: '' });
   if (f.y !== undefined) pic.style.objectPosition = '50% ' + f.y * 100 + '%';
+  if (f.floor) pic.style.height = f.floor * 100 + '%';
   pic.onerror = () => { pic.remove(); const by = document.querySelector('.photoby'); if (by) by.remove(); };
   w.append(pic); return w;
 };

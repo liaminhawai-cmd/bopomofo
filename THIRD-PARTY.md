@@ -67,7 +67,7 @@ owner's own recordings, from <https://github.com/liaminhawai-cmd/Phonics>
 ## Photos
 
 In `butterfly/photos/`, from [Wikimedia Commons](https://commons.wikimedia.org/). Each was made smaller. The credit also shows in the game.
-The two CC BY-SA photos stay under that licence.
+The CC BY-SA photos stay under that licence.
 
 | File | Photo | By | Licence |
 |---|---|---|---|
@@ -87,6 +87,11 @@ The two CC BY-SA photos stay under that licence.
 | `boats.jpg` | [Fishing boats Lakes Entrance Victoria. (13277365844)](https://commons.wikimedia.org/wiki/File:Fishing_boats_Lakes_Entrance_Victoria._%2813277365844%29.jpg) (cropped) | Bernard Spragg | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `pelicans.jpg` | [Pelicans at the end of Jetty-1 (8531542585)](https://commons.wikimedia.org/wiki/File:Pelicans_at_the_end_of_Jetty-1_%288531542585%29.jpg) (cropped) | Sheba_Also | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | `footbridge.jpg` | [Walking Bridge (24407455881)](https://commons.wikimedia.org/wiki/File:Walking_Bridge_%2824407455881%29.jpg) (cropped) | gérard | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `bermeo.jpg` | [Bermeo (1)](https://commons.wikimedia.org/wiki/File:Bermeo_%281%29.jpg) (cropped) | Alberto-g-rovi | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `rock.jpg` | [San Juan de Gaztelugatxe structure](https://commons.wikimedia.org/wiki/File:San_Juan_de_Gaztelugatxe_structure.jpg) (cropped) | Kumarmp82 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `rock-steps.jpg` | [Escaleras de San Juan de Gaztelugatxe](https://commons.wikimedia.org/wiki/File:Escaleras_de_San_Juan_de_Gaztelugatxe.JPG) | Andrés Basurto | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `rock-air.jpg` | [Gaztelugatxe vue du ciel avec ces escaliers](https://commons.wikimedia.org/wiki/File:Gaztelugatxe_vue_du_ciel_avec_ces_escaliers.jpg) | Clementp.fr | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `mrt.jpg` | [C321 1120 interior on Bannan Line 20191226](https://commons.wikimedia.org/wiki/File:C321_1120_interior_on_Bannan_Line_20191226.jpg) | Mx. Granger | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `tram.webp` | [Yarra Trams No.959 City Circle 35](https://commons.wikimedia.org/wiki/File:(AUS-Victoria)_Yarra_Trams_No.959_City_Circle_35_2025-12-07.jpg) (cut out; the people in it blurred or taken out) | S5A-0043 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 
 ## Icons

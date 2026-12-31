@@ -923,7 +923,7 @@ function rubyHTML(text, extra) {
     if (!zy) bit = '<span class="zp' + (/[!-~]/.test(ch) ? ' lat' : '') + '">' + esc(ch) + '</span>';
     else {
       const p = zyParts(zy), body = p.ini + p.med + p.fin, mark = ['', '', 'ˊ', 'ˇ', 'ˋ', ''][p.tone];
-      const syms = [...body].map((s, i, arr) => '<b>' + esc(s) + (i === arr.length - 1 && mark ? '<i class="tm">' + mark + '</i>' : '') + '</b>').join('');
+      const syms = [...body].map((s, i, arr) => '<b>' + esc(s) + (i === arr.length - 1 && mark ? '<i class="tm m' + p.tone + '">' + mark + '</i>' : '') + '</b>').join('');
       bit = '<span class="zc"><span class="zh">' + esc(ch) + '</span><span class="zz n' + [...body].length + (mark ? ' t' : '') + '">' + (p.tone === 5 ? '<b class="lt">˙</b>' : '') + syms + '</span></span>';
     }
     if (i && (CLOSER.test(ch) || OPENER.test(chars[i - 1]))) out[out.length - 1] += bit; else out.push(bit);

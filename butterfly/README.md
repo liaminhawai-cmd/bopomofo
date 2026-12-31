@@ -170,9 +170,10 @@ coins, add coins, or go back to an earlier chapter (the last reset can be undone
 It stays on until you press ✕ or close the tab.
 
 **🛠 Developer** (inside parent mode): jump to any scene, skip a scene, fill the bag,
-turn off the waiting. It plays on a copy of the save. **✓ Play from here** (or turning parent mode off)
-moves Zoe's real game to that place, for when she swaps to another tablet: her coins and practice stay as
-they are. **Go back to her old place** changes nothing. Undo the last reset undoes a move, too.
+turn off the waiting. It is a brand new game every time, in its own save: nothing is seen, recorded or paid yet.
+Picking a scene starts new again too (only the chapters before it count as done). **✕ Stop** goes back to Zoe's
+real game, which has not changed. **✓ Play from here** shows after picking a scene: it asks, and then moves her real
+game to that place, for when she swaps to another tablet. Her coins and practice stay. Undo the last reset undoes a move, too.
 
 The save lives in the browser (localStorage) on each device, so the laptop and
 the tablet have separate wallets unless you copy the save across.

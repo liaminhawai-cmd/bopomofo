@@ -226,7 +226,7 @@ EPISODES.push({
     town: { bg: 'bermeo', cast: ['bf', 'bmama', 'bernie'], look: { bf: 'helmet armour shield sword' }, task: { kind: 'walk', title: 'Bermeo' }, then: 'bridge' },
     bridge: { bg: 'rockbridge', fx: 'gloom', cast: ['bf', 'bmama', 'bernie', 'ashui'], look: { bf: 'helmet armour shield sword' }, lines: [
       ['_', 'There it is. The rock from the card. There is a black hole in the side of it.'],
-      ['bmama', 'I am right here with you. All the way to... Ooh. Look at that WATER.'],
+      ['bmama', 'I\'m right here with you. All the way to... Ooh. Look at the WATER.', { auto: true }],
       ['_', 'Splash.', { out: ['bmama'], snd: 'duck' }],
       ['bernie', 'Well! I am still here. I will not leave you for... Oh! Look at your little FACE!'],
       ['_', 'There is a dog on the bridge. Bernie sits down next to it. She is not going to get up.', { out: ['bernie'] }],

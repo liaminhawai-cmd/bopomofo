@@ -46,7 +46,7 @@ const OFF_SAY = {
   bernie: ['Ooh, look! A DOG! I will see you later!', 'Look at his little EARS! You go on. I will catch up.', 'Hello, you! Who is a good boy? Is it you? It IS you!'],
   bmama: ['¡Ay! Look at that water! I will just have a quick swim!', 'The SEA! I have my swimsuit on under this. ¡Adiós!', 'Just one toe. I will just put in ONE toe!']
 };
-const BACK_SAY = { coffee: { bernie: 'Is that coffee? For ME? Bye bye, dog. Let\'s go!', bmama: 'Coffee! ¡Gracias, cariño! Pass me a towel!' }, tapas: { bernie: 'Tapas! The dog can have one, too. Let\'s go!', bmama: 'Tapas! For ME? I am coming, I am coming!' } };
+const BACK_SAY = { coffee: { bernie: 'Is that coffee? For ME? Bye bye, dog. Let\'s go!', bmama: 'Coffee! ¡Gracias, cariño! Pass me a towel!' }, tapas: { bernie: 'Tapas! The dog can have one, too. Let\'s go!', bmama: 'Tapas! For ME? I\'m coming, I\'m coming!' } };
 
 const townArt = () => {
   const R = (x, y, w, h, f, r = 0, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`, P = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`, L = (d, c, w, o = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`, C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, E = (x, y, a, b, f) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`, many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(''), T = (x, y, t, s, f) => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-weight="700" font-family="Fredoka,'Noto Sans TC',sans-serif">${t}</text>`;

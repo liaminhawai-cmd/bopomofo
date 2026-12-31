@@ -14,7 +14,6 @@ const MY_LINES = {
   si:        { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: '¡Sí!', en: 'Yes!' },
   gracias:   { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: '¡Gracias!', en: 'Thank you!' },
   nogracias: { e: '🇪🇸', at: 'Bermeo', lang: 'es', t: 'No, gracias.', en: 'No, thank you.' },
-  postcard: { e: '✉️', at: 'The postcard to Captain Cocoa', t: 'I am in Taiwan with 外婆. Do not melt!' },
   plane:  { e: '📢', at: 'The airport speaker', t: 'This is your plane. Hold on to your hat!' }
 };
 /* Things Butterfly says a lot. TO ADD ONE, ADD A LINE HERE. Nothing else is needed:
@@ -149,7 +148,6 @@ async function findVoices() {
 }
 /* Butterfly talks (speak in game.js): is this line, or the start of it, something she has recorded? → { id, rest: where the computer goes on } */
 function hersIn(text, isZh) {
-  const own = lineIn(isZh ? { zh: text } : text); if (own && (S.myVoice || {})[own]) return { id: own, rest: text.length };   // all of it (the postcard)
   const s = sayingIn(isZh ? { zh: text } : text); if (!s || s.at || !(S.myVoice || {})[s.id]) return null;
   const m = /^[^.!?,;:。！？，…]*[.!?,;:。！？，…\s]*/.exec(text)[0], say = myLine(s.id);
   return bareSay(m) === bareSay(say.zh || say.t) ? { id: s.id, rest: m.length } : null;

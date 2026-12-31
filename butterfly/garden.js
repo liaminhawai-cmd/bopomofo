@@ -242,10 +242,17 @@ function gJob(b, i) {
   ({ fence: J.saw ? gSaw : gFence, path: gPath, carrots: gCarrots, grow: gGrow, round: gRound, sq: gSquare, pat: J.pull ? gPull : gTiles, tri: gTiles, sit: gSit })[b](J);
 }
 // The job is right. sum: what she did, in numbers.
+// Everybody in the picture hops, and bits of paper fly. Or they shake their heads.
+function gCheer(yes) {
+  const svg = GD.pic.querySelector('.glay svg'), over = GD.pic.querySelector('.gover svg'); if (!svg) return;
+  svg.classList.remove('gwon', 'gno'); void svg.getBoundingClientRect(); svg.classList.add(yes ? 'gwon' : 'gno'); if (!yes) return;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), cs = ['#ff6b5e', '#ffd45e', '#8fd0c0', '#f59ab8', '#8fb8f0', '#fff']; g.setAttribute('class', 'gyay');
+  g.innerHTML = Array.from({ length: 34 }, (_, i) => `<rect x="${(i * 173) % 1000}" y="-40" width="${12 + i % 3 * 5}" height="22" rx="3" fill="${cs[i % 6]}" stroke="${G_INK}" stroke-width="2" style="--dx:${(i * 67) % 160 - 80}px;--r:${(i * 97) % 720 - 360}deg;animation-delay:${(i * 53) % 600}ms"/>`).join(''); over.append(g); setTimeout(() => g.remove(), 2700);
+}
 function gWin(text, sum, extra) {
   const { b, i, miss } = GD.job, key = b + ':' + i, plot = !BEDS[b].bye, first = !S.garden.done[key], next = BEDS[b].jobs[i + 1]; S.garden.done[key] = 1; track('ma:' + b, !miss, sum); const got = earn(first ? 4 : 1, 'Garden: ' + sum); GD.key = GD.tap = GD.drag = GD.drop = GD.slide = null; GD.pic.querySelector('.gcarry').innerHTML = ''; tune([72, 76, 79, 84], .08);
   [...GD.foot.querySelectorAll('.gjobs button')][i].classList.add('did');
-  gSay(text, [h('div', { class: 'gsum' }, sum.includes(', ') ? sum.split(', ').map(q => q.replace(/ /g, '\u00a0')).join(', ') : sum, h('small', { class: 'noruby' }, ' +' + got + ' 🪙')), extra, h('div', { class: 'btns' }, plot && gNext(b) ? gBtn('What next, Grandad? ▸', () => gJob(...gNext(b)), 'go') : next ? gBtn(gL('One more ▸', '下一個 ▸'), () => gJob(b, i + 1), 'go') : BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden) : gBtn('The garden ▸', gHome, 'go'))], J_who(b, i)); gNag();
+  gSay(text, [h('div', { class: 'gsum' }, sum.includes(', ') ? sum.split(', ').map(q => q.replace(/ /g, '\u00a0')).join(', ') : sum, h('small', { class: 'noruby' }, ' +' + got + ' 🪙')), extra, h('div', { class: 'btns' }, plot && gNext(b) ? gBtn('What next, Grandad? ▸', () => gJob(...gNext(b)), 'go') : next ? gBtn(gL('One more ▸', '下一個 ▸'), () => gJob(b, i + 1), 'go') : BEDS[b].bye ? gBtn('👋 ' + BEDS[b].bye, closeGarden) : gBtn('The garden ▸', gHome, 'go'))], J_who(b, i)); gNag(); gCheer(true);
 }
 /* She can stop in the middle of a story to help, for as long as she likes. But somebody in that story will come and ask. Tap them to go back. Nobody makes her. */
 const NAGS = {
@@ -263,7 +270,7 @@ function gNag() {
 const J_who = (b, i) => BEDS[b].jobs[i].by || BEDS[b].who;
 const an = n => (n === 8 || n === 11 || n === 18 ? 'an ' : 'a ') + n;
 const gPick = a => a[GD.job.miss % a.length];
-function gMiss(text, ctl, who) { GD.job.miss++; pop(170); gSay(text, ctl, who); }
+function gMiss(text, ctl, who) { GD.job.miss++; pop(170); gSay(text, ctl, who); gCheer(false); }
 
 /* ---------- The fence ---------- */
 function gFence(J) {

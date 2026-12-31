@@ -206,6 +206,7 @@ function decorateLine(l, lineEl, next, speakBtn) {
    The buttons come back in a new order, so the next guess is not a free click. */
 // gentle: the wrong answer is a joke, so there is time to read it but it costs nothing.
 function oops(box, tries, reorder = true, gentle) {
+  if (box.closest && box.closest('#panel')) peekDo('no');
   if (window.__fast) return;
   if (!gentle && S.coins > 0) { S.coins--; log('Wrong guess', -1, true); save(); paintTop(); coinLost(); }
   const ms = gentle ? 2200 : 1500 + 1500 * Math.min(tries, 4);

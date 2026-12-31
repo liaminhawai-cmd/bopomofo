@@ -107,7 +107,7 @@ EPISODES.push({
       { t: '🥣 Put his hat over the bowl', go: 'hatbowl' }] },
     leave: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
       ['bf', 'Grandad! Leave a bit in the bowl! Then she knows you are full.'],
-      ['_', 'Grandad leaves one noodle. It is the hardest thing he has ever done.'],
+      ['_', 'Grandad leaves one noodle. He looks at it. He wants it.'],
       ['ama', { zh: '啊，爺爺吃飽了！', en: 'Ah, Grandad is full!' }]
     ], go: 'bill' },
     hatbowl: { bg: 'yumcha', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong', 'zhang'], lines: [
@@ -169,9 +169,9 @@ EPISODES.push({
     home2: { bg: 'marsh', cast: ['bf', 'bao', 'bmama', 'grandad', 'ama', 'agong'], look: { bf: 'torch' }, dark: 'dusk', lines: [
       ['_', 'Four grandparents look at each other. Then they all look at Butterfly.'],
       ['ama', { zh: '太瘦了！', en: 'Too thin!' }],
-      ['_', 'Ama nods. She did not need Butterfly to tell her what THAT meant.'],
+      ['_', 'Ama nods. She does not speak Chinese. But she knows what THAT means.'],
       ['_', 'And Butterfly gets four dinners.']
-    ], end: { coins: 30, text: 'Next time: four dinners make a lot of rubbish, and 外婆 hears a song.' } }
+    ], end: { coins: 30, text: 'Next time: the bin is full, and 外婆 hears a song.' } }
   }
 });
 Object.assign(MY_LINES, { soup: { e: '🍲', at: 'Grandad\'s best Chinese', zh: '我要湯！', en: 'I want soup!' } });

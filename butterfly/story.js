@@ -703,10 +703,20 @@ function runTask(task, done, key) {
   const K = TASKS[task.kind];
   if (!K) { console.warn('no task kind', task.kind); return done(true); }
   K(task, (ok, coins, what) => {
-    const got = coins ? pay(key, coins, what) : 0;
+    const got = coins ? pay(key, coins, what) : 0; if (ok) peekDo('yes');
     return got;
   }, done);
+  peek(task);
 }
+/* The one who asked looks over the top of the card. They hop when it is right and shake their head when it is not. Tap them and they wobble. */
+function peek(task) {
+  const pn = $('panel'), card = pn.querySelector('.card'), old = pn.querySelector('.peek'); if (old) old.remove(); if (pn.classList.contains('hidden')) return;
+  const said = cur && EP && ((sceneOf(cur.scene) || {}).lines || []).filter(l => Array.isArray(l) && ART[l[0]]).pop(), id = [task.who, said && said[0], 'bf'].find(x => ART[x]);
+  const el = h('button', { class: 'peek noruby', 'aria-hidden': 'true', tabindex: '-1', onclick: () => { pop(640); peekDo('hey'); } }, portrait(id)); pn.insertBefore(el, card);
+  const fit = () => { if (!el.isConnected) return ro.disconnect(); const top = card.offsetTop, s = Math.min(document.documentElement.classList.contains('phone') ? 190 : 150, top * 1.12); el.classList.toggle('hidden', top < 92); el.style.cssText = `width:${s}px;height:${s}px;left:${card.offsetLeft + 34}px;top:${top - s * .76}px`; };
+  const ro = new ResizeObserver(fit); ro.observe(card); ro.observe(pn); fit();
+}
+function peekDo(k) { const el = document.querySelector('#panel .peek'); if (!el) return; el.classList.remove('yes', 'no', 'hey'); void el.offsetWidth; el.classList.add(k); if (k === 'yes' && !el.classList.contains('hidden')) burst($('panel'), el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight * .4, '⭐', 9); }
 /* A finished task has one button: Next. */
 function contBtn(p, done, ok) {
   if (mustDo === 'task' && cur) { cur.did = [cur.scene, ok]; save(); }   // done is done, even after a reload
@@ -819,7 +829,7 @@ const TASKS = {
     const c = CHAR[t.c];
     openPanel(t.title || '✍️ Write the character', p => {
       if (t.ask) p.append(askBox(t));
-      const square = h('div', { class: 'square' }), ink = h('div', { class: 'inklayer' });
+      const square = h('div', { class: 'square on-' + (t.on || 'paper') }), ink = h('div', { class: 'inklayer' });
       square.append(ink); square.insertBefore(gridLines(square), ink);
       const fb = h('div', { class: 'fb' });
       const model = h('div', { class: 'square small' });

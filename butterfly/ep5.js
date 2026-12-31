@@ -70,7 +70,7 @@ EPISODES.push({
     seven2: { bg: 'seven', cast: ['bf', 'bao', 'chen'], lines: [
       ['chen', { zh: '謝謝～～下次再來～～♪', en: 'Thank you~~ come again~~' }],
       ['bf', { zh: '謝謝！掰掰！', en: 'Thank you! Bye!' }],
-      ['_', '包包 buys a tea egg. Captain Cocoa hides in the fridge. It is the best part of his day.']
+      ['_', '包包 buys a tea egg. Captain Cocoa hides in the fridge. He does not want to get out.']
     ], back: true },
 
     temple: { bg: 'temple', cast: ['bf', 'bao', 'keeper', 'mochi'], lines: [
@@ -92,10 +92,10 @@ EPISODES.push({
     ], back: true },
 
     agong: { bg: 'rainy', cast: ['bf', 'agong'], look: { agong: 'sleep' }, lines: [
-      ['_', '外公 is putting tape on the windows. He is also asleep. He is very good at both.'],
+      ['_', '外公 is putting tape on the windows. He is asleep.'],
       ['agong', { hok: 'lohhoo' }, { look: { agong: '' } }],
       ['agong', { zh: '幫我寫一個字：「門」。我們要關門。', en: 'Help me write a character: 門 (door). We need to shut the door.' }]
-    ], task: { kind: 'hanzi', c: '門', show: true, ask: 'Write 門 (door) on the sign for 外公.' }, then: 'agong2' },
+    ], task: { kind: 'hanzi', c: '門', on: 'wood', show: true, ask: 'Write 門 (door) on the sign for 外公.' }, then: 'agong2' },
     agong2: { bg: 'rainy', cast: ['bf', 'agong'], lines: [
       ['agong', { hok: 'tosia' }],
       ['agong', { zh: '門關好了。現在……', en: 'The door is shut. Now...' }],
@@ -196,7 +196,7 @@ EPISODES.push({
       ['_', 'And so the Baron plants his seeds in 外婆\'s garden. Broccoli. Lots of it.'],
       ['ama', { hok: 'hoo' }],
       ['ama', { zh: '我喜歡綠色的菜！', en: 'I like green vegetables!' }],
-      ['_', '外婆 is the only person in the world who is happy about the broccoli. But she is very happy.'],
+      ['_', 'Nobody else wants broccoli. 外婆 wants all of it.'],
       ['cocoa', 'I did it! I saved the day! Well, the hat did. And Anne.', { mood: 'laugh' }],
       ['bao', { zh: '還有Butterfly！', en: 'And Butterfly!' }],
       ['_', 'Then 外公 wakes up. He looks at the Baron.', { look: { agong: '' } }],

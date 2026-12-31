@@ -211,7 +211,7 @@ function TracePad(square) {
     ctx.lineWidth = Math.max(6, r.width * 0.035);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#1f1f1f';
+    ctx.strokeStyle = getComputedStyle(square).getPropertyValue('--pen').trim() || '#1f1f1f';
     if (keep) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = keep; }
   }
   size();

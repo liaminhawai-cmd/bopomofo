@@ -93,5 +93,5 @@ function rememberNow() {
   memOff = () => { memOff = null; box.remove(); $('memBtn').classList.remove('on'); removeEventListener('resize', fit); document.removeEventListener('keydown', key); if (penStop) penStop(); if (cardOff) cardOff(); if (window.speechSynthesis) speechSynthesis.cancel(); stopVox(); };
   document.body.append(box); $('memBtn').classList.add('on'); turn(0); addEventListener('resize', fit); document.addEventListener('keydown', key);
 }
-$('memBtn').innerHTML = MEM_ART;
+$('memBtn').innerHTML = MEM_ART + '<b>Back</b>';
 $('memBtn').onclick = rememberNow;

@@ -15,7 +15,7 @@ EPISODES.push({
   noMap: true, start: 'bins',
   scenes: {
     bins: { later: 'nextday', bg: 'marsh', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'agong'], look: { agong: 'sleep' }, lines: [
-      ['_', 'It is the next day. Four dinners make a lot of rubbish.'],
+      ['_', 'It is the next day. The bin is full. The lid will not shut.'],
       ['_', '外婆 ties up two big bags. Then she stands at the gate with them.', { look: { ama: 'rubbish' } }],
       ['ama', { zh: '我在等垃圾車。', en: 'I am waiting for the rubbish truck.' }],
       ['_', 'She waits all morning. She waits all afternoon. She will not sit down.'],
@@ -135,7 +135,7 @@ EPISODES.push({
       { record: 'truckyell', who: 'grandad', ask: 'You yell it first. Then I will yell it just like you!' },
       ['_', '外婆 has been busy, too. She has been talking to all the neighbours.'],
       ['_', 'Grandad writes 垃圾車來了 on his arm. He gets three words done. Then he runs out of arm.']
-    ], task: { kind: 'hanzi', c: '來', show: true, title: '✍️ Grandad\'s other arm', ask: 'Write 來 (come) on his other arm.' }, then: 'spoons' },
+    ], task: { kind: 'hanzi', c: '來', on: 'arm', show: true, title: '✍️ Grandad\'s other arm', ask: 'Write 來 (come) on his other arm.' }, then: 'spoons' },
     spoons: { bg: 'truck', dark: 'dusk', bag: 'rubbish', cast: ['bf', 'bao', 'grandad', 'ama', 'huang'], look: { grandad: 'rubbish1' }, sound: 'maiden', lines: [
       ['_', 'Da-da-da-da-da! Grandad runs out with his bag.'],
       ['grandad', { zh: '垃圾車來了！', en: 'The rubbish truck is here!' }, { play: 'truckyell' }],

@@ -156,7 +156,7 @@ EPISODES.push({
       { tap: 'agong', how: 'poke', ask: '包包 gets out a chopstick. Tap 外公 to poke him!' },
       ['_', '外公 wakes up in the middle of a word.', { look: { agong: '' } }],
       ['agong', { zh: '……是一棵樹。你會寫「木」嗎？', en: '...is a tree. Can you write 木?' }]
-    ], task: { kind: 'hanzi', c: '木', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
+    ], task: { kind: 'hanzi', c: '木', on: 'dirt', show: true, ask: '外公 wants to see you write 木 (tree) in the dirt.' }, then: 'agong2' },
     agong2: { bg: 'twpark', cast: ['bf', 'bao', 'agong'], lines: [
       ['agong', { hok: 'khiau' }],
       ['agong', { zh: '讚喔！兩個木是「林」。三個木是「森」！', en: 'Very good! Two 木 make 林 (woods). Three 木 make 森 (forest)!' }],
@@ -210,7 +210,7 @@ EPISODES.push({
     night: { bg: 'amahouse', cast: ['bf', 'bao', 'ama'], lines: [
       ['ama', { zh: '我有一個空的花盆。', en: 'I have an empty pot.' }],
       { use: 'seed', goal: 'Find something to plant in the pot.', hint: 'It is small. One day it will be a tree.', ask: 'That pot has nothing in it. It looks sad.', no: { map: 'She puts the map in the pot. 外婆 waters it. Now there is a lake in Melbourne.', casebook: 'She puts the case book in the pot. Not one leaf. Just clues.', riddles: 'She plants the riddle book. "Hmph," says the pot.', library: 'She plants a library book. No more books come up.' } },
-      ['_', 'A little green bit pops up. It has one leaf. It looks proud.', { look: { bf: 'pot' } }],
+      ['_', 'A little green bit pops up. It has one leaf.', { look: { bf: 'pot' } }],
       ['bf', { zh: '外婆，他要去夜市！我們也要去！', en: '外婆, he is going to the night market! We must go, too!' }, { look: { bf: 'fishbucket' } }],
       ['ama', { zh: '晚上去夜市，要先吃飽！', en: 'If you go to the night market tonight, eat first!' }],
       ['bao', { zh: '我們去夜市！', en: 'We go to the night market!' }],

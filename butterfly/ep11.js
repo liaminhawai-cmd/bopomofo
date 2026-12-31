@@ -35,7 +35,7 @@ EPISODES.push({
       ['bao', { zh: '好大的帽子！', en: 'What a big hat!' }, { mood: 'shocked' }],
       ['bf', { zh: '比你還大！', en: 'It is bigger than you!' }],
       ['_', '包包 wants to draw the hat in his book. It will not fit on the page.']
-    ], task: { kind: 'hanzi', c: '大', show: true, title: '✍️ The big hat', ask: 'Write 大 (big) next to his picture.' }, then: 'lost' },
+    ], task: { kind: 'hanzi', c: '大', on: 'book', show: true, title: '✍️ The big hat', ask: 'Write 大 (big) next to his picture.' }, then: 'lost' },
     // Why Dusty is here, and why they all go to Bacchus Marsh.
     lost: { bg: 'shop', cast: ['bf', 'bao', 'mack', 'dusty', 'grandad'], lines: [
       ['bf', 'Are you lost?'],

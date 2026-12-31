@@ -81,7 +81,7 @@ EPISODES.push({
       ['_', 'They all have bags. 小龍 has a flower to throw.'],
       ['long', { zh: '再唱一次！', en: 'Sing it again!' }],
       ['ama', { zh: '那是垃圾車！', en: 'That is the rubbish truck!' }, { mood: 'laugh' }],
-      ['_', '小龍 looks into the back of the truck. He throws in the flower. It needs it more than he does.', { mood: { long: 'shocked' } }],
+      ['_', '小龍 looks into the back of the truck. It stinks! He throws in the flower.', { mood: { long: 'shocked' } }],
       ['ama', { zh: '來，幫我丟垃圾！', en: 'Come on, help me throw out the rubbish!' }]
     ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '🚛 Quick, before the truck goes!', intro: '外婆 tells you what goes where. Listen!',
       things: [{ id: 'banana', e: '🍌' }, { id: 'bottle', e: '🍾' }, { id: 'paper', e: '📰' }, { id: 'sock', e: '🧦' }],

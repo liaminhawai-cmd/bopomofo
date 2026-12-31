@@ -54,7 +54,7 @@ EPISODES.push(shortWear(SHORT({ id: 'blocks', title: 'Two Red Blocks', zh: '擲�
       ['keeper', { zh: '等一下。你會問嗎？', en: 'Wait. Do you know how to ask?' }],
       ['_', '廟婆婆 has a sign that says 問 (ask). It is a mouth in a door. But it is so old that the mouth has rubbed off.'],
       ['bf', { zh: '現在只有門！', en: 'Now it is just a door!' }]
-    ], task: { kind: 'hanzi', c: '口', show: true, title: '✍️ The old sign', ask: 'Paint 口 (mouth) back in the door.' }, then: 'name' },
+    ], task: { kind: 'hanzi', c: '口', on: 'red', show: true, title: '✍️ The old sign', ask: 'Paint 口 (mouth) back in the door.' }, then: 'name' },
     name: { bg: 'temple', cast: ['bf', 'bao', 'ama', 'keeper'], lines: [
       ['keeper', { zh: '先說你是誰，住在哪裡。', en: 'First, say who you are and where you live.' }],
       ['bao', { zh: '我是包包。我住在一個包包裡。', en: 'I am 包包. I live in a bag.' }],

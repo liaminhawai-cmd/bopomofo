@@ -212,7 +212,7 @@ EPISODES.push({
       ['agong', { zh: '這個愛沒有心！', en: 'This love has no heart!' }, { mood: 'shocked' }],
       ['long', { zh: '我們都這樣寫。', en: 'We all write it like this.' }],
       ['bf', '外公 writes it like this: 愛. Look in the middle. That bit is 心, a heart!']
-    ], task: { kind: 'hanzi', c: '心', show: true, ask: 'Put the heart back in! Write 心 on the card.' }, then: 'card2' },
+    ], task: { kind: 'hanzi', c: '心', on: 'card', show: true, ask: 'Put the heart back in! Write 心 on the card.' }, then: 'card2' },
     card2: { way: 'fade', bg: 'heart', cast: ['bf', 'bao', 'agong', 'long'], lines: [
       ['_', '外公 looks at the card for a long time. Then he blows his nose on 包包.', { hot: 'bao', by: 'agong', how: 'shake', snd: 'duck' }],
       ['bao', { zh: '我不是衛生紙！', en: 'I am not a tissue!' }, { mood: 'cross' }]

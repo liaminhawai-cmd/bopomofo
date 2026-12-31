@@ -446,7 +446,7 @@ function openPanel(title, build, onClose) {
   if (S.book && mustDo === 'task') p.append(h('div', { class: 'pageon' }, h('button', { onclick: () => { panelClose = null; closePanel(); turnPage(true); } }, 'Turn the page ▸')));
 }
 function closePanel() {
-  $('panel').classList.add('hidden'); $('panelBody').innerHTML = '';
+  $('panel').classList.add('hidden'); $('panelBody').innerHTML = ''; const pk = document.querySelector('#panel .peek'); if (pk) pk.remove();
   keyHandler = null; if (window.speechSynthesis) speechSynthesis.cancel();
   const f = panelClose; panelClose = null; if (f) f();
 }

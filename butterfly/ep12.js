@@ -12,7 +12,7 @@ Object.assign(CAST, {
   fuego: { n: 'Fuego', e: '🐲', c: '#f8d9d2', bio: 'A big red dragon. He has a cave, two wings and no friends.' },
   perro1: { n: 'A dog', e: '🐕', c: '#e8d9c6', bio: 'This dog likes everybody. It likes Bernie the most.' },
   patxi: { n: 'Patxi', e: '🎣', c: '#dbe3f2', bio: 'He goes out to fish before the sun gets up.' },
-  maite: { n: 'Maite', e: '🥫', c: '#f7ead0', bio: 'She sells fish in tins. She knows the name of each fish.' },
+  maite: { n: 'Miren', e: '🥫', c: '#f7ead0', bio: 'She sells fish in tins. She knows the name of each fish.' },
   inaki: { n: 'Iñaki', e: '🗝️', c: '#dcebe3', bio: 'He looks after the gate. He has done it for ten years. It has not run away yet.' },
   shi: { n: '獅子', e: '🦁', c: '#f8d9d2', bio: 'It has four legs. Two of them want to go left.' },
   ashun: { n: '阿順', e: '🥁', c: '#fbe0d6', bio: 'He is the front of a lion.' },
@@ -304,7 +304,7 @@ EPISODES.push({
       ['bernie', 'Not for one second.']
     ], go: 'last' },
     dinner2: { bg: 'bermeo', cast: ['bf', 'bao', 'fuego', 'ashui', 'bmama', 'bernie'], look: { bf: 'armour' }, lines: [
-      ['_', 'Fuego lands in the square. Nobody screams. Maite gives him a bill for forty tins.', { mood: { fuego: 'shocked' } }],
+      ['_', 'Fuego lands in the square. Nobody screams. Miren gives him a bill for forty tins.', { mood: { fuego: 'shocked' } }],
       ['_', 'So he does the cooking. One breath, and it is all done. The line goes round the block.', { look: { fuego: 'flame' } }],
       ['bmama', 'There you are! See? We never left your side.', { in: ['bmama', 'bernie'], look: { bmama: 'towel wet', fuego: '' } }],
       ['bernie', 'Not for one second. This is Paco. This is Luna. This is Paco Two.']

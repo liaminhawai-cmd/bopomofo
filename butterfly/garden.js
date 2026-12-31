@@ -38,7 +38,7 @@ const BEDS = {
     { to: 5, blind: 3, w: 10, h: 5, crop: '🎃', each: 'the same as last time', at: n => gGrid(10, n), say: 'Ama asked for a pumpkin. I put in 10. She said, "One is fine." So put in one more row!',
       mid: ['Ama has seen it. She has sat down.', 'I will tell her it is just the one, but a lot.', 'There are pumpkins on the roof. I do not know how.'], win: '50! It is pumpkin soup until you are nine.' } ] },
   round: { n: 'Round the beds', jobs: [
-    { at: gGrid(3, 2), say: 'Brenda likes this bed. Put a fence all the way round. Saw a bit off the plank and put it on a side.', win: 'She can not get in! She looks at the bed. She looks at me.' },
+    { at: gGrid(3, 2), say: 'Brenda likes this bed. Put a fence all the way round it, so she can not get in!', win: 'She can not get in! She looks at the bed. She looks at me.' },
     { at: gGrid(6, 1), say: 'This bed has 6 squares, just like the last one. Will it need just as much fence?', win: '6 squares, but a lot more fence! It is long and thin. Like my uncle.' },
     { at: gGrid(4, 4), say: 'Now a big square one. Brenda is watching you do it.', win: 'She has gone to get a ladder.' },
     { at: gGrid(5, 4), say: 'This is the best bed. I put my best beans in it.', win: 'My beans are safe! I sang to them. They did not like it.' },
@@ -116,16 +116,27 @@ function plotCount(p) {
 /* ---------- Drawing. Every picture is 1000 × 640 ---------- */
 const G_INK = '#3b2a3d', gR = (x, y, w, h, f, r = 0, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`, gC = (x, y, r, f, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,
   gT = (x, y, t, s = 34, f = G_INK, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" ${o}>${t}</text>`;
-const sheepArt = (x, y, s = 1, cls = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><path d="M-20 0 V26 M20 0 V26 M-8 4 V28 M10 4 V28" stroke="${G_INK}" stroke-width="6" stroke-linecap="round"/>${[[-28, -8], [-14, -26], [10, -28], [30, -10], [0, -4], [18, 2], [-18, 4]].map(q => gC(q[0], q[1], 19, '#fffaf0', 'stroke="#d9cdbd" stroke-width="2"')).join('')}${[[-12, -14], [10, -14], [0, -8]].map(q => gC(q[0], q[1], 17, '#fffaf0')).join('')}<ellipse cx="44" cy="-22" rx="15" ry="18" fill="#4a4048"/>${gC(49, -27, 4, '#fff')}${gC(50, -27, 2, G_INK)}</g></g>`;
+const sheepArt = (x, y, s = 1, cls = '') => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="31" rx="44" ry="7" fill="rgba(40,60,30,.2)"/><g class="${cls}"><path d="M-20 0 V26 M20 0 V26 M-8 4 V28 M10 4 V28" stroke="${G_INK}" stroke-width="7" stroke-linecap="round"/>${gC(-45, -12, 9, '#fffaf0', `stroke="${G_INK}" stroke-width="3"`)}<path d="M-38 6 Q-50 -6 -38 -18 Q-40 -36 -22 -38 Q-12 -52 4 -44 Q22 -50 30 -36 Q48 -30 42 -12 Q48 6 30 10 Q20 20 6 14 Q-8 22 -20 13 Q-34 16 -38 6Z" fill="#fffaf0" stroke="${G_INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-26 2 q6 6 12 0 M-18 -22 q6 -7 12 0 M4 -8 q6 6 12 0 M8 -30 q6 -6 12 0" fill="none" stroke="#dccfbd" stroke-width="3" stroke-linecap="round"/><path d="M34 -34 Q20 -40 18 -28 Q26 -22 36 -26Z M54 -36 Q68 -40 68 -28 Q60 -22 52 -26Z" fill="#4a4048" stroke="${G_INK}" stroke-width="2"/><path d="M31 -34 Q44 -48 57 -34 Q60 -12 50 -4 Q44 0 38 -4 Q28 -12 31 -34Z" fill="#5d525c" stroke="${G_INK}" stroke-width="2.5"/><path d="M31 -34 Q32 -50 44 -48 Q58 -50 57 -34 Q50 -40 44 -36 Q38 -40 31 -34Z" fill="#fffaf0" stroke="${G_INK}" stroke-width="2"/>${gC(38, -25, 5, '#fff')}${gC(51, -25, 5, '#fff')}${gC(39.5, -24, 2.6, G_INK)}${gC(52.5, -24, 2.6, G_INK)}<path d="M40 -11 q5 5 10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
 const plankArt = (x, y, w, t, o = '', fill = '#d9a066') => `<g ${o}>${gR(x + 1.5, y, w - 3, 44, fill, 6, `stroke="${G_INK}" stroke-width="3"`)}${gT(x + w / 2, y + 33, t, 30)}</g>`;
 // A bit of fence, standing up: one paling for each metre, so she can count them.
 const fenceArt = (x, y, n, U, t, o = '', fill = '#e3b27c') => `<g ${o}>${Array.from({ length: n }, (_, i) => `<path d="M${x + i * U + U * .14} ${y} V${y - 118} L${x + i * U + U * .5} ${y - 142} L${x + (i + 1) * U - U * .14} ${y - 118} V${y} Z" fill="${fill}" stroke="${G_INK}" stroke-width="3" stroke-linejoin="round"/>`).join('')}${gR(x + 3, y - 92, n * U - 6, 38, '#c98d52', 6, `stroke="${G_INK}" stroke-width="3"`)}${gT(x + n * U / 2, y - 62, t, 30, '#fff')}</g>`;
 const LAYER = ['#ffd45e', '#f59ab8', '#8fd0ea', '#c3a1ea', '#f7a56b', '#9fd98b'];
-const flowerArt = (x, y, u, f = '#f59ab8') => `<g transform="translate(${x + u / 2} ${y + u / 2}) scale(${u / 60})">${[0, 72, 144, 216, 288].map(a => `<circle cx="0" cy="-13" r="10" fill="${f}" stroke="${G_INK}" stroke-width="1.5" transform="rotate(${a})"/>`).join('')}${gC(0, 0, 8, '#fff3c4', `stroke="${G_INK}" stroke-width="1.5"`)}</g>`;
+const flowerArt = (x, y, u, f = '#f59ab8') => `<g transform="translate(${x + u / 2} ${y + u / 2}) scale(${u / 60})"><path d="M0 6 Q-26 4 -25 24 Q-6 26 0 6 Q26 4 25 24 Q6 26 0 6Z" fill="#5fae5a" stroke="${G_INK}" stroke-width="1.5" stroke-linejoin="round"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="0" cy="-13" r="10.5" fill="${f}" stroke="${G_INK}" stroke-width="1.5" transform="rotate(${a})"/>`).join('')}${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-16" rx="4" ry="3" fill="#fff" opacity=".45" transform="rotate(${a})"/>`).join('')}${gC(0, 0, 8, '#ffe9a0', `stroke="${G_INK}" stroke-width="1.5"`)}${gC(-2, -2, 2.4, '#fff', 'opacity=".8"')}</g>`;
 const carrotArt = (x, y, u, bit) => `<g transform="translate(${x + u / 2} ${y + u / 2}) scale(${u / 60})"><path d="M0 -6 Q-13 -26 -16 -16 M0 -6 Q0 -28 0 -24 M0 -6 Q13 -26 16 -16" stroke="#4fa05a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${bit ? 'M-12 -6 Q0 -12 12 -6 L8 6 L3 2 L-2 8 L-7 3 Z' : 'M-12 -6 Q0 -12 12 -6 L2 24 Q0 27 -2 24 Z'}" fill="#f28c3a" stroke="${G_INK}" stroke-width="2" stroke-linejoin="round"/></g>`;
 const cellArt = (k, x, y, u, bit) => k === 'p' ? gR(x + 2, y + 2, u - 4, u - 4, '#d8cfc4', 5, `stroke="#8d8278" stroke-width="2.5"`) + gR(x + u * .16, y + u * .16, u * .4, u * .12, '#fff', 3, 'opacity=".5"') : k === 'w' ? gR(x, y, u, u, '#7cc4ea') + `<path d="M${x + u * .2} ${y + u * .5} q${u * .15} ${-u * .12} ${u * .3} 0 t${u * .3} 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`
   : k === '.' ? '' : gR(x, y, u, u, k === 's' ? '#a8d67f' : '#a5744a') + (k === 'c' ? carrotArt(x, y, u, bit) : k === 'f' ? flowerArt(x, y, u) : sheepArt(x + u * .46, y + u * .56, u / 100));
-const WIDE = (y, f) => gR(-900, y, 2800, 2600, f), LAWN = WIDE(-900, '#a8d67f') + [[60, 90], [930, 60], [500, 610], [70, 560], [940, 520], [700, 30]].map(([x, y]) => `<path d="M${x} ${y} l-8 -18 M${x} ${y} l0 -22 M${x} ${y} l8 -18" stroke="#7fb45c" stroke-width="5" stroke-linecap="round"/>`).join('');
+const WIDE = (y, f) => gR(-900, y, 2800, 2600, f);
+/* The ground under every job. The picture is 1000 × 640, but on a tall or a wide screen more of it shows: so there is a hedge and a shed above (y < 0), a hedge below, and trees at both sides.
+   Nothing here can be tapped, so it stays pale and round the edges. */
+const G_BUSH = (x, y, s, f = '#6fb35c') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-46 6 Q-60 -18 -36 -28 Q-30 -52 -4 -46 Q22 -56 34 -32 Q58 -24 46 6Z" fill="${f}"/><path d="M-30 -14 q8 -10 18 -4 M4 -30 q10 -8 18 2" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".25"/></g>`;
+const G_TREE = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="46" ry="9" fill="rgba(40,60,30,.18)"/>${gR(-9, -46, 18, 48, '#8d6545', 5)}${gC(0, -86, 48, '#5c9e4e')}${gC(-26, -66, 30, '#5c9e4e')}${gC(28, -68, 30, '#5c9e4e')}${gC(-10, -98, 26, '#79ba66')}${[[-24, -74], [14, -104], [26, -66], [-2, -62]].map(q => gC(q[0], q[1], 6, '#e5575d')).join('')}</g>`;
+const LAWN = WIDE(-900, '#a8d67f') + Array.from({ length: 12 }, (_, i) => gR(-900 + i * 240, -900, 120, 2600, '#b1dd89')).join('')
+  + gR(-900, -160, 2800, 34, '#8cc063') + Array.from({ length: 34 }, (_, i) => G_BUSH(-860 + i * 82, -128 - (i % 2) * 8, 1.15, i % 3 ? '#6fb35c' : '#62a552')).join('')
+  + `<g transform="translate(800 -34)"><ellipse cx="0" cy="2" rx="96" ry="9" fill="rgba(40,60,30,.18)"/>${gR(-80, -84, 160, 84, '#c9694f', 3, `stroke="${G_INK}" stroke-width="3"`)}<path d="M-96 -80 L0 -136 L96 -80Z" fill="#7a5236" stroke="${G_INK}" stroke-width="3" stroke-linejoin="round"/>${gR(-26, -58, 52, 58, '#fff3e0', 2, `stroke="${G_INK}" stroke-width="3"`)}<path d="M-26 -58 L26 0 M26 -58 L-26 0" stroke="#c9694f" stroke-width="5"/></g>` + G_TREE(150, -30, .95) + G_TREE(300, -52, .7) + G_TREE(-120, 210, 1.2) + G_TREE(-190, 520, 1.4) + G_TREE(1130, 250, 1.3) + G_TREE(1190, 560, 1.2)
+  + Array.from({ length: 34 }, (_, i) => G_BUSH(-860 + i * 82, 800 + (i % 2) * 12, 1.4, i % 3 ? '#6fb35c' : '#62a552')).join('') + WIDE(800, '#62a552')
+  + [[60, 90], [930, 60], [500, 612], [30, 540], [962, 520], [700, 24], [250, 700], [820, 690], [-60, 330], [1060, 420]].map(([x, y]) => `<path d="M${x} ${y} l-8 -18 M${x} ${y} l0 -22 M${x} ${y} l8 -18" stroke="#7fb45c" stroke-width="5" stroke-linecap="round"/>`).join('')
+  + [[24, 40, '#fff'], [980, 130, '#ffd45e'], [968, 610, '#fff'], [22, 630, '#ffd45e'], [440, 690, '#f9b8cc'], [620, 720, '#fff'], [380, -30, '#ffd45e'], [560, -20, '#fff'], [-70, 90, '#f9b8cc'], [1080, 90, '#fff']].map(([x, y, f]) => [0, 72, 144, 216, 288].map(a => `<circle cx="${x}" cy="${y - 6}" r="4.6" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join('') + gC(x, y, 3.4, f === '#ffd45e' ? '#fff' : '#ffc93c')).join('');
+const G_SKY = WIDE(-900, '#cdeaf7') + gC(860, -40, 44, '#ffe27a') + [[180, 40, 1], [620, -20, 1.3], [420, -170, 1], [1060, 110, 1.1], [-120, 120, 1.2]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-60 16 Q-76 -8 -48 -14 Q-40 -42 -8 -32 Q14 -50 34 -26 Q66 -26 60 4 Q60 16 44 16Z" fill="#fff"/>`).join('') + `<path d="M-900 330 Q-500 90 -160 210 T420 170 T900 190 T1400 150 T1900 260 V900 H-900Z" fill="#bfe0a0"/>`;
 
 /* ---------- The page ---------- */
 function openGarden(bed, ask) {   // ask: she asks for a job first (ASK in people.js), the first time
@@ -268,7 +279,7 @@ function gFence(J) {
     // The pile. A plank is as long down here as it is up there.
     let px = 40, py = y + 84; const pile = J.same ? J.same.map(v => ({ v, k: 's' + v })) : free;
     pile.forEach(p => { const w = p.v * U; if (px + w > 970) { px = 40; py += 62; } s += plankArt(px, py, w, p.v, `data-m="on${p.k}" class="gtap"`); px += w + 16; });
-    gDraw(s, WIDE(-900, '#cdeaf7')); sumEl.textContent = put.length || fixed.length ? eq() : '?';
+    gDraw(s, G_SKY); sumEl.textContent = put.length || fixed.length ? eq() : '?';
   };
   const sumEl = h('div', { class: 'gsum' }), ctl = () => [sumEl, h('div', { class: 'btns' }, gBtn('Let the sheep in ▸', test, 'go'))];
   const test = () => { const d = n - sum(); gMiss(gPick(['There is still a gap of ' + d + '. Brenda walks out. She has my hat.', 'A gap of ' + d + '! Brenda is out. She is on the bus.', 'The gap is ' + d + '. Brenda is in the kitchen. She has the good cheese.']), ctl()); };
@@ -297,7 +308,7 @@ function gSaw(J) {
       s += plankArt(x0, py, n * U, '') + gT(500, py + 104, n, 36); for (let k = 1; k < n; k++) s += `<path d="M${x0 + k * U} ${py} v${k === at ? 44 : 16}" stroke="${k === at ? '#c2416b' : G_INK}" stroke-width="${k === at ? 6 : 3}"/>`;
       s += `<g data-s="saw" class="gtap">${gR(x0 - 40, py - 90, n * U + 80, 150, 'transparent')}<text x="${x0 + at * U}" y="${py - 6}" font-size="70" text-anchor="middle">🪚</text></g>`;
     } else if (!ok) s += plankArt(x0 - 14, py, cut * U, cut) + plankArt(x0 + cut * U + 14, py, (n - cut) * U, n - cut); else if (!J.gaps[1]) s += plankArt(x0 + J.gaps[0] * U + 20, py + 60, (n - J.gaps[0]) * U, n - J.gaps[0], '', '#cfa57a');
-    gDraw(s, WIDE(-900, '#cdeaf7'));
+    gDraw(s, G_SKY);
   };
   const slide = (p, done) => { const k = Math.max(0, Math.min(n, Math.round((p.x - x0) / U))); gBf(x0 + k * U + 70, 420); if (k !== at) { at = k; pop(300 + k * 20); draw(); } if (done && at > 0 && at < n) saw(at); };
   const saw = id => {
@@ -404,44 +415,68 @@ function gSides(at) {
   at.forEach(([x, y]) => [[0, -1, x, y, 0], [0, 1, x, y + 1, 0], [-1, 0, x, y, 1], [1, 0, x + 1, y, 1]].forEach(([a, b, ex, ey, v]) => { if (!on(x + a, y + b)) (E[[v, v ? ex : ey, a, b]] = E[[v, v ? ex : ey, a, b]] || []).push(v ? ey : ex); }));
   return Object.entries(E).flatMap(([k, l]) => { const [v, c] = k.split(',').map(Number), out = []; l.sort((p, q) => p - q).forEach(p => { const z = out[out.length - 1]; if (z && z.a + z.n === p) z.n++; else out.push({ a: p, n: 1 }); }); return out.map(z => v ? { x: c, y: z.a, n: z.n, v } : { x: z.a, y: c, n: z.n, v }); });
 }
+/* Three steps, and only what she needs for each is in the picture: 1 saw a bit off the plank, 2 put it on a side, 3 (it lies down in a line by itself) how long is it all?
+   She can not get stuck: a bit that is too long for every side goes back on the plank, and so does any bit she taps on the bed. */
 function gRound(J) {
-  const sides = gSides(J.at), all = sides.reduce((a, q) => a + q.n, 0), W = Math.max(...J.at.map(c => c[0])) + 1, H = Math.max(...J.at.map(c => c[1])) + 1, U = Math.min(56, 910 / (all + 2)), x0 = 500 - W * U / 2, y0 = 150 - H * U / 2, SY = 520, LY = 300;
-  let bits = [], stock = all + 2, at = 0, n = 0, done = false;
-  const of = w => bits.filter(b => b.at === w), used = w => of(w).reduce((a, b) => a + b.v, 0), full = () => sides.every((q, i) => used(i) === q.n);
-  // One bit of fence. The marks are one step apart, so she can count along it.
-  const bit = (b, x, y, down, t = 34) => { const l = b.v * U, w = down ? t : l, d = down ? l : t, cx = x + w / 2, cy = y + d / 2, pw = Math.max(w, 60), pd = Math.max(d, 46);
-    return `<g data-m="${b.id}" class="gtap">${gR(cx - pw / 2, cy - pd / 2, pw, pd, 'transparent')}${gR(x + 1.5, y + 1.5, w - 3, d - 3, '#e3b27c', 5, `stroke="${G_INK}" stroke-width="3"`)}${Array.from({ length: b.v - 1 }, (_, k) => down ? `<path d="M${x} ${y + (k + 1) * U} h${t}" stroke="${G_INK}" stroke-width="2"/>` : `<path d="M${x + (k + 1) * U} ${y} v${t}" stroke="${G_INK}" stroke-width="2"/>`).join('')}${gC(cx, cy, 17, '#fff', `stroke="${G_INK}" stroke-width="2.5"`)}${gT(cx, cy + 8, b.v, 23)}</g>`; };
+  const sides = gSides(J.at), all = sides.reduce((a, q) => a + q.n, 0), W = Math.max(...J.at.map(c => c[0])) + 1, H = Math.max(...J.at.map(c => c[1])) + 1, U = Math.min(68, 910 / (all + 2)), x0 = 500 - W * U / 2, y0 = 196 - H * U / 2, SY = 508, LY = 430, PX = (1000 - (all + 2) * U) / 2, INK = `stroke="${G_INK}" stroke-width="3" stroke-linejoin="round"`;
+  let bits = [], stock = all + 2, at = 0, n = 0, done = false, busy = false;
+  const of = w => bits.filter(b => b.at === w), used = w => of(w).reduce((a, b) => a + b.v, 0), room = i => sides[i].n - used(i), full = () => sides.every((_, i) => !room(i)), loose = () => of('loose')[0];
+  const tag = (x, y, v) => gC(x, y, 18, '#fff', `stroke="${G_INK}" stroke-width="2.5"`) + gT(x, y + 9, v, 25);
+  // A flat bit of plank, with a mark at every step, so she can count along it.
+  const flat = (x, y, v, o = '') => `<g ${o}>${gR(x + 1.5, y, v * U - 3, 44, '#e3b27c', 6, INK)}<path d="M${x + 10} ${y + 13} h${v * U - 20} M${x + 16} ${y + 32} h${v * U - 32}" stroke="#c98d52" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="26 12"/>${Array.from({ length: v - 1 }, (_, k) => `<path d="M${x + (k + 1) * U} ${y} v44" stroke="${G_INK}" stroke-width="2.5"/>`).join('')}${tag(x + v * U / 2, y + 22, v)}</g>`;
+  // The same bit when it is up: palings, one for each half step. Down the side of the bed we see it from the end.
+  const up = (b, x, y, down) => { const l = b.v * U, p = U / 2;
+    return `<g data-m="${b.id}" class="gtap">${down ? gR(x - 24, y, 48, l, 'transparent') + gR(x - 5, y - 26, 10, l + 22, '#c98d52', 3, INK) + Array.from({ length: b.v * 2 }, (_, k) => `<path d="M${x - 9} ${y + (k + 1) * p - 4} v-30 l9 -9 l9 9 v30Z" fill="#f3d3a4" ${INK}/>`).join('') + tag(x, y + l / 2 - 12, b.v)
+      : gR(x, y - 46, l, 54, 'transparent') + Array.from({ length: b.v * 2 }, (_, k) => `<path d="M${x + k * p + 3} ${y + 4} v-34 l${p / 2 - 3} -10 l${p / 2 - 3} 10 v34Z" fill="#f3d3a4" ${INK}/>`).join('') + gR(x + 2, y - 22, l - 4, 11, '#c98d52', 3, INK) + tag(x + l / 2, y - 16, b.v)}</g>`; };
   const draw = () => {
-    let s = LAWN + J.at.map(([x, y]) => gR(x0 + x * U - .5, y0 + y * U - .5, U + 1, U + 1, '#a5744a') + gR(x0 + x * U + 2, y0 + y * U + 2, U - 4, U - 4, '#b98a5e', 4) + flowerArt(x0 + x * U, y0 + y * U, U, LAYER[y % 6])).join('') + sheepArt(full() ? 90 : 150, 130, 1.1, 'gchew');
-    s += sides.map(q => `<path d="M${x0 + q.x * U} ${y0 + q.y * U} ${q.v ? 'v' : 'h'}${q.n * U}" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>`).join('');
-    sides.forEach((q, i) => { let k = 0; of(i).forEach(b => { s += q.v ? bit(b, x0 + q.x * U - 12, y0 + (q.y + k) * U, true, 24) : bit(b, x0 + (q.x + k) * U, y0 + q.y * U - 12, false, 24); k += b.v; }); });
-    // The straight line, then the loose bits, then the long plank and the saw
-    s += gR(26, LY - 14, 948, 62, '#fff3c4', 12, `stroke="${G_INK}" stroke-width="3" stroke-dasharray="12 9"`); let x = 44; of('line').forEach(b => { s += bit(b, x, LY); x += b.v * U; });
-    x = 44; of('loose').forEach(b => { s += bit(b, x, 388); x += Math.max(60, b.v * U) + 8; });
-    if (stock) { s += gR(44, SY, stock * U, 44, '#d9a066', 6, `stroke="${G_INK}" stroke-width="3"`); for (let k = 1; k < stock; k++) s += `<path d="M${44 + k * U} ${SY} v${k === at ? 44 : 16}" stroke="${k === at ? '#c2416b' : G_INK}" stroke-width="${k === at ? 6 : 3}"/>`; s += `<g data-s="saw" class="gtap">${gR(10, SY - 76, stock * U + 80, 136, 'transparent')}<text x="${44 + at * U}" y="${SY - 6}" font-size="66" text-anchor="middle">🪚</text></g>`; }
+    const L = loose(), sheep = done ? sheepArt(120, 330, 1.35, 'gchew') : sheepArt(x0 - 120, y0 + H * U / 2 + 10, 1.35, 'gchew');
+    // The bed, then the fence: the far sides first, so the near ones stand in front.
+    let s = LAWN + J.at.map(([x, y]) => gR(x0 + x * U - 7, y0 + y * U - 7, U + 14, U + 14, '#7a5236', 7)).join('') + J.at.map(([x, y]) => gR(x0 + x * U - .5, y0 + y * U - .5, U + 1, U + 1, '#a5744a') + gR(x0 + x * U + 3, y0 + y * U + 3, U - 6, U - 6, '#b98a5e', 8) + flowerArt(x0 + x * U + 2, y0 + y * U + 2, U - 4, LAYER[y % 6])).join('');
+    // Where fence still has to go. When she has a bit in her hand, the sides it can go on light up.
+    if (!done) sides.forEach((q, i) => { const g = room(i); if (!g) return; const a = used(i) * U, X = x0 + q.x * U + (q.v ? 0 : a), Y = y0 + q.y * U + (q.v ? a : 0), lit = L && L.v <= g; s += `<path d="M${X} ${Y} ${q.v ? 'v' : 'h'}${g * U}" stroke="${lit ? '#ffc93c' : '#fff'}" stroke-width="${lit ? 17 : 11}" stroke-linecap="round" ${lit ? 'class="godd"' : ''}/><path d="M${X} ${Y} ${q.v ? 'v' : 'h'}${g * U}" stroke="${G_INK}" stroke-width="3" stroke-dasharray="9 8"/>`; });
+    if (!done || busy) sides.map((q, i) => [q, i]).sort((a, b) => (a[0].y + (a[0].v ? a[0].n - .5 : 0)) - (b[0].y + (b[0].v ? b[0].n - .5 : 0))).forEach(([q, i]) => { let k = 0; of(i).forEach(b => { s += q.v ? up(b, x0 + q.x * U, y0 + (q.y + k) * U, true) : up(b, x0 + (q.x + k) * U, y0 + q.y * U, false); k += b.v; }); });
+    s += sheep;
+    if (done && !busy) {   // all of it in one line
+      const w = all * U, X = 500 - w / 2; let x = X; s += gR(X - 18, LY - 16, w + 36, 76, '#fff3c4', 14, INK); bits.forEach(b => { s += flat(x, LY, b.v); x += b.v * U; });
+    } else if (!done) {
+      if (L) s += flat(500 - L.v * U / 2, 396, L.v, `data-m="${L.id}" class="gtap"`) + `<path d="M500 384 v-26 m-11 12 l11 -13 l11 13" stroke="${G_INK}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" class="godd"/>`;
+      // The plank on its two stands, with the saw. While a bit waits for its side the saw has a rest.
+      s += [PX + 40, PX + Math.max(2, stock) * U - 40].map(x => `<path d="M${x - 20} ${SY + 92} L${x} ${SY + 38} L${x + 20} ${SY + 92} M${x - 26} ${SY + 42} h52" stroke="#7a5236" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+      s += `<g ${L ? 'opacity=".55"' : ''}>${gR(PX, SY, stock * U, 44, '#d9a066', 6, INK)}<path d="M${PX + 12} ${SY + 32} h${stock * U - 24}" stroke="#b98048" stroke-width="2.5" stroke-dasharray="40 16" stroke-linecap="round"/>${at ? gR(PX, SY, at * U, 44, '#ffe27a', 6, INK) : ''}`; for (let k = 1; k < stock; k++) s += `<path d="M${PX + k * U} ${SY} v${k === at ? 44 : 20}" stroke="${k === at ? '#c2416b' : G_INK}" stroke-width="${k === at ? 6 : 3}"/>`; s += '</g>';
+      if (at) s += tag(PX + at * U / 2, SY + 22, at);
+      if (!L) s += `<g data-s="saw" class="gtap">${gR(PX - 60, SY - 86, stock * U + 120, 150, 'transparent')}<text x="${PX + at * U}" y="${SY - 4}" font-size="76" text-anchor="middle">🪚</text>${at ? '' : `<path d="M${PX + 56} ${SY - 34} h52 m-15 -13 l15 13 l-15 13" stroke="${G_INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" class="godd"/>`}</g>`;
+    }
     gDraw(s, '');
   };
-  GD.slide = (p, end) => {
-    const k = Math.max(0, Math.min(stock, Math.round((p.x - 44) / U))); gBf(44 + k * U + 62, SY + 20); if (k !== at) { at = k; pop(300 + k * 18); }
-    if (end) { if (at > 0) { hotSound('swish'); bits.push({ id: 'b' + n++, v: at, at: 'loose' }); stock -= at; } at = 0; } draw();
+  // What to do now, in one short line under what he says.
+  const tips = ['Pull the saw along the plank. Let go to cut.', 'Now put the bit on a side of the bed.'], tell = t => gSay(t, [h('div', { class: 'gtip gstepnow' }, h('b', { class: 'noruby' }, loose() ? '2' : '1'), ' ', tips[loose() ? 1 : 0]), bits.length && !loose() ? h('div', { class: 'btns' }, gBtn('Start again', () => gJob('round', GD.job.i))) : null]);
+  const back = b => { bits = bits.filter(q => q !== b); stock += b.v; };
+  const slide = (p, end) => {
+    if (loose()) return; const k = Math.max(0, Math.min(stock, Math.round((p.x - PX) / U))); gBf(Math.min(960, PX + k * U + 74), SY + 24); if (k !== at) { at = k; pop(300 + k * 18); }
+    if (end && at > 0) {
+      const v = at, b = { id: 'b' + n++, v, at: 'loose' }; at = 0; hotSound('swish'); bits.push(b); stock -= v; const most = Math.max(...sides.map((_, i) => room(i)));
+      if (v > most) { gMiss(gPick(['That is ' + v + ' long! No side needs one that long. I will stick it back on.', v + ' long? Brenda could walk on that. I will stick it back on.'])); busy = false; draw(); GD.slide = GD.drop = null; return gLater(() => { back(b); GD.slide = slide; GD.drop = drop; draw(); tell('Count the squares on one side. Then saw one just as long.'); }, 2600); }
+      tell(sides.some((_, i) => room(i) === v) ? 'That is ' + v + ' long. Which side is ' + v + ' long?' : 'That is ' + v + ' long. It is a bit short! But you can put two bits on one side.'); gBf(850, 420, 300);
+    } else if (end) at = 0; draw();
   };
-  GD.drop = (id, p) => {
-    const b = bits.find(q => q.id === id); if (!b) return; const go = w => { bits = bits.filter(q => q !== b); b.at = w; bits.push(b); pop(w === 'loose' ? 280 : 440); };
-    if (!p) go(b.at === 'line' ? 'loose' : full() || done ? 'line' : 'loose');   // a tap
-    else if (p.y > SY - 40) { bits = bits.filter(q => q !== b); stock += b.v; pop(240); }   // back on the plank
-    else if (p.y > 365) go('loose');
-    else if (p.y > LY - 30) go('line');
-    else {
-      const far = q => { const ax = x0 + q.x * U, ay = y0 + q.y * U; return q.v ? Math.hypot(p.x - ax, Math.max(ay - p.y, 0, p.y - ay - q.n * U)) : Math.hypot(p.y - ay, Math.max(ax - p.x, 0, p.x - ax - q.n * U)); }, i = sides.map((q, k) => [far(q), k]).filter(([d, k]) => d < 70 && (b.at === k || used(k) < sides[k].n)).sort((a, c) => a[0] - c[0]).map(a => a[1])[0];
-      if (i === undefined) go('loose'); else if (b.at !== i && used(i) + b.v > sides[i].n) { go('loose'); draw(); if (!done) gSay(gPick(['That bit is too long for that side. It pokes Brenda in the bum.', 'Too long! Put it back on the plank and saw a new one.'])); GD.job.miss++; return; } else if (b.at !== i) go(i);
-    }
-    draw(); gBf(900, 240, 450); if (!done && full()) { done = true; tune([72, 79], .08); ask('It goes all the way round! Now pull the bits off and put them in one long line. How long is all the fence?'); }
+  const drop = (id, p) => {
+    const b = bits.find(q => q.id === id); if (!b) return; const was = b.at;
+    const far = q => { const ax = x0 + q.x * U, ay = y0 + q.y * U; return q.v ? Math.hypot(p.x - ax, Math.max(ay - p.y, 0, p.y - ay - q.n * U)) : Math.hypot(p.y - ay, Math.max(ax - p.x, 0, p.x - ax - q.n * U)); };
+    let i;
+    if (!p) { if (was !== 'loose') { back(b); pop(240); draw(); return tell('OK, that one is back on the plank.'); } i = sides.findIndex((_, k) => room(k) === b.v); if (i < 0) i = sides.findIndex((_, k) => room(k) > b.v); }   // a tap: on to a side, or off it
+    else if (p.y > SY - 30) { back(b); pop(240); draw(); return tell('OK, that one is back on the plank.'); }
+    else { const near = sides.map((q, k) => [far(q), k]).filter(([d]) => d < 90).sort((a, c) => a[0] - c[0]).filter(([d], _, l) => d < l[0][0] + 14).map(a => a[1]); i = near.find(k => k === was || room(k) >= b.v); if (i === undefined) { draw(); if (near.length) { GD.job.miss++; pop(170); tell('That bit is too long for that side. It pokes Brenda in the bum. Try one more side.'); } return; } }
+    if (i === was) return draw();
+    bits = bits.filter(q => q !== b); b.at = i; bits.push(b); pop(440 + bits.length * 30); const left = room(i);
+    if (!full()) { draw(); return tell(left ? 'It is on! But there is still a gap of ' + left + ' on that side.' : gPick(['It fits! Now do the next side.', 'It fits! Brenda is not happy.'])); }
+    done = busy = true; GD.slide = GD.drop = null; draw(); tune([72, 79], .08); gBf(900, 330, 450); gSay('It goes all the way round! Now I need to know how long it is. Watch!');
+    gLater(() => { busy = false; pop(300); draw(); ask('Here is all of the fence, in one long line. How long is it?'); }, 2200);
   };
   const ask = t => gSay(t, [gPad('That long ▸', v => {
-    if (v === all) { const l = [...of('line'), ...bits.filter(b => b.at !== 'line')].filter(b => b.at !== 'loose'), use = l.reduce((a, b) => a + b.v, 0) === all ? l.map(b => b.v) : sides.map(q => q.n); return gWin(J.win, use.join(' + ') + ' = ' + all); }
-    gMiss(v < all ? gPick(['I got ' + v + ' from the shop. It did not go all the way round. Brenda is in there now.', v + '? It is longer than that. Put the bits in a line and add them up.']) : gPick(['I got ' + v + ' from the shop. I have some left. I made Brenda a hat.', v + '? It is not that long. Put the bits in a line and add them up.']), [again()]);
-  })]), again = () => h('div', { class: 'btns' }, gBtn('Try again', () => ask('Put the bits in one long line. Add them up. How long is it?'), 'go'));
-  gBf(900, 240); gSay(J.say); draw();
+    if (v === all) return gWin(J.win, bits.map(b => b.v).join(' + ') + ' = ' + all);
+    gMiss(v < all ? gPick(['I got ' + v + ' from the shop. It did not go all the way round. Brenda is in there now.', v + '? It is longer than that. Add up all the bits.']) : gPick(['I got ' + v + ' from the shop. I have some left. I made Brenda a hat.', v + '? It is not that long. Add up all the bits.']), [h('div', { class: 'btns' }, gBtn('Try again', () => ask('Add up all the bits. How long is the fence?'), 'go'))]);
+  })]);
+  GD.slide = slide; GD.drop = drop; gBf(880, 300); tell(J.say); draw();
 }
 /* ---------- A number to say ---------- */
 function gPad(label, then) {

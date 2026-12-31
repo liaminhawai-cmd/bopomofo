@@ -131,13 +131,13 @@ TASKS.walk = (t, reward, done) => {
   TOWN.dogs.forEach(d => sprite(d.id, d.at[0], d.at[1], 'dog', .6));
   const folk = {}; TOWN_TALK.forEach(q => { folk[q.id] = sprite(q.id, q.at[0], q.at[1], 'npc'); }); Object.values(TOWN.shops).forEach(s => sprite(s.who, s.at[0] + 50, s.at[1] - 22, 'npc'));
   if (w.got > 2 || w.got === 2 && w.showed) w.gull = 4;
-  const gull = sprite('gary', ...TOWN.gull, 'npc gull', .86); gull.append(h('span', { class: 'tkey noruby' }, '🗝️')); gull.classList.toggle('hidden', !(w.got === 2 && w.gull > 0 && w.gull < 4)); gull.classList.toggle('haskey', w.gull > 0 && w.gull < 4);
+  const gull = sprite('gary', ...TOWN.gull, 'npc gull', .86); gull.append(h('span', { class: 'tkey noruby', html: GULL.KEY })); gull.classList.toggle('hidden', !(w.got === 2 && w.gull > 0 && w.gull < 4)); gull.classList.toggle('haskey', w.gull !== 4);
   const long = h('button', { class: 'tdragon', 'aria-label': '阿水', html: SWIM_ART, onclick: () => { if (!busy) say('ashui', { zh: '水好舒服！我在這裡等你！', en: 'The water is lovely! I will wait for you here!' }); } }); world.append(long);
   // Tap a thing in the town: its name comes up. The people and the dogs are in front of these.
   TOWN_SPOTS.forEach(q => world.append(h('button', { class: 'tspot', 'aria-label': q[4], style: `left:${q[0] - q[2] / 2}px;top:${q[1] - q[3] / 2}px;width:${q[2]}px;height:${q[3]}px`, onclick: () => {
     world.querySelectorAll('.ttag').forEach(x => x.remove()); pop(700); const t = h('div', { class: 'ttag', style: `left:${q[0]}px;top:${Math.max(70, q[1] - q[3] / 2)}px` }, q[4]); world.append(t); setTimeout(() => t.remove(), 3000);
   } })));
-  let trail = [[w.x, w.y]], busy = false, vx = 0, vy = 0, keys = {}, joy = null, last = 0, near = null, over = false, walked = 0, waved = 0;
+  let shot = null, trail = [[w.x, w.y]], busy = false, vx = 0, vy = 0, keys = {}, joy = null, last = 0, near = null, over = false, walked = 0, waved = 0;
   const ok = (x, y) => (w.open || x > TOWN.gate + 26 || y > 860) && roads.some(q => segDist(x, y, q[0], q[1])[0] < q[2] - 6);
   const coastAt = (x, y) => TOWN.coast.slice(1).map((b, i) => segDist(x, y, TOWN.coast[i], b)).reduce((a, b) => b[0] < a[0] ? b : a);
   const dogAt = (x, y) => TOWN.dogs.map(d => [Math.hypot(x - d.at[0], y - d.at[1]), d.at[0], d.at[1]]).reduce((a, b) => b[0] < a[0] ? b : a);
@@ -222,13 +222,10 @@ TASKS.walk = (t, reward, done) => {
   }
   /* ─── Gary the gull ─── */
   const gullOn = () => w.got === 2 && w.gull > 0 && w.gull < 4, both = () => ['bmama', 'bernie'].every(id => w[id] === 'with' && far(id) < 260);
-  const flyGull = (a, b, ms, then) => {   // from a to b. He comes and goes over the sea.
-    gull.classList.remove('hidden'); gull.classList.add('fly'); gull.classList.toggle('left', b[0] < a[0]); if (window.__fast) ms = 0; const t0 = performance.now();
-    const go = () => { if (!el.isConnected) return; const k = ms ? Math.min(1, (performance.now() - t0) / ms) : 1, e = k * k * (3 - 2 * k); put(gull, a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(k * Math.PI) * 60); gull.style.zIndex = 3000; if (k < 1) return requestAnimationFrame(go); gull.classList.remove('fly'); put(gull, ...b); if (then) then(); }; go();
-  };
+  const film = { el, view, world, me, w, shot: q => { shot = q; } };   // for gull.js
   function steal() {
-    busy = true; vx = vy = 0; joy = null; act.classList.add('hidden'); w.gull = 1; w.key = 0; w.seek = 0; keep();
-    flyGull([w.x + 420, w.y - 520], [w.x + 14, w.y - 40], 1000, () => { hudNow(); pop(300); gull.classList.add('haskey'); wear(me, 'helmet armour shield sword shocked'); flyGull([w.x + 14, w.y - 40], [w.x + 460, w.y - 520], 1100, () => { put(gull, ...TOWN.gull); say('bf', 'HEY! That bird has our KEY!', () => { wear(me, 'helmet armour shield sword'); hudNow(); }); }); });
+    busy = true; vx = vy = 0; joy = null; act.classList.add('hidden'); give2.classList.add('hidden'); w.gull = 1; w.key = 0; w.seek = 0; keep();
+    GULL.steal(film, TOWN.gull, () => gull.classList.remove('hidden')).then(ok => { if (!ok) return; gull.classList.remove('hidden'); hudNow(); say('bf', 'HEY! That bird has our KEY!', () => { wear(me, 'helmet armour shield sword'); hudNow(); }); });
   }
   function talkGull() {
     if (w.gull === 1) return say('gary', 'MINE!', () => say('bf', 'GARY? You live in MELBOURNE!', () => say('gary', 'I came for the fish. No fish, no key.', () => { w.gull = 2; w.seek = 0; keep(); hudNow(); })));
@@ -248,7 +245,10 @@ TASKS.walk = (t, reward, done) => {
     panel('tintalk', h('div', { class: 'line' }, 'They put down the snacks. Ama holds the tin. Bernie pulls. Help her!'), h('div', { class: 'tpull' }, faceOf('bmama'), tin, faceOf('bernie')), h('div', { class: 'small' }, 'Pull the ring all the way across.'), next);
   }
   function fed() {
-    say('gary', 'That is a very small fish. ... MINE!', () => { w.gull = 4; w.key = 1; w.seek = 0; Object.values(pals).forEach(x => { x.safe = false; }); keep(); hudNow(); pop(1180); gull.classList.remove('haskey'); say('bf', 'I got the key! Quick, before he wants the chips!', () => { flyGull(TOWN.gull, [TOWN.gull[0] + 500, TOWN.gull[1] - 700], 1500, () => gull.classList.add('hidden')); hudNow(); }); });
+    say('gary', 'That is a very small fish. ... MINE!', async () => {
+      busy = true; w.gull = 4; w.key = 1; w.seek = 0; Object.values(pals).forEach(x => { x.safe = false; }); keep(); gull.classList.remove('haskey'); await GULL.toss(film, TOWN.gull); hudNow(); if (!el.isConnected) return;
+      say('bf', 'I got the key! Quick, before he wants the chips!', () => { busy = true; GULL.leave(film, TOWN.gull, () => gull.classList.add('hidden')).then(() => { busy = false; hudNow(); }); });
+    });
   }
   /* Her own three bits of Spanish: sí, gracias, no gracias. In her voice, if she has recorded them (MY_LINES). */
   function mySpanish(ids, then) {
@@ -309,8 +309,12 @@ TASKS.walk = (t, reward, done) => {
   }
 
   /* ─── Every frame ─── */
-  let cam = [0, 0], z = 1;
-  const camera = snap => { const W = view.clientWidth, H = view.clientHeight; z = Math.max(H / 640, W / 1250, W / TOWN.W, H / TOWN.H); const vw = W / z, vh = H / z, tx = Math.max(0, Math.min(TOWN.W - vw, w.x - vw / 2)), ty = Math.max(0, Math.min(TOWN.H - vh, w.y - vh * .56)), k = snap ? 1 : .14; cam = [cam[0] + (tx - cam[0]) * k, cam[1] + (ty - cam[1]) * k]; world.style.transform = `scale(${z}) translate(${-cam[0]}px, ${-cam[1]}px)`; };
+  let cam = [0, 0], z = 1, eye = null, zoom = 1;   // eye: the middle of the picture
+  const camera = snap => {
+    const W = view.clientWidth, H = view.clientHeight, k = snap ? 1 : shot ? .1 : .14; zoom += ((shot ? shot.z : 1) - zoom) * (snap ? 1 : .07); if (Math.abs(zoom - 1) < .002 && !shot) zoom = 1; z = Math.max(H / 640, W / 1250, W / TOWN.W, H / TOWN.H) * zoom;
+    const vw = W / z, vh = H / z, to = shot ? [shot.x, shot.y] : [w.x, w.y - vh * .06], fit = (v, half, all) => Math.max(half, Math.min(all - half, v)); to[0] = fit(to[0], vw / 2, TOWN.W); to[1] = fit(to[1], vh / 2, TOWN.H); eye = eye && !snap ? [eye[0] + (to[0] - eye[0]) * k, eye[1] + (to[1] - eye[1]) * k] : to;
+    cam = [fit(eye[0], vw / 2, TOWN.W) - vw / 2, fit(eye[1], vh / 2, TOWN.H) - vh / 2]; world.style.transform = `scale(${z}) translate(${-cam[0]}px, ${-cam[1]}px)`;
+  };
   const moveMe = (dx, dy) => { let go = 0; if (ok(w.x + dx, w.y + dy)) { w.x += dx; w.y += dy; go = 1; } else if (Math.abs(dx) > .01 && ok(w.x + dx, w.y)) { w.x += dx; go = 1; } else if (Math.abs(dy) > .01 && ok(w.x, w.y + dy)) { w.y += dy; go = 1; } else for (const a of [.6, -.6, 1.1, -1.1]) { const X = dx * Math.cos(a) - dy * Math.sin(a), Y = dx * Math.sin(a) + dy * Math.cos(a); if (ok(w.x + X * .7, w.y + Y * .7)) { w.x += X * .7; w.y += Y * .7; go = 1; break; } } return go; };
   const close = () => { if (gullOn() && Math.hypot(w.x - TOWN.gull[0], w.y - TOWN.gull[1]) < 125) return { t: w.gull === 3 ? '🥫 Give it to Gary' : '💬 Talk', f: talkGull }; for (const q of TOWN_TALK) if (Math.hypot(w.x - q.at[0], w.y - q.at[1]) < 92) return { t: '💬 Talk', f: () => talk(q), q }; for (const [k, s] of Object.entries(TOWN.shops)) if (Math.hypot(w.x - s.at[0], w.y - s.at[1]) < 80) return { t: s.icon + ' Go in', f: () => shop(k) }; return null; };
   function step(dt, now) {

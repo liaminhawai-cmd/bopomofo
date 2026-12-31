@@ -564,7 +564,7 @@ function showLine(l, again) {
   } else if (what.es) {
     // Ama's bits of Spanish. When she says it to Butterfly, Zoe chooses, as with 外婆: she answers (ES_REPLY: she can guess from what is going on),
     // or she says that she does not know Spanish. Then Ama sometimes tries it again, only LOUDER (teaseNow), and then she says it in English.
-    // To somebody else (Carmen), or a line that is not in ES_REPLY: she can ask, or go on.
+    // To somebody else, or a line that is not in ES_REPLY: she can ask, or go on.
     const re = who === 'bmama' && !what.only && !what.to && ES_REPLY[what.es], ear = h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊'), said = h('i', {}, what.es + ' ');
     const huh = !what.only && h('button', { class: 'choice hokbtn', onclick: () => {
       huh.disabled = true; if (answer) answer.classList.add('hidden'); const english = () => showLine([who, what.en], true);

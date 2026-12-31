@@ -4,7 +4,7 @@
 Object.assign(CAST, {
   shane:  { n: 'Shane', e: '🧑🏼‍🍳', c: '#f9e3c8', bio: 'He makes burgers. He puts everything in them.' },
   zhang:  { n: '張小姐', zh: '張小姐', e: '👩🏻', c: '#fbdede', bio: 'She never gets an order wrong.' },
-  carmen: { n: 'Carmen', e: '💃🏽', c: '#fbd7cf', bio: 'She has a very small restaurant with very small plates.' }
+  rosa: { n: 'Rosa', e: '💃🏽', c: '#fbd7cf', bio: 'She has a very small restaurant with very small plates.' }
 });
 Object.assign(BG, {
   burger:  { sky: '#fdebd0', ground: '#d9c7a8', where: 'The burger shop, Melbourne' },
@@ -124,14 +124,14 @@ EPISODES.push({
       ['grandad', 'I do not want any more sugar soup. Can you write 湯 on my hand?']
     ], task: { kind: 'zy', c: '湯', zy: 'ㄊㄤ', w: '熱湯', m: 'soup', title: '✍️ Grandad\'s hand', ask: 'Write 湯 in ㄅㄆㄇ on Grandad\'s hand.' }, then: 'tapas' },
 
-    tapas: { drive: { by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'] }, bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'carmen'], lines: [
+    tapas: { drive: { by: 'ute', who: ['grandad', 'bmama', 'ama', 'agong', 'bao', 'bf'] }, bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'rosa'], lines: [
       ['_', 'Dinner three is at a Spanish restaurant. Ama is so happy. She can talk Spanish all night!'],
-      ['carmen', { es: '¡Hola! ¿Tienen hambre?', en: 'Hello! Are you hungry?' }],
+      ['rosa', { es: '¡Hola! ¿Tienen hambre?', en: 'Hello! Are you hungry?' }],
       ['bmama', { es: '¡Sí, sí, sí!', en: 'Yes, yes, yes!' }],
       ['_', '外公 sits up. He knows that word!'],
       ['agong', { zh: '四、四、四？她要十二個！', en: 'Four, four, four? She wants twelve!' }, { mood: 'shocked' }],
-      ['_', 'So 外公 helps. He holds up his fingers. Carmen brings twelve of everything.'],
-      ['carmen', { es: '¿Más?', en: 'More?' }],
+      ['_', 'So 外公 helps. He holds up his fingers. Rosa brings twelve of everything.'],
+      ['rosa', { es: '¿Más?', en: 'More?' }],
       ['bmama', { es: '¡Sí!', en: 'Yes!' }],
       ['_', '外公 holds up four more fingers. The plates are tiny. But there are a LOT of them.'],
       ['agong', { zh: '她為什麼一直說「四」？', en: 'Why does she keep saying "four"?' }]
@@ -139,14 +139,14 @@ EPISODES.push({
       options: [{ zh: '她說「好」！', ok: true, back: '啊！不是四！', why: 'Sí is Spanish for yes. It sounds just like 四! 外公 says, "Ah! It is not four!"' },
         { zh: '她很喜歡四！', back: '那我再點四個！', why: 'You said, "She likes four a lot!" He says, "Then I will order four more!"' },
         { zh: '她今年四歲！', back: '四歲？看起來不像！', why: 'You said, "She is four years old!" He says, "Four? She does not look it!"' }] }, then: 'tapas2' },
-    tapas2: { bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'carmen'], lines: [
+    tapas2: { bg: 'tapas', cast: ['bf', 'bao', 'bmama', 'grandad', 'agong', 'rosa'], lines: [
       ['_', 'There are forty-four plates on the table. There are plates on the chairs. There is a plate on 包包.'],
       ['grandad', 'Well, I am not finishing THAT.'],
-      ['bf', 'I know who can help. Carmen, can we take it home?'],
-      ['carmen', { es: '¡Sí!', en: 'Yes!' }],
+      ['bf', 'I know who can help. Rosa, can we take it home?'],
+      ['rosa', { es: '¡Sí!', en: 'Yes!' }],
       ['agong', { zh: '四！', en: 'Four!' }],
       ['_', '外公 winks. He was joking that time.', { mood: { agong: 'laugh' } }],
-      ['_', 'Carmen puts all the food in a box. She puts 包包 in the box, too.', { hot: 'bao', by: 'carmen', snd: 'pop', mood: { bao: 'shocked' } }]
+      ['_', 'Rosa puts all the food in a box. She puts 包包 in the box, too.', { hot: 'bao', by: 'rosa', snd: 'pop', mood: { bao: 'shocked' } }]
     ], task: { kind: 'build', title: '✏️ A sign for 包包', ask: '包包 wants a sign on him. Quick!', answer: 'I am not food. Do not eat me.', also: ['Do not eat me. I am not food.'], decoys: ['hungry'],
         odd: { hungry: 'He IS hungry. But that is not the problem.' } }, then: 'home' },
 

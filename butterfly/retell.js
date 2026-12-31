@@ -172,7 +172,7 @@ function tellTale(who, id, back, help) {
   const L = LISTENERS[who], real = window.EPISODES.find(e => e.id === id), bits = tellBits(id), again = toldAt(who, id) === 'done';
   let at = again ? 0 : Math.min(toldAt(who, id), bits.length - 1);
   const keep = v => { if (again) return; (S.told = S.told || {})[toldKey(who, id)] = v; save(); };
-  const stop = whole => { tellCloud(); if (whole) keep('done'); stopVox(); if (penStop) penStop(); if (window.speechSynthesis) speechSynthesis.cancel(); tellScene(who, whole ? L.end[id] || L.end.any : L.short, back); };
+  const stop = whole => { tellCloud(); if (whole) keep('done'); stopVox(); if (penStop) penStop(); noTalk(); tellScene(who, whole ? L.end[id] || L.end.any : L.short, back); };
   const show = () => {
     const [scene, line, text, mix] = bits[at], bad = help && mix ? mix.split(',') : [], sc = real.scenes[scene];
     EP = { id: 'tell', noMap: true, wear: real.wear, scenes: real.scenes }; cur = { ep: 'tell', scene, line, flags: {}, count: {}, leads: {} };

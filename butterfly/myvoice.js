@@ -154,7 +154,7 @@ function hersIn(text, isZh) {
 }
 const myStop = () => stopVox();
 function myPlay(blob, times, onEnd) {
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  noTalk();
   const url = URL.createObjectURL(blob); let n = times || 1;
   const over = () => { URL.revokeObjectURL(url); if (onEnd) onEnd(); };
   const go = () => playVox(url, () => --n > 0 ? go() : over()).then(ok => { if (!ok) over(); }); go();
@@ -209,7 +209,7 @@ function recorder(id, keep, later, must) {
   const have = say => show(say || 'That is you! Do you like it?', h('button', { class: 'hearme', onclick: hear }, '🔊 Hear it'), h('button', { onclick: () => { myStop(); start(); } }, '🎤 Do it again'),
     h('button', { class: 'go', onclick: () => { myStop(); keep(clip); } }, 'Keep it ▸'));
   async function start() {
-    myStop(); if (window.speechSynthesis) speechSynthesis.cancel(); 
+    myStop(); noTalk(); 
     const noMic = say => { bad = 2; show(say, h('button', { onclick: start }, '🎤 Try again'), not('Keep going ▸')); };
     if (!navigator.mediaDevices || !window.MediaRecorder) return noMic('The microphone does not work here.');
     show('Say yes to the microphone.', h('span', { class: 'micbtn wait', html: MIC_ART }));
@@ -257,6 +257,7 @@ function recordStep(l, then) {
       if (SAYINGS[l.record] && !hasItem('voice')) { S.items.voice = today(); setTimeout(() => toast('A toy microphone! Now tap Butterfly. 🎤'), 300); }
       save(); paintTop(); then(); }, () => { skipVoice(l.record); then(); }, true)));
   placeTail(l.who);
+  if (m.lang === 'es' && !window.__fast) setTimeout(() => { if (line.isConnected && !t.querySelector('.micbtn.on, .micbtn.wait')) pen.click(); }, 500);   // she has never heard it: Ama says it first
 }
 // A line that plays her recording. Hearing herself again is always free.
 // speakBtn: the paid pen, which goes away when the recording says the whole line.

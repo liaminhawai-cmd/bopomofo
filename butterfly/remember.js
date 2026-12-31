@@ -73,7 +73,7 @@ let memOff = null;
 function rememberNow() {
   if (memOff) return memOff();
   const pages = memPages(); if (!pages.length) return;
-  if (penStop) penStop(); if (cardOff) cardOff(); if (window.speechSynthesis) speechSynthesis.cancel(); stopVox(); pop(330);
+  if (penStop) penStop(); if (cardOff) cardOff(); noTalk(); stopVox(); pop(330);
   let at = pages.length - 1;
   const inner = h('div', { class: 'memin' }), text = h('div', { class: 'memtext' }, inner), shot = h('div', { class: 'memstage' }), pic = h('div', { class: 'mempic' }, shot);
   const back = h('button', { onclick: () => turn(-1) }, '◂ Before that'), on = h('button', { onclick: () => turn(1) }, 'After that ▸'), ok = h('button', { class: 'go', onclick: () => memOff() }, 'I remember!');
@@ -90,7 +90,7 @@ function rememberNow() {
     if (d) { inner.animate([{ opacity: 0, transform: 'translateX(' + d * 24 + 'px)' }, { opacity: 1, transform: 'none' }], 220); }
   };
   const key = e => { if (e.key === 'Escape' && !penOn && !transOn) memOff(); };
-  memOff = () => { memOff = null; box.remove(); $('memBtn').classList.remove('on'); removeEventListener('resize', fit); document.removeEventListener('keydown', key); if (penStop) penStop(); if (cardOff) cardOff(); if (window.speechSynthesis) speechSynthesis.cancel(); stopVox(); };
+  memOff = () => { memOff = null; box.remove(); $('memBtn').classList.remove('on'); removeEventListener('resize', fit); document.removeEventListener('keydown', key); if (penStop) penStop(); if (cardOff) cardOff(); noTalk(); stopVox(); };
   document.body.append(box); $('memBtn').classList.add('on'); turn(0); addEventListener('resize', fit); document.addEventListener('keydown', key);
 }
 $('memBtn').innerHTML = MEM_ART + '<b>Back</b>';

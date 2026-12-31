@@ -200,8 +200,17 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     return true;
   }
   if (!window.speechSynthesis) return false;
-  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();   // only if there is something to stop: in Chrome a needless cancel can swallow the next line
-  stopVox();
+  const wasLoud = ttsLoud(), first = !ttsJob; if (wasLoud) noTalk(); else ttsJob++;   // only if there is something to stop: in Chrome a needless cancel can swallow the next line
+  stopVox(); const job = ttsJob, vox = voxJob, list = []; let est = 0, t0 = 0, begun = false;
+  // Some browsers say "finished" long before the sound is. So it only counts once the line could be over.
+  const ended = () => {
+    if (job !== ttsJob) return; const took = Date.now() - t0, nothing = !begun && took < 250;
+    if (!window.__fast && !nothing && (speechSynthesis.speaking || took < est * .55)) return setTimeout(() => { if (job !== ttsJob) return; if (!speechSynthesis.speaking || Date.now() - t0 > est * 2) { ttsTill = 0; onEnd && onEnd(); } else ended(); }, Math.max(100, took < est * .55 ? est - took : 0));
+    ttsTill = 0; if (onEnd) onEnd();
+  };
+  const start = () => { if (job !== ttsJob || vox !== voxJob) return; t0 = Date.now(); ttsTill = t0 + est * 1.2 + 400; ttsKeep = list; list.forEach(u => speechSynthesis.speak(u)); };
+  // The last voice needs a moment to stop, or two talk at once.
+  const go = () => { const left = ttsCalm - Date.now(); if (first || left <= 0) return start(); const t1 = Date.now(), look = () => job !== ttsJob ? 0 : speechSynthesis.speaking && Date.now() - t1 < 800 ? setTimeout(look, 50) : start(); setTimeout(look, left); return true; };
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     if (me.lg && lg === 'en-AU') lg = me.lg;   // Dusty is American
@@ -212,9 +221,11 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
     if (me.man && !(v && MAN.test(v.name)) && me.p > .6) u.pitch = .6 + (me.p - .6) * .35;
     // A very high or very low computer voice bends the tones, and she has to hear them.
     if (/^(zh|ja|es)/.test(lg)) u.pitch = Math.max(.8, Math.min(1.35, u.pitch));
-    if (onAt) { u.onstart = () => onAt(at); u.onboundary = e => { if (e.name !== 'sentence') onAt(at + e.charIndex); }; }
-    if (onEnd && last) u.onend = u.onerror = onEnd;
-    speechSynthesis.speak(u);
+    est += [...t].reduce((n, c) => n + (/[\u3040-\u9fff]/.test(c) ? 230 : 62), 0) / u.rate;
+    u.onstart = () => { if (!begun) { begun = true; t0 = Date.now(); } if (onAt && job === ttsJob) onAt(at); };
+    if (onAt) u.onboundary = e => { if (e.name !== 'sentence' && job === ttsJob) onAt(at + e.charIndex); };
+    if (last) { u.onend = ended; u.onerror = () => { if (job === ttsJob) { ttsTill = 0; if (onEnd) onEnd(); } }; }
+    list.push(u);
   };
   const r = rate || 0.9, isZh = lang.startsWith('zh');
   if (lang.startsWith('en') || isZh) {
@@ -228,12 +239,16 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
         const other = i % 2 === 1;
         say1(t, other ? (isZh ? 'en-AU' : 'zh-TW') : lang, other ? (isZh ? 0.85 : 0.8) : r, at, i === end);
       });
-      return true;
+      go(); return true;
     }
   }
   say1(text, lang, r);
-  return true;
+  go(); return true;
 }
+/* The computer's voice: one line at a time. noTalk() stops it. ttsTill: about when the line is over, whatever the browser says. ttsCalm: when it is quiet again after a stop. */
+let ttsJob = 0, ttsTill = 0, ttsCalm = 0, ttsKeep = null;
+const ttsLoud = () => !!window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending || Date.now() < ttsTill);
+function noTalk() { if (!window.speechSynthesis) return; if (ttsLoud()) ttsCalm = Date.now() + 120; ttsJob++; ttsTill = 0; speechSynthesis.cancel(); }
 if (window.speechSynthesis) speechSynthesis.getVoices();
 const zh = t => speak(t, 'zh-TW', 0.8), en = t => speak(t, 'en-AU', 0.85), ja = t => { const id = YUKI_JA[t]; if (!id) return speak(t, 'ja-JP', 0.85); playClip('yuki-' + id).then(ok => { if (!ok) speak(t, 'ja-JP', 0.85); }); return true; }, es = t => speak(t, 'es-ES', 0.85);
 
@@ -447,7 +462,7 @@ function openPanel(title, build, onClose) {
 }
 function closePanel() {
   $('panel').classList.add('hidden'); $('panelBody').innerHTML = ''; const pk = document.querySelector('#panel .peek'); if (pk) pk.remove();
-  keyHandler = null; if (window.speechSynthesis) speechSynthesis.cancel();
+  keyHandler = null; noTalk();
   const f = panelClose; panelClose = null; if (f) f();
 }
 addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
@@ -748,8 +763,8 @@ const hasClip = async id => !!(VOICES[id] || await DB.get('hok:' + id).catch(() 
 const early = {}; function loadClip(id) { if (VOICES[id] && !early[id]) { early[id] = 1; fetch(VOICES[id]).catch(() => { early[id] = 0; }); } }   // so that it starts at once when it is wanted
 async function playClip(id, onEnd) {
   try {
-    const b = await DB.get('hok:' + id).catch(() => null), url = b ? URL.createObjectURL(b) : VOICES[id]; if (!url) return false;
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    const job = voxJob, b = await DB.get('hok:' + id).catch(() => null), url = b ? URL.createObjectURL(b) : VOICES[id]; if (!url) return false; if (job !== voxJob) return true;   // a newer voice took over
+    const loud = ttsLoud(); noTalk(); if (loud) { await new Promise(r => setTimeout(r, 120)); if (job !== voxJob) return true; }
     return await playVox(url, onEnd);
   } catch (e) {} return false;
 }

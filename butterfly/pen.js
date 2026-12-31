@@ -183,7 +183,7 @@ function penSays(el, text, isZh, cost) {
 let penStop = null;
 function penSwipe(units, text, isZh, plain) {
   if (penStop) penStop(); if (plain) talker = null;
-  const talk = (at, end) => speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, at, end);
+  let mine = 0; const talk = (at, end) => { speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, at, end); mine = ttsJob; };
   if (!units.length) { talk(); return; }
   const home = $('penBtn'), pen = h('div', { class: 'flypen' + (hasPen() ? '' : ' hidden') }, penIcon()), marks = [];
   const rect = i => units[i].range.getBoundingClientRect(), node = units[0].range.startContainer, on = () => node.isConnected;
@@ -224,7 +224,7 @@ function penSwipe(units, text, isZh, plain) {
   const stop = () => finish(true);
   penStop = stop;
   // She moved on, or the page changed shape: put the pen away and stop talking.
-  const watch = setInterval(() => { if (!on()) { finish(true); if (window.speechSynthesis) speechSynthesis.cancel(); } }, 120);
+  const watch = setInterval(() => { if (!on()) { finish(true); if (mine === ttsJob) noTalk(); } }, 120);
   const total = units.reduce((n, u, k) => n + long(k), 0), limit = setTimeout(() => finish(), 1500 + total * 2.5);
   place(...homeAt(), 0); document.body.append(pen); home.classList.add('out'); void pen.offsetWidth;
   const f = rect(0); place(f.left, f.bottom - 2, 550);

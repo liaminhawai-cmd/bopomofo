@@ -26,7 +26,7 @@ const TOWN_TALK = [
       { es: 'Un sombrero para mi pez. Tiene frío en la cabeza.', en: 'A hat for my fish. His head is cold.', back: '¿Un sombrero? ¿Para un pez?', ben: 'A hat? For a fish?' },
       { es: 'Quiero casarme con tu barco.', en: 'I want to marry your boat.', back: '¡Mi barco ya está casado!', ben: 'My boat has a husband!' },
       { es: 'Soy una patata. Hoy es mi cumpleaños.', en: 'I am a potato. Today is my birthday.', back: 'Pues... feliz cumpleaños, patata.', ben: 'Well... happy birthday, potato.' }],
-    ok: '¡El dragón! Vive en la roca grande, al final del puente. Pero la puerta está cerrada. Maite tiene la llave. Vende latas de pescado.', oken: 'He said the dragon lives on the big rock, at the end of the bridge. But the gate is locked. Maite has the key. She sells fish in tins.', sees: 'He points at the big rock. Then he points at the fish shop.' },
+    ok: '¡El dragón! Vive en la roca grande, al final del puente. Pero la puerta está cerrada. Maite tiene la llave. Vende latas de pescado.', oken: 'He said the dragon lives on the rock, at the end of the bridge. But the gate is locked. Maite has the key. She sells fish in tins.', sees: 'He points at the big rock. Then he points at the fish shop.' },
   { id: 'maite', at: [1330, 1316], goal: 'We need the key. Who sells fish in tins?',
     es: '¡Ay, qué desastre! Cada noche alguien se lleva mis latas más bonitas, las de color de oro. ¡Pero mi puerta está cerrada con llave! ¿Cómo entra?', en: 'She said, what a mess! Each night, somebody takes her best tins. The gold ones. But she locks the door! She wants to know how he gets in.',
     a: [{ es: 'Tiene alas. Entra volando por la ventana.', en: 'He has wings. He flies in at the window.' },
@@ -139,7 +139,7 @@ TASKS.walk = (t, reward, done) => {
   const dogAt = (x, y) => TOWN.dogs.map(d => [Math.hypot(x - d.at[0], y - d.at[1]), d.at[0], d.at[1]]).reduce((a, b) => b[0] < a[0] ? b : a);
 
   /* ─── Talking ─── */
-  const shut = () => { box.className = 'tbox2 hidden'; box.innerHTML = ''; busy = false; stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); keys = {}; };
+  const shut = () => { box.className = 'tbox2 hidden'; box.innerHTML = ''; busy = false; stopVox(); noTalk(); keys = {}; };
   const open = (who, ...kids) => { busy = true; vx = vy = 0; keys = {}; joy = null; stick.firstChild.style.transform = ''; act.classList.add('hidden'); give2.classList.add('hidden'); box.className = 'tbox2'; box.replaceChildren(faceOf(who), h('div', { class: 'words' }, h('div', { class: 'who' }, CAST[who].n), ...kids.filter(Boolean))); fitTo && 0; };
   const line = (who, x) => x.es ? h('div', { class: 'line tes' }, h('i', {}, x.es + ' '), h('button', { class: 'mini', onclick: () => { talker = who; es(x.es); } }, '🔊')) : x.zh ? h('div', { class: 'line cjk', html: rubyHTML(x.zh) }) : h('div', { class: 'line' }, x);
   const btns = (...b) => h('div', { class: 'btns' }, ...b.map(([t, f, c]) => h('button', { class: c === undefined ? 'go' : c, onclick: f }, t)));
@@ -190,15 +190,16 @@ TASKS.walk = (t, reward, done) => {
   const spanish = (q, t, end) => vox(q.id, t, 'es-ES', end), english = (id, t) => vox(id, t, 'en-AU');
   // What q says in Spanish, and then what it means. then: ▸ (nothing: the end of the talk). extra: more under it.
   function tell(q, t, mean, id, then, extra = [], thanks = false) {
-    const me = ++turn, next = h('button', { class: 'go nextb', onclick: () => step2() }, '▸'), bye = then && !thanks ? h('button', { class: 'mini', onclick: () => { turn++; shut(); } }, 'Bye! 👋') : null, left = bub(q.id, false, [h('div', { class: 'line tes' }, h('i', {}, t + ' '), again(() => spanish(q, t)))]);
+    const me = ++turn, next = h('button', { class: 'go nextb', onclick: () => step2() }, '▸'), bye = then && !thanks ? h('button', { class: 'mini', onclick: () => { turn++; shut(); } }, 'Bye! 👋') : null, left = bub(q.id, false, [h('div', { class: 'line tes' }, h('i', {}, t + ' '), again(() => spanish(q, t, after)))]);
     let on = 1; const last = () => { turn++; if (then) then(); else shut(); };
+    const after = () => setTimeout(step2, 350);
     const step2 = () => {
       if (me !== turn || on > 1) return; on = 2; next.onclick = null;
       const go = h('button', { class: 'go nextb', onclick: thanks ? () => { go.disabled = true; turn++; mySpanish(['gracias'], () => { if (go.isConnected) then(); }); } : last }, thanks ? '¡Gracias!' : '▸');
       panel('', left, id ? bub(id, true, [h('div', { class: 'line' }, mean + ' ', again(() => english(id, mean)))]) : bub('bf', true, [h('div', { class: 'line' }, 'I do not know what that means! Where are Ama and Bernie?')]), ...extra, h('div', { class: 'btns' }, bye, go));
-      if (id) english(id, mean); else stopVox();
+      if (id) english(id, mean); else { stopVox(); noTalk(); }
     };
-    panel('', left, h('div', { class: 'btns' }, bye, next)); spanish(q, t, () => setTimeout(step2, 350));
+    panel('', left, h('div', { class: 'btns' }, bye, next)); spanish(q, t, after);
   }
   const heard = id => { if (id) { w.heard = w.got; hudNow(); } };
   function talk(q) {
@@ -206,7 +207,7 @@ TASKS.walk = (t, reward, done) => {
     if (w.fed && w.fed[q.id] > 2) return say(q.id, { es: '¡Basta! Ahora no.' }, null);
     if (i < w.got) {   // she has been here before: the clue again, for as long as she needs it
       if (i === w.got - 1 && i < 2) { heard(id); return tell(q, q.ok, q.oken, id); }
-      return i === 2 ? tell(q, w.open ? '¡Buena suerte!' : '¡Pesa mucho! ¡Empujad las tres!', w.open ? 'He said good luck!' : 'He said it is very heavy. All three of us have to push!', id) : tell(q, '¡Buena suerte!', i ? 'She said good luck!' : 'He said good luck!', id);
+      return i === 2 ? tell(q, w.open ? '¡Buena suerte!' : '¡Pesa mucho! ¡Empujad las tres!', w.open ? 'He said good luck!' : 'He said it\'s very heavy. All three of us have to push!', id) : tell(q, '¡Buena suerte!', i ? 'She said good luck!' : 'He said good luck!', id);
     }
     if (i > w.got) return i === 2 ? tell(q, 'La puerta está cerrada. No hay llave, no hay puente.', 'He said the gate is locked. No key, no bridge.', id) : tell(q, '¡Hola! ¿Quieres una lata de pescado?', 'She said hello. She wants to know if you would like a tin of fish.', id);
     const ask = () => tell(q, q.es, q.en, id, () => answers(q, id));

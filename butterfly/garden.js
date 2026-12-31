@@ -164,7 +164,7 @@ function gStart(bed) {
 }
 let GD = {};
 const G_box = () => document.getElementById('garden');
-function closeGarden() { const b = G_box(); if (!b) return; b.remove(); document.documentElement.classList.remove('ingarden'); removeEventListener('resize', gFit); document.removeEventListener('keydown', gKey); clearTimeout(GD.t); if (penStop) penStop(); stopVox(); if (window.speechSynthesis) speechSynthesis.cancel(); GD = {}; }
+function closeGarden() { const b = G_box(); if (!b) return; b.remove(); document.documentElement.classList.remove('ingarden'); removeEventListener('resize', gFit); document.removeEventListener('keydown', gKey); clearTimeout(GD.t); if (penStop) penStop(); stopVox(); noTalk(); GD = {}; }
 function gFit() { const b = G_box(); if (!b) return; b.style.top = $('top').getBoundingClientRect().bottom + 'px'; if (GD.side) fitTo(GD.side, [GD.inner], .45); }
 function gKey(e) { if (e.key === 'Escape' && !penOn && !transOn && $('panel').classList.contains('hidden')) return closeGarden(); if (GD.key) GD.key(e.key); }
 /* Moving things by hand */

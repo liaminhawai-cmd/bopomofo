@@ -458,8 +458,8 @@ function sayLine(host, back, text, isZh, gap, then) {
     speak(text, isZh ? 'zh-TW' : 'en-AU', isZh ? 0.8 : 0.85, null, () => {
       if (over) return; over = true;
       if (Date.now() - t0 < 250 && !again) return wait(300, () => machine(true));   // it never got to say it
-      const hush = () => S0 && (S0.speaking || S0.pending) ? wait(150, hush) : wait(gap, go);
-      wait(need - (Date.now() - t0), hush);
+      const calm = () => S0 && (S0.speaking || S0.pending) ? wait(150, calm) : wait(gap, go);
+      wait(need - (Date.now() - t0), calm);
     });
   };
   const hers = by === 'bf' && sayingIn(isZh ? { zh: text } : text), id = hers && hers.whole && (S.myVoice || {})[hers.id] && hers.id;
@@ -549,7 +549,7 @@ function showLine(l, again) {
         // Always up for a good while, whatever the sound does.
         // The Mandarin only comes when the tease has been heard: if the clip stops early or never moves, she says it with the computer's voice.
         let went = false, told = false; const on = ms => () => wait(ms, () => { if (!went) { went = true; mandarin(); } });
-        const tell = () => { if (told || went) return; told = true; if (window.speechSynthesis) speechSynthesis.cancel(); wait(250, () => sayOut(HOK_EXTRA[0].zh, true, 300, on(500))); };
+        const tell = () => { if (told || went) return; told = true; noTalk(); wait(250, () => sayOut(HOK_EXTRA[0].zh, true, 300, on(500))); };
         const t0 = Date.now(), ended = () => Date.now() - t0 < 3000 ? tell() : on(1500)();
         if (!await playClip(HOK_EXTRA[0].id, ended)) tell();
         else { wait(2500, () => { if (VOX.currentTime < .3) { stopVox(); tell(); } }); wait(14000, () => { if (!told) on(0)(); }); }   // her clip is nearly 8 s long

@@ -466,6 +466,7 @@ function sayLine(host, back, text, isZh, gap, then) {
   if (id) myDB.get(id).then(b => b ? myPlay(b, 1, () => wait(gap, go)) : machine()); else machine();
   wait(8000 + gap, go);
 }
+let esAfter = false;
 function showLine(l, again) {
   const who = l[0], what = fillNames(l[1]), own = who === 'bf' && lineIn(what), mine = l[2] && l[2].play || own && (S.myVoice || {})[own] && own; myStop(); talker = who; REC.lines++;
   const c = CAST[who] || CAST._;
@@ -568,15 +569,18 @@ function showLine(l, again) {
     const re = who === 'bmama' && !what.only && !what.to && ES_REPLY[what.es], ear = h('button', { class: 'mini', onclick: () => { talker = who; es(what.es); } }, '🔊'), said = h('i', {}, what.es + ' ');
     const huh = !what.only && h('button', { class: 'choice hokbtn', onclick: () => {
       huh.disabled = true; if (answer) answer.classList.add('hidden'); const english = () => showLine([who, what.en], true);
-      talker = 'bf'; sayLine(huh, who, huh.textContent, false, 600, () => {
+      const after = () => {
         if (!re || !teaseNow('esLoud') || window.__fast) return english();
         said.textContent = what.es.toUpperCase() + ' '; said.classList.add('louder'); talker = who; es(what.es); setTimeout(() => { if (huh.isConnected) english(); }, 3800);
-      });
-    } }, c.n + ', I don\'t know how to speak Spanish!');
+      };
+      if (esAfter) { esAfter = false; return after(); }   // she has just recorded it: she has said it
+      if (mayAsk('nospanish')) return recordStep(askFor('nospanish'), () => { esAfter = true; showLine(l, true); });   // her first time saying it
+      talker = 'bf'; sayLine(huh, who, huh.textContent, false, 600, after);
+    } }, SAYINGS.nospanish.t);
     const answer = re && h('button', { class: 'choice hokbtn go', onclick: () => { huh.disabled = answer.disabled = true; talker = 'bf'; sayLine(answer, who, re, false, 300, goOn); } }, re);
     if (re) next.classList.add('hidden');
     body.append(h('div', { class: 'line' }, said, ear), ...(huh ? [h('div', { class: 'hokrow esrow' }, huh, answer || '')] : []));
-    setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
+    if (esAfter && huh) setTimeout(() => huh.click(), 0); else setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
     body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));
     setTimeout(() => ja(what.ja), 150);

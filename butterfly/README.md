@@ -116,7 +116,6 @@ There is no separate town and there are no side jobs. Everything is the story.
 - **Behind means behind.** The people stand at the front. Whatever drives, rides or walks past goes behind them (`behind`, `sendRider` in play.js),
   and is as big as it would be next to them.
 - `bag: 'rubbish'` on a scene: the picture for the word "bag" is a tied-up rubbish bag, not the backpack. On a choice: `pic: 'rubbish'`.
-- `audio/bf/`: one line of Butterfly's in a real voice (`REAL.bf`).
 - **Things to touch (touch.js):** `hot: [x, y]` or `hot: 'baron'` on a line about something somebody does: tapping it and ▸ do the same.
   `feed: ['dusty', '🥪🥪', bites]`: she puts the food in the mouth. Phones ring until she answers. In a car she drives. Butterfly flies to where she taps.
 - **A joke for a wrong answer costs no coins** (`gentle`). Only the wait.

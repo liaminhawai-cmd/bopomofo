@@ -172,7 +172,9 @@ EPISODES.push({
       ['bf', 'I will send a postcard to Captain Cocoa. He will be worried.'],
       ['bao', { zh: 'Captain Cocoa是誰？', en: 'Who is Cocoa?' }],
       ['bf', 'A choc bar with a cape. You would like him. He melts a lot.'],
-      ['bf', 'I cannot think AND write. I will say it. You write it!']
+      ['bf', 'I cannot think AND write.'],
+      { record: 'postcard', who: 'bf', ask: 'You say it out loud. Then I will not forget it!' },
+      ['bf', 'Now you can write it down for me!']
     ], task: { kind: 'build', hear: 'bf', title: '✉️ A postcard home', ask: 'Write what Butterfly says.', answer: 'I am in Taiwan with 外婆 . Do not melt', say: 'I am in Taiwan with 外婆. Do not melt!', decoys: ['an', 'on', 'wish', 'meet'] }, then: 'card2' },
     card2: { bg: 'twstreet', cast: ['bf', 'bao'], lines: [
       ['_', 'Butterfly sends the card. It takes a week to get to Melbourne. Captain Cocoa reads it under the shelf. "I will try," he says.']

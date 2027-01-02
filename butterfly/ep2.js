@@ -107,7 +107,7 @@ EPISODES.push({
       ['ama', { zh: 'Butterfly，來幫忙！', en: 'Butterfly, come and help me!' }]
     ], task: { kind: 'act', who: 'ama', lang: 'zh', title: '👂 外婆 is calling from the kitchen', intro: 'Listen to 外婆. Do what she says.',
       things: [{ id: 'bowl', e: '🥣' }, { id: 'cup', e: '🥤' }, { id: 'tea', e: '🫖' }, { id: 'sticks', e: '🥢' }],
-      spots: [{ id: 'table', e: 'table' }, { id: 'bao', e: '🥟' }, { id: 'door', e: '🚪' }],
+      spots: [{ id: 'table', e: 'table' }, { id: 'bao' }, { id: 'door', e: '🚪' }],
       steps: [{ say: '把碗放在桌子上。', drag: 'bowl', to: 'table' }, { say: '給包包一杯水。', drag: 'cup', to: 'bao' }, { say: '把茶放在門口，外公要回來了。', drag: 'tea', to: 'door' }] }, then: 'market' },
 
     market: { bg: 'market', cast: ['bf', 'bao'], lines: [
@@ -119,7 +119,7 @@ EPISODES.push({
     ], leads: { map: 'stalls', then: 'truck', thenPin: 'gate',
       // A shopping list, in any order. 蔡太太 is there all the time, but nobody says that she is the one who saw him.
       walk: { ask: 'Who saw the green man?', go: 'We have it all. Back to 外婆!', sign: 'The way out', todo: 1, miss: [['fish', ['bao', { zh: '我們還沒買魚！', en: 'We did not get the fish yet!' }]], ['flower', ['bao', { zh: '我們還沒買花！', en: 'We did not get the flowers yet!' }]], ['agong', ['bao', { zh: '外公呢？', en: 'Where is 外公?' }]], ['cai', ['bf', 'But where did the green man go? Somebody here must know!']]] },
-      list: [{ id: 'fish', pin: 'fish', who: 'wang', t: 'The fish stall', go: 'fish', clue: { e: '🐟', t: '外婆 wants a fish.' } }, { id: 'flower', pin: 'flower', who: 'hua', t: 'The flower stall', go: 'flower', clue: { e: '💐', t: '外婆 wants some flowers.' } }, { id: 'agong', pin: 'park', who: 'agong', t: 'The park', go: 'agong', clue: { e: '👴🏻', t: '外公 is in the park. He forgot to eat.' } }, { id: 'cai', pin: 'cai', who: 'cai', t: 'The vegetable stall', go: 'cai', clue: { e: '❓', t: 'A green man was here. Who saw him?' } }, { id: 'card', pin: 'post', t: 'Post a card to Captain Cocoa', go: 'card' }] } },
+      list: [{ id: 'fish', pin: 'fish', who: 'wang', t: 'The fish stall', go: 'fish', clue: { e: '🐟', t: '外婆 wants a fish.' } }, { id: 'flower', pin: 'flower', who: 'hua', t: 'The flower stall', go: 'flower', clue: { e: '💐', t: '外婆 wants some flowers.' } }, { id: 'agong', pin: 'park', who: 'agong', t: 'The park', go: 'agong', clue: { who: 'agong', t: '外公 is in the park. He forgot to eat.' } }, { id: 'cai', pin: 'cai', who: 'cai', t: 'The vegetable stall', go: 'cai', clue: { e: '❓', t: 'A green man was here. Who saw him?' } }, { id: 'card', pin: 'post', t: 'Post a card to Captain Cocoa', go: 'card' }] } },
 
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], goods: 'fish', lines: [
       ['wang', { zh: '魚喔！魚喔！好便宜喔！', en: 'Fish! Fish! Cheap fish!' }],

@@ -75,7 +75,7 @@ EPISODES.push({
     ], leads: { map: 'beach', then: 'van', thenPin: 'van',
       // The van is one of the huts. She can knock on any door, at any time. If she tells him what is odd, she has found him.
       walk: { ask: 'Where is the van?', peek: 'Knock, knock!', look: ['h0', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h8', 'h9'], doubt: [['_', 'Knock, knock!'], ['_', '"There is nobody in here!" says the hut.']], bye: 'Oh. OK. Bye!', tell: 'Huts do not talk. And huts do not have wheels!', found: [['_', '"Oh, broccoli," says the hut.']] },
-      list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls', clue: { e: '🐦', t: 'The gulls sat on a hut. The hut yelled at them!' } }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags', clue: { e: '<svg viewBox="0 0 60 50"><text x="30" y="42" text-anchor="middle" font-size="44" font-weight="700" font-family="Fredoka,sans-serif" fill="#3b2a3d">10</text></svg>', t: 'There are ten huts. Yesterday there were nine.' } }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby', clue: { e: '🍦', t: 'The Baron drove up to the huts.' } }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary', clue: { e: '<svg viewBox="0 0 60 54"><path d="M10 42 V22 L30 5 L50 22 V42Z" fill="#a6d694" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="44" r="7" fill="#3b2a3d"/><circle cx="41" cy="44" r="7" fill="#3b2a3d"/></svg>', t: 'Gary drew a hut. It has wheels!' } }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower', clue: { e: '<svg viewBox="0 0 60 54"><path d="M30 4 Q52 30 46 40 Q40 52 30 52 Q20 52 14 40 Q8 30 30 4Z" fill="#58a64e" stroke="#3b2a3d" stroke-width="4"/></svg>', t: 'Look for green drips on the sand.' } }] } },
+      list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls', clue: { who: 'gary', t: 'The gulls sat on a hut. The hut yelled at them!' } }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags', clue: { e: '<svg viewBox="0 0 60 50"><text x="30" y="42" text-anchor="middle" font-size="44" font-weight="700" font-family="Fredoka,sans-serif" fill="#3b2a3d">10</text></svg>', t: 'There are ten huts. Yesterday there were nine.' } }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby', clue: { e: '🍦', t: 'The Baron drove up to the huts.' } }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary', clue: { e: '<svg viewBox="0 0 60 54"><path d="M10 42 V22 L30 5 L50 22 V42Z" fill="#a6d694" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="44" r="7" fill="#3b2a3d"/><circle cx="41" cy="44" r="7" fill="#3b2a3d"/></svg>', t: 'Gary drew a hut. It has wheels!' } }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower', clue: { e: '<svg viewBox="0 0 60 54"><path d="M30 4 Q52 30 46 40 Q40 52 30 52 Q20 52 14 40 Q8 30 30 4Z" fill="#58a64e" stroke="#3b2a3d" stroke-width="4"/></svg>', t: 'Look for green drips on the sand.' } }] } },
 
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'This is Gary. He is a seagull. He writes about chips in a little book.'],
@@ -122,7 +122,7 @@ EPISODES.push({
       ['kylie', 'Oh, not again. Oi! Beach helpers! Can you read?']
     ], task: { kind: 'act', who: 'kylie', lang: 'en', read: true, title: '🪧 Kylie\'s signs', intro: 'Kylie holds up a sign. Do what it says.',
       things: [{ id: 'hat', e: '👒' }, { id: 'chips', e: '🍟' }, { id: 'flag', e: '🚩' }, { id: 'cream', e: '🧴' }],
-      spots: [{ id: 'cocoa', e: '🍫' }, { id: 'gary', e: '🐦' }, { id: 'sand', e: '🏖️' }, { id: 'ruby', e: '👧🏽' }],
+      spots: [{ id: 'cocoa' }, { id: 'gary' }, { id: 'sand', e: '🏖️' }, { id: 'ruby' }],
       steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
     tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], look: { cocoa: 'hat' }, lines: [
       ['kylie', 'Good on ya! Best beach helpers ever.'],
@@ -139,7 +139,7 @@ EPISODES.push({
       ['_', 'Ruby is sitting on the sand. She has an ice cream. It is green. It has a stalk.'],
       ['ruby', 'I asked for choc. I got broccoli. With SPRINKLES. This is the worst day of my life.', { mood: 'cross' }],
       ['bf', 'What did the man in the van look like?']
-    ], task: { kind: 'type', title: '👧🏽 Ruby tells you', text: 'He was big and green. He had a monocle. He said, "Mwa ha ha." He had a long black cape.', ask: 'What colour was his cape?', a: ['black'] }, then: 'ruby2' },
+    ], task: { kind: 'type', title: '💬 Ruby tells you', text: 'He was big and green. He had a monocle. He said, "Mwa ha ha." He had a long black cape.', ask: 'What colour was his cape?', a: ['black'] }, then: 'ruby2' },
     ruby2: { bg: 'beach', cast: ['bf', 'ruby'], look: { ruby: 'cone' }, lines: [
       ['bf', 'It is the Baron. Do not worry, Ruby. You will get a choc ice cream soon.'],
       ['ruby', 'Promise?'],
@@ -224,7 +224,7 @@ EPISODES.push({
       ['_', 'Grandad goes up a ladder into an apple tree. He shouts, "Mmmf mmf!" His mouth is full of apple. So he drops down a note.', { out: ['grandad'] }]
     ], task: { kind: 'act', who: 'grandad', lang: 'en', read: true, title: '🍎 Grandad is up the tree', intro: 'A note drops out of the tree. Do what it says.',
       things: [{ id: 'red', e: '🍎' }, { id: 'green', e: '🍏' }, { id: 'pear', e: '🍐' }, { id: 'water', e: '💧' }],
-      spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao', e: '🥟' }, { id: 'box', e: '📦' }, { id: 'cocoa', e: '🍫' }],
+      spots: [{ id: 'bucket', e: '🪣' }, { id: 'bao' }, { id: 'box', e: '📦' }, { id: 'cocoa' }],
       steps: [{ say: 'Put the red apple in the bucket!', drag: 'red', to: 'bucket' }, { say: 'Give the green apple to 包包!', drag: 'green', to: 'bao' }, { say: 'Put the pear in the box!', drag: 'pear', to: 'box' }, { say: 'Quick! Give the water to Captain Cocoa. He is about to melt!', drag: 'water', to: 'cocoa' }] },
       then: 'marsh2' },
     marsh2: { bg: 'marsh', cast: ['bf', 'bao', 'cocoa', 'bmama', 'grandad'], look: { cocoa: 'hat' }, lines: [

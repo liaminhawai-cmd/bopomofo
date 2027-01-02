@@ -179,7 +179,7 @@ EPISODES.push({
       ['_', '外公 jumps up. All the visitors scream. One of the clay soldiers has just put his glasses straight!', { in: ['agong'], mood: { guide: 'shocked', bf: 'laugh' } }]
     ], ask: 'What will you tell the visitors?', choose: [
       { t: '🗿 He is a soldier. He is on a break.', go: 'break' },
-      { t: '👴🏻 He is my grandpa. Sorry!', go: 'sorry' }] },
+      { t: '💬 He is my grandpa. Sorry!', go: 'sorry' }] },
     break: { bg: 'soldiers', cast: ['bf', 'bao', 'agong', 'long', 'guide'], lines: [
       ['_', 'The visitors believe her. They all want a photo with him.'],
       ['agong', { zh: '我兩千歲了！', en: 'I am two thousand years old!' }, { mood: 'laugh' }],

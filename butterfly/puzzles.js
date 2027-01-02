@@ -8,7 +8,7 @@ const TABLE_PIC = '<svg viewBox="0 0 120 80" width="104" height="69"><g stroke="
 /* act with read: true: she reads each thing to do and does it (English: Zoe does not need listening practice in English).
    act: listen only (no words on screen) and do what you hear.
    { kind:'act', title, intro, lang:'zh'|'en', who:'ama',
-     things:[{ id:'fish', e:'🐟' }], spots:[{ id:'table', e:'table' }]   (there is no emoji of a table, so 'table' is drawn),
+     things:[{ id:'fish', e:'🐟' }], spots:[{ id:'table', e:'table' }]   (there is no emoji of a table, so 'table' is drawn; no e = the id is somebody, and they are drawn),
      steps:[{ say:'把魚放在桌子上。', drag:'fish', to:'table' }, { say:'…', tap:'fish' }] }
    Drag a thing onto a spot (or tap the thing, then the spot). The words show only after. */
 Object.assign(TASKS, {
@@ -26,7 +26,9 @@ Object.assign(TASKS, {
       replay.onclick = speakIt; if (t.read) replay.classList.add('hidden');
       const board = h('div', { class: 'actboard noruby' });
       const spotEls = {}, thingEls = {};
-      const spots = h('div', { class: 'actspots' }, ...t.spots.map(s => spotEls[s.id] = h('div', { class: 'actspot', 'data-id': s.id }, s.e === 'table' ? h('span', { class: 'ae tablepic', html: TABLE_PIC }) : h('span', { class: 'ae' }, s.e))));
+      // A place that is a person is drawn as that person, with what they have on right now.
+      const someone = id => { const f = figure(id); f.classList.add('actwho'); wear(f, stageAt(sceneOf(cur.scene)).look[id]); return f; };
+      const spots = h('div', { class: 'actspots' }, ...t.spots.map(s => spotEls[s.id] = h('div', { class: 'actspot', 'data-id': s.id }, s.e === 'table' ? h('span', { class: 'ae tablepic', html: TABLE_PIC }) : !s.e ? someone(s.id) : h('span', { class: 'ae' }, s.e))));
       const things = h('div', { class: 'actthings' }, ...shuffle(t.things).map(x => thingEls[x.id] = h('button', { class: 'actthing', 'data-id': x.id }, x.e)));
       board.append(things, spots);
       const step = () => t.steps[i];
@@ -35,7 +37,7 @@ Object.assign(TASKS, {
         const st = step();
         if (!t.read) said.append(h('div', { class: t.lang === 'en' ? '' : 'cjk' }, '✓ ' + st.say));
         track(t.read ? 'en:read' : t.lang === 'en' ? 'en:listen' : 'zh:listen', tries === 0, st.say);
-        if (st.to) { const th = thingEls[st.drag]; spotEls[st.to].append(th); th.classList.add('placed'); }
+        if (st.to) { const th = thingEls[st.drag]; spotEls[st.to].append(th); th.classList.add('placed'); spotEls[st.to].classList.add('got'); }
         else thingEls[st.tap].classList.add('placed');
         tries = 0; i++;
         if (i < t.steps.length) { fb.textContent = t.read ? 'Yes! Here is the next one.' : 'Yes! Listen for the next one...'; setTimeout(speakIt, 900); return; }

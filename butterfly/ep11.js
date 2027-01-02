@@ -248,7 +248,7 @@ EPISODES.push({
       ['_', 'Then Dusty yells. It is a very long yell.', { out: ['dusty'] }],
       ['grandad', 'Was that English?', { mood: 'shocked' }],
       ['bf', 'So much for my day off.']
-    ], task: { kind: 'readpick', title: '🤠 What did Dusty say?', text: 'Hey! I need a flashlight for the restroom! Bruce is in there! And who put my jelly in the trash?',
+    ], task: { kind: 'readpick', title: '💬 What did Dusty say?', text: 'Hey! I need a flashlight for the restroom! Bruce is in there! And who put my jelly in the trash?',
       drag: 'What would Grandad call it? Drag his words onto Dusty\'s words. One word does not belong.', words: true, spare: 'trolley', pics: { flashlight: 'torch', restroom: 'toilet', jelly: 'jam', trash: 'bin' }, why: 'Grandad runs off to get a torch. He says sorry about the jam.' }, then: 'list' },
     list: { bg: 'sockday', cast: ['bf', 'bao', 'bmama', 'grandad', 'dusty'], lines: [
       ['_', 'Dusty comes back. Dusty sits down and writes a list.', { look: { dusty: '' } }]

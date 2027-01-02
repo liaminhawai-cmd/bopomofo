@@ -67,7 +67,7 @@ EPISODES.push({
       ['bf', { zh: '外婆，那不是血！那是甜菜根！', en: 'It is not blood, 外婆! It is beetroot!' }]
     ], ask: '外婆 does not trust this burger. What now?', choose: [
       { t: '🥢 Give her some chopsticks', go: 'sticks' },
-      { t: '👩🏻‍🍳 Let her into the kitchen', go: 'kitchen' }] },
+      { t: '🚪 Let her into the kitchen', go: 'kitchen' }] },
     sticks: { bg: 'burger', cast: ['bf', 'bao', 'ama', 'shane'], lines: [
       ['_', '外婆 picks the burger to bits with her chopsticks. She puts it into nine small piles. Now it is a proper dinner.'],
       ['shane', 'That is the best thing I have ever seen.'],

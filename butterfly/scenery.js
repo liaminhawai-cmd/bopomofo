@@ -33,6 +33,10 @@ function marketSteam(at) {
 
 /* ---------- Something moves in the picture, for one line: { act: 'clawsock' } ---------- */
 const ACTS = {
+  // 包包 and the claw machine. In: he runs at the slot and hops in, then he comes up between the toys (game.css). Grab: the claw goes to him, down, shuts, and lifts him. Out: he falls, and he shoots out of the slot with the sock.
+  clawin: st => slotHop(st, true), clawout: st => slotHop(st, false),
+  clawgrab: () => { if (!window.__fast) [[0, 300], [180, 300], [360, 300], [700, 240], [880, 220], [1060, 200], [1450, 160], [1520, 140], [1900, 320], [2100, 360], [2300, 400]].forEach(([ms, f]) => setTimeout(() => { if ($('stage').dataset.act === 'clawgrab') pop(f); }, ms)); return h('i'); },
+  clawbao: () => h('i'),
   // Down the Great Wall on a pillow (外公), or on 包包 (Butterfly). The camera goes with them: the wall, the towers and the hills rush past.
   wallslide: st => wallRide(['agong'], 'pillow'),
   baoslide: st => wallRide(['bf', 'bao'], ''),
@@ -58,6 +62,29 @@ const ACTS = {
     return h('div', { class: 'sneezeact', style: `left:${r.left + r.width / 2 - s.left}px;bottom:${s.bottom - r.bottom + r.height * .35}px` }, ...Array.from({ length: 12 }, (_, i) => h('i', { style: `--x:${(i % 2 ? 1 : -1) * (6 + i * 2.1)}cqw;--y:${-(i * 7 % 23) + 4}cqh;--c:${['#f59ab8', '#ffd45e', '#fff', '#b58ae0'][i % 4]}` })));
   }
 };
+ACTS.clawin.brings = ACTS.clawout.brings = 'bao';
+function slotHop(st, into) {
+  if (window.__fast) return null;
+  const SOCK = '<svg viewBox="-26 -12 84 116"><path d="M-20 0 H16 V52 Q16 62 30 68 L50 76 Q62 96 34 98 L-4 88 Q-22 80 -20 60Z" fill="#6cb04e" stroke="#3b2a3d" stroke-width="6" stroke-linejoin="round"/><path d="M-23 -6 H19 V14 H-23Z" fill="#fff" stroke="#3b2a3d" stroke-width="6"/></svg>';
+  const box = h('div', { class: 'slotact' }), late = [], anims = [], av = () => st.querySelector('.castrow .av[data-id=bao]'), z = st.getBoundingClientRect().width / st.offsetWidth || 1, s = st.getBoundingClientRect(), wait = (f, ms) => late.push(setTimeout(() => { if (box.isConnected) f(); }, ms));
+  const slot = artPoint([407, 398]) || [34, 57], S0 = [slot[0] / 100 * st.offsetWidth, slot[1] / 100 * st.offsetHeight];
+  const mid = r => [(r.left + r.width / 2 - s.left) / z, (r.top + r.height * .6 - s.top) / z, r.width / z, r.height / z];
+  const fly = (el, a, b, up, ms, k0, k1, spin) => { const pts = Array.from({ length: 15 }, (_, i) => { const k = i / 14, x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k - Math.sin(k * Math.PI) * up; return { transform: `translate(${x}px, ${y}px) rotate(${spin * k}deg) scale(${k0 + (k1 - k0) * k})` }; }), q = el.animate(pts, { duration: ms, fill: 'both' }); anims.push(q); return q; };
+  const doll = r => { const b = h('div', { class: 'slotbao', style: `width:${r[2]}px;height:${r[3]}px;margin:${-r[3] * .6}px 0 0 ${-r[2] / 2}px` }, figure('bao')); box.append(b); return b; };
+  if (into) {
+    const a = av(), r0 = a && a.querySelector('.fig').getBoundingClientRect(); if (!r0 || !r0.width) return null; const r = mid(r0), b = doll(r);
+    pop(420); fly(b, r, S0, st.offsetHeight * .3, 850, 1, .3, -360); wait(() => { b.remove(); pop(190); }, 850); [1500, 1620, 1760].forEach((ms, i) => wait(() => pop(300 + i * 90), ms));
+  } else {
+    wait(() => { const a = av(); if (!a) return; a.classList.add('slotwait'); }, 0); pop(520); wait(() => pop(150), 420); [620, 720, 820].forEach((ms, i) => wait(() => pop(210 - i * 20), ms));   // he rattles down inside
+    wait(() => {
+      const a = av(); if (!a) return; const r = mid(a.querySelector('.fig').getBoundingClientRect()), b = doll(r), sock = h('div', { class: 'slotsock', style: `width:${r[2] * .36}px`, html: SOCK }); box.append(sock); pop(880);
+      fly(b, S0, r, st.offsetHeight * .16, 700, .25, 1, 360); fly(sock, S0, [r[0] + r[2] * 1.15, r[1] + r[3] * .12], st.offsetHeight * .3, 1000, .3, 1, -280);
+      wait(() => { b.remove(); a.classList.remove('slotwait'); pop(130); a.querySelector('.fig').animate([{ transform: 'scale(1.35, .55)', transformOrigin: '50% 100%' }, { transform: 'scale(.9, 1.15)', transformOrigin: '50% 100%' }, { transform: 'none', transformOrigin: '50% 100%' }], { duration: 420 }); }, 700);
+    }, 980);
+  }
+  box.stop = () => { late.forEach(clearTimeout); anims.forEach(x => x.cancel()); st.querySelectorAll('.slotwait').forEach(x => x.classList.remove('slotwait')); };
+  return box;
+}
 function stageAct(name) {
   const st = $('stage'), was = st.querySelector('.actnow'); st.dataset.act = name || '';   // some acts are part of the picture (the claw machine): game.css
   if (was) { if (was.dataset.act === name) return; if (was.stop) was.stop(); was.remove(); }

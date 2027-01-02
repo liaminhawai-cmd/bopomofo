@@ -14,7 +14,7 @@ const DEV = {
     if ($('devbar')) $('devbar').remove();
     if (!DEV.on && !DEV.parent) return;
     document.body.append(h('div', { id: 'devbar', class: 'noruby' }, ...(DEV.on
-      ? [h('button', { onclick: () => DEV.open() }, '🛠 TEST'), h('button', { onclick: () => DEV.skip() }, 'Skip scene ⏭'), DEV.picked() ? h('button', { onclick: DEV.keep }, '✓ Play from here') : null, h('button', { onclick: DEV.stop }, '✕ Stop')]
+      ? [h('button', { onclick: () => DEV.open() }, '🛠 TEST'), h('button', { onclick: () => DEV.skip() }, 'Skip scene ⏭'), window.__fast ? h('button', { onclick: () => { window.__fast = false; sessionStorage.removeItem('butterfly-dev-fast'); DEV.bar(); } }, '⏩ Animations are OFF') : null, DEV.picked() ? h('button', { onclick: DEV.keep }, '✓ Play from here') : null, h('button', { onclick: DEV.stop }, '✕ Stop')]
       : [h('button', { onclick: grownPanel }, '👨 Parent'), h('button', { 'aria-label': 'Turn parent mode off', onclick: DEV.parentOff }, '✕')])));
   },
   on: !GUEST && !!sessionStorage.getItem('butterfly-dev'),
@@ -100,7 +100,7 @@ const DEV = {
           btn('+100 🪙', () => { S.coins += 100; save(); paintTop(); }),
           btn('0 🪙', () => { S.coins = 0; save(); paintTop(); }),
           btn('Fill the bag', () => { S.bagWas = S.bagWas || Object.assign({}, S.items); Object.keys(ITEMS).forEach(k => { S.items[k] = S.items[k] || today(); }); save(); paintTop(); toast('Everything is in the bag'); }),
-          btn(fast ? '⏩ No waiting: ON' : '⏩ No waiting: off', () => { window.__fast = !fast; sessionStorage[fast ? 'removeItem' : 'setItem']('butterfly-dev-fast', '1'); DEV.panel(); }),
+          btn(fast ? '⏩ Animations: OFF' : '⏩ Animations: on', () => { window.__fast = !fast; sessionStorage[fast ? 'removeItem' : 'setItem']('butterfly-dev-fast', '1'); DEV.bar(); DEV.panel(); }),
           btn('🔊 Sound check', () => window.open('sounds.html', '_blank')),
           btn('Grown-ups page', grownPanel)),
         h('h3', {}, 'Go to a scene (it starts new each time)'));
@@ -127,5 +127,5 @@ const DEV = {
     for (let n = 3; n <= typed.length; n++) if (/^[A-Z]/.test(typed.slice(-n)) && hash('butterfly-salt:' + typed.slice(-n).toLowerCase()) === CFG.pwHash) { typed = ''; e.preventDefault(); return DEV.parentOn(); }
   });
 }
-if (DEV.on && sessionStorage.getItem('butterfly-dev-fast')) window.__fast = true;
+if (DEV.on && sessionStorage.getItem('butterfly-dev-fast')) { window.__fast = true; DEV.bar(); }
 DEV.bar();

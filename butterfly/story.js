@@ -341,8 +341,8 @@ function onPhone(id, quiet) {
 function stageNow(sc, quiet) {
   const now = stageAt(sc); onPhone(now.call, quiet); $('stage').classList.toggle('dim', !!now.dark); $('stage').classList.toggle('bare', now.bare); $('stage').classList.toggle('dusk', now.dark === 'dusk'); if (now.act) document.querySelectorAll('#stage .av.aloft, #stage .av[style*="left"]').forEach(flitHome); stageAct(now.act); if (sc.ride) rideAt(now.go, quiet);
   document.querySelectorAll('#stage .castrow .av').forEach(a => {
-    const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id);
-    if (was !== is && !quiet && !window.__fast) {
+    const id = a.dataset.id, was = a.classList.contains('away'), is = now.away.has(id), own = (ACTS[now.act] || {}).brings === id;   // own: the act moves this one itself
+    if (was !== is && !quiet && !window.__fast && !own) {
       if (is) { const g = a.cloneNode(true); a.classList.add('away'); const b = a.parentNode; a.after(g); g.animate(now.up ? [{}, { transform: 'translate(40cqw, -90cqh) rotate(200deg)' }] : [{}, { transform: 'translateX(-3cqw)', offset: .25 }, { transform: 'translateX(110cqw)' }], { duration: now.up ? 1700 : 900, easing: 'ease-in' }).onfinish = () => g.remove(); }
       else { a.classList.remove('away'); a.animate([{ transform: 'translateX(60cqw)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,1.2,.5,1)' }); }
     } else a.classList.toggle('away', is);

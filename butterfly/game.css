@@ -904,8 +904,16 @@ html:not(.phone) #app:has(#stage.storymap) #talk { min-height: 128px; }
 
 /* The claw machine with the sock (scene-art.js SOCK_GAME). Nothing moves: the sock lies on the toys. */
 .clawbaoin { visibility: hidden; } .clawsockin { transform: translateY(26px); }
-:is(#stage, .memstage)[data-act=clawin] .clawbaoin { visibility: visible; transform: translate(-46px, 40px); }
-:is(#stage, .memstage)[data-act=clawbao] .clawsockin, :is(#stage, .memstage)[data-act=clawout] .clawsockin { visibility: hidden; }
+:is(#stage, .memstage):is([data-act=clawin], [data-act=clawgrab], [data-act=clawbao]) .clawbaoin { visibility: visible; } :is(#stage, .memstage):is([data-act=clawin], [data-act=clawgrab]) .clawbaoin { transform: translate(-46px, 40px); }
+:is(#stage, .memstage):is([data-act=clawout], [data-act=clawdone]) .clawsockin { visibility: hidden; } .castrow .av.slotwait { visibility: hidden; }
+#stage[data-act=clawin] .clawbaoin { animation: clawup .8s 1.45s cubic-bezier(.3, 1.6, .5, 1) backwards; } @keyframes clawup { from { transform: translate(-46px, 150px); } }
+/* The claw: over to him, down, shut, up. Then it swings. He has the sock. */
+:is(#stage, .memstage)[data-act=clawgrab] .clawarmin { animation: clawgo 2.7s ease-in-out, clawsway 2.2s 2.7s linear infinite; } :is(#stage, .memstage)[data-act=clawgrab] .clawbaoin { animation: clawlift 2.7s ease-in-out both, clawsway 2.2s 2.7s linear infinite; } :is(#stage, .memstage)[data-act=clawgrab] .clawsockin { animation: clawsocklift 2.7s ease-in-out both, clawsocksway 2.2s 2.7s linear infinite; }
+:is(#stage, .memstage)[data-act=clawbao] :is(.clawbaoin, .clawarmin) { animation: clawsway 1.1s linear infinite; } :is(#stage, .memstage)[data-act=clawbao] .clawsockin { animation: clawsocksway 1.1s linear infinite; }
+@keyframes clawgo { 0% { transform: translate(0, 0); } 26% { transform: translate(-46px, 0); } 54%, 66% { transform: translate(-46px, 44px); } 100% { transform: translate(0, 0); } } @keyframes clawlift { 0%, 52% { transform: translate(-46px, 40px); } 57% { transform: translate(-46px, 46px); } 66% { transform: translate(-46px, 40px); } 100% { transform: translate(0, 0); } } @keyframes clawsocklift { 0%, 66% { transform: translate(0, 26px); } 100% { transform: translate(40px, 22px); } }
+@keyframes clawsway { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-16px, 6px); } 50% { transform: translate(0, 0); } 75% { transform: translate(16px, 6px); } } @keyframes clawsocksway { 0%, 100% { transform: translate(40px, 22px); } 25% { transform: translate(24px, 28px); } 50% { transform: translate(40px, 22px); } 75% { transform: translate(56px, 28px); } }
+#stage[data-act=clawout] .clawbaoin { visibility: visible; animation: clawfall .55s ease-in both; } #stage[data-act=clawout] .clawsockin { visibility: visible; animation: clawsockfall .55s ease-in both; } @keyframes clawfall { from { transform: translate(0, 0); } to { transform: translate(0, 130px); } } @keyframes clawsockfall { from { transform: translate(40px, 22px); } to { transform: translate(40px, 150px); } } .memstage[data-act=clawout] .clawsockin { visibility: hidden; }
+.slotact { position: absolute; inset: 0; pointer-events: none; z-index: 5; } .slotbao, .slotsock { position: absolute; left: 0; top: 0; } .slotbao .fig { position: static; display: block; width: 100%; height: 100%; } .slotbao .fig svg, .slotsock svg { width: 100%; height: 100%; overflow: visible; display: block; } .slotsock { aspect-ratio: 84 / 116; translate: -50% -50%; }
 
 /* Someone on the map has an adventure for her */
 .pin.wants .spot::before { display: none; } .pin.wants::after { content: '!'; position: absolute; left: 50%; bottom: calc(100% + min(13cqh, 84px)); translate: -50% 0; min-width: 1.5em; font: 700 min(5cqh, 30px)/1.5 Fredoka, sans-serif; text-align: center; color: #fff; background: #e5484d; border: 3px solid var(--ink); border-radius: 50%; z-index: 3; animation: wantbob 1.2s ease-in-out infinite alternate; } @keyframes wantbob { to { translate: -50% -6px; } }
@@ -915,6 +923,7 @@ html:not(.phone) #app:has(#stage.storymap) #talk { min-height: 128px; }
 .clawgame .note { margin: 0; font-size: clamp(17px, 2.6vw, 25px); line-height: 1.45; }
 .clawbox { background: #6d5aa8; border: 4px solid var(--ink); border-radius: 18px; padding: 10px; }
 .clawbox svg { display: block; width: 100%; height: min(38vh, 300px); background: #e6f7fd; border: 3px solid var(--ink); border-radius: 10px; }
+.clawbox .cf { transition: rotate .22s; transform-origin: 0 48px; } .clawbox .arm.wide .cf1 { rotate: 16deg; } .clawbox .arm.wide .cf2 { rotate: -16deg; } .clawbox .arm.shut .cf1 { rotate: -7deg; } .clawbox .arm.shut .cf2 { rotate: 7deg; }
 .clawkeys { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
 .clawkeys button { width: clamp(44px, 7vw, 62px); height: clamp(44px, 7vw, 62px); min-width: 0; padding: 0; border-radius: 50%; border: 4px solid var(--ink); font-size: 24px; touch-action: none; user-select: none; -webkit-user-select: none; }
 .clawkeys .slotk { border-radius: 10px; background: #33304a; } .clawkeys .slotk.in { opacity: .5; } .clawkeys .stick { display: flex; gap: 4px; align-items: center; } .clawkeys .stick i { width: 14px; height: 44px; border-radius: 8px; background: #33304a; position: relative; transition: rotate .15s; transform-origin: 50% 100%; } .clawkeys .stick i::before { content: ''; position: absolute; left: 50%; top: -10px; width: 24px; height: 24px; border-radius: 50%; background: #ffd45e; border: 3px solid var(--ink); translate: -50% 0; }
@@ -922,7 +931,6 @@ html:not(.phone) #app:has(#stage.storymap) #talk { min-height: 128px; }
 @media (max-width: 620px) { .clawgame { grid-template-columns: 1fr; } }
 .castrow .av[data-look~=stick] { margin: 0 9cqw; }
 .mend { font-weight: 700; } .mend.e-s { color: #0b7a6b; } .mend.e-ed { color: #c2316b; } .mend.e-ing { color: #2b62c9; }
-:is(#stage, .memstage)[data-act=clawbao] .clawbaoin { visibility: visible; } :is(#stage, .memstage)[data-act=clawbao] :is(.clawbaoin, .clawarmin) { animation: clawbaoin 1.8s ease-in-out infinite alternate; } @keyframes clawbaoin { from { transform: translate(-14px, 14px); } to { transform: translate(14px, 0); } }
 
 /* Rides (ride.js): the strips roll past, the car bounces a little, the people sit behind the doors. */
 .roll { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: roll 13s linear infinite; will-change: transform; } .roll svg { width: 100%; height: 100%; } @keyframes roll { to { transform: translateX(-50%); } }

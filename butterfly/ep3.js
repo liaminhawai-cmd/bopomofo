@@ -99,10 +99,10 @@ EPISODES.push({
       then: 'claw2' },
     claw2: { set: { sockspot: 'in the claw machine' }, bg: 'claw', cast: ['bf', 'bao'], lines: [
       ['_', 'That claw drops the sock every time. So 包包 climbs in to help.', { out: ['bao'], act: 'clawin' }],
-      ['_', 'The claw goes down. It grabs 包包!', { act: 'clawbao' }],
+      ['_', 'The claw goes down. It grabs 包包!', { act: 'clawgrab' }],
       ['bao', { zh: '救命啊！', en: 'Help!' }, { act: 'clawbao' }],
       ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { in: ['bao'], look: { bao: 'squash' }, act: 'clawout' }],
-      ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawout' }]
+      ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawdone' }]
     ], back: true },
 
     poster: { bg: 'night', cast: ['bf', 'bao'], lines: [

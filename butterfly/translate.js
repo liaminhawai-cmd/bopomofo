@@ -40,10 +40,14 @@ function setTrans(on) {
 }
 function transRead(x, y, target) {
   const w = wordAt(x, y, target); setTrans(false); if (!w) return;
+  // Spanish and Taiwanese are in slanted letters. This machine only knows English and Chinese.
+  const near = !w.zh && w.range.startContainer.parentElement.closest('i:not(.eng)');
+  if (near || !w.zh && /[áéíóúñü]/i.test(w.text)) return toast('“' + w.text + '” is ' + (near && near.classList.contains('tai') ? 'Taiwanese' : 'Spanish') + '. 外公\'s machine only knows English and Chinese.');
   const name = w.zh ? NAMES_ZH.includes(w.text) : isName(w.text), to = name ? null : w.zh ? ZH2EN[w.text] : enToZh(w.text);
   if (!w.zh && /^the$/i.test(w.text)) return toast('Chinese has no word for “the”. Lucky Chinese!');
   if (to && to[0] === '(') return toast('“' + w.text + '” ' + to.slice(1, -1) + '.');
   if (name) return toast('“' + w.text + '” is a name. It stays the same!');
+  if (!to && !w.zh && NOISES.test(w.text)) return toast('“' + w.text + '” is just a noise!');
   if (!to) return toast('The old translator goes beep. It does not know that one.');
   if (S.coins < CFG.transCost) return tooPoor(CFG.transCost);
   lastTap = $('transBtn'); spend(CFG.transCost, 'Translated: ' + w.text); track(w.zh ? 'zh:pen' : 'en:pen', false, w.text);

@@ -560,7 +560,7 @@ function showLine(l, again) {
     const again = h('button', { class: 'mini', onclick: () => hokSay(ph) }, '🔊');
     if (who === 'ama' && !what.to) loadClip(HOK_EXTRA[0].id);
     const row = h('div', { class: 'hokrow' }, huh, answer);
-    body.append(h('div', { class: 'line' }, h('i', {}, roman + ' '), again), look, tease, zhEl, row);
+    body.append(h('div', { class: 'line' }, h('i', { class: 'tai' }, roman + ' '), again), look, tease, zhEl, row);
     next.classList.add('hidden');
     hokSay(ph); huh.classList.remove('hidden'); answer.classList.remove('hidden');
   } else if (what.es) {
@@ -583,7 +583,7 @@ function showLine(l, again) {
     body.append(h('div', { class: 'line' }, said, ear), ...(huh ? [h('div', { class: 'hokrow esrow' }, huh, answer || '')] : []));
     if (esAfter && huh) setTimeout(() => huh.click(), 0); else setTimeout(() => { if (body.isConnected) { talker = who; es(what.es); } }, 150);
   } else if (what.ja) {
-    body.append(h('div', { class: 'line' }, h('i', {}, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));
+    body.append(h('div', { class: 'line' }, h('i', { class: 'eng' }, '(in Japanese) '), h('button', { class: 'mini', onclick: () => ja(what.ja) }, '🔊')), h('div', { class: 'line' }, what.en));
     setTimeout(() => ja(what.ja), 150);
   }
   const face = who === '_' ? h('div', { class: 'face' }, '') : faceOf(who);

@@ -24,7 +24,7 @@ function openBook(id) {
 function closeBook(then) {
   if (!S.book) return; const was = JSON.parse(S.book.was); quiet(); rustle();
   delete S.book; S.story.cur = was.cur || null; S.story.past = was.past || []; S.story.heard = Object.assign({}, S.story.heard, was.heard); S.free = was.free; S.names = was.names; S.place = was.place; cur = null; save(); inBook();
-  if (was.mode === 'home') showHome(); else if (!was.cur && was.free && openStories().some(e => e.at)) freeTown(); else continueStory();
+  if (was.mode === 'home') freeTown(); else if (!was.cur && was.free && openStories().some(e => e.at)) freeTown(); else continueStory();
   if (then) then();
 }
 // The last page of a chapter in the book.

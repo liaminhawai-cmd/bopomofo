@@ -8,6 +8,7 @@ const VISITS = {
   mel: {
     shop: [
       { if: c => c.ep === 'ep1' || c.ep === 'ep4' && c.to === 'beach', bg: 'shop', cast: ['bf', 'mack'], l: [['mack', 'Shh! I am counting my chocs.'], ['mack', 'None. None. None.'], ['bf', 'How long does that take?'], ['mack', 'All day.']] },
+      { if: () => isDone('ep5'), bg: 'shop', cast: ['bf', 'mack', 'cocoa'], l: [['cocoa', 'Stand up! Run! Jump!'], ['_', 'Captain Cocoa is talking to the mints. The mints do not stand up.'], ['cocoa', 'They are a very bad team.', { mood: 'cross' }], ['mack', 'They are MINTS.']] },
       { bg: 'shop', cast: ['bf', 'mack'], l: [['_', 'Mr Mack has his chocs back. He is hugging them, one by one.'], ['mack', 'Shh. You will wake up the mints.']] }],
     street: [{ bg: 'street', cast: ['bf', 'gaz'], l: [['gaz', 'G\'day! Where to?'], ['bf', 'Nowhere. I am just looking.'], ['gaz', 'No worries!'], ['_', 'Gaz drives off very fast to nowhere.']] }],
     cheese: [{ if: c => c.ep !== 'ep1' || c.to === 'airport', bg: 'cheese', cast: ['bf'], l: [['_', 'There is a big cheese with holes in it. Butterfly looks in a hole.'], ['_', 'Two eyes look back.'], ['bf', 'Oh no! Sorry! I did not know this was your house.']] }],
@@ -62,11 +63,16 @@ function newVisit(m, pin, ctx) {
   // the first one that fits is the one for now: a later one waits until that has been seen
   return i < 0 ? null : { v: all[i], key: visitKey(m, pin, i) };
 }
+// All seen: any of them again. It does not pay twice.
+function oldVisit(m, pin, ctx) {
+  const all = ((VISITS[m] || {})[pin] || []).map((v, i) => ({ v, key: visitKey(m, pin, i), again: true })).filter(x => !x.v.if || x.v.if(ctx));
+  return all.length ? all[Math.floor(Math.random() * all.length)] : null;
+}
 /* Play it as a scene of its own. The save stays on the map, so closing the game in the middle is fine. */
 function goVisit(m, pin, found, back) {
   const keep = cur; keep.at = keep.at || {}; setAt(m, pin);
   EP.scenes['~visit'] = { bg: found.v.bg, cast: found.v.cast, look: found.v.look, life: found.v.life, lines: found.v.l, visit: () => {
-    cur = keep; (S.visits = S.visits || {})[found.key] = today(); earn(1, 'Looked around'); back();
+    cur = keep; (S.visits = S.visits || {})[found.key] = today(); if (!found.again) earn(1, 'Looked around'); back();
   } };
   cur = Object.assign({}, keep, { scene: '~visit', line: 0 }); delete cur.did;
   playScene('~visit');

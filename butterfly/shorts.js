@@ -181,9 +181,10 @@ EPISODES.push(...[
   /* Mr Mack got a man to paint him a sign. */
   SHORT({ id: 'socks', title: 'Hot Socks', zh: '熱襪子', flag: '🇦🇺', cover: '🧦', color: '#fde9d9', needs: ['ep5'], at: { map: 'mel', pin: 'shop', who: ['mack'] }, start: 'cold',
     scenes: {
-      cold: { bg: 'shop', cast: ['bf', 'mack'], lines: [
+      cold: { bg: 'shop', cast: ['bf', 'mack', 'cocoa', 'gaz'], lines: [
         ['_', 'It is a cold day in Melbourne. Mr Mack has a new thing to sell. He got a man to paint him a big sign.'],
         ['mack', 'That sign will bring them in.'],
+        ['cocoa', 'My name is not on it.', { mood: 'cross' }],
         ['_', 'It does bring them in. The line goes out of the door and round the block.'],
         ['gaz', 'G\'day! One pair, please, mate.', { in: ['gaz'] }],
         ['mack', 'One PAIR? A pair of what?', { mood: 'shocked' }],
@@ -210,9 +211,11 @@ EPISODES.push(...[
         ['bf', 'I can paint one! I am a very good speller.']
       ], task: { kind: 'build', title: '✏️ A new sign for Mr Mack', ask: 'Tell them what he has got. It is hot, and you drink it.', answer: 'hot chocs to drink on a cold day', also: ['hot chocs to drink', 'hot chocs on a cold day', 'hot chocs', 'drink hot chocs on a cold day', 'on a cold day drink hot chocs', 'drink hot chocs'],
         odd: { socks: 'Drink SOCKS? Mr Mack puts his head in his hands.', shop: 'Mr Mack has one shop. He does not want to sell it.' }, decoys: ['socks', 'shop'] }, then: 'last' },
-      last: { way: 'fade', bg: 'hotchocs', cast: ['bf', 'mack', 'gaz'], lines: [
+      last: { way: 'fade', bg: 'hotchocs', cast: ['bf', 'mack', 'gaz', 'cocoa'], lines: [
         ['_', 'Now the line is twice as long. They all want a hot choc.'],
         ['mack', 'That is more like it.'],
+        ['cocoa', 'How do you make a hot choc?', { in: ['cocoa'] }],
+        ['mack', 'Do not ask.', { mood: { cocoa: 'shocked' } }],
         ['gaz', 'Can I have mine in a sock?']
       ], end: { coins: 10, text: 'Mr Mack is still thinking about it.' } }
     } }),

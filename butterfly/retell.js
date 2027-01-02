@@ -104,6 +104,11 @@ const TALES = {
     ['hop', 3, 'Kenji had eleven cups of {bubble tea}. Then he had to go to the {toilet}!', 'snow,beach'],
     ['line', 5, 'He got in a very long line. It was the line for {bubble tea}!', 'socks'],
     ['door', 3, 'Then we found a little {door}. Three trains went past. He was still in there.', 'potato']] },
+  parcel: { t: 'The choc in the parcel', e: '🎁', to: ['ama', 'agong', 'bmama', 'grandad'], bits: [
+    ['gap', 7, 'Captain Cocoa was {asleep} in the shop. Mr Mack sold him!', 'cold,green'],
+    ['party', 5, 'He was in a parcel at a party! A man with a {taxi} put him in it.', 'horse,kite'],
+    ['open', 4, 'They all got out their {spoons}!', 'shoes,keys'],
+    ['yum', 1, 'They had {chocs} from Mr Mack. Nobody ate Captain Cocoa.', 'socks,sheep']] },
   socks: { t: 'The hot socks shop', e: '🧦', to: ['ama', 'agong', 'bmama', 'grandad'], bits: [
     ['cold', 6, 'Mr Mack got a new sign. All the people took off their {shoes}!', 'undies'],
     ['sign', 2, 'He wanted it to say HOT CHOCS. It said HOT {socks}!', 'soldiers'],

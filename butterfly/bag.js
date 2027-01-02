@@ -59,7 +59,7 @@ function inspectItem(id) {
       h('p', {}, it.d),
       h('div', { class: 'btns' },
         h('button', { onclick: openBag }, '◂ Bag'),
-        it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && S.mode === 'home' ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
+        it.look ? h('button', { class: 'go', onclick: () => { closeBag(); it.look(); } }, 'Look at it ▸') : it.use && it.use !== 'now' && cur && cur.ep === 'free' && !openStories().length ? h('button', { class: 'go big', onclick: () => { closeBag(); it.use(); } }, 'Use it ▸') : null)));
 }
 
 // A new thing from the story: it spins in over a sunburst, then flies into the bag.

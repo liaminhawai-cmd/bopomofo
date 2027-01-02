@@ -26,12 +26,16 @@ EPISODES.push({
   id: 'ep11', needs: ['ep5'], at: { map: 'mel', pin: 'shop', who: ['mack'] }, title: 'Dusty\'s Big Hat', zh: '大帽子', flag: '🇦🇺', wear: { bao: 'sticker' }, cover: '🤠', color: '#f7e0c4',
   noMap: true, start: 'hat',
   scenes: {
-    hat: { bg: 'shop', cast: ['bf', 'bao', 'mack', 'dusty'], lines: [
+    hat: { bg: 'shop', cast: ['bf', 'bao', 'mack', 'cocoa', 'dusty'], lines: [
       ['mack', 'Butterfly! Shh. There is a HAT in my shop.'],
       ['bf', 'Did somebody leave it here?'],
       ['mack', 'No. It is walking.', { mood: 'scared' }],
+      ['cocoa', 'I came home to get away from Anne\'s chopsticks. And now THIS!', { mood: 'scared' }],
       ['_', 'A very big hat goes past the chocs. It goes past the mints. Then it turns round. Dusty is under it.', { in: ['dusty'], mood: { bf: 'shocked', mack: 'shocked' } }],
       ['dusty', 'Howdy! I am Dusty. I\'m from Texas!'],
+      ['cocoa', 'Is that hat here to take my JOB?', { mood: 'cross' }],
+      ['mack', 'You have not got a job.'],
+      ['_', 'Captain Cocoa gets back under the shelf.', { out: ['cocoa'] }],
       ['bao', { zh: '好大的帽子！', en: 'What a big hat!' }, { mood: 'shocked' }],
       ['bf', { zh: '比你還大！', en: 'It is bigger than you!' }],
       ['_', '包包 wants to draw the hat in his book. It will not fit on the page.']

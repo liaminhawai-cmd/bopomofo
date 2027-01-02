@@ -236,17 +236,8 @@ function continueStory() {
   if (open.length) return freeTown();
   showHome();
 }
-// Only seen when every chapter is read: Butterfly waits for the next one.
-function showHome() {
-  S.place = null; S.mode = 'home'; save(); paintTop();
-  const st = $('stage'); st.innerHTML = ''; st.className = 'home';
-  st.style.removeProperty('--bg');
-  // Things to do, not things to look for: one tap starts each one.
-  const todo = [['library', '📚', 'Read a book'], ['seed', '🥭', 'Ring the mango tree'], ['riddles', '🍏', 'Do a riddle'], ['phone', '📱', 'Ring 外婆'], ['tea', '🧋', 'Order a bubble tea'], ['casebook', '📒', 'Look at the case book']].filter(x => hasItem(x[0]));
-  if (peopleJobs().length) todo.push(['people', '🗺️', 'Open the map']);
-  st.append(h('div', { class: 'todo' }, ...todo.map(([id, e, t]) => h('button', { class: 'todocard', onclick: () => id === 'people' ? seePeople(showHome) : id === 'casebook' ? notebook() : id === 'phone' ? phoneTask('ama') : ITEMS[id].use() }, h('span', { class: 'ie' }, e), h('b', {}, t)))));
-  say(BF, 'I need a nap! What will YOU do?');
-}
+// Everything is read: she is on the map, and can still go everywhere (free.js).
+function showHome() { freeTown(); }
 
 /* ─────────── Playing ─────────── */
 // Scenes that are gone, for a save that stopped in one.

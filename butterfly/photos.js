@@ -12,6 +12,10 @@ const PHOTOS = {
   sanxia: { src: 'photos/sanxia.jpg', y: 0.5, by: 'lienyuan lee', lic: 'CC BY 3.0', page: 'File:Sanxia Old Street 三峽民權老街 - panoramio.jpg' },
   hornshop: { src: 'photos/horns.jpg', y: 0.4, by: 'lienyuan lee', lic: 'CC BY 3.0', page: 'File:Jinniujiao Croissant Store 金牛角祖師店 - panoramio.jpg' },
   sanxiatemple: { src: 'photos/zushi.jpg', y: 0.4, by: 'Rutger van der Maar', lic: 'CC BY 2.0', page: 'File:Sanxia Qingshui Zushi Temple.jpg' },
+  beach: { src: 'photos/stkilda.jpg', y: 1, by: 'Dietmar Rabich', lic: 'CC BY-SA 4.0', page: 'File:Melbourne (AU), St Kilda Beach -- 2019 -- 1590.jpg' },
+  van: { src: 'photos/stkilda.jpg', y: 1, life: '.lfvan', by: 'Dietmar Rabich', lic: 'CC BY-SA 4.0', page: 'File:Melbourne (AU), St Kilda Beach -- 2019 -- 1590.jpg' },
+  kildapier: { src: 'photos/stkilda-pier.jpg', y: 1, by: 'Stevage', lic: 'CC BY-SA 3.0', page: 'File:St Kilda Pier South Stevage.jpg' },
+  lunapark: { src: 'photos/lunapark.jpg', y: 1, by: 'Urgeback', lic: 'CC BY-SA 3.0', page: 'File:Looneypark.jpg' },
   avenue: { src: 'photos/avenue.jpg', y: 0.95, by: 'russhaines', lic: 'CC BY-SA 4.0', page: 'File:Bacchus Marsh Avenue of Honour.jpg' },
   bigapple: { src: 'photos/bigapple.jpg', y: 0.15, by: 'Bilby', lic: 'CC BY 3.0', page: 'File:Big Apple.jpg', spots: [['🍎', 260, 0, 915, 540]] },
   laketown: { src: 'photos/boats.jpg', y: 0.6, by: 'Bernard Spragg', lic: 'CC0', page: 'File:Fishing boats Lakes Entrance Victoria. (13277365844).jpg', spots: [['⛵', 65, 20, 580, 630], ['🚤', 585, 200, 1190, 560]] },
@@ -41,7 +45,7 @@ world = function (bg) {
 const drawnScenery = scenery;
 scenery = function (bg) {
   const s = drawnScenery(bg), f = PHOTOS[bg];
-  if (f && !f.cut && !f.life) { s.querySelectorAll('.life, .cloud').forEach(l => l.remove()); }   // drawn clouds do not go in a real sky, and what moves in the drawing (life.js) does not stand in the right place in a photo, unless we looked: life: true
+  if (f && !f.cut) { s.querySelectorAll('.cloud' + (f.life ? '' : ', .life')).forEach(l => l.remove()); if (f.life) s.querySelectorAll('.life > *').forEach(l => { if (!l.matches(f.life)) l.remove(); }); }   // drawn clouds do not go in a real sky, and what moves in the drawing (life.js) does not stand in the right place in a photo, unless we looked: life: '.lfvan' keeps the van
   if (f && !(f.cut && window.noTram)) s.append(h('span', { class: 'photoby noruby' }, '📷 ' + f.by + ', ' + f.lic));
   return s;
 };

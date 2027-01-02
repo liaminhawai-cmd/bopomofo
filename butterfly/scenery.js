@@ -3,7 +3,7 @@
 const SCENE_KIND = {
   shop: 'indoor', cheese: 'indoor', amahouse: 'indoor', seven: 'indoor', airport: 'indoor', mrt: 'tunnel',
   street: 'city', taxi: 'city', twstreet: 'city', market: 'city', temple: 'temple',
-  park: 'hills', twpark: 'hills', beach: 'beach', van: 'beach', lakes: 'beach',
+  park: 'hills', twpark: 'hills', beach: 'beach', van: 'beach', kildapier: 'beach', lunapark: 'city', platform: 'indoor', stairtop: 'city', tea: 'city', lakes: 'beach',
   sky: 'flying', plane: 'flying', night: 'night', nightgate: 'night', claw: 'night', stall: 'night',
   storm: 'storm', rainy: 'rain', marsh: 'hills', sockday: 'hills', tramshops: 'city', tramstop: 'city', trammilk: 'city', tramfull: 'city', bingate: 'hills', binbanana: 'hills', marshdunny: 'hills', marshlamp: 'hills', marshroom: 'indoor', marshbath: 'indoor', marshkitchen: 'indoor', twair: 'indoor', cabin: 'cabin', cabinstorm: 'cabin'
 };

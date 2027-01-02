@@ -14,7 +14,7 @@
 const MAPS = {
   mel: { title: 'Melbourne', start: 'shop', pins: {
     shop:    { x: 250, y: 236, n: 'The choc shop' }, street: { x: 560, y: 250, n: 'The street' }, cheese: { x: 880, y: 262, n: 'The cheese shop' },
-    airport: { x: 1060, y: 470, n: 'Airport' }, park: { x: 560, y: 486, n: 'The park' }, pond: { x: 750, y: 500, n: '' }, marsh: { x: 170, y: 470, n: 'Bacchus Marsh' }, beach: { x: 560, y: 660, n: 'The beach' } } },
+    airport: { x: 1060, y: 470, n: 'Airport' }, park: { x: 560, y: 486, n: 'The park' }, pond: { x: 750, y: 500, n: '' }, marsh: { x: 170, y: 470, n: 'Bacchus Marsh' }, beach: { x: 560, y: 660, n: 'St Kilda' } } },
   tw: { title: '台灣 Taiwan', start: 'airport', pins: {
     airport: { x: 140, y: 250, n: '機場' }, house: { x: 420, y: 262, n: '外婆家' }, market: { x: 760, y: 250, n: '市場' }, hill: { x: 1050, y: 230, n: '山' },
     mrt: { x: 330, y: 450, n: '捷運' }, park: { x: 590, y: 470, n: '公園' }, agong: { x: 850, y: 462, n: '外公' }, temple: { x: 1070, y: 470, n: '廟' },
@@ -23,7 +23,7 @@ const MAPS = {
     gate: { x: 120, y: 600, n: '' }, fish: { x: 230, y: 330, n: '魚' }, flower: { x: 600, y: 330, n: '花' }, cai: { x: 960, y: 330, n: '菜' }, park: { x: 960, y: 610, n: '公園' }, post: { x: 520, y: 610, n: '郵局' } } },
   night: { title: '夜市 The night market', start: 'gate', pins: {
     gate: { x: 120, y: 610, n: '' }, tea: { x: 230, y: 320, n: '珍珠奶茶' }, claw: { x: 600, y: 320, n: '娃娃機' }, tofu: { x: 970, y: 320, n: '臭豆腐' }, crowd: { x: 460, y: 610, n: '' }, yuki: { x: 760, y: 610, n: '' }, note: { x: 1030, y: 610, n: '' } } },
-  beach: { title: 'The beach', start: 'gate', pins: {
+  beach: { title: 'St Kilda Beach', start: 'gate', pins: {
     gate: { x: 110, y: 640, n: '' }, sea: { x: 330, y: 330, n: '' }, tower: { x: 640, y: 380, n: '' }, flags: { x: 860, y: 400, n: '' }, gulls: { x: 330, y: 620, n: '' }, diary: { x: 560, y: 640, n: '' }, ruby: { x: 800, y: 640, n: '' }, van: { x: 1060, y: 610, n: '' } } }
 };
 /* Things to see that are not places to go: tap one for its name. [x, y of the middle, w, h, its name, its name in Chinese] */

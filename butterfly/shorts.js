@@ -1,6 +1,9 @@
 /* Short adventures: a few minutes each, in any order, from the map (free.js). They change nothing in the big story.
    needs: what has to be done first (people she has met, things she has seen). at: where on the map, and who is standing there. */
 Object.assign(BG, {
+  platform: { sky: '#e6eef5', ground: '#dfe3ea', where: 'The MRT station, Taipei' },
+  tea: { sky: '#ffe2b0', ground: '#d3c0a4', where: 'The bubble tea shop, Taipei' },
+  stairtop: { sky: '#bfe4fa', ground: '#d3c0a4', where: 'Up in the street, Taipei' },
   sanxia:   { sky: '#ffeccc', ground: '#c9c1b6', where: 'Sanxia Old Street 三峽老街' },
   hornshop: { sky: '#ffeccc', ground: '#c9c1b6', where: 'Sanxia 三峽' },
   sanxiatemple: { sky: '#ffe7c7', ground: '#c8a27a', where: 'The temple in Sanxia 三峽' },
@@ -134,35 +137,39 @@ EPISODES.push(...[
   /* Kenji has had eleven bubble teas. */
   SHORT({ id: 'eleven', title: 'Eleven Bubble Teas', zh: '十一杯珍珠奶茶', flag: '🇹🇼', cover: '🚽', color: '#e1eaf9', needs: ['ep3'], at: { map: 'tw', pin: 'mrt', who: ['kenji'] }, start: 'hop',
     scenes: {
-      hop: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
+      hop: { bg: 'platform', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
         ['_', 'Yuki and Kenji are at the MRT. Kenji hops on one leg. Then he hops on the other leg.'],
         ['bf', 'Is that a dance?'],
         ['kenji', 'No. I had eleven bubble teas.', { mood: 'scared' }],
         ['yuki', 'Wait! I need a photo of that.', { mood: 'laugh' }],
         ['kenji', 'I need the TOILET!', { mood: 'scared' }]
       ], task: { kind: 'zhpick', c: '所', title: '🚽 Quick! Read the signs', ask: 'There are signs all over the place. Which one does Kenji need? Match them all up!', pics: { '廁所': ['🚽', 'toilet'], '出口': ['🚪', 'way out'], '公車': ['🚌', 'bus'], '電話': ['☎️', 'phone'] } }, then: 'line' },
-      line: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'wig' }, lines: [
-        ['_', '廁所 is up the stairs. There is a very long line of people. Kenji gets in it.'],
+      line: { bg: 'stairtop', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'wig' }, lines: [
+        ['_', 'Kenji runs up the stairs and out to the street. There is a very long line of people.'],
+        ['kenji', 'That must be it!', { mood: 'scared' }],
         ['_', 'He waits for ten minutes. He tries to think of dry things.'],
         ['kenji', 'Sand. Toast. Sand. Toast. Sand.', { mood: 'scared', look: { kenji: 'hop' } }],
         { use: 'riddles', now: true, goal: 'Find something that will make him think.', hint: 'Granny Smith gave it to you.', ask: 'Poor Kenji! He needs something else to think about.', no: { library: 'She reads him a book about a duck. The duck is in a pond. Kenji hops faster.', tea: 'She holds up the bubble tea card. Kenji shuts his eyes. He cannot look at it.', phone: 'She rings 外婆. 外婆 is doing the dishes. He can hear the water. Drip. Drip.', map: 'He looks at the map. He sees the sea. He gives it back.', sandwich: 'He eats it. Now he needs a drink. NO! No, he does not!', torch: 'Click! Now they can all see how fast he is hopping.', casebook: 'She writes, "Kenji had eleven bubble teas." He does not want to read that.' } },
         ['bf', 'What gets wetter and wetter as it dries you?'],
         ['kenji', 'A towel. No! Not a WET one!', { mood: 'cross' }],
-        ['_', 'At last he gets to the front.'],
-        ['lin', { zh: '大杯還是小杯？', en: 'A big cup or a small cup?' }, { in: ['lin'], mood: { kenji: 'shocked' } }],
+        ['_', 'The line goes round the corner. At last he gets to the front.']
+      ], go: 'front' },
+      front: { bg: 'tea', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], look: { kenji: 'wig' }, lines: [
+        ['lin', { zh: '大杯還是小杯？', en: 'A big cup or a small cup?' }, { mood: { kenji: 'shocked' } }],
         ['bf', 'Oh no. This is the line for bubble tea.', { mood: 'shocked' }]
       ], ask: 'What will Kenji do?', choose: [{ t: 'Get a tea. He did wait for it.', go: 'twelve' }, { t: 'RUN!', go: 'run' }] },
-      twelve: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], look: { kenji: 'wig' }, lines: [
+      twelve: { bg: 'tea', cast: ['bf', 'bao', 'yuki', 'kenji', 'lin'], look: { kenji: 'wig' }, lines: [
         ['kenji', 'A big one, please.'],
         { use: 'tea', now: true, goal: 'Find something that gets him a free tea.', hint: '林阿姨 gave it to you.', ask: 'He has no coins left. He spent them all on the other eleven!', no: { phone: 'She rings 外婆. 外婆 says he has had too much tea. She is right.', map: '林阿姨 does not take maps.', library: '林阿姨 does not take books.', sandwich: 'A sandwich for a tea? 林阿姨 thinks about it. Then she shakes her head.', riddles: '"What has a cup but no hands?" The line says, "HURRY UP!"', torch: 'Click! 林阿姨 cannot see. She drops the cup.', casebook: 'She writes, "He has no coins." 林阿姨 reads it. It is very sad. It is still not a coin.' } },
         ['_', 'That is number twelve. He does not even hop now. He just stands very, very still.', { mood: { kenji: 'scared' }, look: { kenji: 'still' } }]
       ], go: 'door' },
-      run: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'xrun' }, lines: [
+      run: { bg: 'stairtop', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'xrun' }, lines: [
         ['_', 'Kenji runs. But he has to run with his legs crossed.', { mood: { kenji: 'scared' } }],
         ['_', 'He looks like a crab that is late for work.'],
         ['yuki', 'Wait! Do that again!', { mood: 'laugh' }]
       ], go: 'door' },
-      door: { bg: 'mrt', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
+      door: { bg: 'platform', cast: ['bf', 'bao', 'yuki', 'kenji'], look: { kenji: 'hop' }, lines: [
+        ['_', 'They go back down the stairs to the trains.'],
         ['bf', 'Look! That little door says 廁所! There is no line at all!'],
         ['_', 'ZOOM!', { out: ['kenji'] }],
         ['_', 'One train goes past. Two trains go past. Three trains go past.'],

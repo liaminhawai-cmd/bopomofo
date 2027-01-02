@@ -10,7 +10,9 @@ Object.assign(CAST, {
   ruby:    { n: 'Ruby', e: '👧🏽', c: '#fde2e2', bio: 'She is six and a half. She wanted CHOC.' }
 });
 Object.assign(BG, {
-  beach: { sky: '#bde6ff', ground: '#f3dfa2', where: 'The beach, Melbourne' },
+  beach: { sky: '#bde6ff', ground: '#f3dfa2', where: 'St Kilda Beach, Melbourne' },
+  kildapier: { sky: '#bde6ff', ground: '#f3dfa2', where: 'St Kilda Pier, Melbourne' },
+  lunapark: { sky: '#bde6ff', ground: '#d9d2c4', where: 'Luna Park, St Kilda' },
   marsh: { sky: '#cfe8ff', ground: '#c9d98f', where: 'Ama and Grandad\'s house, Bacchus Marsh' },
   van:   { sky: '#bde6ff', ground: '#f3dfa2', where: 'The ice cream van' }
 });
@@ -60,13 +62,21 @@ EPISODES.push({
       { record: 'button', who: 'cocoa', ask: 'Read this to my button. Say it like you mean it!' },
       ['cocoa', 'Now nobody will eat me. Ever!', { ifMine: 'button' }],
       ['mack', 'Butterfly! Look at the news!'],
-      ['_', 'On the TV, there is a big green van at the beach. Kids wait in a long line. They look sad.'],
+      ['_', 'On the TV, there is a big green van at St Kilda Beach. Kids wait in a long line. They look sad.'],
       ['ruby', '(on the TV) I wanted CHOC! I got BROCCOLI!', { mood: 'cross' }],
       ['bf', 'The Baron! He has an ice cream van! Let\'s go!', { mood: 'shocked' }]
+    ], go: 'luna' },
+
+    luna: { bg: 'lunapark', cast: ['bf', 'bao', 'cocoa'], lines: [
+      { map: 'mel', to: 'beach', ask: 'The Baron is in that van. Go to St Kilda Beach!' },
+      ['_', 'They go past Luna Park. The gate is a GIANT face. You walk in the mouth.'],
+      ['bao', { zh: '它看起來好餓！', en: 'It looks so hungry!' }],
+      ['cocoa', 'NO. I am not going in a mouth. I am CHOC!', { mood: 'scared' }],
+      ['bf', 'We are not going in. The beach is just over there.'],
+      ['_', 'Captain Cocoa walks past on his toes. He does not look at the face. The face looks at him.']
     ], go: 'beach' },
 
     beach: { bg: 'beach', cast: ['bf', 'bao', 'cocoa'], lines: [
-      { map: 'mel', to: 'beach', ask: 'The Baron is in that van. Go to the beach!' },
       ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.', { mood: 'scared' }],
       ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.', { look: { cocoa: 'hat' } }],
@@ -147,12 +157,12 @@ EPISODES.push({
       ['ruby', 'He drove up to the huts. He said, "They will NEVER find me!"']
     ], back: true },
 
-    sea: { bg: 'beach', cast: ['bf', 'bao'], lines: [
+    sea: { bg: 'kildapier', cast: ['bf', 'bao'], lines: [
       ['bao', { zh: '哇！是海耶！', en: 'Wow! The sea!' }],
       ['_', '包包 has never seen the sea. He puts one foot in. Hiss! Steam goes up.'],
       ['bao', { zh: '海水好冰！', en: 'The sea is so cold!' }, { mood: 'shocked' }]
     ], task: { kind: 'zy', c: '海', ask: '包包 wants to write the word for sea in the sand. Write 海 in ㄅㄆㄇ.' }, then: 'sea2' },
-    sea2: { bg: 'beach', cast: ['bf', 'bao'], lines: [
+    sea2: { bg: 'kildapier', cast: ['bf', 'bao'], lines: [
       ['_', 'Then a wave washes the word away. 包包 writes it again. The sea washes it away again. 包包 is very cross with the sea.', { act: 'bigwave', mood: { bao: 'cross' } }]
     ], back: true },
 

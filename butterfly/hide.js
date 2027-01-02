@@ -39,7 +39,7 @@ const LIDS = (() => {
   };
   Object.keys(art).forEach(k => { art[k] = E(60, 110, 56, 9, 'rgba(40,20,40,.22)') + art[k]; });
   const farm = ['hay', 'bucket', 'apples', 'flowers'], city = ['flowers', 'box', 'plant'], bags = ['caseblue', 'casered', 'caseyellow'], sea = ['esky', 'castle', 'shell', 'bucket'], tw = ['plant', 'stool', 'styro', 'orange'];
-  art.of = { shop: ['cocoa', 'crate', 'box'], hotsocks: ['cocoa', 'crate', 'box'], hotchocs: ['cocoa', 'crate', 'box'], cheese: ['wheel', 'milk', 'crate'], amahouse: ['steamer', 'stool', 'rice'], seven: ['box', 'crate'], airport: bags, twair: bags, namesign: bags, market: ['styro', 'fruit', 'steamer'], twstreet: tw, rainy: ['plant', 'leaf', 'bucket'], temple: ['orange', 'plant', 'stool'],
+  art.of = { shop: ['cocoa', 'crate', 'box'], hotsocks: ['cocoa', 'crate', 'box'], hotchocs: ['cocoa', 'crate', 'box'], cheese: ['wheel', 'milk', 'crate'], amahouse: ['steamer', 'stool', 'rice'], seven: ['box', 'crate'], airport: bags, twair: bags, namesign: bags, market: ['styro', 'fruit', 'steamer'], twstreet: tw, platform: bags, stairtop: [], tea: [], rainy: ['plant', 'leaf', 'bucket'], temple: ['orange', 'plant', 'stool'],
     park: ['bush', 'rock'], twpark: ['bush', 'rock', 'plant'], parkgate: ['bush', 'rock'], claw: ['capsule', 'box'], stall: ['stool', 'styro', 'box'], marshroom: ['cushion', 'basket'], marshbath: ['basket', 'bucket'], marshkitchen: ['apples', 'basket'],
     hills: farm, beach: sea, city, indoor: ['box', 'basket'], night: ['stool', 'styro', 'box'], rain: ['leaf', 'bucket', 'plant'] };
   return art;
@@ -88,7 +88,7 @@ function hideHere(st, sc, sticker) {
       if (ev.clientX > q.left - pad && ev.clientX < q.right + pad && ev.clientY > q.top - pad && ev.clientY < q.bottom + pad) { got(ev); box.querySelector('.alive').remove(); b.disabled = true; } else pop(420);
     } }); box.append(b); add(box, spot[0], w, hh); return true;
   }
-  const w = Math.max(tall * .5, least), room = shuffle(gaps(st, w * 1.35, sc.bg, y, w)).slice(0, Math.random() < .3 ? 3 : 2), arts = shuffle(LIDS.of[sc.bg] || LIDS.of[kind]); if (!room.length) return false;
+  const w = Math.max(tall * .5, least), room = shuffle(gaps(st, w * 1.35, sc.bg, y, w)).slice(0, Math.random() < .3 ? 3 : 2), arts = shuffle(LIDS.of[sc.bg] || LIDS.of[kind]); if (!room.length || !arts.length) return false;
   room.forEach(([x], i) => {
     const in_ = i === 0, box = h('div', { class: 'hide lid in-' + kind, 'data-in': in_ ? '1' : null }), an = in_ ? h('button', { class: 'hider', 'aria-label': 'An animal', style: `font-size:${w * .56}px`, onclick: ev => { ev.stopPropagation(); got(ev); an.remove(); } }, h('span', {}, e)) : null;
     let t = 0; const lid = h('button', { class: 'lidtop', 'aria-label': 'Lift it up', html: `<svg viewBox="0 0 120 120" aria-hidden="true">${LIDS[arts[i]]}</svg>`, onclick: ev => { ev.stopPropagation(); clearTimeout(t); if (box.classList.toggle('open')) { pop(in_ ? 700 : 320); t = setTimeout(() => box.classList.remove('open'), an && an.isConnected ? 6000 : 1600); } } });

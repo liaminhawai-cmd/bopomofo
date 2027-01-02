@@ -41,7 +41,7 @@ const VISITS = {
     seven: [
       { bg: 'seven', cast: ['bf'], l: [['_', 'The door of the 7-Eleven says hello to every person who comes in. But today it just goes "ding... dong... cough".'], { record: 'door', who: 'bf', ask: 'The door has lost its voice. It can use yours! This means "Welcome!"' }, ['_', 'A man comes in. The door says hello. The man says hello to the door.']] },
       { if: c => c.ep !== 'ep2', bg: 'seven', cast: ['bf', 'door'], l: [['door', { zh: '歡迎光臨！', en: 'Welcome!' }, { play: 'door' }], ['_', 'Butterfly goes out. She comes in again.'], ['door', { zh: '歡迎光臨！', en: 'Welcome!' }, { play: 'door' }], ['_', 'She does this ten times.']] }],
-    mrt: [{ bg: 'mrt', cast: ['bf'], l: [['_', 'People stand in a line. It is a very straight line. Butterfly stands in it, too.'], ['bf', 'What is this line for?'], ['_', 'No one knows. But it is a very good line.']] }],
+    mrt: [{ bg: 'platform', cast: ['bf'], l: [['_', 'People stand in a line. It is a very straight line. Butterfly stands in it, too.'], ['bf', 'What is this line for?'], ['_', 'No one knows. But it is a very good line.']] }],
     night: [
       { if: c => c.rain, bg: 'rainy', cast: ['bf'], l: [['_', 'The night market is shut. All the people have gone home.'], ['_', 'The smell of stinky tofu did not go home.']] },
       { if: c => c.ep === 'ep3', bg: 'twstreet', cast: ['bf'], l: [['_', 'The night market is so far away! Butterfly flaps and flaps.'], ['_', 'A snail goes past her.'], ['bf', 'OK. I will take the train.']] },

@@ -91,6 +91,9 @@ The CC BY-SA photos stay under that licence.
 | `rock.jpg` | [San Juan de Gaztelugatxe structure](https://commons.wikimedia.org/wiki/File:San_Juan_de_Gaztelugatxe_structure.jpg) (cropped) | Kumarmp82 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `rock-steps.jpg` | [Escaleras de San Juan de Gaztelugatxe](https://commons.wikimedia.org/wiki/File:Escaleras_de_San_Juan_de_Gaztelugatxe.JPG) | Andrés Basurto | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `rock-air.jpg` | [Gaztelugatxe vue du ciel avec ces escaliers](https://commons.wikimedia.org/wiki/File:Gaztelugatxe_vue_du_ciel_avec_ces_escaliers.jpg) | Clementp.fr | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `stkilda.jpg` | [St Kilda Beach, 2019](https://commons.wikimedia.org/wiki/File:Melbourne_(AU),_St_Kilda_Beach_--_2019_--_1590.jpg) | Dietmar Rabich | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `stkilda-pier.jpg` | [St Kilda Pier South](https://commons.wikimedia.org/wiki/File:St_Kilda_Pier_South_Stevage.jpg) (cropped and made flatter) | Stevage | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `lunapark.jpg` | [Looneypark](https://commons.wikimedia.org/wiki/File:Looneypark.jpg) (cropped) | Urgeback | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | `mrt.jpg` | [C321 1120 interior on Bannan Line 20191226](https://commons.wikimedia.org/wiki/File:C321_1120_interior_on_Bannan_Line_20191226.jpg) | Mx. Granger | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `tram.webp` | [Yarra Trams No.959 City Circle 35](https://commons.wikimedia.org/wiki/File:(AUS-Victoria)_Yarra_Trams_No.959_City_Circle_35_2025-12-07.jpg) (cut out; the people in it blurred or taken out) | S5A-0043 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 

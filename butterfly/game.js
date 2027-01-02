@@ -214,7 +214,8 @@ function speak(text, lang, rate, onAt, onEnd, noReal) {
   const vs = speechSynthesis.getVoices(), me = TALK[talker] || { p: 1, r: 1 };
   const say1 = (t, lg, r, at = 0, last = true) => {
     if (me.lg && lg === 'en-AU') lg = me.lg;   // Dusty is American
-    ZY_NAMES.forEach(([zy, s]) => { t = t.replaceAll(zy, s); }); if (lg.startsWith('en')) t = plainTxt(t); const u = new SpeechSynthesisUtterance(t);
+    // Ama is a name. The computer's voice reads it as three letters: A, M, A.
+    ZY_NAMES.forEach(([zy, s]) => { t = t.replaceAll(zy, s); }); t = t.replace(/\bAma\b/gi, lg.startsWith('en') ? 'Ahma' : 'ama'); if (lg.startsWith('en')) t = plainTxt(t); const u = new SpeechSynthesisUtterance(t);
     u.lang = lg; u.rate = r * me.r; u.pitch = me.p;
     const v = pickVoice(vs, lg, me.man); if (v) { u.voice = v; if (MAN.test(v.name)) u.pitch = me.man ? Math.min(1, me.p + .3) : 1.7; }
     // Many tablets only have a woman's voice: a man's part has to go well down, or he sounds like a woman.

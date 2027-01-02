@@ -174,7 +174,7 @@ function useStep(l, then) {
 let bagWant = null;
 /* The clues, in the order she finds them: [episode, scene, clue, picture words, section of the case book, its picture ('@baron' = that person)]. */
 const CLUES = [['ep1', 'hub', 'He got the chocs. Next he wants the cheese.', null, 'what', '🍫🧀'], ['ep1', 'pip2', 'The robber is green.', null, 'who', '🟢'], ['ep1', 'granny2', 'He is bossy. He has a stalk.', null, 'who', '🫛'], ['ep1', 'tag', 'He is Baron von Broccoli.', null, 'who', '@baron'], ['ep1', 'tag2', 'He packed ten socks.', null, 'who', '🧦'],
-  ['ep2', 'truck', 'He went to the night market.', null, 'where', '🏮'], ['ep3', 'tea2', 'He got ten green teas.', null, 'what', '🍵'], ['ep3', 'claw2', 'His sock smells of stinky tofu.', null, 'who', '🧦🤢'], ['ep4', 'diary2', 'The chocs are in the back of the van.', null, 'what', '🚐🍫'],
+  ['ep2', 'truck', 'He went to the night market.', null, 'where', '🏮'], ['ep3', 'tea2', 'He got ten green teas.', null, 'what', '🍵'], ['ep3', 'claw2', 'His sock smells very, very bad.', null, 'who', '🧦🤢'], ['ep4', 'diary2', 'The chocs are in the back of the van.', null, 'what', '🚐🍫'],
   ['ep4', 'end', 'He will fly back when the big storm comes.', { storm: '🌀' }, 'where', '🌀'], ['ep4', 'marsh3', 'Seeds fell out of his bag.', { seeds: '🌱', bag: '🎒' }, 'where', '🌱'], ['ep5', 'note2', 'His note is about trees.', { trees: '🌳' }, 'where', '🌳'], ['ep5', 'temple2', 'The cat saw a green thing on the hill.', { cat: '🐈', hill: '⛰️' }, 'where', '🐈⛰️']];
 const clueList = () => CLUES.filter(([e, sc]) => epState(e).done || (S.seen && S.seen[e + ':' + sc]));
 function clueRecap() {
@@ -412,6 +412,7 @@ function nextLine() {
       if ((S.myVoice || {})[l.record]) { const had = hadIt(l, lines[cur.line + 1]); cur.line++; save(); if (!had) continue; return showLine(had); }
       return recordStep(l, () => { cur.line++; save(); nextLine(); });
     }
+    if (l && l[2] && l[2].lacks && hasItem(l[2].lacks)) { cur.line++; continue; }   // only if she did not get it before
     if (l && l.give) { cur.line++; save(); if (hasItem(l.give)) continue; return giveItem(l.give, nextLine); }
     if (!l) { cur.line++; continue; }
     const ask = askSaying(l);   // the first time she says it, she says it out loud
@@ -613,20 +614,21 @@ function afterScene(sc) {
   if (sc.go) return playScene(sc.go);
   if (sc.back) return playScene(cur.hub, (sceneOf(cur.hub).lines || []).length);   // to the map, not through its opening lines again
   if (sc.choose) {
+    const picks = sc.choose.filter(o => !o.has || hasItem(o.has));
     // The choices are in the picture. She flies Butterfly to one, or taps it. at: 'dusty' or [x, y] (1200 x 700) = where it is; else they are side by side at the top.
     t.innerHTML = ''; clearHot(); stageAct('');
     t.append(faceOf('bf'), h('div', { class: 'words' }, h('div', { class: 'line' }, sc.ask || 'What will you do?')));
-    const st = $('stage'), n = sc.choose.length, old = st.querySelector('.picks'); if (old) old.remove(); let took = false;
+    const st = $('stage'), n = picks.length, old = st.querySelector('.picks'); if (old) old.remove(); let took = false;
     const take = (o, b) => {
       if (took) return; took = true; b.classList.add('on'); pop(760); const r = b.getBoundingClientRect(), f = castAv('bf');
       if (f && !window.__fast && !f.classList.contains('landed')) flit(f, r.left + r.width / 2, r.bottom);
       setTimeout(() => { if (!b.isConnected) return; box.remove(); st.classList.remove('picking'); keepMemory('did', o.t); if (o.flag) G.flag(o.flag); if (o.set) { S.names = Object.assign(S.names || {}, o.set); save(); } playScene(o.go); }, window.__fast ? 0 : 850);
     };
-    const box = h('div', { class: 'picks n' + n }, ...sc.choose.map(o => {
+    const box = h('div', { class: 'picks n' + n }, ...picks.map(o => {
       const m = /^(\p{Extended_Pictographic}\S*)\s+(.*)$/u.exec(o.t), b = h('button', { class: 'choice pickspot', onclick: () => take(o, b) }, o.pic === 'rubbish' ? h('span', { class: 'pickpic noruby' }, rubbishBag()) : m ? h('span', { class: 'pickpic noruby' }, m[1]) : '', h('span', {}, m ? m[2] : o.t)); return b;
     }));
     st.append(box); st.classList.add('picking');
-    sc.choose.forEach((o, i) => { const b = box.children[i], a = typeof o.at === 'string' && castAv(o.at), p = Array.isArray(o.at) && artPoint(o.at); if (a) { const r = a.querySelector('.fig, .ae').getBoundingClientRect(), s = st.getBoundingClientRect(); b.classList.add('atone'); b.style.left = Math.max(16, Math.min(84, (r.left + r.width / 2 - s.left) / s.width * 100)) + '%'; b.style.bottom = Math.min(62, (s.bottom - r.top) / s.height * 100 + 2) + '%'; } else if (p && p[0] > 12 && p[0] < 88) { b.classList.add('atone'); b.style.left = p[0] + '%'; b.style.bottom = Math.max(40, 100 - p[1]) + '%'; } });
+    picks.forEach((o, i) => { const b = box.children[i], a = typeof o.at === 'string' && castAv(o.at), p = Array.isArray(o.at) && artPoint(o.at); if (a) { const r = a.querySelector('.fig, .ae').getBoundingClientRect(), s = st.getBoundingClientRect(); b.classList.add('atone'); b.style.left = Math.max(16, Math.min(84, (r.left + r.width / 2 - s.left) / s.width * 100)) + '%'; b.style.bottom = Math.min(62, (s.bottom - r.top) / s.height * 100 + 2) + '%'; } else if (p && p[0] > 12 && p[0] < 88) { b.classList.add('atone'); b.style.left = p[0] + '%'; b.style.bottom = Math.max(40, 100 - p[1]) + '%'; } });
     return;
   }
   if (sc.leads) {

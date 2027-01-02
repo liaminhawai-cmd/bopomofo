@@ -70,12 +70,15 @@ EPISODES.push({
       ['_', 'They get to the beach. The sand is hot and the sea is cold. There are seagulls. So many seagulls!'],
       ['cocoa', 'It is SO hot. I need a hat. And shade. And a fridge.', { mood: 'scared' }],
       ['_', 'A lifeguard gives Captain Cocoa a tiny hat. It came off a garden gnome. It has a pointy bit on top.', { look: { cocoa: 'hat' } }],
-      ['bf', 'The van is at the far end. But first we need to get past all this.']
-    ], leads: { map: 'beach', ask: 'What will you do first?', need: 3, then: 'van', thenT: 'Go to the van!', thenPin: 'van',
-      list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls' }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags' }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby' }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary' }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower' }] } },
+      ['bf', 'Where is the van? It was here on TV!'],
+      ['bf', 'The Baron must have hidden it. But where do you hide a VAN?']
+    ], leads: { map: 'beach', then: 'van', thenPin: 'van',
+      // The van is one of the huts. She can knock on any door, at any time. If she tells him what is odd, she has found him.
+      walk: { ask: 'Where is the van?', peek: 'Knock, knock!', look: ['h0', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h8', 'h9'], doubt: [['_', 'Knock, knock!'], ['_', '"There is nobody in here!" says the hut.']], bye: 'Oh. OK. Bye!', tell: 'Huts do not talk. And huts do not have wheels!', found: [['_', '"Oh, broccoli," says the hut.']] },
+      list: [{ id: 'gulls', pin: 'gulls', t: 'Too many seagulls!', go: 'gulls', clue: { e: '🐦', t: 'The gulls sat on a hut. The hut yelled at them!' } }, { id: 'flags', pin: 'flags', who: 'kylie', t: 'Talk to Kylie', go: 'flags', clue: { e: '<svg viewBox="0 0 60 50"><text x="30" y="42" text-anchor="middle" font-size="44" font-weight="700" font-family="Fredoka,sans-serif" fill="#3b2a3d">10</text></svg>', t: 'There are ten huts. Yesterday there were nine.' } }, { id: 'ruby', pin: 'ruby', who: 'ruby', t: 'Talk to Ruby', go: 'ruby', clue: { e: '🍦', t: 'The Baron drove up to the huts.' } }, { id: 'sea', pin: 'sea', who: 'bao', t: '包包 wants to see the sea', go: 'sea' }, { id: 'diary', pin: 'diary', who: 'gary', t: 'Gary\'s chip book', go: 'diary', clue: { e: '<svg viewBox="0 0 60 54"><path d="M10 42 V22 L30 5 L50 22 V42Z" fill="#a6d694" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="44" r="7" fill="#3b2a3d"/><circle cx="41" cy="44" r="7" fill="#3b2a3d"/></svg>', t: 'Gary drew a hut. It has wheels!' } }, { id: 'tower', pin: 'tower', t: 'Someone is shouting', go: 'tower', clue: { e: '<svg viewBox="0 0 60 54"><path d="M30 4 Q52 30 46 40 Q40 52 30 52 Q20 52 14 40 Q8 30 30 4Z" fill="#58a64e" stroke="#3b2a3d" stroke-width="4"/></svg>', t: 'Look for green drips on the sand.' } }] } },
 
     diary: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
-      ['_', 'Gary is a seagull. He writes about chips in a little book.'],
+      ['_', 'This is Gary. He is a seagull. He writes about chips in a little book.'],
       ['gary', 'Mine!'],
       ['bf', 'Oh no! His chip diary has the ends of the words missing.'],
       ['cocoa', 'He pecked them off. They looked like chips.']
@@ -88,7 +91,8 @@ EPISODES.push({
     diary2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['bf', 'Now I can read it! "Every day, the Baron sells green ice cream. The chocs are in the back of the van."'],
       ['gary', 'MINE!'],
-      ['cocoa', 'In the BACK of the van? My friends are in there!', { mood: 'shocked' }]
+      ['cocoa', 'In the BACK of the van? My friends are in there!', { mood: 'shocked' }],
+      ['bf', 'Gary drew something, too. It is a hut. It has wheels!']
     ], back: true },
 
     gulls: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
@@ -102,7 +106,9 @@ EPISODES.push({
     gulls2: { bg: 'beach', cast: ['bf', 'cocoa', 'gary'], look: { cocoa: 'hat' }, lines: [
       ['_', 'Gary reads the sign. Then he reads the word "chips" again.'],
       ['gary', 'MINE!!!', { mood: 'laugh' }],
-      ['_', 'The Chip Gang flaps off to the far end. That is where the Baron\'s van is. Hee hee!']
+      ['_', 'The Chip Gang flaps off to the far end. They sit on one of the huts.'],
+      ['_', '"Shoo! Get off my roof!" yells the hut.'],
+      ['bf', 'Huh? Did that hut just yell?', { mood: 'shocked' }]
     ], back: true },
 
     flags: { bg: 'beach', cast: ['bf', 'bao', 'kylie'], lines: [
@@ -120,12 +126,13 @@ EPISODES.push({
       steps: [{ say: 'Put the hat on Captain Cocoa!', drag: 'hat', to: 'cocoa' }, { say: 'Give the chips to Gary!', drag: 'chips', to: 'gary' }, { say: 'Stick the red flag in the sand!', drag: 'flag', to: 'sand' }, { say: 'Give the sunscreen to Ruby!', drag: 'cream', to: 'ruby' }] }, then: 'tower2' },
     tower2: { bg: 'beach', cast: ['bf', 'cocoa', 'kylie'], look: { cocoa: 'hat' }, lines: [
       ['kylie', 'Good on ya! Best beach helpers ever.'],
-      ['cocoa', 'TWO hats! I will not melt! ...I will melt a bit less.', { mood: 'laugh' }]
+      ['cocoa', 'TWO hats! I will not melt! ...I will melt a bit less.', { mood: 'laugh' }],
+      ['kylie', 'Oi! Who left green drips all over my sand?', { mood: 'cross' }]
     ], back: true },
     flags2: { bg: 'beach', look: { cocoa: 'hat' }, cast: ['bf', 'bao', 'cocoa', 'kylie'], lines: [
       ['kylie', 'Good. Between the flags. And hats on! Slip, slop, slap!'],
       ['_', 'Captain Cocoa pulls his gnome hat down. He stops melting a little bit.'],
-      ['kylie', 'Oh, and that green van? It has been there all day. It smells like soup.']
+      ['kylie', 'Oh, and my huts are odd. I have nine huts. Today there are TEN.']
     ], back: true },
 
     ruby: { bg: 'beach', cast: ['bf', 'ruby'], look: { ruby: 'cone' }, lines: [
@@ -136,7 +143,8 @@ EPISODES.push({
     ruby2: { bg: 'beach', cast: ['bf', 'ruby'], look: { ruby: 'cone' }, lines: [
       ['bf', 'It is the Baron. Do not worry, Ruby. You will get a choc ice cream soon.'],
       ['ruby', 'Promise?'],
-      ['bf', 'Butterfly promise.']
+      ['bf', 'Butterfly promise. Where did he go?'],
+      ['ruby', 'He drove up to the huts. He said, "They will NEVER find me!"']
     ], back: true },
 
     sea: { bg: 'beach', cast: ['bf', 'bao'], lines: [
@@ -154,7 +162,7 @@ EPISODES.push({
       ['baron', 'I had a bath in it first. Mwa ha ha!', { mood: 'laugh' }],
       ['bf', 'Baron! Stop! Kids want choc!', { mood: 'cross' }],
       ['baron', 'Kids will LEARN to love broccoli! It is good for them! Mwa ha ha!'],
-      ['_', 'Then the Chip Gang lands on the van. All of them. And Gary.', { in: ['gary'] }],
+      ['_', 'Then lots of seagulls land on the van. It is the Chip Gang! And the boss, Gary.', { in: ['gary'] }],
       ['_', 'Gary looks at Captain Cocoa. Gary licks his beak.', { mood: { cocoa: 'scared' } }],
       ['button', { zh: '不要吃我！', en: 'Do not eat me!' }, { play: 'button' }],
       ['_', 'Gary does not speak Chinese.'],

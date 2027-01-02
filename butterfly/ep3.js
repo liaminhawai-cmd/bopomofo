@@ -38,13 +38,16 @@ EPISODES.push({
     arrive: { way: 'up', bg: 'nightgate', cast: ['bf', 'bao'], lines: [
       ['_', 'They get to the night market. It has lots of lights and lots of smells.'],
       ['bao', { zh: '哇！好香喔！', en: 'Wow! It smells so good!' }],
-      ['bf', 'We must find the Baron. Let\'s ask around. And maybe have one snack.'],
+      ['bf', 'The Baron is hiding in here. We must find him! And maybe have one snack.'],
       ['bao', { zh: '十個！', en: 'Ten snacks!' }],
       { pick: 'snack', e: '🍢', ask: 'Butterfly can have ONE snack. Which one?', opts: [{ t: 'Stinky tofu', also: { snackzh: '臭豆腐' } }, { t: 'A fish ball', also: { snackzh: '魚丸' } }, { t: 'Bubble tea', also: { snackzh: '珍珠奶茶' } }] },
       ['bf', 'Yum! {snack}! Now let\'s find the Baron.'],
       ['bao', { zh: '{fish}在家等我們。', en: '{fish} is waiting for us at home.' }]
-    ], leads: { map: 'night', ask: 'Where will you look?', need: 3, then: 'chou', thenT: 'Follow the smell', thenPin: 'tofu', thenWho: 'chou',
-      list: [{ id: 'tea', must: true, pin: 'tea', who: 'lin', t: '林阿姨\'s bubble tea', go: 'tea' }, { id: 'yuki', pin: 'yuki', who: ['yuki', 'kenji'], t: 'The two tourists', go: 'yuki' }, { id: 'claw', pin: 'claw', t: 'The claw machines', go: 'claw' }, { id: 'poster', pin: 'crowd', t: 'Read the poster to the crowd', go: 'poster' }, { id: 'note', pin: 'note', t: 'A torn-up note', go: 'note' }] } },
+    ], leads: { map: 'night', then: 'chou', thenPin: 'tofu',
+      // At any stall she can buy a snack, or ask for him, at any time. The tofu stall looks like all the others. Every clue takes some stalls away: not sweet, a red roof, food, a bad smell, next to the mango ice.
+      walk: { ask: 'Where is the Baron?', at: { art: 'chou', e: '🍢' }, found: [['~chou', { zh: '噓！他在後面！', en: 'Shh! He is at the back!' }], ['_', 'There is green paint all over the ground. And a big net!']],
+        stalls: { corn: { art: 'folk5', e: '🌽', no: { zh: '沒有喔，這裡只有玉米。', en: 'No, there is only corn here.' } }, pancake: { art: 'folk7', e: '🥞', no: { zh: '綠色的人？只有綠色的蔥！', en: 'A green man? Just green spring onions!' } }, mango: { art: 'folk6', e: '🍧', no: { zh: '這裡只有芒果！', en: 'There are only mangoes here!' } }, sugar: { art: 'folk1', e: '🍡', no: { zh: '沒有喔，這裡只有糖！', en: 'No, there are only sweets here!' } }, goldfish: { art: 'folk9', no: { zh: '這裡只有魚！', en: 'There are only fish here!' } }, pop: { art: 'folk9', no: { zh: '沒有看到喔！', en: 'I did not see him!' } }, chicken: { art: 'folk3', e: '🍗', no: { zh: '沒有喔，這裡只有雞！', en: 'No, there is only chicken here!' } }, balls: { art: 'folk2', e: '🍠', no: { zh: '他不在這裡喔！', en: 'He is not here!' } } } },
+      list: [{ id: 'tea', pin: 'tea', who: 'lin', t: '林阿姨\'s bubble tea', go: 'tea', clue: { e: '🍬', no: 1, t: 'The Baron does not like sweet things.' } }, { id: 'yuki', pin: 'yuki', who: ['yuki', 'kenji'], t: 'The two tourists', go: 'yuki', clue: { e: '<svg viewBox="0 0 60 50"><path d="M4 30 L14 8 H46 L56 30Z" fill="#e5383c" stroke="#3b2a3d" stroke-width="4" stroke-linejoin="round"/><path d="M12 30 V46 M48 30 V46" stroke="#3b2a3d" stroke-width="5"/></svg>', t: 'He ran under a red roof.' } }, { id: 'claw', pin: 'claw', t: 'The claw machines', go: 'claw', clue: { e: '🧦', t: 'His sock smells very, very bad. What smells like that?' } }, { id: 'poster', pin: 'crowd', t: 'Read the poster to the crowd', go: 'poster', clue: { e: '🥭', t: 'He is next to the mango ice.' } }, { id: 'note', pin: 'note', t: 'A torn-up note', go: 'note', clue: { e: '🍴', t: 'He is at a stall with food.' } }] } },
 
     note: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['_', '包包 finds a note on the ground. It has a green thumb print on it. But it is torn into little bits!'],
@@ -53,7 +56,7 @@ EPISODES.push({
       chars: [{ c: '好', parts: [['女', 0, 2], ['子', 3, 5]] }, { c: '吃', parts: [['口', 0, 2], ['乞', 3, 5]] }], extra: ['木', '日'], meaning: 'Yummy!' }, then: 'note2' },
     note2: { bg: 'night', cast: ['bf', 'bao'], lines: [
       ['bao', { zh: '好吃？什麼好吃？', en: 'Yummy? What is yummy?' }],
-      ['bf', 'The Baron only likes green things... and smelly things. Hmm.']
+      ['bf', 'It must be food. So he is at a stall with food!']
     ], back: true },
 
     tea: { bg: 'night', cast: ['bf', 'bao', 'lin'], lines: [
@@ -68,7 +71,7 @@ EPISODES.push({
       ['bao', { zh: '我好暈！', en: 'I am so dizzy!' }, { mood: 'shocked' }],
       ['lin', { zh: '綠色的人？他買了十杯綠茶。', en: 'A green man? He bought ten green teas.' }],
       ['bf', { zh: '十杯綠茶？好奇怪喔！', en: 'Ten green teas? How weird!' }, { mood: 'shocked' }],
-      ['lin', { zh: '他跑去臭豆腐那邊了。', en: 'He went over towards the stinky tofu.' }],
+      ['lin', { zh: '他不喜歡甜的。', en: 'He does not like sweet things.' }],
       ['lin', { zh: '這張卡給你，下次再來喔！', en: 'Take this card. Come again!' }],
       ['bf', { zh: '謝謝阿姨！', en: 'Thank you, Auntie!' }],
       { give: 'tea' }
@@ -84,7 +87,7 @@ EPISODES.push({
     yuki2: { bg: 'night', cast: ['bf', 'bao', 'yuki', 'kenji'], lines: [
       ['kenji', 'Hello! We speak a bit of English. We saw a big green man!'],
       ['yuki', 'He had a big net. And green paint. He said "Mwa ha ha" a lot.'],
-      ['kenji', 'He went to the stinky tofu. I think he likes bad smells.'],
+      ['kenji', 'He ran away. He hid under a red roof!'],
       ['yuki', { ja: 'さようなら！', en: 'Goodbye!' }],
       ['_', 'Kenji eats his twelfth bubble tea and waves.', { feed: ['kenji', '🧋'] }]
     ], back: true },
@@ -102,7 +105,7 @@ EPISODES.push({
       ['_', 'The claw goes down. It grabs 包包!', { act: 'clawgrab' }],
       ['bao', { zh: '救命啊！', en: 'Help!' }, { act: 'clawbao' }],
       ['_', '包包 drops out of the slot with the sock. He is fine, but he is a bit squashed.', { in: ['bao'], look: { bao: 'squash' }, act: 'clawout' }],
-      ['bf', 'The sock smells of stinky tofu. He went that way!', { look: { bf: 'sock', bao: 'squash' }, act: 'clawdone' }]
+      ['bf', 'Poo! This sock smells SO bad! Where has he been?', { look: { bf: 'sock', bao: 'squash' }, act: 'clawdone' }]
     ], back: true },
 
     poster: { bg: 'night', cast: ['bf', 'bao'], lines: [
@@ -113,7 +116,7 @@ EPISODES.push({
       fix: [['clean', 'green'], ['neat', 'mean'], ['socks', 'chocs']],
       ask: '"He sounds lovely!" says the crowd. Oh no! What did the poster say? Drag the right words onto the wrong ones.' }, then: 'poster2' },
     poster2: { bg: 'night', cast: ['bf', 'bao'], lines: [
-      ['_', '"Oh! THAT man!" says the crowd. A man with a fish ball says, "He went to the stinky tofu! He is still there!"'],
+      ['_', '"Oh! THAT man!" says the crowd. A man with a fish ball says, "He is next to the mango ice!"'],
       ['bao', { zh: '謝謝！', en: 'Thank you!' }]
     ], back: true },
 
@@ -141,7 +144,7 @@ EPISODES.push({
     plan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [],
       ask: 'What is the plan?', choose: [
         { t: '🍢 Throw the stinky tofu at him', go: 'tofu' },
-        { t: '🧋 Give him a bubble tea', go: 'teaPlan' },
+        { t: '🧋 Give him a bubble tea', go: 'teaPlan', has: 'tea' },
         { t: '🪶 Tickle him', go: 'tickle' }] },
     teaPlan: { bg: 'night', cast: ['bf', 'bao', 'baron'], look: { baron: 'paintgun' }, lines: [
       { use: 'tea', goal: 'Find something that gets you a free tea.', hint: '林阿姨 gave it to you.', ask: 'I need a tea for the Baron. But I am NOT going to pay for it!', no: { phone: 'She rings 外婆. 外婆 can make him soup. It will take three hours.', seed: 'A mango tea! It will be ready when the tree is big. That is five years.', library: 'You can borrow a book. You cannot borrow a tea.', casebook: 'She writes, "Buy the Baron a tea." Then she rubs it out.' } },
@@ -174,6 +177,8 @@ EPISODES.push({
       ['baron', 'But I am NOT sorry about my next plan! See you in MELBOURNE! Mwa ha ha!', { mood: 'laugh' }],
       ['_', 'Zoom! He is gone.', { out: ['baron'] }],
       ['bao', { zh: '他去澳洲了！', en: 'He has gone to Australia!' }],
+      ['lin', { zh: '謝謝你們！這張卡給你！', en: 'Thank you! This card is for you!' }, { in: ['lin'], lacks: 'tea' }],
+      { give: 'tea' },
       ['bf', 'Then so are we. 包包, do you want to come to Melbourne?'],
       ['bao', { zh: '好！可是我要先吃一塊雞排。', en: 'Yes! But first I want a fried chicken.' }],
     ], end: { coins: 25, text: 'The Baron is heading back to Melbourne. What is his next plan?' } }

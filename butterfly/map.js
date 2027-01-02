@@ -5,7 +5,7 @@
                          { map: 'tw', to: 'hill', ask: 'Where IS he?', wrong: { temple: 'The cat looks at you.' } }
      nobody tells her where: she works it out from the clues. Each wrong place has its own joke and costs nothing (guessStep).
    At a hub:             leads: { map: 'tw', ask, list: [{ id, t, go, pin }], need, then, thenT, thenPin }
-     the leads are places and people on the map, not a list of buttons.
+     the leads are places and people on the map, not a list of buttons. With walk: { ... } she walks around in it (stroll.js: walkHub).
    Any time:             the 🗺️ button shows the same map and where she is.
 
    Every place is drawn on the map (MAP_ART), not an icon. pins say where to tap:
@@ -132,6 +132,7 @@ function glow(m, map, pin, push) {
 }
 // A hub: every lead is somewhere on the map. On a town map there are other places to look at, too.
 function mapHub(L, open, ready) {
+  if (L.walk) return walkHub(L, open);
   cur.map = L.map; save(); paintTop();
   const pins = {}, take = x => () => { cur.leads[x.id] = 1; setAt(L.map, x.pin); playScene(x.go); }, plain = t => fillNames(t).replace(/^[^\p{L}\p{N}]+/u, '').replace(/[▸🚐]\s*$/u, '').trim();
   L.list.forEach(x => { const isOpen = open.includes(x); if (isOpen || cur.leads[x.id]) pins[x.pin] = { n: plain(x.t), who: x.who, done: !isOpen, go: isOpen ? take(x) : null }; });

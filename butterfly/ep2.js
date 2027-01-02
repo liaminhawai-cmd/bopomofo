@@ -116,8 +116,10 @@ EPISODES.push({
       ['bao', { zh: '人好多喔！', en: 'So many people!' }],
       ['_', { zh: '外婆要一條魚跟一些花。', en: '外婆 wants a fish and some flowers.' }],
       ['bf', 'A fish, some flowers... and 外公 is in the park. Let\'s go!']
-    ], leads: { map: 'stalls', ask: 'Where will you go first?', need: 3, then: 'cai', thenT: 'Ask 蔡太太', thenPin: 'cai', thenWho: 'cai',
-      list: [{ id: 'fish', must: true, pin: 'fish', t: 'The fish stall', go: 'fish' }, { id: 'flower', pin: 'flower', t: 'The flower stall', go: 'flower' }, { id: 'agong', must: true, pin: 'park', who: 'agong', t: 'Find 外公 in the park', go: 'agong' }, { id: 'card', pin: 'post', t: 'Post a card to Captain Cocoa', go: 'card' }] } },
+    ], leads: { map: 'stalls', then: 'truck', thenPin: 'gate',
+      // A shopping list, in any order. 蔡太太 is there all the time, but nobody says that she is the one who saw him.
+      walk: { ask: 'Who saw the green man?', go: 'We have it all. Back to 外婆!', sign: 'The way out', todo: 1, miss: [['fish', ['bao', { zh: '我們還沒買魚！', en: 'We did not get the fish yet!' }]], ['flower', ['bao', { zh: '我們還沒買花！', en: 'We did not get the flowers yet!' }]], ['agong', ['bao', { zh: '外公呢？', en: 'Where is 外公?' }]], ['cai', ['bf', 'But where did the green man go? Somebody here must know!']]] },
+      list: [{ id: 'fish', pin: 'fish', who: 'wang', t: 'The fish stall', go: 'fish', clue: { e: '🐟', t: '外婆 wants a fish.' } }, { id: 'flower', pin: 'flower', who: 'hua', t: 'The flower stall', go: 'flower', clue: { e: '💐', t: '外婆 wants some flowers.' } }, { id: 'agong', pin: 'park', who: 'agong', t: 'The park', go: 'agong', clue: { e: '👴🏻', t: '外公 is in the park. He forgot to eat.' } }, { id: 'cai', pin: 'cai', who: 'cai', t: 'The vegetable stall', go: 'cai', clue: { e: '❓', t: 'A green man was here. Who saw him?' } }, { id: 'card', pin: 'post', t: 'Post a card to Captain Cocoa', go: 'card' }] } },
 
     fish: { bg: 'market', cast: ['bf', 'bao', 'wang'], goods: 'fish', lines: [
       ['wang', { zh: '魚喔！魚喔！好便宜喔！', en: 'Fish! Fish! Cheap fish!' }],
@@ -184,7 +186,10 @@ EPISODES.push({
       ['_', 'She shows them her notebook. 蔡太太 writes everything down.']
     ], task: { kind: 'zhstory', title: '📖 蔡太太\'s notebook',
       text: '今天早上，一個綠色的大人來了。他買了很多菜。他說：「我要去夜市！」', pics: { '早上': '🌅', '人': '🧍', '菜': '🥬', '夜市': '🏮' }, why: '我要去夜市 means "I am going to the night market!"' },
-      then: 'truck' },
+      then: 'cai2' },
+    cai2: { bg: 'market', cast: ['bf', 'bao', 'cai'], goods: 'veg', lines: [
+      ['bf', 'He is going to the night market! We must go, too!']
+    ], back: true },
 
     truck: { bg: 'twstreet', bag: 'rubbish', cast: ['bf', 'bao', 'ama'], sound: 'maiden', lines: [
       { map: 'tw', to: 'house', ask: 'The bags are full. Time to go back to 外婆.' },

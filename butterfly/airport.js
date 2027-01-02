@@ -55,10 +55,11 @@ function airScreen(cls, ...kids) { const el = h('div', { class: 'airport ' + cls
 // The board. at: where she is. Gives the country on the ticket.
 function buyTicket(at, t, look) {
   return new Promise(done => {
-    const spot = h('div', { class: 'tickspot' }), board = h('div', { class: 'airboard' }, h('div', { class: 'airtop noruby' }, h('span', {}, '✈ AIRPORT'), h('span', {}, 'TICKETS')), h('div', { class: 'aircards' }, ...Object.keys(COUNTRY).map(id => {
+    const spot = h('div', { class: 'tickspot' }), board = h('div', { class: 'airboard' }, h('div', { class: 'airtop noruby' }, h('span', {}, '✈ AIRPORT'), t.story ? h('button', { class: 'airwho', onclick: () => leave('story') }, '❗ Hey! Who is that?') : h('span', {}, 'TICKETS'), t.back ? h('button', { class: 'airback', 'aria-label': 'Back to town', onclick: () => leave('back') }, '✕') : null), h('div', { class: 'aircards' }, ...Object.keys(COUNTRY).map(id => {
       const C = COUNTRY[id], here = id === at;
       return h('button', { class: 'aircard' + (here ? ' here' : ''), 'data-to': id, disabled: here ? '' : null, onclick: e => { board.querySelectorAll('.on').forEach(x => x.classList.remove('on')); e.currentTarget.classList.add('on'); pop(640); pick(id); } }, h('span', { class: 'airpic', html: countryMap(id) }), h('span', { class: 'airflag', html: flagArt(id) }), h('span', { class: 'cjk airzh', html: rubyHTML(C.zh) }), h('b', {}, C.n), here ? h('span', { class: 'airhere' }, 'You are here') : null);
     })));
+    const leave = how => { el.remove(); done({ [how]: true }); };
     const pick = id => {
       const C = COUNTRY[id], free = S.coins < TICKET; let sold = false;
       spot.replaceChildren(h('div', { class: 'planeticket' }, h('span', { html: flagArt(id) }), h('span', { class: 'tickname' }, h('small', {}, 'One ticket to'), h('b', {}, C.n)), h('button', { class: 'go', onclick: () => { if (sold) return; if (!free && !spend(TICKET, 'Plane ticket to ' + C.n)) return; go(); } }, 'Buy it ', h('span', { class: 'noruby' }, free ? '🆓' : '−' + TICKET + ' 🪙')), t.seat ? null : h('button', { class: 'flapb', onclick: () => { if (!sold) go(true); } }, airFace(look), 'Fly on my own')));
@@ -104,5 +105,18 @@ async function goAbroad(t, look) {
 }
 // Where each trip in the story starts.
 const ROUTE_FROM = { tw: 'au', au: 'tw', cn: 'tw', es: 'tw', home: 'cn', eshome: 'es' };
-// Between chapters: the airport on the town map.
-const freeFlight = map => { const tw = map === 'tw'; return goAbroad({ from: tw ? 'tw' : 'au', to: tw ? 'au' : 'tw', fly: true, why: tw ? { zh: '有人在澳洲等我！', en: 'Somebody is waiting for me in Australia!' } : 'Somebody is waiting for me in Taiwan!' }); };
+/* Between chapters: the airport on the town map. She can buy a ticket to anywhere, any time. Australia and Taiwan have a town for her;
+   in the others she has a look round, and then it is back to the board. waits: somebody needs her in the other town.
+   story: somebody is at this airport with a story. Gives { map } where she lands, { story } or { back }. */
+async function freeFlight(map, waits, story) {
+  const home = map === 'tw' ? 'tw' : 'au', town = { tw: 'tw', au: 'mel' }; let at = home;
+  if (window.__fast) return story ? { story } : { map: map === 'tw' ? 'mel' : 'tw' };
+  const hint = map === 'tw' ? { zh: '有人在澳洲等我！', en: 'Somebody is waiting for me in Australia!' } : 'Somebody is waiting for me in Taiwan!';
+  for (;;) {
+    const t = await buyTicket(at, { why: waits ? hint : at === home ? 'I can go anywhere! Where do I want to go?' : 'That was fun! Where do I want to go next?', story: at === home && story, back: at === home }, '');
+    if (!t.id) return t;
+    await hop(at, t.id, t.flap, false, ''); at = t.id;
+    if (town[at]) return { map: town[at] };
+    await airSays(at, [COUNTRY[at].see], '', ['bf']);
+  }
+}
